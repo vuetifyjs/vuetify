@@ -159,7 +159,7 @@
     "lint:fix": "node build/generate-types-check.js && concurrently -n \"tsc,eslint\" \"node ../../node_modules/typescript-7/bin/tsc -p tsconfig.checks.json --noEmit --pretty\" \"node ../../scripts/eslint.js --fix src --concurrency 3\""
   },
   "dependencies": {
-    "@vuetify/v0": "^1.2.3"
+    "@vuetify/v0": "^1.4.0"
   },
   "devDependencies": {
     "@date-io/core": "catalog:",
