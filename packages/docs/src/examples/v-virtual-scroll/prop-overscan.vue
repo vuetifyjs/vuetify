@@ -1,9 +1,9 @@
 <template>
   <div class="d-flex flex-wrap align-center ga-2 mb-4">
     <v-btn-toggle v-model="overscan" density="compact" variant="outlined" divided mandatory>
-      <v-btn :value="null" text="Default"></v-btn>
       <v-btn :value="2" text="2"></v-btn>
-      <v-btn :value="5" text="5"></v-btn>
+      <v-btn :value="5" text="5 (default)"></v-btn>
+      <v-btn :value="10" text="10"></v-btn>
     </v-btn-toggle>
 
     <v-spacer></v-spacer>
@@ -25,6 +25,7 @@
   <v-virtual-scroll
     ref="list"
     :items="notes"
+    :key="overscan"
     :overscan="overscan"
     height="400"
     item-key="id"
@@ -44,7 +45,7 @@
   import { useGoTo } from 'vuetify'
 
   const goTo = useGoTo()
-  const overscan = shallowRef(null)
+  const overscan = shallowRef(5)
   const distance = shallowRef(100)
   const list = useTemplateRef('list')
 
