@@ -93,6 +93,7 @@ export interface VDataTableVirtualProps {
   noFilter?: boolean
   openAll?: boolean
   opened?: readonly string[]
+  overscan?: string | number
   returnObject?: boolean
   rowProps?: RowProps<any>
   search?: string
@@ -148,6 +149,7 @@ type VDataTableVirtualDefaultKeys =
   | 'noFilter'
   | 'openAll'
   | 'opened'
+  | 'overscan'
   | 'returnObject'
   | 'selectAllLabel'
   | 'selectStrategy'

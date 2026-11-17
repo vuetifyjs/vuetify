@@ -19,6 +19,7 @@ export interface VVirtualScrollProps {
   maxWidth?: string | number
   minHeight?: string | number
   minWidth?: string | number
+  overscan?: string | number
   renderless?: boolean
   style?: StyleValue
   width?: string | number
@@ -28,6 +29,7 @@ type VVirtualScrollDefaultKeys =
   | 'itemHeight'
   | 'itemKey'
   | 'items'
+  | 'overscan'
   | 'renderless'
   | 'style'
 
