@@ -4,8 +4,8 @@
     max-width="344"
   >
     <v-text-field
-      label="Float"
-      label-variant="float"
+      label="Auto"
+      label-variant="auto"
     ></v-text-field>
 
     <v-text-field

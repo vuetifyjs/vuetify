@@ -324,7 +324,7 @@ export const VCommandPalette = genericComponent<VCommandPaletteSlots>()({
                       placeholder={ t(props.placeholder) }
                       prependInnerIcon={ props.inputIcon }
                       autocomplete="off"
-                      labelVariant="single-line"
+                      labelVariant="inline"
                       hideDetails
                       variant="solo"
                       flat

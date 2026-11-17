@@ -8,7 +8,7 @@
         >
           <v-text-field
             label="Regular"
-            label-variant="single-line"
+            label-variant="inline"
           ></v-text-field>
         </v-col>
 
@@ -18,7 +18,7 @@
         >
           <v-text-field
             label="Solo"
-            label-variant="single-line"
+            label-variant="inline"
             variant="solo"
           ></v-text-field>
         </v-col>
@@ -29,7 +29,7 @@
         >
           <v-text-field
             label="Filled"
-            label-variant="single-line"
+            label-variant="inline"
             variant="filled"
           ></v-text-field>
         </v-col>
@@ -40,7 +40,7 @@
         >
           <v-text-field
             label="Outlined"
-            label-variant="single-line"
+            label-variant="inline"
             variant="outlined"
           ></v-text-field>
         </v-col>

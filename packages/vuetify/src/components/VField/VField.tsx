@@ -44,19 +44,8 @@ import type { GenericProps } from '@/util'
 const allowedVariants = ['underlined', 'outlined', 'filled', 'solo', 'solo-inverted', 'solo-filled', 'plain'] as const
 type Variant = typeof allowedVariants[number]
 
-const allowedLabelVariants = ['default', 'float', 'single-line', 'inline', 'adjacent', 'above', 'fixed'] as const
+const allowedLabelVariants = ['auto', 'inline', 'fixed', 'adjacent'] as const
 type LabelVariant = typeof allowedLabelVariants[number]
-type LabelPlacement = 'float' | 'single-line' | 'adjacent' | 'fixed'
-
-const labelVariantAliases: Record<LabelVariant, LabelPlacement> = {
-  default: 'float',
-  float: 'float',
-  'single-line': 'single-line',
-  inline: 'single-line',
-  adjacent: 'adjacent',
-  above: 'adjacent',
-  fixed: 'fixed',
-}
 
 export interface DefaultInputSlot {
   isActive: Ref<boolean>
@@ -100,14 +89,14 @@ export const makeVFieldProps = propsFactory({
   label: String,
   labelVariant: {
     type: String as PropType<LabelVariant>,
-    default: 'default',
+    default: 'auto',
     validator: (v: any) => allowedLabelVariants.includes(v),
   },
   persistentClear: Boolean,
   prependInnerIcon: IconValue,
   required: Boolean,
   reverse: Boolean,
-  /** @deprecated use labelVariant="single-line" instead */
+  /** @deprecated use labelVariant="inline" instead */
   singleLine: Boolean,
   variant: {
     type: String as PropType<Variant>,
@@ -168,17 +157,17 @@ export const VField = genericComponent<new <T>(
     const { rtlClasses } = useRtl()
 
     if (props.singleLine) {
-      deprecate('single-line', 'label-variant="single-line"')
+      deprecate('single-line', 'label-variant="inline"')
     }
 
     const isActive = toRef(() => props.dirty || props.active)
     const hasLabel = toRef(() => !!(props.label || slots.label))
-    const labelPlacement = toRef((): LabelPlacement => {
-      if (props.singleLine && props.labelVariant === 'default') return 'single-line'
-      return labelVariantAliases[props.labelVariant] ?? 'float'
+    const labelPlacement = toRef((): LabelVariant => {
+      if (props.singleLine && props.labelVariant === 'auto') return 'inline'
+      return props.labelVariant
     })
     const hasFloatingLabel = toRef(() => (
-      hasLabel.value && (labelPlacement.value === 'float' || labelPlacement.value === 'fixed')
+      hasLabel.value && (labelPlacement.value === 'auto' || labelPlacement.value === 'fixed')
     ))
 
     const uid = useId()
@@ -206,7 +195,7 @@ export const VField = genericComponent<new <T>(
 
     watch(isActive, val => {
       if (
-        labelPlacement.value === 'float' &&
+        labelPlacement.value === 'auto' &&
         hasFloatingLabel.value &&
         labelRef.value &&
         floatingLabelRef.value &&
@@ -270,7 +259,7 @@ export const VField = genericComponent<new <T>(
     })
 
     const mainLabelProps = toRef(() => {
-      const ariaHidden = labelPlacement.value === 'float' && isActive.value
+      const ariaHidden = labelPlacement.value === 'auto' && isActive.value
       return {
         'aria-hidden': ariaHidden,
         for: ariaHidden ? undefined : id.value,
@@ -325,8 +314,8 @@ export const VField = genericComponent<new <T>(
               'v-field--persistent-clear': props.persistentClear,
               'v-field--prepended': hasPrepend,
               'v-field--reverse': props.reverse,
-              'v-field--single-line': labelPlacement.value === 'single-line',
-              'v-field--label-float': hasLabel.value && labelPlacement.value === 'float',
+              'v-field--single-line': labelPlacement.value === 'inline',
+              'v-field--label-auto': hasLabel.value && labelPlacement.value === 'auto',
               'v-field--label-adjacent': hasLabel.value && labelPlacement.value === 'adjacent',
               'v-field--label-fixed': hasLabel.value && labelPlacement.value === 'fixed',
               'v-field--no-label': !hasLabel.value,

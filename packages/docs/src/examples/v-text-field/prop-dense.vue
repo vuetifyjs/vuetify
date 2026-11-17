@@ -10,7 +10,7 @@
         append-inner-icon="mdi-magnify"
         density="compact"
         label="Search templates"
-        label-variant="single-line"
+        label-variant="inline"
         variant="solo"
         hide-details
         @click:append-inner="onClick"

@@ -4,7 +4,7 @@
       v-model="selected"
       :items="items"
       label="To"
-      label-variant="single-line"
+      label-variant="inline"
       chips
       hide-details
       hide-no-data
@@ -17,7 +17,7 @@
     <v-text-field
       v-model="subject"
       label="Subject"
-      label-variant="single-line"
+      label-variant="inline"
       hide-details
     ></v-text-field>
 
@@ -26,7 +26,7 @@
     <v-textarea
       v-model="title"
       label="Message"
-      label-variant="single-line"
+      label-variant="inline"
       maxlength="120"
       counter
     ></v-textarea>

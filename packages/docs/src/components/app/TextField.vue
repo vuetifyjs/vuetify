@@ -2,7 +2,7 @@
   <v-text-field
     :placeholder="t('search.label')"
     base-color="disabled"
-    label-variant="single-line"
+    label-variant="inline"
     prepend-inner-icon="mdi-magnify"
     variant="outlined"
     hide-details
