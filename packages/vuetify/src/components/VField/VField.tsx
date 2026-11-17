@@ -94,7 +94,6 @@ export const makeVFieldProps = propsFactory({
   },
   persistentClear: Boolean,
   prependInnerIcon: IconValue,
-  required: Boolean,
   reverse: Boolean,
   /** @deprecated use labelVariant="inline" instead */
   singleLine: Boolean,
@@ -118,7 +117,7 @@ export type VFieldSlots = {
   clear: DefaultInputSlot & { props: Record<string, any> }
   'prepend-inner': DefaultInputSlot
   'append-inner': DefaultInputSlot
-  label: DefaultInputSlot & { label: string | undefined, props: Record<string, any>, required: boolean }
+  label: DefaultInputSlot & { label: string | undefined, props: Record<string, any> }
   loader: LoaderSlotProps
   default: VFieldSlot
 }
@@ -279,22 +278,13 @@ export const VField = genericComponent<new <T>(
       const hasClear = !!(props.clearable || slots.clear) && !props.disabled
       const hasAppend = !!(slots['append-inner'] || props.appendInnerIcon || hasClear)
       function renderLabel () {
-        return (
-          <>
-            { slots.label
-              ? slots.label({
-                ...slotProps.value,
-                label: props.label,
-                props: { for: id.value },
-                required: props.required,
-              })
-              : props.label
-            }
-            { props.required && !slots.label && (
-              <span class="v-field-label__asterisk" aria-hidden="true">*</span>
-            )}
-          </>
-        )
+        return slots.label
+          ? slots.label({
+            ...slotProps.value,
+            label: props.label,
+            props: { for: id.value },
+          })
+          : props.label
       }
 
       return (

@@ -79,8 +79,6 @@ The following code snippet is an example of a simple form for for collecting a u
 
 **label-variant** changes where that label sits. `auto` is the usual floating label. `fixed` keeps the label in the floated position. `inline` leaves it inside the field until the field is focused or has a value. `adjacent` places it above the field, where it still follows focus and error. The **single-line** prop is deprecated in favor of `label-variant="inline"`.
 
-**required** appends an asterisk to the label and sets the native `required` attribute. A custom **label** slot receives `required` and can draw its own indicator.
-
 <ExamplesExample file="v-text-field/prop-label-variant" />
 
 #### Placeholders

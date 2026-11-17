@@ -13,7 +13,6 @@ const stories = {
       label={ `${labelVariant} / ${variant}` }
       labelVariant={ labelVariant }
       variant={ variant }
-      required={ labelVariant === 'adjacent' }
     />
   )),
   'Label variants with value': gridOn(labelVariants, fieldVariants, (labelVariant, variant) => (
@@ -22,7 +21,6 @@ const stories = {
       labelVariant={ labelVariant }
       variant={ variant }
       modelValue="Ada"
-      required={ labelVariant === 'adjacent' }
     />
   )),
 }

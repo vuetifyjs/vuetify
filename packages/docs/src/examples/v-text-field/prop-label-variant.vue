@@ -17,7 +17,6 @@
       color="primary"
       label="Adjacent"
       label-variant="adjacent"
-      required
     ></v-text-field>
 
     <v-text-field
