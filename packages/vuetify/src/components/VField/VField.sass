@@ -283,35 +283,9 @@
     .v-field--error:not(.v-field--disabled) &
       color: rgb(var(--v-theme-error))
 
-    &--floating,
-    &--adjacent
+    &--floating
       --v-field-label-scale: #{$field-label-floating-scale}em
       font-size: var(--v-field-label-scale)
-
-    &--adjacent
-      bottom: calc(100% + #{$field-label-adjacent-gap})
-      inset-inline: 0
-      margin: 0
-      max-width: 100%
-      pointer-events: auto
-      top: auto
-      width: auto
-
-      .v-field--center-affix &,
-      .v-field--variant-underlined &,
-      .v-field--variant-plain &
-        top: auto
-
-      .v-field--center-affix &
-        transform: none
-
-      .v-field--active &
-        visibility: visible
-
-      .v-field--reverse &
-        text-align: end
-
-    &--floating
       visibility: hidden
 
       .v-field--variant-outlined &
@@ -347,8 +321,37 @@
         position: static
         margin: 0 4px
 
-  .v-field--label-adjacent
-    margin-top: $field-label-adjacent-margin
+  .v-label.v-field-label--adjacent
+    contain: unset
+    display: flex
+    align-items: center
+    font-size: $field-label-adjacent-font-size
+    inset-inline: auto
+    line-height: 1
+    margin: 0 0 $field-label-adjacent-gap
+    max-width: 100%
+    pointer-events: auto
+    position: relative
+    top: auto
+    transform: none
+    width: auto
+
+  .v-input__control:has(> .v-field-label--adjacent)
+    flex-direction: column
+    align-items: stretch
+
+    &:has(> .v-field--reverse) > .v-field-label--adjacent
+      justify-content: flex-end
+
+  .v-input--focused .v-field-label--adjacent,
+  .v-input--error:not(.v-input--disabled) .v-field-label--adjacent
+    opacity: 1
+
+  .v-input--disabled .v-field-label--adjacent
+    opacity: var(--v-disabled-opacity)
+
+  .v-input--error:not(.v-input--disabled) .v-field-label--adjacent
+    color: rgb(var(--v-theme-error))
 
   .v-input--horizontal:has(> .v-input__control > .v-field--label-adjacent)
     --v-field-label-adjacent-margin: #{$field-label-adjacent-margin}

@@ -30,6 +30,7 @@
     "append-inner": "Slot that is appended to the input. Since v3.11.3, if the slot is declared, the icon is not rendered.",
     "clear": "Slot for custom clear icon (displayed when the **clearable** prop is equal to true).",
     "label": "The default slot of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/) component.",
+    "label-append": "Content placed after the label text. Useful for indicators such as a required asterisk or help icon.",
     "prepend-inner": "Slot that is prepended to the input. Since v3.11.3, if the slot is declared, the icon is not rendered."
   },
   "exposed": {

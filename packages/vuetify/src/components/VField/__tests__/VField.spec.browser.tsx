@@ -23,6 +23,17 @@ const stories = {
       modelValue="Ada"
     />
   )),
+  'Adjacent with label-append': (
+    <VTextField
+      label="Name"
+      labelVariant="adjacent"
+      variant="outlined"
+    >
+      {{
+        'label-append': () => <span>*</span>,
+      }}
+    </VTextField>
+  ),
 }
 
 describe('VField', () => {

@@ -17,7 +17,11 @@
       color="primary"
       label="Adjacent"
       label-variant="adjacent"
-    ></v-text-field>
+    >
+      <template #label-append>
+        <span class="text-error ms-1">*</span>
+      </template>
+    </v-text-field>
 
     <v-text-field
       label="Inline"

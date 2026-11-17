@@ -118,6 +118,7 @@ export type VFieldSlots = {
   'prepend-inner': DefaultInputSlot
   'append-inner': DefaultInputSlot
   label: DefaultInputSlot & { label: string | undefined, props: Record<string, any> }
+  'label-append': DefaultInputSlot
   loader: LoaderSlotProps
   default: VFieldSlot
 }
@@ -274,20 +275,27 @@ export const VField = genericComponent<new <T>(
 
     useRender(() => {
       const isOutlined = props.variant === 'outlined'
+      const isAdjacent = hasLabel.value && labelPlacement.value === 'adjacent'
       const hasPrepend = !!(slots['prepend-inner'] || props.prependInnerIcon)
       const hasClear = !!(props.clearable || slots.clear) && !props.disabled
       const hasAppend = !!(slots['append-inner'] || props.appendInnerIcon || hasClear)
       function renderLabel () {
-        return slots.label
-          ? slots.label({
-            ...slotProps.value,
-            label: props.label,
-            props: { for: id.value },
-          })
-          : props.label
+        return (
+          <>
+            { slots.label
+              ? slots.label({
+                ...slotProps.value,
+                label: props.label,
+                props: { for: id.value },
+              })
+              : props.label
+            }
+            { slots['label-append']?.(slotProps.value) }
+          </>
+        )
       }
 
-      return (
+      const field = (
         <div
           class={[
             'v-field',
@@ -306,7 +314,7 @@ export const VField = genericComponent<new <T>(
               'v-field--reverse': props.reverse,
               'v-field--single-line': labelPlacement.value === 'inline',
               'v-field--label-auto': hasLabel.value && labelPlacement.value === 'auto',
-              'v-field--label-adjacent': hasLabel.value && labelPlacement.value === 'adjacent',
+              'v-field--label-adjacent': isAdjacent,
               'v-field--label-fixed': hasLabel.value && labelPlacement.value === 'fixed',
               'v-field--no-label': !hasLabel.value,
               [`v-field--variant-${props.variant}`]: true,
@@ -327,20 +335,7 @@ export const VField = genericComponent<new <T>(
           onClick={ onClick }
           { ...attrs }
         >
-          { hasLabel.value && labelPlacement.value === 'adjacent' && (
-            <VFieldLabel
-              key="adjacent-label"
-              id={ props.labelId }
-              class={['v-field-label--adjacent', textColorClasses.value]}
-              style={ textColorStyles.value }
-              { ...mainLabelProps.value }
-            >
-              { renderLabel() }
-            </VFieldLabel>
-          )}
-
           <div class="v-field__overlay" />
-
           <LoaderSlot
             name="v-field"
             active={ !!props.loading }
@@ -503,6 +498,22 @@ export const VField = genericComponent<new <T>(
           </div>
         </div>
       )
+
+      return isAdjacent ? (
+        <>
+          <VFieldLabel
+            key="adjacent-label"
+            id={ props.labelId }
+            class={['v-field-label--adjacent', textColorClasses.value]}
+            style={ textColorStyles.value }
+            { ...mainLabelProps.value }
+          >
+            { renderLabel() }
+          </VFieldLabel>
+
+          { field }
+        </>
+      ) : field
     })
 
     return {

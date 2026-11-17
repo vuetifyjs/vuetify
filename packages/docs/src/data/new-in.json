@@ -383,6 +383,9 @@
       "iconColor": "3.8.0",
       "glow": "3.8.0",
       "labelVariant": "4.4.0"
+    },
+    "slots": {
+      "label-append": "4.4.0"
     }
   },
   "VFileInput": {
