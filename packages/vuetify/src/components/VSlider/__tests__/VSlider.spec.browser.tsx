@@ -219,4 +219,25 @@ describe('VSlider', () => {
   })
 
   showcase({ stories })
+
+  it('should place tick legends above the track, mirroring tick labels', async () => {
+    render(() => (
+      <VSlider
+        ticks={{ 0: 'aBottom', 5: 'bBottom', 10: 'cBottom' }}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 0: 'aTop', 5: 'bTop', 10: 'cTop' }}
+      />
+    ))
+
+    const track = screen.getByCSS('.v-slider-track').getBoundingClientRect()
+    const legend = screen.getByText('bTop').getBoundingClientRect()
+    const label = screen.getByText('bBottom').getBoundingClientRect()
+    const gapAbove = track.top - legend.bottom
+    const gapBelow = label.top - track.bottom
+
+    expect(gapBelow).toBeCloseTo(gapAbove, 0)
+  })
 })
