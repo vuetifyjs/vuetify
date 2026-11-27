@@ -20,6 +20,7 @@ import type { SliderThumbState, Tick } from './slider'
 
 export type VSliderTrackSlots = {
   'tick-label': { tick: Tick, index: number }
+  'tick-legend': { tick: Tick, index: number }
 }
 
 export const makeVSliderTrackProps = propsFactory({
@@ -121,8 +122,15 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
           >
             {
               (tick.label || slots['tick-label']) && (
-                <div class="v-slider-track__tick-label">
+                <div key="tick-label" class="v-slider-track__tick-label">
                   { slots['tick-label']?.({ tick, index }) ?? tick.label }
+                </div>
+              )
+            }
+            {
+              (tick.legend || slots['tick-legend']) && (
+                <div key="tick-legend" class="v-slider-track__tick-legend">
+                  { slots['tick-legend']?.({ tick, index }) ?? tick.legend }
                 </div>
               )
             }

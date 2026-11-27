@@ -63,6 +63,7 @@ type SliderProvide = {
   vertical: Ref<boolean>
   parsedTicks: Ref<Tick[]>
   hasLabels: Ref<boolean>
+  hasLegends: Ref<boolean>
   isReversed: Ref<boolean>
   indexFromEnd: Ref<boolean>
 }
@@ -388,6 +389,7 @@ export const useSlider = ({
   })
 
   const hasLabels = computed(() => parsedTicks.value.some(({ label }) => !!label))
+  const hasLegends = computed(() => parsedTicks.value.some(({ legend }) => !!legend))
 
   const data: SliderProvide = {
     activeThumbRef,
@@ -400,6 +402,7 @@ export const useSlider = ({
     getValueText,
     getThumbState,
     hasLabels,
+    hasLegends,
     isReversed,
     indexFromEnd,
     min,
