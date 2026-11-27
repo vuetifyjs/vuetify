@@ -241,7 +241,7 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
                   startThumb={ getThumbState(activeThumbRef.value === startThumbRef.value?.$el) }
                   stopThumb={ getThumbState(activeThumbRef.value === stopThumbRef.value?.$el) }
                 >
-                  {{ 'tick-label': slots['tick-label'] }}
+                  {{ 'tick-label': slots['tick-label'], 'tick-legend': slots['tick-legend'] }}
                 </VSliderTrack>
 
                 <VSliderThumb

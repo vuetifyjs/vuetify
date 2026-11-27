@@ -245,7 +245,7 @@ export const VSlider = genericComponent<VSliderSlots>()({
                   startThumb={ isThumbAtStart ? thumbState : undefined }
                   stopThumb={ isThumbAtStart ? undefined : thumbState }
                 >
-                  {{ 'tick-label': slots['tick-label'] }}
+                  {{ 'tick-label': slots['tick-label'], 'tick-legend': slots['tick-legend'] }}
                 </VSliderTrack>
 
                 { hasPrependInner.value && innerIcon('prepend') }
