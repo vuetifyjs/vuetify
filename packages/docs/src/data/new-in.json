@@ -595,8 +595,12 @@
       "size": "4.3.0",
       "startThumbAriaLabel": "4.3.0",
       "thumbGap": "4.3.0",
+      "tickLegends": "4.4.0",
       "valueFormat": "4.3.0",
       "variant": "4.3.0"
+    },
+    "slots": {
+      "tick-legend": "4.4.0"
     }
   },
   "VRating": {
@@ -679,12 +683,14 @@
       "prependInnerIcon": "4.3.0",
       "size": "4.3.0",
       "thumbGap": "4.3.0",
+      "tickLegends": "4.4.0",
       "valueFormat": "4.3.0",
       "variant": "4.3.0"
     },
     "slots": {
       "append-inner": "4.3.0",
-      "prepend-inner": "4.3.0"
+      "prepend-inner": "4.3.0",
+      "tick-legend": "4.4.0"
     }
   },
   "VSlideGroup": {
