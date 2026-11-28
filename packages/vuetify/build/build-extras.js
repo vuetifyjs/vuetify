@@ -20,7 +20,6 @@ async function compileStyles () {
   }
 }
 
-// Index files only re-export (see AGENTS.md), so a regex covers what rollup read from the AST
 function exportedNames (code) {
   return [...code.replace(/export type \{[^}]*\}[^\n]*/g, '').matchAll(/export \{([^}]*)\}/g)]
     .flatMap(m => m[1].split(',').map(name => name.trim()).filter(Boolean))
@@ -71,4 +70,8 @@ async function copyCjs () {
   }
 }
 
-await Promise.all([compileStyles(), writeMeta(), copyCjs()])
+await Promise.all([
+  compileStyles(),
+  writeMeta(),
+  copyCjs(),
+])

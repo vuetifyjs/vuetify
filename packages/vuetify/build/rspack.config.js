@@ -7,28 +7,42 @@ const targets = fs.readFileSync(path.resolve(root, '.browserslistrc'), 'utf8').s
 
 const extensions = ['.ts', '.tsx', '.js', '.mjs']
 
-function rules (css) {
-  return [
+const scripts = {
+  test: /\.[jt]sx?$/,
+  include: path.resolve(root, 'src'),
+  use: [{
+    // babel for @vuetify/babel-plugin-jsx, rspack has no Vue JSX transform
+    loader: 'babel-loader',
+    // 4 workers are enough: 8 gain 0.1 s for +0.7 GB peak memory
+    parallel: { maxWorkers: 4 },
+    options: {
+      babelrc: false,
+      configFile: path.resolve(root, 'babel.config.js'),
+    },
+  }],
+}
+
+const styles = {
+  test: /\.s[ac]ss$/,
+  type: 'css',
+  use: [
+    { loader: 'builtin:lightningcss-loader', options: { targets } },
     {
-      test: /\.[jt]sx?$/,
-      include: path.resolve(root, 'src'),
-      // ponytail: babel stays for @vuetify/babel-plugin-jsx, rspack has no native Vue JSX transform
-      // 4 workers: 8 saves 0.1 s for +0.7 GB peak memory
-      use: [{ loader: 'babel-loader', parallel: { maxWorkers: 4 }, options: { babelrc: false, configFile: path.resolve(root, 'babel.config.js') } }],
+      loader: 'sass-loader',
+      options: {
+        api: 'modern-compiler',
+        implementation: 'sass-embedded',
+        sassOptions: { charset: false },
+      },
     },
-    css ? {
-      test: /\.s[ac]ss$/,
-      use: [
-        { loader: 'builtin:lightningcss-loader', options: { targets } },
-        { loader: 'sass-loader', options: { api: 'modern-compiler', implementation: 'sass-embedded', sassOptions: { charset: false } } },
-      ],
-      type: 'css',
-    } : {
-      test: /\.s[ac]ss$/,
-      loader: path.resolve(root, 'build/rspack-empty-loader.cjs'),
-      sideEffects: false,
-    },
-  ]
+  ],
+}
+
+// ESM bundles ship no CSS, but the imports still need a module type to parse before they get dropped
+const skipStyles = {
+  test: /\.s[ac]ss$/,
+  type: 'asset/source',
+  sideEffects: false,
 }
 
 // The labs min entry exists for its CSS; rollup never shipped a minified labs bundle
@@ -62,7 +76,9 @@ function config ({ name, entry, library, css }) {
       path: path.resolve(root, 'dist'),
       filename: '[name].js',
       cssFilename: '[name].css',
-      library: library === 'umd' ? { type: 'umd', name: 'Vuetify' } : { type: 'modern-module' },
+      library: library === 'umd'
+        ? { type: 'umd', name: 'Vuetify' }
+        : { type: 'modern-module' },
       globalObject: 'this',
       clean: false,
     },
@@ -70,7 +86,12 @@ function config ({ name, entry, library, css }) {
       extensions,
       alias: { '@': path.resolve(root, 'src') },
     },
-    module: { rules: rules(css) },
+    module: {
+      rules: [
+        scripts,
+        css ? styles : skipStyles,
+      ],
+    },
     optimization: {
       splitChunks: false,
       runtimeChunk: false,

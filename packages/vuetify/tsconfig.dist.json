@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": ["dev", "**/*.spec.*", "test", "*.config.ts"],
+  "exclude": ["dev", "**/*.spec.*", "**/__tests__/**", "test", "*.config.ts"],
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./lib",

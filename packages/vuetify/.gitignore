@@ -1,5 +1,6 @@
 /dev/Playground.vue
 /dev/components.d.ts
+/src/components/__tests__/types.check.ts
 
 # Built files
 /es5/

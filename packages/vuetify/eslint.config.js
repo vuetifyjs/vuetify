@@ -39,7 +39,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/**/*.types.d.ts', 'src/components/__tests__/types.spec.ts'],
+    files: ['src/**/*.types.d.ts'],
     rules: {
       'max-len': 'off'
     },
@@ -81,6 +81,6 @@ export default defineConfig([
     },
   },
   {
-    ignores: ['build/**', 'dev/components.d.ts', 'es5/**', 'lib/**', 'lib-temp/**', 'dist/**'],
+    ignores: ['build/**', 'dev/components.d.ts', 'src/components/__tests__/types.check.ts', 'es5/**', 'lib/**', 'lib-temp/**', 'dist/**'],
   },
 ])

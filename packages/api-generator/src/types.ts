@@ -1,5 +1,5 @@
-import type { Node, Symbol, Type } from 'ts-morph'
-import { Project, ts } from 'ts-morph'
+import type { Symbol, Type } from 'ts-morph'
+import { Node, Project, ts } from 'ts-morph'
 import { prettifyType, stripLinks } from './utils.ts'
 import { kebabCase } from './helpers/text.ts'
 
@@ -594,10 +594,28 @@ function generateDefinition (node: Node<ts.Node>, recursed: string[], project: P
 // Required<> in VuetifyComponent strips `undefined` from defaulted props and drops the alias with it
 function declaredAlias (property: Symbol, type: Type<ts.Type>): Type<ts.Type> {
   if (type.getAliasSymbol() || !type.isUnion()) return type
-  const declared = (property.getDeclarations()[0] as any)?.getTypeNode?.()?.getType() as Type<ts.Type> | undefined
+
+  const declaration = property.getDeclarations()[0]
+  if (!Node.isPropertySignature(declaration)) return type
+
+  const declared = declaration.getTypeNode()?.getType()
   if (!declared?.getAliasSymbol() || !declared.isUnion()) return type
-  const ids = (t: Type<ts.Type>) => t.getUnionTypes().filter(u => !u.isUndefined()).map(u => (u.compilerType as any).id).sort().join()
-  return ids(declared) === ids(type) ? declared : type
+
+  return sameMembers(declared, type)
+    ? declared
+    : type
+}
+
+function sameMembers (a: Type<ts.Type>, b: Type<ts.Type>) {
+  const defined = (type: Type<ts.Type>) => type.getUnionTypes()
+    .filter(member => !member.isUndefined())
+    .map(member => member.compilerType)
+
+  const members = new Set(defined(a))
+  const others = defined(b)
+
+  return others.length === members.size &&
+    others.every(member => members.has(member))
 }
 
 /** type.getUnionTypes() but without unwrapping named string unions */
