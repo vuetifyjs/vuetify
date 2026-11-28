@@ -31,7 +31,6 @@ export interface VCheckboxGroupProps {
   falseIcon?: IconValue
   focused?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -70,7 +69,6 @@ type VCheckboxGroupDefaultKeys =
   | 'error'
   | 'errorMessages'
   | 'focused'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'inline'
   | 'maxErrors'

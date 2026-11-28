@@ -67,13 +67,13 @@ type VSelectBaseDefaultKeys =
   | 'openText'
   | 'returnObject'
 
-export interface VSelectProps extends Omit<VTextFieldProps, 'validationValue' | 'dirty'>, VSelectBaseProps, Omit<FilterProps, 'filteredOrder'> {
+export interface VSelectProps extends Omit<VTextFieldProps, 'validationValue' | 'dirty' | 'hideSpinButtons'>, VSelectBaseProps, Omit<FilterProps, 'filteredOrder'> {
   search?: string
   transition?: TransitionValue | { component: Component }
 }
 
 type VSelectDefaultKeys =
-  | Exclude<DefaultKeysOf<typeof VTextField>, 'dirty'>
+  | Exclude<DefaultKeysOf<typeof VTextField>, 'dirty' | 'hideSpinButtons'>
   | VSelectBaseDefaultKeys
   | 'filterKeys'
   | 'filterMode'

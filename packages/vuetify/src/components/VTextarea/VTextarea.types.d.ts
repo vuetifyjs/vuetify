@@ -39,7 +39,6 @@ export interface VTextareaProps {
   focused?: boolean
   glow?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -103,7 +102,6 @@ type VTextareaDefaultKeys =
   | 'flat'
   | 'focused'
   | 'glow'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'maxErrors'
   | 'messages'

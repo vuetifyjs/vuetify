@@ -65,7 +65,6 @@ export interface VAutocompleteProps {
   hideDetails?: boolean | 'auto'
   hideNoData?: boolean
   hideSelected?: boolean
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -158,7 +157,6 @@ type VAutocompleteDefaultKeys =
   | 'glow'
   | 'hideNoData'
   | 'hideSelected'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'itemChildren'
   | 'itemProps'

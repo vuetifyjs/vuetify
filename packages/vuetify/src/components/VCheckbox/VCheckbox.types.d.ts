@@ -29,7 +29,6 @@ export interface VCheckboxProps {
   falseValue?: any
   focused?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -73,7 +72,6 @@ type VCheckboxDefaultKeys =
   | 'errorMessages'
   | 'falseIcon'
   | 'focused'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'indeterminate'
   | 'indeterminateIcon'

@@ -27,7 +27,6 @@ export interface VRangeSliderProps {
   focused?: boolean
   glow?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   hoverElevation?: string | number
   iconColor?: string | boolean
@@ -89,7 +88,6 @@ type VRangeSliderDefaultKeys =
   | 'errorMessages'
   | 'focused'
   | 'glow'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'max'
   | 'maxErrors'

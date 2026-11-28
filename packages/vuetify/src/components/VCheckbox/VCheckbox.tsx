@@ -25,7 +25,7 @@ export type { VCheckboxSlots }
 export const VCheckboxGroupSymbol: InjectionKey<boolean> = Symbol.for('vuetify:v-checkbox-group')
 
 export const makeVCheckboxProps = propsFactory({
-  ...omit(makeVInputProps(), ['direction', 'glow']),
+  ...omit(makeVInputProps(), ['direction', 'glow', 'hideSpinButtons']),
   ...omit(makeVCheckboxBtnProps(), ['inline']),
 }, 'VCheckbox')
 

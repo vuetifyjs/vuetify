@@ -44,7 +44,6 @@ export interface VFileInputProps {
   glow?: boolean
   hideDetails?: boolean | 'auto'
   hideInput?: boolean
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -105,7 +104,6 @@ type VFileInputDefaultKeys =
   | 'focused'
   | 'glow'
   | 'hideInput'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'maxErrors'
   | 'messages'

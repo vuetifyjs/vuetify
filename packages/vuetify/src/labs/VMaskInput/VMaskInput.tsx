@@ -8,7 +8,7 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, nextTick, onBeforeMount, ref, shallowRef, toRef } from 'vue'
-import { genericComponent, propsFactory, useRender } from '@/util'
+import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { VMaskInputSlots } from './VMaskInput.types'
@@ -17,7 +17,7 @@ export type { VMaskInputSlots }
 
 export const makeVMaskInputProps = propsFactory({
   returnMaskedValue: Boolean,
-  ...makeVTextFieldProps(),
+  ...omit(makeVTextFieldProps(), ['hideSpinButtons']),
   ...makeMaskProps(),
 }, 'VMaskInput')
 

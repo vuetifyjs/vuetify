@@ -69,7 +69,7 @@ const makeVNumberInputProps = propsFactory({
     validator: (v: any) => !v || (v.length === 1 && !/[0-9+-]/.test(v)),
   },
 
-  ...omit(makeVTextFieldProps(), ['modelValue', 'validationValue']),
+  ...omit(makeVTextFieldProps(), ['hideSpinButtons', 'modelValue', 'validationValue']),
 }, 'VNumberInput')
 
 export const VNumberInput = genericComponent<VNumberInputSlots>()({

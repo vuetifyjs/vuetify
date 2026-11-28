@@ -44,7 +44,6 @@ export interface VSwitchProps {
   flat?: boolean
   focused?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -94,7 +93,6 @@ type VSwitchDefaultKeys =
   | 'errorMessages'
   | 'flat'
   | 'focused'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'indeterminate'
   | 'inline'

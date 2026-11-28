@@ -33,7 +33,6 @@ export interface VRadioGroupProps {
   focused?: boolean
   height?: string | number
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -75,7 +74,6 @@ type VRadioGroupDefaultKeys =
   | 'falseIcon'
   | 'focused'
   | 'height'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'inline'
   | 'maxErrors'

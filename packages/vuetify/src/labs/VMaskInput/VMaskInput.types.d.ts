@@ -35,7 +35,6 @@ export interface VMaskInputProps {
   focused?: boolean
   glow?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -98,7 +97,6 @@ type VMaskInputDefaultKeys =
   | 'flat'
   | 'focused'
   | 'glow'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'maxErrors'
   | 'messages'

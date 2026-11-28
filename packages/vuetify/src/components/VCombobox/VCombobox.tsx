@@ -88,7 +88,7 @@ export const makeVComboboxProps = propsFactory({
   ...omit(makeVTextFieldProps({
     modelValue: null,
     role: 'combobox',
-  }), ['validationValue', 'dirty']),
+  }), ['validationValue', 'dirty', 'hideSpinButtons']),
 }, 'VCombobox')
 
 export const VCombobox = genericComponent<new <

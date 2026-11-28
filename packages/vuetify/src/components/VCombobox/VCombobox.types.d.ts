@@ -67,7 +67,6 @@ export interface VComboboxProps {
   hideDetails?: boolean | 'auto'
   hideNoData?: boolean
   hideSelected?: boolean
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -161,7 +160,6 @@ type VComboboxDefaultKeys =
   | 'glow'
   | 'hideNoData'
   | 'hideSelected'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'itemChildren'
   | 'itemProps'

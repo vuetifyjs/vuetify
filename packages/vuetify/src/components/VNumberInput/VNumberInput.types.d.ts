@@ -48,7 +48,6 @@ export interface VNumberInputProps {
   groupSeparator?: string
   hideDetails?: boolean | 'auto'
   hideInput?: boolean
-  hideSpinButtons?: boolean
   hint?: string
   iconColor?: string | boolean
   id?: string
@@ -117,7 +116,6 @@ type VNumberInputDefaultKeys =
   | 'glow'
   | 'grouping'
   | 'hideInput'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'inset'
   | 'max'

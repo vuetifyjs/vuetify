@@ -71,7 +71,6 @@ export interface VDateInputProps {
   hideActions?: boolean
   hideDetails?: boolean | 'auto'
   hideHeader?: boolean
-  hideSpinButtons?: boolean
   hideTitle?: boolean
   hideWeekdays?: boolean
   hint?: string
@@ -183,7 +182,6 @@ type VDateInputDefaultKeys =
   | 'headerDateFormat'
   | 'hideActions'
   | 'hideHeader'
-  | 'hideSpinButtons'
   | 'hideTitle'
   | 'hideWeekdays'
   | 'indentDetails'

@@ -51,7 +51,6 @@ export interface VFileUploadProps {
   glow?: boolean
   hideBrowse?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   icon?: IconValue
   iconColor?: string | boolean
@@ -98,7 +97,6 @@ type VFileUploadDefaultKeys =
   | 'focused'
   | 'glow'
   | 'hideBrowse'
-  | 'hideSpinButtons'
   | 'icon'
   | 'indentDetails'
   | 'insetFileList'

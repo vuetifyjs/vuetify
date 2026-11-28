@@ -63,7 +63,6 @@ export interface VColorInputProps {
   hideInputs?: boolean
   hidePip?: boolean
   hideSliders?: boolean
-  hideSpinButtons?: boolean
   hideTitle?: boolean
   hint?: string
   hoverElevation?: string | number
@@ -156,7 +155,6 @@ type VColorInputDefaultKeys =
   | 'hideInputs'
   | 'hidePip'
   | 'hideSliders'
-  | 'hideSpinButtons'
   | 'hideTitle'
   | 'indentDetails'
   | 'landscape'

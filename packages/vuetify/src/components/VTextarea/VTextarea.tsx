@@ -71,7 +71,7 @@ export const makeVTextareaProps = propsFactory({
   modelModifiers: Object as PropType<Record<string, boolean>>,
 
   ...makeAutocompleteProps(),
-  ...omit(makeVInputProps(), ['direction']),
+  ...omit(makeVInputProps(), ['direction', 'hideSpinButtons']),
   ...makeVFieldProps(),
 }, 'VTextarea')
 

@@ -35,7 +35,6 @@ export interface VSliderProps {
   focused?: boolean
   glow?: boolean
   hideDetails?: boolean | 'auto'
-  hideSpinButtons?: boolean
   hint?: string
   hoverElevation?: string | number
   iconColor?: string | boolean
@@ -96,7 +95,6 @@ type VSliderDefaultKeys =
   | 'errorMessages'
   | 'focused'
   | 'glow'
-  | 'hideSpinButtons'
   | 'indentDetails'
   | 'max'
   | 'maxErrors'

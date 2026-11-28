@@ -21,7 +21,7 @@ export type VTimeInputSlots = Omit<VTextFieldSlots, 'default'> & {
 
 type OmittedPickerKeys = 'format' | 'disabled' | 'readonly' | 'location' | 'rounded' | 'height' | 'minHeight' | 'maxHeight' | 'period' | 'variant' | 'viewMode'
 type PickerProps = Omit<VTimePickerProps, OmittedPickerKeys>
-type TextFieldProps = Omit<VTextFieldProps, keyof PickerProps>
+type TextFieldProps = Omit<VTextFieldProps, keyof PickerProps | 'hideSpinButtons'>
 type ConfirmEditProps = Omit<VConfirmEditProps, keyof PickerProps | keyof TextFieldProps>
 
 export interface VTimeInputProps extends ConfirmEditProps, TextFieldProps, PickerProps {
@@ -38,7 +38,7 @@ export interface VTimeInputProps extends ConfirmEditProps, TextFieldProps, Picke
 
 type VTimeInputDefaultKeys =
   | Exclude<DefaultKeysOf<typeof VConfirmEdit>, keyof PickerProps | keyof TextFieldProps>
-  | Exclude<DefaultKeysOf<typeof VTextField>, keyof PickerProps>
+  | Exclude<DefaultKeysOf<typeof VTextField>, keyof PickerProps | 'hideSpinButtons'>
   | Exclude<DefaultKeysOf<typeof VTimePicker>, OmittedPickerKeys>
   | 'hideActions'
   | 'hideTitle'
