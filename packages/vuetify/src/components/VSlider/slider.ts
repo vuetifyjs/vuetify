@@ -123,12 +123,12 @@ export const makeSliderProps = propsFactory({
   ticks: {
     type: [Array, Object] as PropType<readonly number[] | Record<number, string>>,
   },
+  tickLegends: {
+    type: Object as PropType<Record<number, string>>,
+  },
   tickSize: {
     type: [Number, String],
     default: 2,
-  },
-  tickLegends: {
-    type: [Object] as PropType<Record<number, string>>,
   },
   color: String,
   trackColor: String,
