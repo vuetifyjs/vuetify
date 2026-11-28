@@ -21,17 +21,13 @@ export interface VDateRangePickerProps {
   color?: string
   controlHeight?: string | number
   disabled?: boolean
-  divided?: boolean
   elevation?: string | number
   firstDayOfWeek?: string | number
   firstDayOfYear?: string | number
   height?: string | number
-  hideHeader?: boolean
-  hideTitle?: boolean
   hideWeekdays?: boolean
   hoverElevation?: string | number
   independentMonths?: boolean
-  landscape?: boolean
   location?: Anchor | null
   max?: unknown
   maxHeight?: string | number
@@ -51,7 +47,6 @@ export interface VDateRangePickerProps {
   tag?: string | JSXComponent
   theme?: string
   tile?: boolean
-  title?: string
   transition?: string
   weekdayFormat?: 'long' | 'short' | 'narrow'
   weekdays?: CalendarWeekdays[]
@@ -61,14 +56,10 @@ export interface VDateRangePickerProps {
 
 type VDateRangePickerDefaultKeys =
   | 'disabled'
-  | 'divided'
   | 'firstDayOfWeek'
   | 'firstDayOfYear'
-  | 'hideHeader'
-  | 'hideTitle'
   | 'hideWeekdays'
   | 'independentMonths'
-  | 'landscape'
   | 'nextIcon'
   | 'prevIcon'
   | 'readonly'
@@ -78,7 +69,6 @@ type VDateRangePickerDefaultKeys =
   | 'style'
   | 'tag'
   | 'tile'
-  | 'title'
   | 'transition'
   | 'weekdays'
   | 'weeksInMonth'
