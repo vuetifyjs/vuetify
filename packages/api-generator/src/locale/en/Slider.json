@@ -12,6 +12,7 @@
     "thumbLabel": "Show thumb label. If `true` it shows label when using slider. If set to `'always'` it always shows label. Use `'hover'` to show label when hovering over the thumb.",
     "thumbSize": "Controls the size of the thumb.",
     "ticks": "Show track ticks. If `true` it shows ticks when using slider. If set to `'always'` it always shows ticks.",
+    "tickLegends": "Maps tick values to legends shown opposite the tick labels. Ticks without an entry show no legend.",
     "tickSize": "Controls the size of **ticks**",
     "trackColor": "Sets the track's color",
     "trackFillColor": "Sets the track's fill color",
