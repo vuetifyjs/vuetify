@@ -1,5 +1,5 @@
 // Types
-import type { InternalDataTableHeader } from '@/components/VDataTable/types.types'
+import type { InternalDataTableHeader } from '@/components/VDataTable/dataTable.types'
 
 export type SortItem = { key: string, order?: boolean | 'asc' | 'desc' }
 

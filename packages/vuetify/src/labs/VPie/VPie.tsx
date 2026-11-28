@@ -23,7 +23,7 @@ import { convertToUnit, genericComponent, isFunction, isObject, pick, propsFacto
 
 // Types
 import type { PropType, TransitionProps } from 'vue'
-import type { PieItem, TextTemplate } from './types'
+import type { PieItem, TextTemplate } from './pie.types'
 import type { VPieSlots } from './VPie.types'
 
 export type { VPieSlots }

@@ -6,7 +6,7 @@ import type { ExpandActions } from '@/components/VDataTable/composables/expand.t
 import type { Group, GroupActions, GroupKeyFunction, GroupSummary } from '@/components/VDataTable/composables/group.types'
 import type { SelectionActions } from '@/components/VDataTable/composables/select.types'
 import type { MultiSortProps, SortActions, SortItem } from '@/components/VDataTable/composables/sort.types'
-import type { DataTableCompareFunction } from '@/components/VDataTable/types.types'
+import type { DataTableCompareFunction } from '@/components/VDataTable/dataTable.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
 import type { LoaderSlotProps } from '@/composables/loader.types'
 import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'

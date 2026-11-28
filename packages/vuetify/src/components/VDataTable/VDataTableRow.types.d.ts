@@ -1,5 +1,5 @@
 // Types
-import type { CellProps, DataTableItem, ItemKeySlot } from '@/components/VDataTable/types.types'
+import type { CellProps, DataTableItem, ItemKeySlot } from '@/components/VDataTable/dataTable.types'
 import type { VDataTableHeaderCellColumnSlotProps } from '@/components/VDataTable/VDataTableHeaders.types'
 import type { Density } from '@/composables/density.types'
 import type { DisplayBreakpoint } from '@/composables/display.types'

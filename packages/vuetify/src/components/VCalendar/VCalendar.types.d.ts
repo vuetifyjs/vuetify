@@ -1,6 +1,5 @@
 // Types
 import type { ComponentInternalInstance, ComputedRef, CSSProperties, Ref, ShallowRef, StyleValue, VNode } from 'vue'
-import type { VDailyEventsMap, VEventScopeInput } from '@/components/VCalendar/composables/calendarWithEvents.types'
 import type {
   CalendarCategory,
   CalendarCategoryTextFunction,
@@ -16,7 +15,8 @@ import type {
   CalendarEventVisual,
   CalendarFormatter,
   CalendarTimestamp,
-} from '@/components/VCalendar/types.types'
+} from '@/components/VCalendar/calendar.types'
+import type { VDailyEventsMap, VEventScopeInput } from '@/components/VCalendar/composables/calendarWithEvents.types'
 import type { VTime, VTimestampInput } from '@/components/VCalendar/util/timestamp.types'
 import type { ColorValue } from '@/composables/color.types'
 import type { LocaleInstance, LocaleMessages, LocaleOptions } from '@/composables/locale.types'

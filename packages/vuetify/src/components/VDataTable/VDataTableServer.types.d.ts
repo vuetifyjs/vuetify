@@ -2,7 +2,7 @@
 import type { Component, DeepReadonly, StyleValue, TransitionProps } from 'vue'
 import type { GroupKeyFunction } from '@/components/VDataTable/composables/group.types'
 import type { MultiSortProps, SortItem } from '@/components/VDataTable/composables/sort.types'
-import type { CellProps, DataTableCompareFunction, DataTableHeader, DataTableItem, RowProps } from '@/components/VDataTable/types.types'
+import type { CellProps, DataTableCompareFunction, DataTableHeader, DataTableItem, RowProps } from '@/components/VDataTable/dataTable.types'
 import type { VDataTableSlots } from '@/components/VDataTable/VDataTable.types'
 import type { Gridlines, Striped } from '@/components/VTable/VTable.types'
 import type { Density } from '@/composables/density.types'

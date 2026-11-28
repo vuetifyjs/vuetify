@@ -2,7 +2,7 @@
 import './VCommandPalette.scss'
 
 // Components
-import { listItemKeys, VCommandPaletteSymbol } from './shared'
+import { isActionItem, listItemKeys, VCommandPaletteSymbol } from './shared'
 import { VCommandPaletteItem } from './VCommandPaletteItem'
 import { VDialog } from '@/components/VDialog'
 import { makeVDialogProps } from '@/components/VDialog/VDialog'
@@ -20,7 +20,6 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, nextTick, onUnmounted, provide, ref, shallowRef, toRef, useId, watch, watchEffect } from 'vue'
-import { isActionItem } from './types'
 import {
   convertToUnit,
   genericComponent,
@@ -33,7 +32,7 @@ import {
 
 // Types
 import type { PropType, Ref } from 'vue'
-import type { VCommandPaletteItem as VCommandPaletteItemType } from './types'
+import type { VCommandPaletteItem as VCommandPaletteItemType } from './commandPalette.types'
 import type { VCommandPaletteSlots } from './VCommandPalette.types'
 
 export type { VCommandPaletteSlots }

@@ -1,7 +1,7 @@
 // Types
 import type { SelectionActions } from '@/components/VDataTable/composables/select.types'
 import type { SortActions, SortItem } from '@/components/VDataTable/composables/sort.types'
-import type { InternalDataTableHeader } from '@/components/VDataTable/types.types'
+import type { InternalDataTableHeader } from '@/components/VDataTable/dataTable.types'
 import type { Density } from '@/composables/density.types'
 import type { DisplayBreakpoint } from '@/composables/display.types'
 import type { IconValue } from '@/composables/icons.types'

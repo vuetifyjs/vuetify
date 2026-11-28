@@ -30,7 +30,7 @@ export type {
   RowPropsFunction as DataTableRowPropsFunction,
   CellPropsFunction as DataTableCellPropsFunction,
   HeaderCellPropsFunction as DataTableHeaderCellPropsFunction,
-} from '@/components/VDataTable/types.types'
+} from '@/components/VDataTable/dataTable.types'
 export type { ExpandActions as DataTableExpandActions } from '@/components/VDataTable/composables/expand.types'
 export type { GroupActions as DataTableGroupActions } from '@/components/VDataTable/composables/group.types'
 export type { SelectionActions as DataTableSelectionActions } from '@/components/VDataTable/composables/select.types'

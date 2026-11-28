@@ -12,7 +12,7 @@ import { genericComponent, isFunction, pick, propsFactory } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
-import type { PieItem, TextTemplate } from './types'
+import type { PieItem, TextTemplate } from './pie.types'
 import type { VPieTooltipSlots } from './VPieTooltip.types'
 
 export type { VPieTooltipSlots }

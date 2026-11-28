@@ -3,8 +3,8 @@ import { readonly, ref, shallowRef, watch } from 'vue'
 
 // Types
 import type { ComputedRef, Ref } from 'vue'
-import type { VCommandPaletteItem } from '../types'
-import { isActionItem } from '../types'
+import type { VCommandPaletteItem } from '../commandPalette.types'
+import { isActionItem } from '../shared'
 
 export interface UseCommandPaletteNavigationOptions {
   filteredItems: ComputedRef<VCommandPaletteItem[]>

@@ -3,7 +3,7 @@ import { inject } from 'vue'
 
 // Types
 import type { InjectionKey, Ref } from 'vue'
-import type { VCommandPaletteItem } from './types'
+import type { VCommandPaletteActionItem, VCommandPaletteItem } from './commandPalette.types'
 
 export interface CommandPaletteProvide {
   items: Ref<VCommandPaletteItem[]>
@@ -25,4 +25,8 @@ export function useCommandPalette () {
   }
 
   return commandPalette
+}
+
+export function isActionItem (item: any): item is VCommandPaletteActionItem {
+  return !item.type || item.type === 'item'
 }

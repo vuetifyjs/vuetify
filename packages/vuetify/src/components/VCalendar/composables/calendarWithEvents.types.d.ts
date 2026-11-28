@@ -1,5 +1,5 @@
 // Types
-import type { CalendarDaySlotScope, CalendarEventParsed } from '@/components/VCalendar/types.types'
+import type { CalendarDaySlotScope, CalendarEventParsed } from '@/components/VCalendar/calendar.types'
 
 export type VDailyEventsMap = {
   [date: string]: {

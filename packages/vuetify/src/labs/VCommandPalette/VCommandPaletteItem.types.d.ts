@@ -1,5 +1,5 @@
 // Types
-import type { VCommandPaletteActionItem } from '@/labs/VCommandPalette/types.types'
+import type { VCommandPaletteActionItem } from '@/labs/VCommandPalette/commandPalette.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VCommandPaletteItemSlots = {

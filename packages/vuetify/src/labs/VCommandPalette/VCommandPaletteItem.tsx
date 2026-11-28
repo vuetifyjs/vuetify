@@ -8,7 +8,7 @@ import { genericComponent, pick, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
-import type { VCommandPaletteActionItem } from './types'
+import type { VCommandPaletteActionItem } from './commandPalette.types'
 import type { VCommandPaletteItemSlots } from './VCommandPaletteItem.types'
 
 export type { VCommandPaletteItemSlots }

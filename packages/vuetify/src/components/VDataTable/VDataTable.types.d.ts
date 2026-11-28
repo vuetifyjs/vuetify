@@ -5,7 +5,7 @@ import type { ExpandActions } from '@/components/VDataTable/composables/expand.t
 import type { Group, GroupActions, GroupKeyFunction, GroupSummary } from '@/components/VDataTable/composables/group.types'
 import type { SelectionActions } from '@/components/VDataTable/composables/select.types'
 import type { MultiSortProps, SortActions, SortItem } from '@/components/VDataTable/composables/sort.types'
-import type { CellProps, DataTableCompareFunction, DataTableHeader, DataTableItem, InternalDataTableHeader, RowProps } from '@/components/VDataTable/types.types'
+import type { CellProps, DataTableCompareFunction, DataTableHeader, DataTableItem, InternalDataTableHeader, RowProps } from '@/components/VDataTable/dataTable.types'
 import type { VDataTableHeadersSlots } from '@/components/VDataTable/VDataTableHeaders.types'
 import type { VDataTableRowsSlots } from '@/components/VDataTable/VDataTableRows.types'
 import type { Gridlines, Striped } from '@/components/VTable/VTable.types'

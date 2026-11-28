@@ -1,8 +1,8 @@
 // Types
 import type { Component, TransitionProps } from 'vue'
 import type { Group, GroupSummary } from '@/components/VDataTable/composables/group.types'
-import type { GroupHeaderSlot, GroupSummarySlot } from '@/components/VDataTable/types.types'
-import type { CellProps, DataTableItem, DataTableLoading, ItemSlot, RowProps } from '@/components/VDataTable/types.types'
+import type { GroupHeaderSlot, GroupSummarySlot } from '@/components/VDataTable/dataTable.types'
+import type { CellProps, DataTableItem, DataTableLoading, ItemSlot, RowProps } from '@/components/VDataTable/dataTable.types'
 import type { VDataTableGroupHeaderRowSlots } from '@/components/VDataTable/VDataTableGroupHeaderRow.types'
 import type { VDataTableRowSlots } from '@/components/VDataTable/VDataTableRow.types'
 import type { Density } from '@/composables/density.types'

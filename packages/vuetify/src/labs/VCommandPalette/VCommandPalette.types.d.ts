@@ -7,7 +7,7 @@ import type { ScrollStrategyFunction } from '@/components/VOverlay/scrollStrateg
 import type { OverlaySlots } from '@/components/VOverlay/VOverlay.types'
 import type { Density } from '@/composables/density.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
-import type { VCommandPaletteItem } from '@/labs/VCommandPalette/types.types'
+import type { VCommandPaletteItem } from '@/labs/VCommandPalette/commandPalette.types'
 import type { Anchor } from '@/util/anchor.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
