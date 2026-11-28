@@ -326,4 +326,24 @@ describe('VSlider', () => {
 
     expect(screen.getByText('Legend 5')).toBeVisible()
   })
+
+  it('should place tick legends by value when ticks are generated from step', async () => {
+    render(() => (
+      <VSlider
+        modelValue={ 5 }
+        min="1"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 1: 'Very poor', 5: 'Average', 9: 'Excellent' }}
+      />
+    ))
+
+    const legend = screen.getByText('Average').getBoundingClientRect()
+    const thumb = screen.getByRole('slider').getBoundingClientRect()
+    const legendCenter = legend.left + legend.width / 2
+    const thumbCenter = thumb.left + thumb.width / 2
+
+    expect(legendCenter).toBeCloseTo(thumbCenter, -1)
+  })
 })
