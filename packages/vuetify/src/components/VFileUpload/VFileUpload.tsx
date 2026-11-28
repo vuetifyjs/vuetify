@@ -77,7 +77,7 @@ export const makeVFileUploadProps = propsFactory({
 
   ...makeFileFilterProps(),
   ...makeLoaderProps(),
-  ...omit(makeVInputProps(), ['direction']),
+  ...omit(makeVInputProps(), ['direction', 'hideSpinButtons']),
 
   modelValue: {
     type: [Array, Object] as PropType<File[] | File>,

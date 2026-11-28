@@ -71,9 +71,9 @@ export const makeVTimeInputProps = propsFactory({
   ...makeVConfirmEditProps({
     hideActions: true,
   }),
-  ...makeVTextFieldProps({
+  ...omit(makeVTextFieldProps({
     prependIcon: '$clock',
-  }),
+  }), ['hideSpinButtons']),
   ...omit(makeVTimePickerProps({
     hideTitle: true,
   }), [
