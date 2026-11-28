@@ -1,7 +1,7 @@
 import fg from 'fast-glob'
 import fs from 'node:fs/promises'
 
-const output = 'src/components/__tests__/types.check.ts'
+const output = 'test/types.check.ts'
 
 const modules = []
 for (const file of fg.sync('src/**/*.types.d.ts', { ignore: ['**/node_modules/**'] }).sort()) {

@@ -81,6 +81,6 @@ export default defineConfig([
     },
   },
   {
-    ignores: ['build/**', 'dev/components.d.ts', 'src/components/__tests__/types.check.ts', 'es5/**', 'lib/**', 'lib-temp/**', 'dist/**'],
+    ignores: ['build/**', 'dev/components.d.ts', 'test/types.check.ts', 'es5/**', 'lib/**', 'lib-temp/**', 'dist/**'],
   },
 ])
