@@ -290,4 +290,24 @@ describe('VSlider', () => {
 
     expect(gapRight).toBeCloseTo(gapLeft, 0)
   })
+
+  it('should place tick legends by value when ticks is an array', async () => {
+    render(() => (
+      <VSlider
+        ticks={[0, 5, 10]}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 5: 'bTop' }}
+      />
+    ))
+
+    const legend = screen.getByText('bTop').getBoundingClientRect()
+    const label = screen.getByText('5').getBoundingClientRect()
+    const legendCenter = legend.left + legend.width / 2
+    const labelCenter = label.left + label.width / 2
+
+    expect(legendCenter).toBeCloseTo(labelCenter, 0)
+  })
 })
