@@ -240,4 +240,32 @@ describe('VSlider', () => {
 
     expect(gapBelow).toBeCloseTo(gapAbove, 0)
   })
+
+  it('should not reserve space above a vertical slider for tick legends', async () => {
+    render(() => (
+      <div style={{ display: 'flex' }}>
+        <VSlider
+          ticks={{ 0: 'aBottom', 5: 'bBottom', 10: 'cBottom' }}
+          min="0"
+          max="10"
+          step="1"
+          showTicks="always"
+          tickLegends={{ 0: 'aTop', 5: 'bTop', 10: 'cTop' }}
+          direction="vertical"
+        />
+        <VSlider
+          ticks={{ 0: 'aBottom', 5: 'bBottom', 10: 'cBottom' }}
+          min="0"
+          max="10"
+          step="1"
+          showTicks="always"
+          direction="vertical"
+        />
+      </div>
+    ))
+
+    const [withLegends, withoutLegends] = screen.getAllByCSS('.v-slider-track')
+
+    expect(withoutLegends.getBoundingClientRect().top).toBeCloseTo(withLegends.getBoundingClientRect().top, 0)
+  })
 })
