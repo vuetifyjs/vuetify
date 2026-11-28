@@ -47,12 +47,14 @@ type VEmptyStateDefaultKeys =
   | 'style'
   | 'textWidth'
 
+export type VEmptyStateEmits = {
+  'click:action': (e: Event) => true
+}
+
 export declare const VEmptyState: VuetifyComponent<
   VEmptyStateProps,
   VEmptyStateDefaultKeys,
-  {
-    'click:action': (e: Event) => true
-  },
+  VEmptyStateEmits,
   VEmptyStateSlots
 >
 export type VEmptyState = InstanceType<typeof VEmptyState>

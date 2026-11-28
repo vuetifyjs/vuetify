@@ -29,8 +29,10 @@ import { clamp, genericComponent, omit, propsFactory, useRender } from '@/util'
 // Types
 import type { PropType } from 'vue'
 import type { VTimeInputActionsSlot, VTimeInputSlots } from './VTimeInput.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { VTimePickerViewMode } from '@/components/VTimePicker/shared'
+import type { VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
 
 export type { VTimeInputActionsSlot, VTimeInputSlots }
 
@@ -47,13 +49,13 @@ export const makeVTimeInputProps = propsFactory({
     default: 'bottom start',
   },
   menu: Boolean,
-  menuProps: Object as PropType<VMenu['$props']>,
+  menuProps: Object as PropType<VMenuProps>,
   openOnFocus: Boolean,
   updateOn: {
     type: Array as PropType<('blur' | 'enter')[]>,
     default: () => ['blur', 'enter'],
   },
-  pickerProps: Object as PropType<VTimePicker['$props']>,
+  pickerProps: Object as PropType<VTimePickerProps>,
 
   ...makeDisplayProps({
     mobile: null,

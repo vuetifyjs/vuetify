@@ -71,12 +71,14 @@ type VChipGroupDefaultKeys =
   | 'valueComparator'
   | 'variant'
 
+export type VChipGroupEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VChipGroup: VuetifyComponent<
   VChipGroupProps,
   VChipGroupDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VChipGroupEmits,
   new <T>(
     props: {
       modelValue?: T

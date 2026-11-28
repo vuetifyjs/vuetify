@@ -29,6 +29,7 @@ import { clamp, convertToUnit, formatTime, genericComponent, isUndefined, pick, 
 // Types
 import type { PropType } from 'vue'
 import type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsPropsSlot, VVideoControlsSlots } from './VVideoControls.types'
+import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { VSlider } from '@/components/VSlider'
 import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume'
@@ -88,7 +89,7 @@ export const makeVVideoControlsProps = propsFactory({
     default: 'default',
     validator: (v: any) => allowedVariants.includes(v),
   },
-  playProps: Object as PropType<VIconBtn['$props']>,
+  playProps: Object as PropType<VIconBtnProps>,
   progressVariant: String as PropType<VMediaProgressBar['$props']['variant']>,
   volumeProps: Object as PropType<VMediaVolumeOptions>,
   seekStep: {

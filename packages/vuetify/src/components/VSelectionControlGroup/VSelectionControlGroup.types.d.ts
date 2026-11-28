@@ -40,12 +40,14 @@ type VSelectionControlGroupDefaultKeys =
   | 'style'
   | 'valueComparator'
 
+export type VSelectionControlGroupEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VSelectionControlGroup: VuetifyComponent<
   VSelectionControlGroupProps,
   VSelectionControlGroupDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VSelectionControlGroupEmits,
   new <T>(
     props: {
       modelValue?: T

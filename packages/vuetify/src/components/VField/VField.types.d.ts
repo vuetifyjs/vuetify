@@ -100,13 +100,15 @@ export type VFieldExposed = {
   fieldIconColor: ComputedRef<string | undefined>
 }
 
+export type VFieldEmits = {
+  'update:focused': (focused: boolean) => true
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VField: VuetifyComponent<
   VFieldProps,
   VFieldDefaultKeys,
-  {
-    'update:focused': (focused: boolean) => true
-    'update:modelValue': (value: any) => true
-  },
+  VFieldEmits,
   new <T>(
     props: {
       modelValue?: T

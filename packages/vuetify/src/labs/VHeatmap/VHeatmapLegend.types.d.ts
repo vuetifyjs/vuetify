@@ -15,12 +15,14 @@ type VHeatmapLegendDefaultKeys =
   | 'labels'
   | 'thresholds'
 
+export type VHeatmapLegendEmits = {
+  'click:threshold': (index: number) => true
+}
+
 export declare const VHeatmapLegend: VuetifyComponent<
   VHeatmapLegendProps,
   VHeatmapLegendDefaultKeys,
-  {
-    'click:threshold': (index: number) => true
-  },
+  VHeatmapLegendEmits,
   null
 >
 export type VHeatmapLegend = InstanceType<typeof VHeatmapLegend>

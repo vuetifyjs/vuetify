@@ -129,17 +129,19 @@ type VTreeviewDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VTreeviewEmits = {
+  'update:opened': (val: unknown) => true
+  'update:activated': (val: unknown) => true
+  'update:selected': (val: unknown) => true
+  'update:modelValue': (val: unknown) => true
+  'click:open': (value: { id: unknown, value: boolean, path: unknown[] }) => true
+  'click:select': (value: { id: unknown, value: boolean, path: unknown[] }) => true
+}
+
 export declare const VTreeview: VuetifyComponent<
   VTreeviewProps,
   VTreeviewDefaultKeys,
-  {
-    'update:opened': (val: unknown) => true
-    'update:activated': (val: unknown) => true
-    'update:selected': (val: unknown) => true
-    'update:modelValue': (val: unknown) => true
-    'click:open': (value: { id: unknown, value: boolean, path: unknown[] }) => true
-    'click:select': (value: { id: unknown, value: boolean, path: unknown[] }) => true
-  },
+  VTreeviewEmits,
   new <T, O, A, S, M>(
     props: {
       items?: T[]

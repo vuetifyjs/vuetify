@@ -83,12 +83,14 @@ type VMonthPickerDefaultKeys =
   | 'transition'
   | 'yearsColumns'
 
+export type VMonthPickerEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VMonthPicker: VuetifyComponent<
   VMonthPickerProps,
   VMonthPickerDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VMonthPickerEmits,
   new <
     Multiple extends boolean | 'range' = false,
     TModel = Multiple extends true | 'range' ? string[] : string | null,

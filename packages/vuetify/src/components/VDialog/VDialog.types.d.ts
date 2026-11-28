@@ -87,15 +87,17 @@ type VDialogDefaultKeys =
   | 'viewportMargin'
   | 'zIndex'
 
+export type VDialogEmits = {
+  'update:modelValue': (value: boolean) => true
+  'click:outside': (e: MouseEvent) => true
+  afterEnter: () => true
+  afterLeave: () => true
+}
+
 export declare const VDialog: VuetifyComponent<
   VDialogProps,
   VDialogDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-    'click:outside': (e: MouseEvent) => true
-    afterEnter: () => true
-    afterLeave: () => true
-  },
+  VDialogEmits,
   OverlaySlots,
   ForwardRefs<{}, [VOverlay]>
 >

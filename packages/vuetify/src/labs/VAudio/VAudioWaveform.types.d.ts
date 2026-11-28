@@ -65,14 +65,16 @@ type VAudioWaveformDefaultKeys =
   | 'tile'
   | 'tooltip'
 
+export type VAudioWaveformEmits = {
+  'update:modelValue': (value: number) => true
+  'drag:start': (value: number) => true
+  'drag:end': (value: number) => true
+}
+
 export declare const VAudioWaveform: VuetifyComponent<
   VAudioWaveformProps,
   VAudioWaveformDefaultKeys,
-  {
-    'update:modelValue': (value: number) => true
-    'drag:start': (value: number) => true
-    'drag:end': (value: number) => true
-  },
+  VAudioWaveformEmits,
   VAudioWaveformSlots
 >
 export type VAudioWaveform = InstanceType<typeof VAudioWaveform>

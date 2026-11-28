@@ -32,16 +32,18 @@ type VTimePickerControlsDefaultKeys =
   | 'scrollable'
   | 'useSeconds'
 
+export type VTimePickerControlsEmits = {
+  'update:period': (data: Period) => true
+  'update:viewMode': (data: VTimePickerViewMode) => true
+  'update:hour': (v: number) => true
+  'update:minute': (v: number) => true
+  'update:second': (v: number) => true
+}
+
 export declare const VTimePickerControls: VuetifyComponent<
   VTimePickerControlsProps,
   VTimePickerControlsDefaultKeys,
-  {
-    'update:period': (data: Period) => true
-    'update:viewMode': (data: VTimePickerViewMode) => true
-    'update:hour': (v: number) => true
-    'update:minute': (v: number) => true
-    'update:second': (v: number) => true
-  }
+  VTimePickerControlsEmits
 >
 export type VTimePickerControls = InstanceType<typeof VTimePickerControls>
 

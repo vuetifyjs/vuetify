@@ -30,9 +30,10 @@ import { nextTick, onBeforeUnmount, onMounted, shallowRef, toRef, Transition, wa
 import { createRange, genericComponent, omit, pick, propsFactory, useRender } from '@/util'
 
 // Types
-import type { Component, PropType, TransitionProps } from 'vue'
+import type { AllowedComponentProps, Component, PropType, TransitionProps } from 'vue'
 import type { VVideoSlots } from './VVideo.types'
 import type { VVideoControlsVariant } from './VVideoControls'
+import type { VVideoControlsProps } from '@/labs/VVideo/VVideoControls.types'
 
 export type { VVideoSlots }
 
@@ -77,7 +78,7 @@ export const makeVVideoProps = propsFactory({
     validator: (value: number) => Number.isFinite(value) && value >= 0,
   },
   controlsProps: {
-    type: Object as PropType<VVideoControls['$props']>,
+    type: Object as PropType<VVideoControlsProps & AllowedComponentProps>,
   },
   rounded: [Boolean, Number, String, Array] as PropType<boolean | number | string | (boolean | number | string)[]>,
 

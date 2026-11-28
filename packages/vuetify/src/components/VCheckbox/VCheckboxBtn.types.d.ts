@@ -52,13 +52,15 @@ type VCheckboxBtnDefaultKeys =
   | 'trueIcon'
   | 'valueComparator'
 
+export type VCheckboxBtnEmits = {
+  'update:modelValue': (value: any) => true
+  'update:indeterminate': (value: boolean) => true
+}
+
 export declare const VCheckboxBtn: VuetifyComponent<
   VCheckboxBtnProps,
   VCheckboxBtnDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-    'update:indeterminate': (value: boolean) => true
-  },
+  VCheckboxBtnEmits,
   new <T>(
     props: {
       modelValue?: T

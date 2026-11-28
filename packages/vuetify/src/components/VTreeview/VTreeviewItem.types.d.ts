@@ -88,12 +88,14 @@ type VTreeviewItemDefaultKeys =
   | 'title'
   | 'variant'
 
+export type VTreeviewItemEmits = {
+  toggleExpand: (value: PointerEvent) => true
+}
+
 export declare const VTreeviewItem: VuetifyComponent<
   VTreeviewItemProps,
   VTreeviewItemDefaultKeys,
-  {
-    toggleExpand: (value: PointerEvent) => true
-  },
+  VTreeviewItemEmits,
   VTreeviewItemSlots,
   ForwardRefs<{}, [VListItem]>
 >

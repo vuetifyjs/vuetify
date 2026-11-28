@@ -1,6 +1,6 @@
 // Types
 import type { Ref } from 'vue'
-import type { VIconBtn } from '@/components/VIconBtn/VIconBtn.types'
+import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { Density } from '@/composables/density.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media.types'
 import type { VMediaProgressBarChapter } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
@@ -67,7 +67,7 @@ export interface VVideoControlsProps {
   muted?: boolean
   pills?: boolean
   playing?: boolean
-  playProps?: VIconBtn['$props']
+  playProps?: VIconBtnProps
   progress?: number
   progressColor?: string
   progressVariant?: 'default' | 'pill' | 'wavy'
@@ -108,15 +108,17 @@ type VVideoControlsDefaultKeys =
   | 'volume'
   | 'volumeSlider'
 
+export type VVideoControlsEmits = {
+  'update:playing': (value: boolean) => true
+  'update:progress': (value: number) => true
+  'update:volume': (value: number) => true
+  'click:fullscreen': () => true
+}
+
 export declare const VVideoControls: VuetifyComponent<
   VVideoControlsProps,
   VVideoControlsDefaultKeys,
-  {
-    'update:playing': (value: boolean) => true
-    'update:progress': (value: number) => true
-    'update:volume': (value: number) => true
-    'click:fullscreen': () => true
-  },
+  VVideoControlsEmits,
   VVideoControlsSlots,
   { toggleMuted: () => void }
 >

@@ -61,14 +61,16 @@ type VImgDefaultKeys =
   | 'style'
   | 'tile'
 
+export type VImgEmits = {
+  loadstart: (value: string | undefined) => true
+  load: (value: string | undefined) => true
+  error: (value: string | undefined) => true
+}
+
 export declare const VImg: VuetifyComponent<
   VImgProps,
   VImgDefaultKeys,
-  {
-    loadstart: (value: string | undefined) => true
-    load: (value: string | undefined) => true
-    error: (value: string | undefined) => true
-  },
+  VImgEmits,
   VImgSlots,
   { currentSrc: ShallowRef<string, string>, image: Ref<HTMLImageElement | undefined, HTMLImageElement | undefined>, state: ShallowRef<'error' | 'loading' | 'idle' | 'loaded', 'error' | 'loading' | 'idle' | 'loaded'>, naturalWidth: ShallowRef<number | undefined, number | undefined>, naturalHeight: ShallowRef<number | undefined, number | undefined> }
 >

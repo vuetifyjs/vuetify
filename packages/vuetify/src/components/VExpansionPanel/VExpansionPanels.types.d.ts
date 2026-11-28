@@ -65,12 +65,14 @@ type VExpansionPanelsDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VExpansionPanelsEmits = {
+  'update:modelValue': (val: unknown) => true
+}
+
 export declare const VExpansionPanels: VuetifyComponent<
   VExpansionPanelsProps,
   VExpansionPanelsDefaultKeys,
-  {
-    'update:modelValue': (val: unknown) => true
-  },
+  VExpansionPanelsEmits,
   new <TModel>(
     props: {
       modelValue?: TModel

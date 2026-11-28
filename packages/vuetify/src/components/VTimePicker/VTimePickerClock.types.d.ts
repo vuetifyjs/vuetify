@@ -31,13 +31,15 @@ type VTimePickerClockDefaultKeys =
   | 'step'
   | 'viewMode'
 
+export type VTimePickerClockEmits = {
+  change: (val: number) => true
+  input: (val: number) => true
+}
+
 export declare const VTimePickerClock: VuetifyComponent<
   VTimePickerClockProps,
   VTimePickerClockDefaultKeys,
-  {
-    change: (val: number) => true
-    input: (val: number) => true
-  }
+  VTimePickerClockEmits
 >
 export type VTimePickerClock = InstanceType<typeof VTimePickerClock>
 

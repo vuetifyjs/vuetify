@@ -98,14 +98,16 @@ type VFileUploadDropzoneDefaultKeys =
   | 'tile'
   | 'title'
 
+export type VFileUploadDropzoneEmits = {
+  'click:browse': () => true
+  'click:remove': (index: number) => true
+  drop: (files: File[]) => true
+}
+
 export declare const VFileUploadDropzone: VuetifyComponent<
   VFileUploadDropzoneProps,
   VFileUploadDropzoneDefaultKeys,
-  {
-    'click:browse': () => true
-    'click:remove': (index: number) => true
-    drop: (files: File[]) => true
-  },
+  VFileUploadDropzoneEmits,
   VFileUploadDropzoneSlots,
   ForwardRefs<{}, [VSheet]>
 >

@@ -15,10 +15,12 @@ type VHeatmapLegendCellDefaultKeys =
   | 'height'
   | 'width'
 
+export type VHeatmapLegendCellEmits = {}
+
 export declare const VHeatmapLegendCell: VuetifyComponent<
   VHeatmapLegendCellProps,
   VHeatmapLegendCellDefaultKeys,
-  {},
+  VHeatmapLegendCellEmits,
   null
 >
 export type VHeatmapLegendCell = InstanceType<typeof VHeatmapLegendCell>

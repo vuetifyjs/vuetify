@@ -72,12 +72,14 @@ type VRatingDefaultKeys =
   | 'style'
   | 'tag'
 
+export type VRatingEmits = {
+  'update:modelValue': (value: string | number) => true
+}
+
 export declare const VRating: VuetifyComponent<
   VRatingProps,
   VRatingDefaultKeys,
-  {
-    'update:modelValue': (value: string | number) => true
-  },
+  VRatingEmits,
   VRatingSlots
 >
 export type VRating = InstanceType<typeof VRating>

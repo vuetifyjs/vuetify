@@ -48,12 +48,14 @@ type VRadioDefaultKeys =
   | 'trueIcon'
   | 'valueComparator'
 
+export type VRadioEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VRadio: VuetifyComponent<
   VRadioProps,
   VRadioDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VRadioEmits,
   new <T>(
     props: {
       modelValue?: T

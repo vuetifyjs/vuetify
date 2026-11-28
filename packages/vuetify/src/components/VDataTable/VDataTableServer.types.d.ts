@@ -153,19 +153,21 @@ type VDataTableServerDefaultKeys =
   | 'style'
   | 'tag'
 
+export type VDataTableServerEmits = {
+  'update:modelValue': (value: any[]) => true
+  'update:page': (page: number) => true
+  'update:itemsPerPage': (page: number) => true
+  'update:sortBy': (sortBy: any) => true
+  'update:options': (options: any) => true
+  'update:expanded': (options: any) => true
+  'update:groupBy': (value: any) => true
+  'update:opened': (value: string[]) => true
+}
+
 export declare const VDataTableServer: VuetifyComponent<
   VDataTableServerProps,
   VDataTableServerDefaultKeys,
-  {
-    'update:modelValue': (value: any[]) => true
-    'update:page': (page: number) => true
-    'update:itemsPerPage': (page: number) => true
-    'update:sortBy': (sortBy: any) => true
-    'update:options': (options: any) => true
-    'update:expanded': (options: any) => true
-    'update:groupBy': (value: any) => true
-    'update:opened': (value: string[]) => true
-  },
+  VDataTableServerEmits,
   new <T extends readonly any[], V>(
     props: {
       items?: T

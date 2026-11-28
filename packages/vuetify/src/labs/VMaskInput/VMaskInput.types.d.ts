@@ -115,12 +115,14 @@ type VMaskInputDefaultKeys =
   | 'type'
   | 'variant'
 
+export type VMaskInputEmits = {
+  'update:modelValue': (val: string) => true
+}
+
 export declare const VMaskInput: VuetifyComponent<
   VMaskInputProps,
   VMaskInputDefaultKeys,
-  {
-    'update:modelValue': (val: string) => true
-  },
+  VMaskInputEmits,
   VMaskInputSlots,
   ForwardRefs<{}, [VTextField]>
 >

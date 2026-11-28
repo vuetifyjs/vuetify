@@ -25,15 +25,17 @@ type VMenuDefaultKeys =
 
 export type VMenuExposed = ForwardRefs<{ id: Readonly<Ref<string, string>>, ΨopenChildren: ShallowRef<Map<string, () => void>, Map<string, () => void>> }, [VOverlay]>
 
+export type VMenuEmits = {
+  'update:modelValue': (value: boolean) => true
+  'click:outside': (e: MouseEvent) => true
+  afterEnter: () => true
+  afterLeave: () => true
+}
+
 export declare const VMenu: VuetifyComponent<
   VMenuProps,
   VMenuDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-    'click:outside': (e: MouseEvent) => true
-    afterEnter: () => true
-    afterLeave: () => true
-  },
+  VMenuEmits,
   OverlaySlots,
   VMenuExposed
 >

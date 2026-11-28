@@ -90,15 +90,17 @@ type VChipDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VChipEmits = {
+  'click:close': (e: MouseEvent) => true
+  'update:modelValue': (value: boolean) => true
+  'group:selected': (val: { value: boolean }) => true
+  click: (e: MouseEvent | KeyboardEvent) => true
+}
+
 export declare const VChip: VuetifyComponent<
   VChipProps,
   VChipDefaultKeys,
-  {
-    'click:close': (e: MouseEvent) => true
-    'update:modelValue': (value: boolean) => true
-    'group:selected': (val: { value: boolean }) => true
-    click: (e: MouseEvent | KeyboardEvent) => true
-  },
+  VChipEmits,
   VChipSlots
 >
 export type VChip = InstanceType<typeof VChip>

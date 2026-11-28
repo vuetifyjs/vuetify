@@ -94,12 +94,14 @@ type VStepperVerticalDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VStepperVerticalEmits = {
+  'update:modelValue': (val: any) => true
+}
+
 export declare const VStepperVertical: VuetifyComponent<
   VStepperVerticalProps,
   VStepperVerticalDefaultKeys,
-  {
-    'update:modelValue': (val: any) => true
-  },
+  VStepperVerticalEmits,
   new <T = number>(
     props: {
       modelValue?: T

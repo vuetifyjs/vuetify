@@ -44,12 +44,14 @@ type VInfiniteScrollDefaultKeys =
   | 'side'
   | 'tag'
 
+export type VInfiniteScrollEmits = {
+  load: (options: { side: InfiniteScrollSide, done: (status: InfiniteScrollStatus) => void }) => true
+}
+
 export declare const VInfiniteScroll: VuetifyComponent<
   VInfiniteScrollProps,
   VInfiniteScrollDefaultKeys,
-  {
-    load: (options: { side: InfiniteScrollSide, done: (status: InfiniteScrollStatus) => void }) => true
-  },
+  VInfiniteScrollEmits,
   VInfiniteScrollSlots,
   { reset: (side?: InfiniteScrollSide | undefined) => void }
 >

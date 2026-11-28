@@ -22,6 +22,8 @@ import { genericComponent, omit, propsFactory, useRender } from '@/util'
 // Types
 import type { PropType } from 'vue'
 import type { VColorInputActionsSlot, VColorInputSlots } from './VColorInput.types'
+import type { VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 
 export type { VColorInputActionsSlot, VColorInputSlots }
 
@@ -31,7 +33,7 @@ export type PipLocation = typeof availablePipLocations[number]
 export const makeVColorInputProps = propsFactory({
   hidePip: Boolean,
   colorPip: Boolean,
-  menuProps: Object as PropType<VMenu['$props']>,
+  menuProps: Object as PropType<VMenuProps>,
   openOnFocus: Boolean,
   pipIcon: {
     type: String,
@@ -46,7 +48,7 @@ export const makeVColorInputProps = propsFactory({
     type: String as PropType<VAvatar['$props']['variant']>,
     default: 'text',
   },
-  pickerProps: Object as PropType<VColorPicker['$props']>,
+  pickerProps: Object as PropType<VColorPickerProps>,
 
   ...makeFocusProps(),
   ...makeVConfirmEditProps(),

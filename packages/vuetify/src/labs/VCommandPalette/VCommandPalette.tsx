@@ -34,6 +34,7 @@ import {
 import type { PropType, Ref } from 'vue'
 import type { VCommandPaletteItem as VCommandPaletteItemType } from './commandPalette.types'
 import type { VCommandPaletteSlots } from './VCommandPalette.types'
+import type { VListProps } from '@/components/VList/VList.types'
 
 export type { VCommandPaletteSlots }
 
@@ -65,7 +66,7 @@ export const makeVCommandPaletteProps = propsFactory({
     type: String,
     default: '$vuetify.noDataText',
   },
-  listProps: Object as PropType<VList['$props']>,
+  listProps: Object as PropType<VListProps>,
 
   ...makeFilterProps({ filterKeys: ['title', 'subtitle'] }),
   ...makeDensityProps(),

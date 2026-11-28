@@ -65,12 +65,14 @@ type VIconBtnDefaultKeys =
   | 'variant'
   | 'widthVariant'
 
+export type VIconBtnEmits = {
+  'update:active': (value: boolean) => true
+}
+
 export declare const VIconBtn: VuetifyComponent<
   VIconBtnProps,
   VIconBtnDefaultKeys,
-  {
-    'update:active': (value: boolean) => true
-  },
+  VIconBtnEmits,
   VIconBtnSlots
 >
 export type VIconBtn = InstanceType<typeof VIconBtn>

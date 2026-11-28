@@ -32,13 +32,15 @@ export interface VDatePickerYearsProps {
 type VDatePickerYearsDefaultKeys =
   | 'columns'
 
+export type VDatePickerYearsEmits = {
+  'update:modelValue': (year: number) => true
+  escape: () => true
+}
+
 export declare const VDatePickerYears: VuetifyComponent<
   VDatePickerYearsProps,
   VDatePickerYearsDefaultKeys,
-  {
-    'update:modelValue': (year: number) => true
-    escape: () => true
-  },
+  VDatePickerYearsEmits,
   VDatePickerYearsSlots
 >
 export type VDatePickerYears = InstanceType<typeof VDatePickerYears>

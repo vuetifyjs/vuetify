@@ -40,6 +40,11 @@ export type MakeSlots<T extends RawSlots> = {
   [K in keyof T]: VueSlot<T[K]>
 }
 
+// For wrappers: defineSlots<ComponentSlots<VTextFieldSlots>>()
+export type ComponentSlots<T extends RawSlots> = {
+  [K in keyof T]?: Slot<T[K]>
+}
+
 export type GenericProps<Props, Slots extends Record<string, unknown>> = {
   $props: Props & SlotsToProps<Slots>
   $slots: MakeSlots<Slots>

@@ -93,12 +93,14 @@ type VSpeedDialDefaultKeys =
   | 'viewportMargin'
   | 'zIndex'
 
+export type VSpeedDialEmits = {
+  'update:modelValue': (value: boolean) => true
+}
+
 export declare const VSpeedDial: VuetifyComponent<
   VSpeedDialProps,
   VSpeedDialDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-  },
+  VSpeedDialEmits,
   OverlaySlots
 >
 export type VSpeedDial = InstanceType<typeof VSpeedDial>

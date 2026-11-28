@@ -47,17 +47,19 @@ type VDatePickerControlsDefaultKeys =
   | 'prevIcon'
   | 'viewMode'
 
+export type VDatePickerControlsEmits = {
+  'click:year': () => true
+  'click:month': () => true
+  'click:prev': () => true
+  'click:next': () => true
+  'click:prev-year': () => true
+  'click:next-year': () => true
+}
+
 export declare const VDatePickerControls: VuetifyComponent<
   VDatePickerControlsProps,
   VDatePickerControlsDefaultKeys,
-  {
-    'click:year': () => true
-    'click:month': () => true
-    'click:prev': () => true
-    'click:next': () => true
-    'click:prev-year': () => true
-    'click:next-year': () => true
-  },
+  VDatePickerControlsEmits,
   VDatePickerControlsSlots
 >
 export type VDatePickerControls = InstanceType<typeof VDatePickerControls>

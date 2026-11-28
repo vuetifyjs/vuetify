@@ -19,13 +19,15 @@ export interface VDatePickerHeaderProps {
 
 type VDatePickerHeaderDefaultKeys = never
 
+export type VDatePickerHeaderEmits = {
+  click: () => true
+  'click:append': () => true
+}
+
 export declare const VDatePickerHeader: VuetifyComponent<
   VDatePickerHeaderProps,
   VDatePickerHeaderDefaultKeys,
-  {
-    click: () => true
-    'click:append': () => true
-  },
+  VDatePickerHeaderEmits,
   VDatePickerHeaderSlots
 >
 export type VDatePickerHeader = InstanceType<typeof VDatePickerHeader>

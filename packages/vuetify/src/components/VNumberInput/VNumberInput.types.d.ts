@@ -140,13 +140,15 @@ type VNumberInputDefaultKeys =
   | 'type'
   | 'variant'
 
+export type VNumberInputEmits = {
+  'update:focused': (val: boolean) => true
+  'update:modelValue': (val: number) => true
+}
+
 export declare const VNumberInput: VuetifyComponent<
   VNumberInputProps,
   VNumberInputDefaultKeys,
-  {
-    'update:focused': (val: boolean) => true
-    'update:modelValue': (val: number) => true
-  },
+  VNumberInputEmits,
   VNumberInputSlots,
   ForwardRefs<{}, [VTextField]>
 >

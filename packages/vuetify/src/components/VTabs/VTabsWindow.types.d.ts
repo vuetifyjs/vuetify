@@ -30,12 +30,14 @@ type VTabsWindowDefaultKeys =
   | 'tag'
   | 'wheel'
 
+export type VTabsWindowEmits = {
+  'update:modelValue': (v: any) => true
+}
+
 export declare const VTabsWindow: VuetifyComponent<
   VTabsWindowProps,
   VTabsWindowDefaultKeys,
-  {
-    'update:modelValue': (v: any) => true
-  },
+  VTabsWindowEmits,
   new <TModel>(
     props: {
       modelValue?: TModel

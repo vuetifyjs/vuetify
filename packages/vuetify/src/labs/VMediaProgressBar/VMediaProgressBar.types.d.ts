@@ -52,14 +52,16 @@ type VMediaProgressBarDefaultKeys =
   | 'tooltip'
   | 'variant'
 
+export type VMediaProgressBarEmits = {
+  'update:modelValue': (value: number) => true
+  'drag:start': (value: number) => true
+  'drag:end': (value: number) => true
+}
+
 export declare const VMediaProgressBar: VuetifyComponent<
   VMediaProgressBarProps,
   VMediaProgressBarDefaultKeys,
-  {
-    'update:modelValue': (value: number) => true
-    'drag:start': (value: number) => true
-    'drag:end': (value: number) => true
-  },
+  VMediaProgressBarEmits,
   VMediaProgressBarSlots
 >
 export type VMediaProgressBar = InstanceType<typeof VMediaProgressBar>

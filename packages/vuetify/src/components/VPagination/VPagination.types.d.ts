@@ -90,16 +90,18 @@ type VPaginationDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VPaginationEmits = {
+  'update:modelValue': (value: number) => true
+  first: (value: number) => true
+  prev: (value: number) => true
+  next: (value: number) => true
+  last: (value: number) => true
+}
+
 export declare const VPagination: VuetifyComponent<
   VPaginationProps,
   VPaginationDefaultKeys,
-  {
-    'update:modelValue': (value: number) => true
-    first: (value: number) => true
-    prev: (value: number) => true
-    next: (value: number) => true
-    last: (value: number) => true
-  },
+  VPaginationEmits,
   VPaginationSlots
 >
 export type VPagination = InstanceType<typeof VPagination>

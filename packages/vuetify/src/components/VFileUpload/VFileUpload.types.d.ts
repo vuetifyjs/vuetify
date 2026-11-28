@@ -112,14 +112,16 @@ type VFileUploadDefaultKeys =
   | 'style'
   | 'title'
 
+export type VFileUploadEmits = {
+  'update:modelValue': (files: File[]) => true
+  'update:focused': (focused: boolean) => true
+  rejected: (files: File[]) => true
+}
+
 export declare const VFileUpload: VuetifyComponent<
   VFileUploadProps,
   VFileUploadDefaultKeys,
-  {
-    'update:modelValue': (files: File[]) => true
-    'update:focused': (focused: boolean) => true
-    rejected: (files: File[]) => true
-  },
+  VFileUploadEmits,
   VFileUploadSlots,
   ForwardRefs<{ controlRef: Ref<HTMLInputElement | null, HTMLInputElement | null> }, [VInput, VFileUploadDropzone]>
 >

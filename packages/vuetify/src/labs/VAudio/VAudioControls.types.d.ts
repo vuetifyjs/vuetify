@@ -1,8 +1,8 @@
 // Types
 import type { Ref, StyleValue } from 'vue'
-import type { VIconBtn } from '@/components/VIconBtn/VIconBtn.types'
+import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media.types'
-import type { VMediaProgressBar, VMediaProgressBarChapter } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
+import type { VMediaProgressBarChapter, VMediaProgressBarProps } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
@@ -60,9 +60,9 @@ export interface VAudioControlsProps {
   muted?: boolean
   playbackRate?: number
   playing?: boolean
-  playProps?: VIconBtn['$props']
+  playProps?: VIconBtnProps
   progress?: number
-  progressProps?: VMediaProgressBar['$props']
+  progressProps?: VMediaProgressBarProps
   progressVariant?: 'default' | 'pill' | 'wavy'
   readonly?: boolean
   seekStep?: MediaSeekStep
@@ -91,18 +91,20 @@ type VAudioControlsDefaultKeys =
   | 'tooltip'
   | 'volume'
 
+export type VAudioControlsEmits = {
+  'update:playing': (value: boolean) => true
+  'update:progress': (value: number) => true
+  'update:volume': (value: number) => true
+  'update:playbackRate': (value: number) => true
+  'drag:start': (value: number) => true
+  'drag:end': (value: number) => true
+  'click:stop': () => true
+}
+
 export declare const VAudioControls: VuetifyComponent<
   VAudioControlsProps,
   VAudioControlsDefaultKeys,
-  {
-    'update:playing': (value: boolean) => true
-    'update:progress': (value: number) => true
-    'update:volume': (value: number) => true
-    'update:playbackRate': (value: number) => true
-    'drag:start': (value: number) => true
-    'drag:end': (value: number) => true
-    'click:stop': () => true
-  },
+  VAudioControlsEmits,
   VAudioControlsSlots,
   { toggleMuted: () => void }
 >

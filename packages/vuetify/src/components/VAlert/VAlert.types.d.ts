@@ -73,13 +73,15 @@ type VAlertDefaultKeys =
   | 'transition'
   | 'variant'
 
+export type VAlertEmits = {
+  'click:close': (e: MouseEvent) => true
+  'update:modelValue': (value: boolean) => true
+}
+
 export declare const VAlert: VuetifyComponent<
   VAlertProps,
   VAlertDefaultKeys,
-  {
-    'click:close': (e: MouseEvent) => true
-    'update:modelValue': (value: boolean) => true
-  },
+  VAlertEmits,
   VAlertSlots
 >
 export type VAlert = InstanceType<typeof VAlert>

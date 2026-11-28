@@ -21,12 +21,14 @@ export interface VItemProps {
 type VItemDefaultKeys =
   | 'disabled'
 
+export type VItemEmits = {
+  'group:selected': (val: { value: boolean }) => true
+}
+
 export declare const VItem: VuetifyComponent<
   VItemProps,
   VItemDefaultKeys,
-  {
-    'group:selected': (val: { value: boolean }) => true
-  },
+  VItemEmits,
   VItemSlots
 >
 export type VItem = InstanceType<typeof VItem>

@@ -49,12 +49,14 @@ type VNavigationBtnDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VNavigationBtnEmits = {
+  'group:selected': (val: { value: boolean }) => true
+}
+
 export declare const VNavigationBtn: VuetifyComponent<
   VNavigationBtnProps,
   VNavigationBtnDefaultKeys,
-  {
-    'group:selected': (val: { value: boolean }) => true
-  },
+  VNavigationBtnEmits,
   VNavigationBtnSlots,
   { group: GroupItemProvide | null }
 >

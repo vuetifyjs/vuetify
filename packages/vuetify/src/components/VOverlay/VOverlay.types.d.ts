@@ -114,16 +114,18 @@ export type VOverlayExposed = {
   openedByHover: Ref<boolean, boolean>
 }
 
+export type VOverlayEmits = {
+  'click:outside': (e: MouseEvent) => true
+  'update:modelValue': (value: boolean) => true
+  keydown: (e: KeyboardEvent) => true
+  afterEnter: () => true
+  afterLeave: () => true
+}
+
 export declare const VOverlay: VuetifyComponent<
   VOverlayProps,
   VOverlayDefaultKeys,
-  {
-    'click:outside': (e: MouseEvent) => true
-    'update:modelValue': (value: boolean) => true
-    keydown: (e: KeyboardEvent) => true
-    afterEnter: () => true
-    afterLeave: () => true
-  },
+  VOverlayEmits,
   OverlaySlots,
   VOverlayExposed
 >

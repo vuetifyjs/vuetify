@@ -79,18 +79,20 @@ type VMapDefaultKeys =
   | 'zoomOnFocus'
   | 'zoomStep'
 
+export type VMapEmits = {
+  'update:modelValue': (value: string | readonly string[] | null) => true
+  'update:zoom': (value: number) => true
+  'update:center': (value: MapPoint | null | undefined) => true
+  'click:region': (event: MouseEvent | KeyboardEvent, value: { region: MapRegionItem, reveal: Reveal }) => true
+  'update:highlighted': (value: string | readonly string[] | null) => true
+  load: (regions: MapRegion[]) => true
+  error: (value: Error) => true
+}
+
 export declare const VMap: VuetifyComponent<
   VMapProps,
   VMapDefaultKeys,
-  {
-    'update:modelValue': (value: string | readonly string[] | null) => true
-    'update:zoom': (value: number) => true
-    'update:center': (value: MapPoint | null | undefined) => true
-    'click:region': (event: MouseEvent | KeyboardEvent, value: { region: MapRegionItem, reveal: Reveal }) => true
-    'update:highlighted': (value: string | readonly string[] | null) => true
-    load: (regions: MapRegion[]) => true
-    error: (value: Error) => true
-  },
+  VMapEmits,
   VMapSlots,
   {
     zoomIn: () => void

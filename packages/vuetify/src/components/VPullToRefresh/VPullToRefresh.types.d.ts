@@ -19,12 +19,14 @@ type VPullToRefreshDefaultKeys =
   | 'disabled'
   | 'pullDownThreshold'
 
+export type VPullToRefreshEmits = {
+  load: (options: { done: () => void }) => true
+}
+
 export declare const VPullToRefresh: VuetifyComponent<
   VPullToRefreshProps,
   VPullToRefreshDefaultKeys,
-  {
-    load: (options: { done: () => void }) => true
-  },
+  VPullToRefreshEmits,
   VPullToRefreshSlots
 >
 export type VPullToRefresh = InstanceType<typeof VPullToRefresh>

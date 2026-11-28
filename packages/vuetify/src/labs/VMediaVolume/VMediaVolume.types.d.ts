@@ -1,10 +1,10 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
-import type { VSlider } from '@/components/VSlider/VSlider.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VSliderProps } from '@/components/VSlider/VSlider.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
-export type VMediaVolumeOptions = Pick<VMediaVolume['$props'],
+export type VMediaVolumeOptions = Pick<VMediaVolumeProps,
   'direction' | 'inline' | 'sliderProps' | 'menuProps'
 >
 
@@ -16,11 +16,11 @@ export interface VMediaVolumeProps {
   disabled?: boolean
   inline?: boolean | 'left' | 'right'
   label?: string
-  menuProps?: Pick<VMenu['$props'], 'location' | 'offset' | 'openOnHover' | 'openDelay' | 'closeDelay' | 'contentClass' | 'zIndex' >
+  menuProps?: Pick<VMenuProps, 'location' | 'offset' | 'openOnHover' | 'openDelay' | 'closeDelay' | 'contentClass' | 'zIndex' >
   modelValue?: number
   onClick?: ((args_0: MouseEvent | KeyboardEvent) => void)
   slider?: VMediaVolumeSlider
-  sliderProps?: Pick<VSlider['$props'], 'color' | 'disabled' | 'step' | 'thumbSize' | 'trackSize' | 'trackColor' | 'maxWidth' | 'width' >
+  sliderProps?: Pick<VSliderProps, 'color' | 'disabled' | 'step' | 'thumbSize' | 'trackSize' | 'trackColor' | 'maxWidth' | 'width' >
   style?: StyleValue
 }
 
@@ -31,12 +31,14 @@ type VMediaVolumeDefaultKeys =
   | 'slider'
   | 'style'
 
+export type VMediaVolumeEmits = {
+  'update:modelValue': (value: number) => true
+}
+
 export declare const VMediaVolume: VuetifyComponent<
   VMediaVolumeProps,
   VMediaVolumeDefaultKeys,
-  {
-    'update:modelValue': (value: number) => true
-  },
+  VMediaVolumeEmits,
   { default: never },
   { toggleMuted: () => void }
 >

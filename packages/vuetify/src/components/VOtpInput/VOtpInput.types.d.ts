@@ -62,14 +62,16 @@ type VOtpInputDefaultKeys =
   | 'type'
   | 'variant'
 
+export type VOtpInputEmits = {
+  finish: (value: string) => true
+  'update:focused': (value: boolean) => true
+  'update:modelValue': (value: string) => true
+}
+
 export declare const VOtpInput: VuetifyComponent<
   VOtpInputProps,
   VOtpInputDefaultKeys,
-  {
-    finish: (value: string) => true
-    'update:focused': (value: boolean) => true
-    'update:modelValue': (value: string) => true
-  },
+  VOtpInputEmits,
   VOtpInputSlots,
   { blur: () => void, focus: () => void, reset: () => void, isFocused: Ref<boolean, boolean> & { readonly externalValue: boolean } }
 >

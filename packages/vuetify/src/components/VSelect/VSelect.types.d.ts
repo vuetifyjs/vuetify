@@ -2,8 +2,8 @@
 import type { Component, Ref, ShallowRef, WritableComputedRef } from 'vue'
 import type { VFieldSlots } from '@/components/VField/VField.types'
 import type { VInputSlots } from '@/components/VInput/VInput.types'
-import type { VList } from '@/components/VList/VList.types'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
+import type { VListProps } from '@/components/VList/VList.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { TransitionValue } from '@/components/VOverlay/VOverlay.types'
 import type { VTextField, VTextFieldProps } from '@/components/VTextField/VTextField.types'
 import type { FilterProps } from '@/composables/filter.types'
@@ -13,7 +13,7 @@ import type { ListItem } from '@/composables/list-items.types'
 import type { DefaultKeysOf, GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { SelectItemKey, ValueComparator } from '@/util/shared.types'
 
-export interface VSelectBaseProps {
+export interface VSelectBaseProps<Item = Record<string, any>> {
   chips?: boolean
   closableChips?: boolean
   closeText?: string
@@ -21,19 +21,19 @@ export interface VSelectBaseProps {
   form?: string
   hideNoData?: boolean
   hideSelected?: boolean
-  itemChildren?: SelectItemKey
+  itemChildren?: SelectItemKey<Item>
   itemColor?: string
-  itemProps?: SelectItemKey
-  items?: any[]
-  itemTitle?: SelectItemKey
-  itemType?: SelectItemKey
-  itemValue?: SelectItemKey
-  listProps?: VList['$props']
+  itemProps?: SelectItemKey<Item>
+  items?: Record<string, any> extends Item ? any[] : readonly Item[]
+  itemTitle?: SelectItemKey<Item>
+  itemType?: SelectItemKey<Item>
+  itemValue?: SelectItemKey<Item>
+  listProps?: VListProps
   menu?: boolean
   /** @deprecated use menuProps.contentClass instead */
   menuElevation?: string | number
   menuIcon?: IconValue
-  menuProps?: VMenu['$props']
+  menuProps?: VMenuProps
   multiple?: boolean
   noAutoScroll?: boolean
   noDataText?: string
@@ -67,7 +67,7 @@ type VSelectBaseDefaultKeys =
   | 'openText'
   | 'returnObject'
 
-export interface VSelectProps extends Omit<VTextFieldProps, 'validationValue' | 'dirty' | 'hideSpinButtons'>, VSelectBaseProps, Omit<FilterProps, 'filteredOrder'> {
+export interface VSelectProps<Item = Record<string, any>> extends Omit<VTextFieldProps, 'validationValue' | 'dirty' | 'hideSpinButtons'>, VSelectBaseProps<Item>, Omit<FilterProps, 'filteredOrder'> {
   search?: string
   transition?: TransitionValue | { component: Component }
 }
@@ -129,17 +129,19 @@ export type VSelectGeneric = new <
 
 export type VSelectExposed = ForwardRefs<{ isFocused: ShallowRef<boolean, boolean>, menu: WritableComputedRef<boolean, boolean>, search: Ref<string | undefined, string | undefined> & { readonly externalValue: string | undefined }, filteredItems: ShallowRef<ListItem<any>[], ListItem<any>[]>, select: (item: ListItem<any>, set?: boolean | null, closeMenu?: boolean) => void }, [VTextField]>
 
+export type VSelectEmits = {
+  'update:focused': (focused: boolean) => true
+  'update:modelValue': (value: any) => true
+  'update:menu': (value: boolean) => true
+  'update:search': (value: string) => true
+  'item:added': (item: ListItem) => true
+  'item:removed': (item: ListItem) => true
+}
+
 export declare const VSelect: VuetifyComponent<
   VSelectProps,
   VSelectDefaultKeys,
-  {
-    'update:focused': (focused: boolean) => true
-    'update:modelValue': (value: any) => true
-    'update:menu': (value: boolean) => true
-    'update:search': (value: string) => true
-    'item:added': (item: ListItem) => true
-    'item:removed': (item: ListItem) => true
-  },
+  VSelectEmits,
   VSelectGeneric,
   VSelectExposed
 >

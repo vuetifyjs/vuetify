@@ -54,12 +54,14 @@ type VAppBarDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VAppBarEmits = {
+  'update:modelValue': (value: boolean) => true
+}
+
 export declare const VAppBar: VuetifyComponent<
   VAppBarProps,
   VAppBarDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-  },
+  VAppBarEmits,
   VToolbarSlots
 >
 export type VAppBar = InstanceType<typeof VAppBar>

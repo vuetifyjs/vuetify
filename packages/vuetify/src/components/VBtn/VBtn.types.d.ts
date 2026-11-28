@@ -84,12 +84,14 @@ type VBtnDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VBtnEmits = {
+  'group:selected': (val: { value: boolean }) => true
+}
+
 export declare const VBtn: VuetifyComponent<
   VBtnProps,
   VBtnDefaultKeys,
-  {
-    'group:selected': (val: { value: boolean }) => true
-  },
+  VBtnEmits,
   VBtnSlots,
   { group: GroupItemProvide | null }
 >

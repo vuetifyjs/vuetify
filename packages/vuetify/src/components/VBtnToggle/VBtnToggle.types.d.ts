@@ -55,12 +55,14 @@ type VBtnToggleDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VBtnToggleEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VBtnToggle: VuetifyComponent<
   VBtnToggleProps,
   VBtnToggleDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VBtnToggleEmits,
   new <T>(
     props: {
       modelValue?: T

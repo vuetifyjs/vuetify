@@ -31,12 +31,14 @@ type VValidationDefaultKeys =
   | 'readonly'
   | 'rules'
 
+export type VValidationEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VValidation: VuetifyComponent<
   VValidationProps,
   VValidationDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VValidationEmits,
   new <T>(
     props: {
       modelValue?: T | null

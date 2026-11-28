@@ -1,6 +1,6 @@
 // Types
 import type { VConfirmEdit, VConfirmEditProps } from '@/components/VConfirmEdit/VConfirmEdit.types'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldProps, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { VTimePicker, VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
 import type { DisplayBreakpoint } from '@/composables/display.types'
@@ -28,11 +28,11 @@ export interface VTimeInputProps extends ConfirmEditProps, TextFieldProps, Picke
   format?: 'ampm' | '24hr'
   location?: Anchor
   menu?: boolean
-  menuProps?: VMenu['$props']
+  menuProps?: VMenuProps
   mobile?: boolean | null
   mobileBreakpoint?: number | DisplayBreakpoint
   openOnFocus?: boolean
-  pickerProps?: VTimePicker['$props']
+  pickerProps?: VTimePickerProps
   updateOn?: ('blur' | 'enter')[]
 }
 
@@ -49,16 +49,18 @@ type VTimeInputDefaultKeys =
   | 'prependIcon'
   | 'updateOn'
 
+export type VTimeInputEmits = {
+  save: (value: string | null) => true
+  cancel: () => true
+  'update:focused': (val: boolean) => true
+  'update:modelValue': (val: string | null) => true
+  'update:menu': (val: boolean) => true
+}
+
 export declare const VTimeInput: VuetifyComponent<
   VTimeInputProps,
   VTimeInputDefaultKeys,
-  {
-    save: (value: string | null) => true
-    cancel: () => true
-    'update:focused': (val: boolean) => true
-    'update:modelValue': (val: string | null) => true
-    'update:menu': (val: boolean) => true
-  },
+  VTimeInputEmits,
   VTimeInputSlots,
   ForwardRefs<{}, [VTextField]>
 >

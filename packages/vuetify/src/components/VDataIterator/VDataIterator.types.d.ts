@@ -112,20 +112,22 @@ type VDataIteratorDefaultKeys =
   | 'tag'
   | 'transition'
 
+export type VDataIteratorEmits = {
+  'update:modelValue': (value: any[]) => true
+  'update:groupBy': (value: any) => true
+  'update:page': (value: number) => true
+  'update:itemsPerPage': (value: number) => true
+  'update:sortBy': (value: any) => true
+  'update:options': (value: any) => true
+  'update:expanded': (value: any) => true
+  'update:opened': (value: string[]) => true
+  'update:currentItems': (value: any) => true
+}
+
 export declare const VDataIterator: VuetifyComponent<
   VDataIteratorProps,
   VDataIteratorDefaultKeys,
-  {
-    'update:modelValue': (value: any[]) => true
-    'update:groupBy': (value: any) => true
-    'update:page': (value: number) => true
-    'update:itemsPerPage': (value: number) => true
-    'update:sortBy': (value: any) => true
-    'update:options': (value: any) => true
-    'update:expanded': (value: any) => true
-    'update:opened': (value: string[]) => true
-    'update:currentItems': (value: any) => true
-  },
+  VDataIteratorEmits,
   new <T> (
     props: {
       items?: readonly T[]

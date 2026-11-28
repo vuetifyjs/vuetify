@@ -24,6 +24,8 @@ import { convertToUnit, EventProp, genericComponent, propsFactory, useRender } f
 // Types
 import type { PropType } from 'vue'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from './VMediaVolume.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VSliderProps } from '@/components/VSlider/VSlider.types'
 
 export type { VMediaVolumeOptions, VMediaVolumeSlider }
 
@@ -43,10 +45,10 @@ export const makeVMediaVolumeProps = propsFactory({
     type: Number,
     default: 0,
   },
-  menuProps: Object as PropType<Pick<VMenu['$props'],
+  menuProps: Object as PropType<Pick<VMenuProps,
     'location' | 'offset' | 'openOnHover' | 'openDelay' | 'closeDelay' | 'contentClass' | 'zIndex'
   >>,
-  sliderProps: Object as PropType<Pick<VSlider['$props'],
+  sliderProps: Object as PropType<Pick<VSliderProps,
     'color' | 'disabled' | 'step' | 'thumbSize' | 'trackSize' | 'trackColor' | 'maxWidth' | 'width'
   >>,
   onClick: EventProp<[MouseEvent | KeyboardEvent]>(),

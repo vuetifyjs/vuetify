@@ -51,12 +51,14 @@ type VStepperItemDefaultKeys =
   | 'ripple'
   | 'rules'
 
+export type VStepperItemEmits = {
+  'group:selected': (val: { value: boolean }) => true
+}
+
 export declare const VStepperItem: VuetifyComponent<
   VStepperItemProps,
   VStepperItemDefaultKeys,
-  {
-    'group:selected': (val: { value: boolean }) => true
-  },
+  VStepperItemEmits,
   VStepperItemSlots
 >
 export type VStepperItem = InstanceType<typeof VStepperItem>

@@ -355,6 +355,10 @@ const allowedRefs = [
   'VSkeletonLoaderType',
 ]
 
+function isLinkedRef (name?: string) {
+  return !!name && (allowedRefs.includes(name) || /^V[A-Z]\w*Props$/.test(name))
+}
+
 // Types that displayed without their generic arguments
 const plainRefs = [
   'Component',
@@ -415,7 +419,7 @@ function formatDefinition (definition: Definition) {
       } else {
         formatted = definition.text
       }
-      if (allowedRefs.includes(definition.ref)) {
+      if (isLinkedRef(definition.ref)) {
         formatted = `<a href="https://github.com/vuetifyjs/vuetify/blob/master/packages/${definition.source}" target="_blank">${formatted}</a>`
       }
       break
@@ -455,7 +459,7 @@ function generateDefinition (node: Node<ts.Node>, recursed: string[], project: P
 
   if (
     count(recursed, type.getText()) > 1 ||
-    allowedRefs.includes(symbol?.getName() as string) ||
+    isLinkedRef(symbol?.getName()) ||
     isExternalDeclaration(declaration, definition.text)
   ) {
     definition = definition as RefDefinition

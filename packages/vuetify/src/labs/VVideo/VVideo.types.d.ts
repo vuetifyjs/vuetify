@@ -1,12 +1,12 @@
 // Types
-import type { ComponentInternalInstance, ShallowRef, StyleValue, TransitionProps } from 'vue'
-import type { VIconBtn } from '@/components/VIconBtn/VIconBtn.types'
+import type { AllowedComponentProps, ComponentInternalInstance, ShallowRef, StyleValue, TransitionProps } from 'vue'
+import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { Density } from '@/composables/density.types'
 import type { LoaderSlotProps } from '@/composables/loader.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media.types'
 import type { VMediaProgressBarChapter } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume.types'
-import type { VVideoAction, VVideoControls, VVideoControlsActionsSlot, VVideoControlsPropsSlot } from '@/labs/VVideo/VVideoControls.types'
+import type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsProps, VVideoControlsPropsSlot } from '@/labs/VVideo/VVideoControls.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VVideoSlots = {
@@ -36,7 +36,7 @@ export interface VVideoProps {
   class?: any
   color?: string
   controlsHideDelay?: number
-  controlsProps?: VVideoControls['$props']
+  controlsProps?: VVideoControlsProps & AllowedComponentProps
   controlsTransition?: string | boolean | (TransitionProps & { component?: any }) | null
   controlsVariant?: 'default' | 'hidden' | 'tube' | 'mini'
   density?: Density
@@ -65,7 +65,7 @@ export interface VVideoProps {
   noFullscreen?: boolean
   pills?: boolean
   playing?: boolean
-  playProps?: VIconBtn['$props']
+  playProps?: VIconBtnProps
   progress?: number
   progressColor?: string
   progressVariant?: 'default' | 'pill' | 'wavy'
@@ -116,17 +116,19 @@ type VVideoDefaultKeys =
   | 'volume'
   | 'volumeSlider'
 
+export type VVideoEmits = {
+  error: (value: boolean | MediaError) => true
+  loaded: (element: HTMLVideoElement) => true
+  'update:error': (value: boolean | MediaError) => true
+  'update:playing': (value: boolean) => true
+  'update:progress': (value: number) => true
+  'update:volume': (value: number) => true
+}
+
 export declare const VVideo: VuetifyComponent<
   VVideoProps,
   VVideoDefaultKeys,
-  {
-    error: (value: boolean | MediaError) => true
-    loaded: (element: HTMLVideoElement) => true
-    'update:error': (value: boolean | MediaError) => true
-    'update:playing': (value: boolean) => true
-    'update:progress': (value: number) => true
-    'update:volume': (value: number) => true
-  },
+  VVideoEmits,
   VVideoSlots,
   { retry: () => void, seek: (target: MediaSeekTarget) => void, skipTo: (percent: number) => void, toggleFullscreen: () => Promise<void>, _: ComponentInternalInstance, toggleMuted: () => void, _allExposed: { toggleMuted: () => void } | { retry: () => void, seek: (target: MediaSeekTarget) => void, skipTo: (percent: number) => void, toggleFullscreen: () => Promise<void> }, video: ShallowRef<HTMLVideoElement | undefined, HTMLVideoElement | undefined> }
 >

@@ -37,13 +37,15 @@ type VFormDefaultKeys =
   | 'style'
   | 'validateOn'
 
+export type VFormEmits = {
+  'update:modelValue': (val: boolean | null) => true
+  submit: (e: SubmitEventPromise) => true
+}
+
 export declare const VForm: VuetifyComponent<
   VFormProps,
   VFormDefaultKeys,
-  {
-    'update:modelValue': (val: boolean | null) => true
-    submit: (e: SubmitEventPromise) => true
-  },
+  VFormEmits,
   VFormSlots,
   ForwardRefs<{ errors: Ref<{ id: string | number, errorMessages: string[] }[], FieldValidationResult[] | { id: string | number, errorMessages: string[] }[]>, isDisabled: Readonly<Ref<boolean, boolean>>, isReadonly: Readonly<Ref<boolean, boolean>>, isValidating: ShallowRef<boolean, boolean>, isValid: Ref<boolean | null, boolean | null> & { readonly externalValue: boolean | null }, items: Ref<{ id: string | number, validate: () => Promise<string[]>, reset: () => Promise<void>, resetValidation: () => Promise<void>, vm: Raw<ComponentInternalInstance>, isValid: boolean | null, errorMessages: string[] }[], FormField[] | { id: string | number, validate: () => Promise<string[]>, reset: () => Promise<void>, resetValidation: () => Promise<void>, vm: Raw<ComponentInternalInstance>, isValid: boolean | null, errorMessages: string[] }[]>, validate: () => Promise<{ valid: boolean, errors: { id: string | number, errorMessages: string[] }[] }>, reset: () => void, resetValidation: () => void }, [HTMLFormElement]>
 >

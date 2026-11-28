@@ -94,12 +94,14 @@ type VFabDefaultKeys =
   | 'transition'
   | 'variant'
 
+export type VFabEmits = {
+  'update:modelValue': (value: boolean) => true
+}
+
 export declare const VFab: VuetifyComponent<
   VFabProps,
   VFabDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-  }
+  VFabEmits
 >
 export type VFab = InstanceType<typeof VFab>
 

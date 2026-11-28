@@ -73,12 +73,14 @@ type VDateRangePickerDefaultKeys =
   | 'weekdays'
   | 'weeksInMonth'
 
+export type VDateRangePickerEmits = {
+  'update:modelValue': (_value: any) => true
+}
+
 export declare const VDateRangePicker: VuetifyComponent<
   VDateRangePickerProps,
   VDateRangePickerDefaultKeys,
-  {
-    'update:modelValue': (_value: any) => true
-  },
+  VDateRangePickerEmits,
   new <
     T,
     TModel = T[],

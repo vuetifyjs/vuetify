@@ -72,16 +72,18 @@ type VDatePickerMonthDefaultKeys =
   | 'weeksInMonth'
   | 'wheel'
 
+export type VDatePickerMonthEmits = {
+  'update:modelValue': (date: unknown) => true
+  'update:month': (date: number) => true
+  'update:year': (date: number) => true
+  'update:previewValue': (_value: unknown) => true
+  'boundary-navigate': (_payload: { direction: 'left' | 'right' | 'up' | 'down', targetIsoDate: string }) => true
+}
+
 export declare const VDatePickerMonth: VuetifyComponent<
   VDatePickerMonthProps,
   VDatePickerMonthDefaultKeys,
-  {
-    'update:modelValue': (date: unknown) => true
-    'update:month': (date: number) => true
-    'update:year': (date: number) => true
-    'update:previewValue': (_value: unknown) => true
-    'boundary-navigate': (_payload: { direction: 'left' | 'right' | 'up' | 'down', targetIsoDate: string }) => true
-  },
+  VDatePickerMonthEmits,
   new <TModel>(
     props: {
       modelValue?: TModel

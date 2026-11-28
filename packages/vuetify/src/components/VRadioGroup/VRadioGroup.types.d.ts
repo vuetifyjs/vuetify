@@ -87,13 +87,15 @@ type VRadioGroupDefaultKeys =
   | 'type'
   | 'valueComparator'
 
+export type VRadioGroupEmits = {
+  'update:modelValue': (value: any) => true
+  'update:focused': (focused: boolean) => true
+}
+
 export declare const VRadioGroup: VuetifyComponent<
   VRadioGroupProps,
   VRadioGroupDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-    'update:focused': (focused: boolean) => true
-  },
+  VRadioGroupEmits,
   new <T>(
     props: {
       modelValue?: T | null

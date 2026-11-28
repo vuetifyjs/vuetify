@@ -74,13 +74,15 @@ type VColorPickerDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VColorPickerEmits = {
+  'update:modelValue': (color: any) => true
+  'update:mode': (mode: ColorPickerMode) => true
+}
+
 export declare const VColorPicker: VuetifyComponent<
   VColorPickerProps,
   VColorPickerDefaultKeys,
-  {
-    'update:modelValue': (color: any) => true
-    'update:mode': (mode: ColorPickerMode) => true
-  },
+  VColorPickerEmits,
   null
 >
 export type VColorPicker = InstanceType<typeof VColorPicker>

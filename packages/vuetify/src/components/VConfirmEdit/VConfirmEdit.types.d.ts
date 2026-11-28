@@ -27,14 +27,16 @@ type VConfirmEditDefaultKeys =
   | 'hideActions'
   | 'okText'
 
+export type VConfirmEditEmits = {
+  cancel: () => true
+  save: (value: any) => true
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VConfirmEdit: VuetifyComponent<
   VConfirmEditProps,
   VConfirmEditDefaultKeys,
-  {
-    cancel: () => true
-    save: (value: any) => true
-    'update:modelValue': (value: any) => true
-  },
+  VConfirmEditEmits,
   new <T> (
     props: {
       modelValue?: T

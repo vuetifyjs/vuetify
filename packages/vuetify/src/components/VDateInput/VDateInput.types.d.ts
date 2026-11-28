@@ -1,9 +1,9 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { VDatePicker, VDatePickerSlots } from '@/components/VDatePicker/VDatePicker.types'
+import type { VDatePicker, VDatePickerProps, VDatePickerSlots } from '@/components/VDatePicker/VDatePicker.types'
 import type { ControlVariant } from '@/components/VDatePicker/VDatePickerControls.types'
 import type { DatePickerEventColors, DatePickerEvents } from '@/components/VDatePicker/VDatePickerMonth.types'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { CalendarWeekdays } from '@/composables/calendar.types'
 import type { Density } from '@/composables/density.types'
@@ -88,7 +88,7 @@ export interface VDateInputProps {
   maxErrors?: string | number
   maxWidth?: string | number
   menu?: boolean
-  menuProps?: VMenu['$props']
+  menuProps?: VMenuProps
   messages?: string | readonly string[]
   min?: unknown
   minWidth?: string | number
@@ -115,7 +115,7 @@ export interface VDateInputProps {
   persistentCounter?: boolean
   persistentHint?: boolean
   persistentPlaceholder?: boolean
-  pickerProps?: VDatePicker['$props']
+  pickerProps?: VDatePickerProps
   placeholder?: string
   position?: 'fixed' | 'relative' | 'absolute' | 'static' | 'sticky'
   prefix?: string
@@ -224,16 +224,18 @@ type VDateInputDefaultKeys =
   | 'weeksInMonth'
   | 'wheel'
 
+export type VDateInputEmits = {
+  save: (value: unknown) => true
+  cancel: () => true
+  'update:focused': (val: boolean) => true
+  'update:modelValue': (val: unknown) => true
+  'update:menu': (val: boolean) => true
+}
+
 export declare const VDateInput: VuetifyComponent<
   VDateInputProps,
   VDateInputDefaultKeys,
-  {
-    save: (value: unknown) => true
-    cancel: () => true
-    'update:focused': (val: boolean) => true
-    'update:modelValue': (val: unknown) => true
-    'update:menu': (val: boolean) => true
-  },
+  VDateInputEmits,
   new <
     T,
     Multiple extends boolean | 'range' | number | (string & {}) = false,

@@ -22,13 +22,15 @@ type VStepperActionsDefaultKeys =
   | 'nextText'
   | 'prevText'
 
+export type VStepperActionsEmits = {
+  'click:prev': () => true
+  'click:next': () => true
+}
+
 export declare const VStepperActions: VuetifyComponent<
   VStepperActionsProps,
   VStepperActionsDefaultKeys,
-  {
-    'click:prev': () => true
-    'click:next': () => true
-  },
+  VStepperActionsEmits,
   VStepperActionsSlots
 >
 export type VStepperActions = InstanceType<typeof VStepperActions>

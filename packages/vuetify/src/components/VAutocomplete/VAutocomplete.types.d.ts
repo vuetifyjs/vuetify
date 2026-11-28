@@ -3,8 +3,8 @@ import type { IgnoreAccents } from '@vuetify/v0'
 import type { Ref, ShallowRef, StyleValue, WritableComputedRef } from 'vue'
 import type { VFieldSlots } from '@/components/VField/VField.types'
 import type { VInputSlots } from '@/components/VInput/VInput.types'
-import type { VList } from '@/components/VList/VList.types'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
+import type { VListProps } from '@/components/VList/VList.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField } from '@/components/VTextField/VTextField.types'
 import type { Density } from '@/composables/density.types'
 import type { FilteredOrder, FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
@@ -26,7 +26,7 @@ type Val <T, ReturnObject extends boolean> = [T] extends [Primitive]
 
 type Primitive = string | number | boolean | symbol
 
-export interface VAutocompleteProps {
+export interface VAutocompleteProps<Item = Record<string, any>> {
   active?: boolean
   appendIcon?: IconValue
   appendInnerIcon?: IconValue
@@ -70,22 +70,22 @@ export interface VAutocompleteProps {
   id?: string
   ignoreAccents?: IgnoreAccents
   indentDetails?: boolean
-  itemChildren?: SelectItemKey
+  itemChildren?: SelectItemKey<Item>
   itemColor?: string
-  itemProps?: SelectItemKey
-  items?: any[]
-  itemTitle?: SelectItemKey
-  itemType?: SelectItemKey
-  itemValue?: SelectItemKey
+  itemProps?: SelectItemKey<Item>
+  items?: Record<string, any> extends Item ? any[] : readonly Item[]
+  itemTitle?: SelectItemKey<Item>
+  itemType?: SelectItemKey<Item>
+  itemValue?: SelectItemKey<Item>
   label?: string
-  listProps?: VList['$props']
+  listProps?: VListProps
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
   menu?: boolean
   menuElevation?: string | number
   menuIcon?: IconValue
-  menuProps?: VMenu['$props']
+  menuProps?: VMenuProps
   messages?: string | readonly string[]
   minWidth?: string | number
   modelModifiers?: Record<string, boolean>
@@ -192,17 +192,19 @@ type VAutocompleteDefaultKeys =
   | 'type'
   | 'variant'
 
+export type VAutocompleteEmits = {
+  'update:focused': (focused: boolean) => true
+  'update:search': (value: any) => true
+  'update:modelValue': (value: any) => true
+  'update:menu': (value: boolean) => true
+  'item:added': (item: ListItem<any>) => true
+  'item:removed': (item: ListItem<any>) => true
+}
+
 export declare const VAutocomplete: VuetifyComponent<
   VAutocompleteProps,
   VAutocompleteDefaultKeys,
-  {
-    'update:focused': (focused: boolean) => true
-    'update:search': (value: any) => true
-    'update:modelValue': (value: any) => true
-    'update:menu': (value: boolean) => true
-    'item:added': (item: ListItem<any>) => true
-    'item:removed': (item: ListItem<any>) => true
-  },
+  VAutocompleteEmits,
   new <
     T extends readonly any[],
     Item = ItemType<T>,

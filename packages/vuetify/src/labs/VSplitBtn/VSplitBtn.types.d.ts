@@ -1,6 +1,6 @@
 // Types
 import type { VBtnGroup, VBtnGroupProps } from '@/components/VBtnGroup/VBtnGroup.types'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { DefaultKeysOf, VuetifyComponent } from '@/util/defineComponent.types'
 
@@ -16,7 +16,7 @@ export interface VSplitBtnProps extends Omit<VBtnGroupProps, 'connected' | 'dire
   menu?: boolean
   menuIcon?: IconValue
   menuLabel?: string
-  menuProps?: VMenu['$props']
+  menuProps?: VMenuProps
   prependIcon?: IconValue
   text?: string | number
 }
@@ -28,13 +28,15 @@ type VSplitBtnDefaultKeys =
   | 'menuIcon'
   | 'menuLabel'
 
+export type VSplitBtnEmits = {
+  click: (e: MouseEvent) => true
+  'update:menu': (value: boolean) => true
+}
+
 export declare const VSplitBtn: VuetifyComponent<
   VSplitBtnProps,
   VSplitBtnDefaultKeys,
-  {
-    click: (e: MouseEvent) => true
-    'update:menu': (value: boolean) => true
-  },
+  VSplitBtnEmits,
   VSplitBtnSlots
 >
 export type VSplitBtn = InstanceType<typeof VSplitBtn>

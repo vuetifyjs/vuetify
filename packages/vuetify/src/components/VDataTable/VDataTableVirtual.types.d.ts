@@ -161,17 +161,19 @@ type VDataTableVirtualDefaultKeys =
   | 'style'
   | 'tag'
 
+export type VDataTableVirtualEmits = {
+  'update:modelValue': (value: any[]) => true
+  'update:sortBy': (value: any) => true
+  'update:options': (value: any) => true
+  'update:groupBy': (value: any) => true
+  'update:expanded': (value: any) => true
+  'update:opened': (value: string[]) => true
+}
+
 export declare const VDataTableVirtual: VuetifyComponent<
   VDataTableVirtualProps,
   VDataTableVirtualDefaultKeys,
-  {
-    'update:modelValue': (value: any[]) => true
-    'update:sortBy': (value: any) => true
-    'update:options': (value: any) => true
-    'update:groupBy': (value: any) => true
-    'update:expanded': (value: any) => true
-    'update:opened': (value: string[]) => true
-  },
+  VDataTableVirtualEmits,
   new <T extends readonly any[], V>(
     props: {
       items?: T

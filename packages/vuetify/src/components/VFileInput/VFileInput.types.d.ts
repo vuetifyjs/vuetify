@@ -124,16 +124,18 @@ type VFileInputDefaultKeys =
   | 'truncateLength'
   | 'variant'
 
+export type VFileInputEmits = {
+  'click:control': (e: MouseEvent) => true
+  'mousedown:control': (e: MouseEvent) => true
+  'update:focused': (focused: boolean) => true
+  'update:modelValue': (files: File | File[]) => true
+  rejected: (files: File[]) => true
+}
+
 export declare const VFileInput: VuetifyComponent<
   VFileInputProps,
   VFileInputDefaultKeys,
-  {
-    'click:control': (e: MouseEvent) => true
-    'mousedown:control': (e: MouseEvent) => true
-    'update:focused': (focused: boolean) => true
-    'update:modelValue': (files: File | File[]) => true
-    rejected: (files: File[]) => true
-  },
+  VFileInputEmits,
   VFileInputSlots,
   ForwardRefs<{}, [VInput, VField, HTMLInputElement]>
 >

@@ -109,14 +109,16 @@ type VSwitchDefaultKeys =
   | 'style'
   | 'valueComparator'
 
+export type VSwitchEmits = {
+  'update:focused': (focused: boolean) => true
+  'update:modelValue': (value: any) => true
+  'update:indeterminate': (value: boolean) => true
+}
+
 export declare const VSwitch: VuetifyComponent<
   VSwitchProps,
   VSwitchDefaultKeys,
-  {
-    'update:focused': (focused: boolean) => true
-    'update:modelValue': (value: any) => true
-    'update:indeterminate': (value: boolean) => true
-  },
+  VSwitchEmits,
   new <T>(
     props: {
       modelValue?: T | null

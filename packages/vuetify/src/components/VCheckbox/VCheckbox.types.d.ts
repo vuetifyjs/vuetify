@@ -86,13 +86,15 @@ type VCheckboxDefaultKeys =
   | 'trueIcon'
   | 'valueComparator'
 
+export type VCheckboxEmits = {
+  'update:modelValue': (value: any) => true
+  'update:focused': (focused: boolean) => true
+}
+
 export declare const VCheckbox: VuetifyComponent<
   VCheckboxProps,
   VCheckboxDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-    'update:focused': (focused: boolean) => true
-  },
+  VCheckboxEmits,
   new <T>(
     props: {
       modelValue?: T | null

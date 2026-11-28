@@ -112,15 +112,17 @@ type VRangeSliderDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VRangeSliderEmits = {
+  'update:focused': (value: boolean) => true
+  'update:modelValue': (value: [number, number]) => true
+  end: (value: [number, number]) => true
+  start: (value: [number, number]) => true
+}
+
 export declare const VRangeSlider: VuetifyComponent<
   VRangeSliderProps,
   VRangeSliderDefaultKeys,
-  {
-    'update:focused': (value: boolean) => true
-    'update:modelValue': (value: [number, number]) => true
-    end: (value: [number, number]) => true
-    start: (value: [number, number]) => true
-  },
+  VRangeSliderEmits,
   VSliderSlots,
   ForwardRefs<{ focus: () => any }, [VInput]>
 >

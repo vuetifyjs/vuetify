@@ -24,12 +24,14 @@ type VPieSegmentDefaultKeys =
   | 'reveal'
   | 'value'
 
+export type VPieSegmentEmits = {
+  'update:active': (val: boolean) => true
+}
+
 export declare const VPieSegment: VuetifyComponent<
   VPieSegmentProps,
   VPieSegmentDefaultKeys,
-  {
-    'update:active': (val: boolean) => true
-  }
+  VPieSegmentEmits
 >
 export type VPieSegment = InstanceType<typeof VPieSegment>
 

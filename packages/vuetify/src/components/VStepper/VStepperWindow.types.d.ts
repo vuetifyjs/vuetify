@@ -30,12 +30,14 @@ type VStepperWindowDefaultKeys =
   | 'tag'
   | 'wheel'
 
+export type VStepperWindowEmits = {
+  'update:modelValue': (v: unknown) => true
+}
+
 export declare const VStepperWindow: VuetifyComponent<
   VStepperWindowProps,
   VStepperWindowDefaultKeys,
-  {
-    'update:modelValue': (v: unknown) => true
-  },
+  VStepperWindowEmits,
   new <TModel>(
     props: {
       modelValue?: TModel

@@ -1,7 +1,7 @@
 // Types
 import type { Component, ComponentPublicInstance, StyleValue, TransitionProps, VNodeProps } from 'vue'
 import type { LocationStrategyFunction } from '@/components/VOverlay/locationStrategies.types'
-import type { VSnackbar } from '@/components/VSnackbar/VSnackbar.types'
+import type { VSnackbarProps } from '@/components/VSnackbar/VSnackbar.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { Variant } from '@/composables/variant.types'
 import type { Anchor } from '@/util/anchor.types'
@@ -30,7 +30,7 @@ export type VSnackbarQueueSlots<T extends string | SnackbarMessage> = {
 }
 
 export type SingleSnackbarProps = Omit<
-  VSnackbar['$props'],
+  VSnackbarProps,
   | 'modelValue'
   | 'onUpdate:modelValue'
   | 'activator'
@@ -147,12 +147,14 @@ type VSnackbarQueueDefaultKeys =
   | 'vertical'
   | 'zIndex'
 
+export type VSnackbarQueueEmits = {
+  'update:modelValue': (val: SnackbarMessage[]) => true
+}
+
 export declare const VSnackbarQueue: VuetifyComponent<
   VSnackbarQueueProps,
   VSnackbarQueueDefaultKeys,
-  {
-    'update:modelValue': (val: SnackbarMessage[]) => true
-  },
+  VSnackbarQueueEmits,
   new <T extends readonly SnackbarMessage[]> (
     props: {
       modelValue?: T

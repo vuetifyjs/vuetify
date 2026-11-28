@@ -69,13 +69,15 @@ type VSlideGroupDefaultKeys =
   | 'symbol'
   | 'tag'
 
+export type VSlideGroupEmits = {
+  'update:modelValue': (value: any) => true
+  edge: (side: VSlideGroupEdge) => true
+}
+
 export declare const VSlideGroup: VuetifyComponent<
   VSlideGroupProps,
   VSlideGroupDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-    edge: (side: VSlideGroupEdge) => true
-  },
+  VSlideGroupEmits,
   new <T>(
     props: {
       modelValue?: T

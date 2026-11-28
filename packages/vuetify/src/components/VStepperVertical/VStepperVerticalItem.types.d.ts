@@ -83,14 +83,16 @@ type VStepperVerticalItemDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VStepperVerticalItemEmits = {
+  'click:next': () => true
+  'click:prev': () => true
+  'click:finish': () => true
+}
+
 export declare const VStepperVerticalItem: VuetifyComponent<
   VStepperVerticalItemProps,
   VStepperVerticalItemDefaultKeys,
-  {
-    'click:next': () => true
-    'click:prev': () => true
-    'click:finish': () => true
-  },
+  VStepperVerticalItemEmits,
   VStepperVerticalItemSlots
 >
 export type VStepperVerticalItem = InstanceType<typeof VStepperVerticalItem>

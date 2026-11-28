@@ -34,12 +34,14 @@ type VItemGroupDefaultKeys =
   | 'style'
   | 'tag'
 
+export type VItemGroupEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VItemGroup: VuetifyComponent<
   VItemGroupProps,
   VItemGroupDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VItemGroupEmits,
   new <T>(
     props: {
       modelValue?: T

@@ -59,12 +59,14 @@ type VExpansionPanelDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VExpansionPanelEmits = {
+  'group:selected': (val: { value: boolean }) => true
+}
+
 export declare const VExpansionPanel: VuetifyComponent<
   VExpansionPanelProps,
   VExpansionPanelDefaultKeys,
-  {
-    'group:selected': (val: { value: boolean }) => true
-  },
+  VExpansionPanelEmits,
   VExpansionPanelSlots,
   { groupItem: GroupItemProvide }
 >

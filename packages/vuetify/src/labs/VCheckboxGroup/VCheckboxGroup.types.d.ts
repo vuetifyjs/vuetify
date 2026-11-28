@@ -81,13 +81,15 @@ type VCheckboxGroupDefaultKeys =
   | 'style'
   | 'valueComparator'
 
+export type VCheckboxGroupEmits = {
+  'update:modelValue': (value: any) => true
+  'update:focused': (focused: boolean) => true
+}
+
 export declare const VCheckboxGroup: VuetifyComponent<
   VCheckboxGroupProps,
   VCheckboxGroupDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-    'update:focused': (focused: boolean) => true
-  },
+  VCheckboxGroupEmits,
   new <T>(
     props: {
       modelValue?: T | null

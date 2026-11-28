@@ -71,17 +71,19 @@ type VTimePickerDefaultKeys =
   | 'variant'
   | 'viewMode'
 
+export type VTimePickerEmits = {
+  'update:hour': (val: number) => true
+  'update:minute': (val: number) => true
+  'update:period': (val: Period) => true
+  'update:second': (val: number) => true
+  'update:modelValue': (val: string | null) => true
+  'update:viewMode': (val: VTimePickerViewMode) => true
+}
+
 export declare const VTimePicker: VuetifyComponent<
   VTimePickerProps,
   VTimePickerDefaultKeys,
-  {
-    'update:hour': (val: number) => true
-    'update:minute': (val: number) => true
-    'update:period': (val: Period) => true
-    'update:second': (val: number) => true
-    'update:modelValue': (val: string | null) => true
-    'update:viewMode': (val: VTimePickerViewMode) => true
-  },
+  VTimePickerEmits,
   VTimePickerSlots
 >
 export type VTimePicker = InstanceType<typeof VTimePicker>

@@ -88,15 +88,17 @@ type VBottomSheetDefaultKeys =
   | 'viewportMargin'
   | 'zIndex'
 
+export type VBottomSheetEmits = {
+  'update:modelValue': (value: boolean) => true
+  'click:outside': (e: MouseEvent) => true
+  afterEnter: () => true
+  afterLeave: () => true
+}
+
 export declare const VBottomSheet: VuetifyComponent<
   VBottomSheetProps,
   VBottomSheetDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-    'click:outside': (e: MouseEvent) => true
-    afterEnter: () => true
-    afterLeave: () => true
-  },
+  VBottomSheetEmits,
   OverlaySlots
 >
 export type VBottomSheet = InstanceType<typeof VBottomSheet>

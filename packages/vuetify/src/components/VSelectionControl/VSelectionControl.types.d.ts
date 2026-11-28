@@ -72,12 +72,14 @@ type VSelectionControlDefaultKeys =
   | 'style'
   | 'valueComparator'
 
+export type VSelectionControlEmits = {
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VSelectionControl: VuetifyComponent<
   VSelectionControlProps,
   VSelectionControlDefaultKeys,
-  {
-    'update:modelValue': (value: any) => true
-  },
+  VSelectionControlEmits,
   new <T>(
     props: {
       modelValue?: T

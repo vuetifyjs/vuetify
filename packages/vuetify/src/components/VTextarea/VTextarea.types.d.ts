@@ -120,16 +120,18 @@ type VTextareaDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VTextareaEmits = {
+  'click:control': (e: MouseEvent) => true
+  'mousedown:control': (e: MouseEvent) => true
+  'update:focused': (focused: boolean) => true
+  'update:modelValue': (val: string) => true
+  'update:rows': (rows: number) => true
+}
+
 export declare const VTextarea: VuetifyComponent<
   VTextareaProps,
   VTextareaDefaultKeys,
-  {
-    'click:control': (e: MouseEvent) => true
-    'mousedown:control': (e: MouseEvent) => true
-    'update:focused': (focused: boolean) => true
-    'update:modelValue': (val: string) => true
-    'update:rows': (rows: number) => true
-  },
+  VTextareaEmits,
   VTextareaSlots,
   ForwardRefs<{}, [VInput, VField, HTMLTextAreaElement]>
 >

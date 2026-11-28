@@ -67,12 +67,14 @@ type VSparklineDefaultKeys =
   | 'type'
   | 'width'
 
+export type VSparklineEmits = {
+  'update:currentIndex': (_index: number | null) => true
+}
+
 export declare const VSparkline: VuetifyComponent<
   VSparklineProps,
   VSparklineDefaultKeys,
-  {
-    'update:currentIndex': (_index: number | null) => true
-  },
+  VSparklineEmits,
   VSparklineSlots
 >
 export type VSparkline = InstanceType<typeof VSparkline>

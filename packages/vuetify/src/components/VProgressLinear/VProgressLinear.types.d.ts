@@ -71,12 +71,14 @@ type VProgressLinearDefaultKeys =
   | 'transition'
   | 'variant'
 
+export type VProgressLinearEmits = {
+  'update:modelValue': (value: number) => true
+}
+
 export declare const VProgressLinear: VuetifyComponent<
   VProgressLinearProps,
   VProgressLinearDefaultKeys,
-  {
-    'update:modelValue': (value: number) => true
-  },
+  VProgressLinearEmits,
   VProgressLinearSlots
 >
 export type VProgressLinear = InstanceType<typeof VProgressLinear>

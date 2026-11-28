@@ -117,15 +117,17 @@ type VSliderDefaultKeys =
   | 'tile'
   | 'variant'
 
+export type VSliderEmits = {
+  'update:focused': (value: boolean) => true
+  'update:modelValue': (v: number) => true
+  start: (value: number) => true
+  end: (value: number) => true
+}
+
 export declare const VSlider: VuetifyComponent<
   VSliderProps,
   VSliderDefaultKeys,
-  {
-    'update:focused': (value: boolean) => true
-    'update:modelValue': (v: number) => true
-    start: (value: number) => true
-    end: (value: number) => true
-  },
+  VSliderEmits,
   VSliderSlots,
   ForwardRefs<{ focus: () => any }, [VInput]>
 >

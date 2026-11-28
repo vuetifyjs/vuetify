@@ -1,11 +1,11 @@
 // Types
 import type { ShallowRef, StyleValue } from 'vue'
-import type { VIconBtn } from '@/components/VIconBtn/VIconBtn.types'
+import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { LoaderSlotProps } from '@/composables/loader.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media.types'
 import type { VAudioAction, VAudioControls, VAudioControlsActionsSlot, VAudioControlsSlots } from '@/labs/VAudio/VAudioControls.types'
-import type { VMediaProgressBar, VMediaProgressBarChapter } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
+import type { VMediaProgressBarChapter, VMediaProgressBarProps } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
@@ -39,10 +39,10 @@ export interface VAudioProps {
   muted?: boolean
   playbackRate?: number
   playing?: boolean
-  playProps?: VIconBtn['$props']
+  playProps?: VIconBtnProps
   preload?: 'auto' | 'none' | 'metadata'
   progress?: number
-  progressProps?: VMediaProgressBar['$props']
+  progressProps?: VMediaProgressBarProps
   progressVariant?: 'default' | 'pill' | 'wavy'
   readonly?: boolean
   rounded?: string | number | boolean
@@ -83,19 +83,21 @@ type VAudioDefaultKeys =
   | 'tooltip'
   | 'volume'
 
+export type VAudioEmits = {
+  loaded: (element: HTMLAudioElement) => true
+  ended: () => true
+  error: (value: boolean | MediaError) => true
+  'update:playing': (value: boolean) => true
+  'update:progress': (value: number) => true
+  'update:volume': (value: number) => true
+  'update:playbackRate': (value: number) => true
+  'update:error': (value: boolean | MediaError) => true
+}
+
 export declare const VAudio: VuetifyComponent<
   VAudioProps,
   VAudioDefaultKeys,
-  {
-    loaded: (element: HTMLAudioElement) => true
-    ended: () => true
-    error: (value: boolean | MediaError) => true
-    'update:playing': (value: boolean) => true
-    'update:progress': (value: number) => true
-    'update:volume': (value: number) => true
-    'update:playbackRate': (value: number) => true
-    'update:error': (value: boolean | MediaError) => true
-  },
+  VAudioEmits,
   VAudioSlots,
   ForwardRefs<{ audio: ShallowRef<HTMLAudioElement | undefined, HTMLAudioElement | undefined>, play: () => Promise<void>, pause: () => void, stop: () => void, seek: (target: MediaSeekTarget) => void, retry: () => void }, [VAudioControls]>
 >

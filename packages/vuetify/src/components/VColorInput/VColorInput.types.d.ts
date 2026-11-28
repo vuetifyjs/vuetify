@@ -1,7 +1,7 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { ColorPickerMode, VColorPicker } from '@/components/VColorPicker/VColorPicker.types'
-import type { VMenu } from '@/components/VMenu/VMenu.types'
+import type { ColorPickerMode, VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { Density } from '@/composables/density.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
@@ -74,7 +74,7 @@ export interface VColorInputProps {
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
-  menuProps?: VMenu['$props']
+  menuProps?: VMenuProps
   messages?: string | readonly string[]
   minWidth?: string | number
   mode?: ColorPickerMode
@@ -94,7 +94,7 @@ export interface VColorInputProps {
   persistentCounter?: boolean
   persistentHint?: boolean
   persistentPlaceholder?: boolean
-  pickerProps?: VColorPicker['$props']
+  pickerProps?: VColorPickerProps
   pipIcon?: string
   pipLocation?: 'prepend' | 'append' | 'prepend-inner' | 'append-inner'
   pipVariant?: Variant
@@ -184,12 +184,14 @@ type VColorInputDefaultKeys =
   | 'type'
   | 'variant'
 
+export type VColorInputEmits = {
+  'update:modelValue': (val: string) => true
+}
+
 export declare const VColorInput: VuetifyComponent<
   VColorInputProps,
   VColorInputDefaultKeys,
-  {
-    'update:modelValue': (val: string) => true
-  },
+  VColorInputEmits,
   VColorInputSlots,
   ForwardRefs<{}, [VTextField]>
 >

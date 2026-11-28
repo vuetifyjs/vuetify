@@ -21,12 +21,14 @@ export interface VSlideGroupItemProps {
 type VSlideGroupItemDefaultKeys =
   | 'disabled'
 
+export type VSlideGroupItemEmits = {
+  'group:selected': (val: { value: boolean }) => true
+}
+
 export declare const VSlideGroupItem: VuetifyComponent<
   VSlideGroupItemProps,
   VSlideGroupItemDefaultKeys,
-  {
-    'group:selected': (val: { value: boolean }) => true
-  },
+  VSlideGroupItemEmits,
   VSlideGroupItemSlots
 >
 export type VSlideGroupItem = InstanceType<typeof VSlideGroupItem>

@@ -120,18 +120,20 @@ export type VListExposed = {
   navigationIndex: Ref<number, number> & { readonly externalValue: number | undefined }
 }
 
+export type VListEmits = {
+  'update:selected': (value: unknown) => true
+  'update:activated': (value: unknown) => true
+  'update:opened': (value: unknown) => true
+  'update:navigationIndex': (value: number) => true
+  'click:open': (value: ListClickEvent) => true
+  'click:activate': (value: ListClickEvent) => true
+  'click:select': (value: ListClickEvent) => true
+}
+
 export declare const VList: VuetifyComponent<
   VListProps,
   VListDefaultKeys,
-  {
-    'update:selected': (value: unknown) => true
-    'update:activated': (value: unknown) => true
-    'update:opened': (value: unknown) => true
-    'update:navigationIndex': (value: number) => true
-    'click:open': (value: ListClickEvent) => true
-    'click:activate': (value: ListClickEvent) => true
-    'click:select': (value: ListClickEvent) => true
-  },
+  VListEmits,
   new <S, A, O, T extends readonly any[]>(
     props: {
       items?: T

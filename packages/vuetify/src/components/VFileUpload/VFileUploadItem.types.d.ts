@@ -89,13 +89,15 @@ type VFileUploadItemDefaultKeys =
   | 'title'
   | 'variant'
 
+export type VFileUploadItemEmits = {
+  'click:remove': () => true
+  click: (e: MouseEvent | KeyboardEvent) => true
+}
+
 export declare const VFileUploadItem: VuetifyComponent<
   VFileUploadItemProps,
   VFileUploadItemDefaultKeys,
-  {
-    'click:remove': () => true
-    click: (e: MouseEvent | KeyboardEvent) => true
-  },
+  VFileUploadItemEmits,
   VFileUploadItemSlots
 >
 export type VFileUploadItem = InstanceType<typeof VFileUploadItem>

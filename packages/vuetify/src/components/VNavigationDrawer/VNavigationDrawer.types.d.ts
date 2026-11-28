@@ -83,14 +83,16 @@ type VNavigationDrawerDefaultKeys =
   | 'touchless'
   | 'width'
 
+export type VNavigationDrawerEmits = {
+  'update:modelValue': (val: boolean) => true
+  'update:rail': (val: boolean) => true
+  'update:expanded': (val: boolean) => true
+}
+
 export declare const VNavigationDrawer: VuetifyComponent<
   VNavigationDrawerProps,
   VNavigationDrawerDefaultKeys,
-  {
-    'update:modelValue': (val: boolean) => true
-    'update:rail': (val: boolean) => true
-    'update:expanded': (val: boolean) => true
-  },
+  VNavigationDrawerEmits,
   VNavigationDrawerSlots,
   { isStuck: ShallowRef<boolean | 'top' | 'bottom', boolean | 'top' | 'bottom'> }
 >

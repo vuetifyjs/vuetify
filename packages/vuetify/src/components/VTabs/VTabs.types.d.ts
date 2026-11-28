@@ -97,12 +97,14 @@ type VTabsDefaultKeys =
   | 'symbol'
   | 'tag'
 
+export type VTabsEmits = {
+  'update:modelValue': (v: unknown) => true
+}
+
 export declare const VTabs: VuetifyComponent<
   VTabsProps,
   VTabsDefaultKeys,
-  {
-    'update:modelValue': (v: unknown) => true
-  },
+  VTabsEmits,
   new <TModel, T = TabItem>(
     props: {
       items?: T[]

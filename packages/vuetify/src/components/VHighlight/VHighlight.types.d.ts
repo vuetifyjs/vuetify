@@ -23,10 +23,12 @@ type VHighlightDefaultKeys =
   | 'tag'
   | 'text'
 
+export type VHighlightEmits = {}
+
 export declare const VHighlight: VuetifyComponent<
   VHighlightProps,
   VHighlightDefaultKeys,
-  {},
+  VHighlightEmits,
   null
 >
 export type VHighlight = InstanceType<typeof VHighlight>

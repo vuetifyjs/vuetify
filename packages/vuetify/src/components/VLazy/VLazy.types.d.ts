@@ -25,12 +25,14 @@ type VLazyDefaultKeys =
   | 'tag'
   | 'transition'
 
+export type VLazyEmits = {
+  'update:modelValue': (value: boolean) => true
+}
+
 export declare const VLazy: VuetifyComponent<
   VLazyProps,
   VLazyDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-  }
+  VLazyEmits
 >
 export type VLazy = InstanceType<typeof VLazy>
 

@@ -50,13 +50,15 @@ type VBottomNavigationDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VBottomNavigationEmits = {
+  'update:active': (value: any) => true
+  'update:modelValue': (value: any) => true
+}
+
 export declare const VBottomNavigation: VuetifyComponent<
   VBottomNavigationProps,
   VBottomNavigationDefaultKeys,
-  {
-    'update:active': (value: any) => true
-    'update:modelValue': (value: any) => true
-  },
+  VBottomNavigationEmits,
   new <T>(
     props: {
       modelValue?: T

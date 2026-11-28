@@ -95,12 +95,14 @@ type VStepperDefaultKeys =
   | 'tag'
   | 'tile'
 
+export type VStepperEmits = {
+  'update:modelValue': (v: unknown) => true
+}
+
 export declare const VStepper: VuetifyComponent<
   VStepperProps,
   VStepperDefaultKeys,
-  {
-    'update:modelValue': (v: unknown) => true
-  },
+  VStepperEmits,
   new <TModel>(
     props: {
       modelValue?: TModel

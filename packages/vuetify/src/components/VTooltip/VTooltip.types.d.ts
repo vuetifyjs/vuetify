@@ -82,15 +82,17 @@ type VTooltipDefaultKeys =
   | 'viewportMargin'
   | 'zIndex'
 
+export type VTooltipEmits = {
+  'update:modelValue': (value: boolean) => true
+  'click:outside': (e: MouseEvent) => true
+  afterEnter: () => true
+  afterLeave: () => true
+}
+
 export declare const VTooltip: VuetifyComponent<
   VTooltipProps,
   VTooltipDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-    'click:outside': (e: MouseEvent) => true
-    afterEnter: () => true
-    afterLeave: () => true
-  },
+  VTooltipEmits,
   OverlaySlots,
   ForwardRefs<{}, [VOverlay]>
 >

@@ -99,10 +99,12 @@ export type VInputExposed = {
   errorMessages: ComputedRef<string[]>
 }
 
+export type VInputEmits = { 'update:modelValue': (value: any) => true }
+
 export declare const VInput: VuetifyComponent<
   VInputProps,
   VInputDefaultKeys,
-  { 'update:modelValue': (value: any) => true },
+  VInputEmits,
   new <T>(
     props: {
       modelValue?: T | null

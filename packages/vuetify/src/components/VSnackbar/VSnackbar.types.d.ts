@@ -101,15 +101,17 @@ type VSnackbarDefaultKeys =
   | 'vertical'
   | 'zIndex'
 
+export type VSnackbarEmits = {
+  'update:modelValue': (v: boolean) => true
+  'click:outside': (e: MouseEvent) => true
+  afterEnter: () => true
+  afterLeave: () => true
+}
+
 export declare const VSnackbar: VuetifyComponent<
   VSnackbarProps,
   VSnackbarDefaultKeys,
-  {
-    'update:modelValue': (v: boolean) => true
-    'click:outside': (e: MouseEvent) => true
-    afterEnter: () => true
-    afterLeave: () => true
-  },
+  VSnackbarEmits,
   VSnackbarSlots,
   ForwardRefs<{}, [VOverlay]>
 >

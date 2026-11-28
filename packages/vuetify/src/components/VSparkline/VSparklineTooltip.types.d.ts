@@ -23,12 +23,14 @@ type VSparklineTooltipDefaultKeys =
   | 'titleFormat'
   | 'value'
 
+export type VSparklineTooltipEmits = {
+  afterLeave: () => true
+}
+
 export declare const VSparklineTooltip: VuetifyComponent<
   VSparklineTooltipProps,
   VSparklineTooltipDefaultKeys,
-  {
-    afterLeave: () => true
-  },
+  VSparklineTooltipEmits,
   VSparklineTooltipSlots
 >
 export type VSparklineTooltip = InstanceType<typeof VSparklineTooltip>

@@ -6,6 +6,7 @@
 // Util
 export type { Anchor } from '@/util/anchor.types'
 export type { JSXComponent } from '@/util/shared.types'
+export type { ComponentSlots } from '@/util/defineComponent.types'
 
 // Composables
 export type { DateOptions, DateInstance, DateModule } from '@/composables/date'

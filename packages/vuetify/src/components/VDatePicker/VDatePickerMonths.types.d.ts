@@ -28,13 +28,15 @@ export interface VDatePickerMonthsProps {
 type VDatePickerMonthsDefaultKeys =
   | 'columns'
 
+export type VDatePickerMonthsEmits = {
+  'update:modelValue': (date: any) => true
+  escape: () => true
+}
+
 export declare const VDatePickerMonths: VuetifyComponent<
   VDatePickerMonthsProps,
   VDatePickerMonthsDefaultKeys,
-  {
-    'update:modelValue': (date: any) => true
-    escape: () => true
-  },
+  VDatePickerMonthsEmits,
   VDatePickerMonthsSlots
 >
 export type VDatePickerMonths = InstanceType<typeof VDatePickerMonths>

@@ -1,7 +1,7 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
 import type { Component, ComponentPublicInstance, StyleValue, TransitionProps } from 'vue'
-import type { VList, VListChildrenSlots } from '@/components/VList/VList.types'
+import type { VListChildrenSlots, VListProps } from '@/components/VList/VList.types'
 import type { LocationStrategyFunction } from '@/components/VOverlay/locationStrategies.types'
 import type { ScrollStrategyFunction } from '@/components/VOverlay/scrollStrategies.types'
 import type { OverlaySlots } from '@/components/VOverlay/VOverlay.types'
@@ -54,7 +54,7 @@ export interface VCommandPaletteProps {
   ignoreAccents?: IgnoreAccents
   inputIcon?: string
   items?: VCommandPaletteItem[]
-  listProps?: VList['$props']
+  listProps?: VListProps
   location?: Anchor
   locationStrategy?: 'static' | 'connected' | LocationStrategyFunction
   maxHeight?: string | number
@@ -132,15 +132,17 @@ type VCommandPaletteDefaultKeys =
   | 'viewportMargin'
   | 'zIndex'
 
+export type VCommandPaletteEmits = {
+  'update:modelValue': (value: boolean) => true
+  'update:search': (value: string) => true
+  'click:item': (item: VCommandPaletteItem, event: MouseEvent | KeyboardEvent) => true
+  'before-select': (payload: { item: VCommandPaletteItem, event: MouseEvent | KeyboardEvent, preventDefault: () => void }) => true
+}
+
 export declare const VCommandPalette: VuetifyComponent<
   VCommandPaletteProps,
   VCommandPaletteDefaultKeys,
-  {
-    'update:modelValue': (value: boolean) => true
-    'update:search': (value: string) => true
-    'click:item': (item: VCommandPaletteItem, event: MouseEvent | KeyboardEvent) => true
-    'before-select': (payload: { item: VCommandPaletteItem, event: MouseEvent | KeyboardEvent, preventDefault: () => void }) => true
-  },
+  VCommandPaletteEmits,
   VCommandPaletteSlots
 >
 export type VCommandPalette = InstanceType<typeof VCommandPalette>
