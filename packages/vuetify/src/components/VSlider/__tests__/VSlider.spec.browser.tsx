@@ -268,4 +268,26 @@ describe('VSlider', () => {
 
     expect(withoutLegends.getBoundingClientRect().top).toBeCloseTo(withLegends.getBoundingClientRect().top, 0)
   })
+
+  it('should place tick legends opposite tick labels in a vertical slider', async () => {
+    render(() => (
+      <VSlider
+        ticks={{ 0: 'aRight', 5: 'bRight', 10: 'cRight' }}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 0: 'aLeft', 5: 'bLeft', 10: 'cLeft' }}
+        direction="vertical"
+      />
+    ))
+
+    const track = screen.getByCSS('.v-slider-track').getBoundingClientRect()
+    const legend = screen.getByText('bLeft').getBoundingClientRect()
+    const label = screen.getByText('bRight').getBoundingClientRect()
+    const gapLeft = track.left - legend.right
+    const gapRight = label.left - track.right
+
+    expect(gapRight).toBeCloseTo(gapLeft, 0)
+  })
 })
