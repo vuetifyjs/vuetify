@@ -310,4 +310,20 @@ describe('VSlider', () => {
 
     expect(legendCenter).toBeCloseTo(labelCenter, 0)
   })
+
+  it('should render the tick-legend slot for each tick', async () => {
+    render(() => (
+      <VSlider
+        ticks={[0, 5, 10]}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+      >
+        {{ 'tick-legend': ({ tick }) => `Legend ${tick.value}` }}
+      </VSlider>
+    ))
+
+    expect(screen.getByText('Legend 5')).toBeVisible()
+  })
 })
