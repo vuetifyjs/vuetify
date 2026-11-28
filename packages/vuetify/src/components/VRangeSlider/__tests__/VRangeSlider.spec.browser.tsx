@@ -56,4 +56,23 @@ describe('VRangeSlider', () => {
     expect(end).toHaveAttribute('aria-valuetext', '18h')
     expect(start).toHaveTextContent('9h')
   })
+
+  it('should render tick legends inside the slider', async () => {
+    render(() => (
+      <VRangeSlider
+        ticks={[0, 5, 10]}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+      >
+        {{ 'tick-legend': ({ tick }) => `Legend ${tick.value}` }}
+      </VRangeSlider>
+    ))
+
+    const legend = screen.getByText('Legend 5').getBoundingClientRect()
+    const slider = screen.getByCSS('.v-range-slider').getBoundingClientRect()
+
+    expect(legend.top).toBeGreaterThanOrEqual(slider.top)
+  })
 })
