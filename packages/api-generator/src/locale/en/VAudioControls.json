@@ -4,7 +4,7 @@
     "actions": "Which built-in and custom actions to render, in order. Accepts an array or a space/comma separated string. Built-ins: `play`, `progress` (when omitted, the seek bar gets its own row above the actions), `time`, `elapsed`, `remaining`, `volume`, and `-` (a spacer). Any other name renders the `action.<name>` slot, which can also replace a built-in. `prepend` and `append` slots render at the edges unless listed.",
     "color": "General color applied to icons and the seek bar.",
     "duration": "Duration of the audio, in seconds.",
-    "gap": "Space between actions. Pass `[actions, progress]` to set the gap between actions and the gap around the seek bar separately.",
+    "gap": "Space between actions. Pass `[actions, progress]` to add extra space around the seek bar.",
     "hideThumb": "Hides the seek bar thumb.",
     "hideTime": "Hides the elapsed and total time under the stacked seek bar.",
     "muted": "Locks the volume control in the muted state.",
