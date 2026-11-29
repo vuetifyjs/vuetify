@@ -67,6 +67,7 @@ export function useMedia<T extends HTMLMediaElement> (
   const waiting = shallowRef(false)
 
   let startApplied = false
+  let syncedProgress = progress.value
 
   function seekTo (seconds: number) {
     const media = el.value
@@ -76,7 +77,7 @@ export function useMedia<T extends HTMLMediaElement> (
     const next = clamp(seconds, 0, total || seconds)
 
     media.currentTime = next
-    progress.value = toPercent(next, total)
+    progress.value = syncedProgress = toPercent(next, total)
   }
 
   function seek (target: MediaSeekTarget) {
@@ -122,7 +123,7 @@ export function useMedia<T extends HTMLMediaElement> (
     const media = el.value
     if (!media || options.scrubbing?.value) return
 
-    progress.value = toPercent(media.currentTime, media.duration)
+    progress.value = syncedProgress = toPercent(media.currentTime, media.duration)
   }
 
   function updateBuffered () {
@@ -211,6 +212,13 @@ export function useMedia<T extends HTMLMediaElement> (
     }
   })
 
+  watch(progress, value => {
+    const media = el.value
+    if (!media || value === syncedProgress || !Number.isFinite(media.duration)) return
+
+    seekTo(media.duration * value / 100)
+  })
+
   watch(volume, value => {
     if (!el.value) return
 
@@ -241,7 +249,7 @@ export function useMedia<T extends HTMLMediaElement> (
     buffered.value = 0
     waiting.value = false
     error.value = false
-    progress.value = 0
+    progress.value = syncedProgress = 0
 
     // <source> src changes are ignored until load()
     nextTick(() => el.value?.load())
