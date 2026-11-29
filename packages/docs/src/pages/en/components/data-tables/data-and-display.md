@@ -130,9 +130,7 @@ Unless you are using the **multi-sort** prop seen below, this array will almost 
 
 ### Initial sort order
 
-The **initial-sort-order** prop determines the first direction used when an unsorted column is selected. Set **initialSortOrder** on a header to override this direction for that column. Use **sort-by** to apply sorting when the table loads.
-
-In this example, selecting **Severity** first sorts from highest to lowest, while **Issue** first sorts alphabetically. Subsequent clicks reverse the direction and then remove sorting.
+Use **initial-sort-order** to pick the direction of the first click on an unsorted column. Set **initialSortOrder** on a header to change it for that column only. Neither sorts the table on load, use **sort-by** for that.
 
 <ExamplesExample file="v-data-table/prop-initial-sort-order" />
 
