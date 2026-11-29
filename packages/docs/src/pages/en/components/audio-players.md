@@ -157,6 +157,12 @@ Nested defaults restyle every button in the controls at once, while slots rebuil
 
 <ExamplesExample file="v-audio/misc-waveform" />
 
+### Chapters
+
+**chapters** splits the seek bar into named sections. To jump to a chapter from your own list, call the exposed `seek()` method with the start in seconds.
+
+<ExamplesExample file="v-audio/misc-chapters" />
+
 ## Accessibility
 
 The seek bar is a `role="slider"` that responds to the arrow keys (hold <kbd>Shift</kbd> for 10× steps), <kbd>Page Up</kbd> / <kbd>Page Down</kbd> and <kbd>Home</kbd> / <kbd>End</kbd>. Every built-in button carries a label from the `$vuetify.media.*` locale keys; give your own slot buttons an `aria-label`.
