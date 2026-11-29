@@ -163,6 +163,12 @@ Nested defaults restyle every button in the controls at once, while slots rebuil
 
 <ExamplesExample file="v-audio/misc-chapters" />
 
+### Persistent player
+
+To keep audio playing while users browse, render one `v-audio` outside the content that changes and drive it from shared state. The track rows here are plain cards that set the current track and **playing**. They don't need a `v-audio` of their own.
+
+<ExamplesExample file="v-audio/misc-persistent-player" />
+
 ## Accessibility
 
 The seek bar is a `role="slider"` that responds to the arrow keys (hold <kbd>Shift</kbd> for 10× steps), <kbd>Page Up</kbd> / <kbd>Page Down</kbd> and <kbd>Home</kbd> / <kbd>End</kbd>. Every built-in button carries a label from the `$vuetify.media.*` locale keys; give your own slot buttons an `aria-label`.
