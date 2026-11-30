@@ -46,9 +46,8 @@ type Checks = {
 ${components.map(name => `  ${name}: Check<typeof ${name}Source, typeof ${name}Types>`).join('\n')}
 }
 
-type Failures = { [K in keyof Checks]: [Checks[K]] extends [never] ? never : \`\${K}.\${Checks[K] & string}\` }[keyof Checks]
-
 // Fails typecheck with the mismatched parts, e.g. "VAlert.props" does not satisfy the constraint 'never'
 type AssertNever<T extends never> = T
-export type Result = AssertNever<Failures>
+// Inline, not a named alias: tsc prints an alias by name and then only the first member of the union
+export type Result = AssertNever<{ [K in keyof Checks]: [Checks[K]] extends [never] ? never : \`\${K}.\${Checks[K] & string}\` }[keyof Checks]>
 `)
