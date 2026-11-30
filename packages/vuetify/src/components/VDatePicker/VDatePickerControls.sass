@@ -1,6 +1,5 @@
 @use '../../styles/settings'
 @use '../../styles/tools'
-@use '../VBtn/variables' as btn
 @use './variables' as *
 
 @include tools.layer('components')
@@ -14,9 +13,9 @@
 
     .v-btn
       text-transform: none
-      font-weight: 400
+      font-weight: $date-picker-controls-font-weight
       line-height: initial
-      letter-spacing: initial
+      letter-spacing: $date-picker-controls-letter-spacing
 
       > .v-btn__append > .v-icon
         // matching VBtn for icon rotation
@@ -49,7 +48,7 @@
 
     & &__month .v-btn,
     & &__year .v-btn
-      --v-btn-height: #{btn.$button-height}
+      --v-btn-height: #{$date-picker-controls-btn-height}
 
       &.v-btn--icon
         width: var(--v-btn-height)

@@ -53,6 +53,10 @@ createVuetify({
 })
 ```
 
+::: info
+For Material Design 3 sizes and typography, see [Material Design 3 date pickers](/features/md3-date-pickers/).
+:::
+
 ### Props
 
 The `v-date-picker` component supports multiple props for configuring dates that can be selected, date formats, translations and more.
