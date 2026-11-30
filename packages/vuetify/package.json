@@ -88,6 +88,9 @@
       "default": "./lib/styles/*"
     },
     "./framework": "./lib/framework.js",
+    "./types": {
+      "types": "./lib/component-types.d.ts"
+    },
     "./blueprints": "./lib/blueprints/index.js",
     "./blueprints/*": "./lib/blueprints/*.js",
     "./components": "./lib/components/index.js",

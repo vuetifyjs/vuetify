@@ -38,6 +38,7 @@
       "aliasing",
       "application-layout",
       "blueprints",
+      "component-augmentation",
       {
         "title": "css-utilities",
         "subfolder": "features",

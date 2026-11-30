@@ -1,10 +1,9 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
 import type { Ref, ShallowRef, StyleValue, WritableComputedRef } from 'vue'
-import type { VFieldSlots } from '@/components/VField/VField.types'
-import type { VInputSlots } from '@/components/VInput/VInput.types'
 import type { VListProps } from '@/components/VList/VList.types'
 import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VSelectSlots } from '@/components/VSelect/VSelect.types'
 import type { VTextField } from '@/components/VTextField/VTextField.types'
 import type { Density } from '@/composables/density.types'
 import type { FilteredOrder, FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
@@ -192,6 +191,8 @@ type VAutocompleteDefaultKeys =
   | 'type'
   | 'variant'
 
+export type VAutocompleteSlots<Item> = VSelectSlots<Item>
+
 export type VAutocompleteEmits = {
   'update:focused': (focused: boolean) => true
   'update:search': (value: any) => true
@@ -222,18 +223,7 @@ export declare const VAutocomplete: VuetifyComponent<
       modelValue?: V | null
       'onUpdate:modelValue'?: (value: V) => void
     },
-    slots: Omit<VInputSlots & VFieldSlots, 'default'> & {
-      item: { item: Item, internalItem: ListItem<Item>, index: number, props: Record<string, unknown> }
-      chip: { item: Item, internalItem: ListItem<Item>, index: number, props: Record<string, unknown> }
-      selection: { item: Item, internalItem: ListItem<Item>, index: number }
-      subheader: { props: Record<string, unknown>, index: number }
-      divider: { props: Record<string, unknown>, index: number }
-      'prepend-item': never
-      'append-item': never
-      'no-data': never
-      'menu-header': { search: Ref<string | undefined>, filteredItems: ListItem<Item>[] }
-      'menu-footer': { search: Ref<string | undefined>, filteredItems: ListItem<Item>[] }
-    }
+    slots: VAutocompleteSlots<Item>
   ) => GenericProps<typeof props, typeof slots>,
   ForwardRefs<{ isFocused: ShallowRef<boolean, boolean>, isPristine: ShallowRef<boolean, boolean>, menu: WritableComputedRef<boolean, boolean>, search: Ref<string | undefined, string | undefined> & { readonly externalValue: string | undefined }, filteredItems: ShallowRef<ListItem<any>[], ListItem<any>[]>, select: (item: ListItem<any> | undefined, set?: boolean | null) => void }, [VTextField]>
 >
