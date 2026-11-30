@@ -71,9 +71,9 @@ export const makeVDateInputProps = propsFactory({
   ...makeVConfirmEditProps({
     hideActions: true,
   }),
-  ...makeVTextFieldProps({
+  ...omit(makeVTextFieldProps({
     prependIcon: '$calendar',
-  }),
+  }), ['hideSpinButtons']),
   ...omit(makeVDatePickerProps({
     hideHeader: true,
     showAdjacentMonths: true,

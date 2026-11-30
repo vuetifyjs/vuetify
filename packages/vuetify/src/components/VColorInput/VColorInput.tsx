@@ -59,7 +59,7 @@ export const makeVColorInputProps = propsFactory({
 
   ...makeFocusProps(),
   ...makeVConfirmEditProps(),
-  ...makeVTextFieldProps(),
+  ...omit(makeVTextFieldProps(), ['hideSpinButtons']),
   ...omit(makeVColorPickerProps(), [
     'disabled',
     'readonly',

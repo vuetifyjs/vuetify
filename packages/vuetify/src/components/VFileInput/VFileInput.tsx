@@ -81,7 +81,7 @@ export const makeVFileInputProps = propsFactory({
     default: 22,
   },
 
-  ...omit(makeVInputProps({ prependIcon: '$file' }), ['direction']),
+  ...omit(makeVInputProps({ prependIcon: '$file' }), ['direction', 'hideSpinButtons']),
 
   modelValue: {
     type: [Array, Object] as PropType<File[] | File | null>,

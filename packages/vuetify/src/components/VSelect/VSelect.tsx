@@ -114,7 +114,7 @@ export const makeVSelectProps = propsFactory({
   ...omit(makeVTextFieldProps({
     modelValue: null,
     role: 'combobox',
-  }), ['validationValue', 'dirty']),
+  }), ['validationValue', 'dirty', 'hideSpinButtons']),
   ...makeTransitionProps({ transition: { component: VDialogTransition as Component } }),
 }, 'VSelect')
 

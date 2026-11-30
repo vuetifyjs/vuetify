@@ -4,7 +4,8 @@ $audio-min-width: 200px !default;
 $audio-error-gap: 8px !default;
 $audio-loader-delay: 200ms !default;
 
-$audio-controls-progress-gap: 8px !default;
+$audio-controls-progress-gap: 0 !default;
+$audio-controls-inset: 8px !default;
 $audio-controls-progress-min-width: 40px !default;
 $audio-controls-gap: 0 !default;
 $audio-controls-volume-gap: 2px !default;

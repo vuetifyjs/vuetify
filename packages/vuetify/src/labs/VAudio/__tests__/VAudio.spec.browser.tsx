@@ -66,6 +66,15 @@ describe('VAudio', () => {
     expect(playing.value).toBe(true)
   })
 
+  it('should seek when progress changes from outside', async () => {
+    const progress = ref(0)
+    render(() => <VAudio src={ SILENT_WAV } v-model:progress={ progress.value } />)
+    await whenLoaded()
+
+    progress.value = 50
+    await expect.poll(() => audio().currentTime).toBeCloseTo(2, 1)
+  })
+
   it('should lock the volume when muted', () => {
     render(() => <VAudio src={ SILENT_WAV } actions="play progress volume" muted />)
 
