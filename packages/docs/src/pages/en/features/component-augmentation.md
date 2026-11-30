@@ -1,4 +1,5 @@
 ---
+emphasized: true
 meta:
   title: Component augmentation
   description: Wrap Vuetify components to add your own props, behavior and slot content while keeping their types.
