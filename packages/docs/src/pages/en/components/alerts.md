@@ -1,5 +1,4 @@
 ---
-emphasized: true
 meta:
   nav: Alerts
   title: Alert component

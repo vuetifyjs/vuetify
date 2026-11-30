@@ -1,4 +1,5 @@
 ---
+emphasized: true
 meta:
   nav: Material 3 time pickers
   title: Material Design 3 time pickers

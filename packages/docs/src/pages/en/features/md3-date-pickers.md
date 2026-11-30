@@ -1,4 +1,5 @@
 ---
+emphasized: true
 meta:
   nav: Material 3 date pickers
   title: Material Design 3 date pickers
