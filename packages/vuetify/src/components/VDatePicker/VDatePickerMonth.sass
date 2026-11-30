@@ -58,6 +58,14 @@
       width: $date-picker-month-day-btn-size
       height: $date-picker-month-day-btn-size
       --v-btn-size: #{$date-picker-month-btn-size}
+      font-weight: $date-picker-month-day-btn-font-weight
+      line-height: $date-picker-month-day-btn-line-height
+
+      // text-box has no effect on a flex container
+      @if $date-picker-month-day-btn-text-box
+        > .v-btn__content
+          display: block
+          text-box: $date-picker-month-day-btn-text-box
 
     &--week
       font-size: var(--v-btn-size)

@@ -26,6 +26,10 @@ export interface VAudioWaveformProps {
   hoverElevation?: string | number
   live?: boolean | 'spectrum'
   max?: number
+  maxHeight?: string | number
+  maxWidth?: string | number
+  minHeight?: string | number
+  minWidth?: string | number
   mirror?: string | number | boolean
   modelValue?: number
   normalize?: boolean
@@ -42,6 +46,7 @@ export interface VAudioWaveformProps {
   thumbSize?: string | number
   tile?: boolean
   tooltip?: boolean | { location?: 'top' | 'bottom' | undefined, offset?: string | number | undefined }
+  width?: string | number
 }
 
 type VAudioWaveformDefaultKeys =

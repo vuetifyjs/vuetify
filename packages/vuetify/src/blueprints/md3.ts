@@ -70,6 +70,17 @@ export const md3: Blueprint = {
       //   },
       // },
     },
+    VMonthPicker: {
+      color: 'primary',
+      divided: true,
+      headerColor: '',
+      elevation: 1,
+      rounded: 'xl',
+
+      VBtn: {
+        color: 'high-emphasis',
+      },
+    },
     VNumberInput: {
       variant: 'outlined',
 

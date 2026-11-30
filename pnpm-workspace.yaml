@@ -105,7 +105,6 @@ catalog:
   micromatch: '^4.0.8'
   prettier: '^3.6.2'
   deepmerge: '^4.3.1'
-  glob: '^11.1.0'
   magic-string: '^0.30.21'
 
   # ESLint ecosystem

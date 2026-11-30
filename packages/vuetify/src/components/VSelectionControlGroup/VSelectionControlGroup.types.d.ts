@@ -22,6 +22,7 @@ export interface VSelectionControlGroupProps {
   readonly?: boolean | null
   ripple?: boolean | { class?: string | undefined, keys?: string[] | undefined }
   style?: StyleValue
+  /** @deprecated has no effect, use theme on a parent component or v-theme-provider */
   theme?: string
   trueIcon?: IconValue
   type?: string

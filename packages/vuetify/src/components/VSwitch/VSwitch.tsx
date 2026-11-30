@@ -41,7 +41,7 @@ export const makeVSwitchProps = propsFactory({
   },
 
   ...omit(makeVInputProps(), ['glow', 'hideSpinButtons']),
-  ...makeVSelectionControlProps(),
+  ...omit(makeVSelectionControlProps(), ['theme']),
   ...makeSizeProps(),
 }, 'VSwitch')
 

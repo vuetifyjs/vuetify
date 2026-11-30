@@ -83,7 +83,7 @@ export const VTimePickerClock = genericComponent()({
     const degreesPerUnit = computed(() => 360 / roundCount.value)
     const degrees = computed(() => degreesPerUnit.value * Math.PI / 180)
     const displayedValue = computed(() => props.modelValue == null ? props.min : props.modelValue)
-    const innerRadiusScale = computed(() => 0.62)
+    let innerRadiusScale = 0.62
 
     const valueText = toRef(() => {
       if (props.modelValue == null) return undefined
@@ -141,15 +141,11 @@ export const VTimePickerClock = genericComponent()({
       return props.double && (value - props.min >= roundCount.value)
     }
 
-    function handScale (value: number) {
-      return isInner(value) ? innerRadiusScale.value : 1
-    }
-
     function getPosition (value: number) {
       const rotateRadians = props.rotate * Math.PI / 180
       return {
-        x: Math.sin((value - props.min) * degrees.value + rotateRadians) * handScale(value),
-        y: -Math.cos((value - props.min) * degrees.value + rotateRadians) * handScale(value),
+        x: Math.sin((value - props.min) * degrees.value + rotateRadians),
+        y: -Math.cos((value - props.min) * degrees.value + rotateRadians),
       }
     }
 
@@ -165,8 +161,14 @@ export const VTimePickerClock = genericComponent()({
       return insideClick ? props.max - roundCount.value + 1 : props.min
     }
 
-    function getTransform (i: number) {
-      const { x, y } = getPosition(i)
+    function getTransform (value: number) {
+      const { x, y } = getPosition(value)
+      if (isInner(value)) {
+        return {
+          left: `calc(50% + ${x * 50}% * var(--v-time-picker-clock-inner-scale))`,
+          top: `calc(50% + ${y * 50}% * var(--v-time-picker-clock-inner-scale))`,
+        }
+      }
       return {
         left: `${Math.round(50 + x * 50)}%`,
         top: `${Math.round(50 + y * 50)}%`,
@@ -203,7 +205,7 @@ export const VTimePickerClock = genericComponent()({
       const center = { x: width / 2, y: -width / 2 }
       const coords = { x: clientX - left, y: top - clientY }
       const handAngle = Math.round(angle(center, coords) - props.rotate + 360) % 360
-      const insideClick = props.double && euclidean(center, coords) < (innerWidth as number + innerWidth * innerRadiusScale.value) / 4
+      const insideClick = props.double && euclidean(center, coords) < (innerWidth as number + innerWidth * innerRadiusScale) / 4
       const checksCount = Math.ceil(15 / degreesPerUnit.value)
       let value
 
@@ -220,6 +222,11 @@ export const VTimePickerClock = genericComponent()({
       if (props.disabled) return
 
       e.preventDefault()
+
+      if (props.double) {
+        const scale = getComputedStyle(e.currentTarget as Element).getPropertyValue('--v-time-picker-clock-inner-scale')
+        innerRadiusScale = parseFloat(scale) || innerRadiusScale
+      }
 
       window.addEventListener('mousemove', onDragMove)
       window.addEventListener('touchmove', onDragMove, { passive: false })
@@ -322,7 +329,7 @@ export const VTimePickerClock = genericComponent()({
               ]}
               style={[
                 {
-                  transform: `rotate(${props.rotate + degreesPerUnit.value * (displayedValue.value - props.min)}deg) scaleY(${handScale(displayedValue.value)})`,
+                  transform: `rotate(${props.rotate + degreesPerUnit.value * (displayedValue.value - props.min)}deg) scaleY(${isInner(displayedValue.value) ? 'var(--v-time-picker-clock-inner-scale)' : 1})`,
                 },
                 textColorStyles.value,
               ]}

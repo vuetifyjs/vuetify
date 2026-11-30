@@ -58,6 +58,8 @@
       "icon-fonts",
       "internationalization",
       "md3-button-sizes",
+      "md3-date-pickers",
+      "md3-time-pickers",
       "rules",
       "scrolling",
       "sass-variables",

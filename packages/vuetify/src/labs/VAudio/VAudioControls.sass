@@ -48,6 +48,16 @@
       .v-audio-controls__progress
         margin-inline: var(--v-audio-controls-progress-gap)
 
+      // icon buttons carry their own inset, bare text and an edge seek bar need it as margin
+      > .v-audio-controls__time
+        margin-inline: $audio-controls-inset
+
+      > .v-audio-controls__progress:first-child
+        margin-inline-start: $audio-controls-inset
+
+      > .v-audio-controls__progress:last-child
+        margin-inline-end: $audio-controls-inset
+
     &__progress
       align-items: center
       display: flex
