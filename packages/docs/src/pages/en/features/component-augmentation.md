@@ -31,7 +31,7 @@ If a component only needs different default props, use an [alias](/features/alia
 
 Use a wrapper for behavior or slot content. When the app uses wrappers instead of Vuetify components directly, a Vuetify upgrade or a design change touches one file instead of every usage.
 
-```vue { resource="src/components/AppTextField.vue" }
+```html { resource="src/components/AppTextField.vue" }
 <template>
   <v-text-field
     :counter="maxLength"
