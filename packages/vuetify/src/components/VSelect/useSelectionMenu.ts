@@ -8,11 +8,12 @@ import { computed, toValue } from 'vue'
 // Types
 import type { MaybeRefOrGetter, Ref } from 'vue'
 import type { VMenu } from '@/components/VMenu'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 
 export interface SelectionMenuProps {
   menu: boolean
   'onUpdate:menu': ((value: boolean) => void) | undefined
-  menuProps: VMenu['$props'] | undefined
+  menuProps: VMenuProps | undefined
   multiple: boolean
   openOnFocus: boolean
 }

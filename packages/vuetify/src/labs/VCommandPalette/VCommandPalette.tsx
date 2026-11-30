@@ -2,7 +2,7 @@
 import './VCommandPalette.scss'
 
 // Components
-import { listItemKeys, VCommandPaletteSymbol } from './shared'
+import { isActionItem, listItemKeys, VCommandPaletteSymbol } from './shared'
 import { VCommandPaletteItem } from './VCommandPaletteItem'
 import { VDialog } from '@/components/VDialog'
 import { makeVDialogProps } from '@/components/VDialog/VDialog'
@@ -20,7 +20,6 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, nextTick, onUnmounted, provide, ref, shallowRef, toRef, useId, watch, watchEffect } from 'vue'
-import { isActionItem } from './types'
 import {
   convertToUnit,
   genericComponent,
@@ -33,9 +32,11 @@ import {
 
 // Types
 import type { PropType, Ref } from 'vue'
-import type { VCommandPaletteItem as VCommandPaletteItemType } from './types'
-import type { VListChildrenSlots } from '@/components/VList/VListChildren'
-import type { OverlaySlots } from '@/components/VOverlay/VOverlay'
+import type { VCommandPaletteItem as VCommandPaletteItemType } from './commandPalette.types'
+import type { VCommandPaletteSlots } from './VCommandPalette.types'
+import type { VListProps } from '@/components/VList/VList.types'
+
+export type { VCommandPaletteSlots }
 
 export const makeVCommandPaletteProps = propsFactory({
   modelValue: Boolean,
@@ -65,7 +66,7 @@ export const makeVCommandPaletteProps = propsFactory({
     type: String,
     default: '$vuetify.noDataText',
   },
-  listProps: Object as PropType<VList['$props']>,
+  listProps: Object as PropType<VListProps>,
 
   ...makeFilterProps({ filterKeys: ['title', 'subtitle'] }),
   ...makeDensityProps(),
@@ -76,22 +77,6 @@ export const makeVCommandPaletteProps = propsFactory({
     viewportMargin: 16,
   }), ['contextMenu', 'modelValue']),
 }, 'VCommandPalette')
-
-export type VCommandPaletteSlots = {
-  activator: OverlaySlots['activator']
-  default: never
-  prepend: never
-  append: never
-  input: { props: Record<string, unknown> }
-  'input.append-inner': never
-  'no-data': never
-  'list.prepend': never
-  'list.subheader': VListChildrenSlots<any>['subheader']
-  item: { item: VCommandPaletteItemType, index: number, props: Record<string, unknown> }
-  'item.prepend': { item: VCommandPaletteItemType, index: number }
-  'item.title': { item: VCommandPaletteItemType, index: number }
-  'item.append': { item: VCommandPaletteItemType, index: number }
-}
 
 export const VCommandPalette = genericComponent<VCommandPaletteSlots>()({
   name: 'VCommandPalette',

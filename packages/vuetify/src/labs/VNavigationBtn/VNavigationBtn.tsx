@@ -23,12 +23,10 @@ import { genericComponent, isObject, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
+import type { VNavigationBtnSlots } from './VNavigationBtn.types'
+import type { VBadgeProps } from '@/components/VBadge/VBadge.types'
 
-export type VNavigationBtnSlots = {
-  default: never
-  badge: never
-  icon: { isActive: boolean }
-}
+export type { VNavigationBtnSlots }
 
 const arrowSteps: Record<string, number> = {
   ArrowDown: 1,
@@ -92,7 +90,7 @@ export const VNavigationBtn = genericComponent<VNavigationBtnSlots>()({
     const rootEl = shallowRef<HTMLElement>()
 
     const badgeProps = computed(() => {
-      const badge: VBadge['$props'] = isObject(props.badge) ? props.badge : {
+      const badge: VBadgeProps = isObject(props.badge) ? props.badge : {
         content: props.badge === true || props.badge === false ? undefined : props.badge,
         modelValue: !!props.badge,
       }

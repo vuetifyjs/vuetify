@@ -5,7 +5,7 @@ import { roundedArc, simpleArc } from '@/util/svg-arc-corners'
 
 // Types
 import type { MaybeRefOrGetter, Ref } from 'vue'
-import type { PieItem, PieSegmentProps } from './types'
+import type { PieItem } from './pie.types'
 
 export function formatTextTemplate (template: string, item?: PieItem) {
   return item
@@ -13,6 +13,14 @@ export function formatTextTemplate (template: string, item?: PieItem) {
       .replaceAll('[title]', item.title)
       .replaceAll('[value]', String(item.value))
     : undefined
+}
+
+interface PieSegmentProps {
+  gap?: number | string
+  hoverScale?: number | string
+  innerCut?: number | string
+  rounded?: number | string
+  value: number
 }
 
 export function usePieArc (props: PieSegmentProps, isHovering: Ref<boolean>) {

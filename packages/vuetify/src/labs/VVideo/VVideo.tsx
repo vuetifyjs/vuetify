@@ -30,26 +30,12 @@ import { nextTick, onBeforeUnmount, onMounted, shallowRef, toRef, Transition, wa
 import { createRange, genericComponent, omit, pick, propsFactory, useRender } from '@/util'
 
 // Types
-import type { Component, PropType, TransitionProps } from 'vue'
-import type { VVideoControlsActionsSlot, VVideoControlsPropsSlot, VVideoControlsVariant } from './VVideoControls'
-import type { LoaderSlotProps } from '@/composables/loader'
+import type { AllowedComponentProps, Component, PropType, TransitionProps } from 'vue'
+import type { VVideoSlots } from './VVideo.types'
+import type { VVideoControlsVariant } from './VVideoControls'
+import type { VVideoControlsProps } from '@/labs/VVideo/VVideoControls.types'
 
-export type VVideoSlots = {
-  [key: `action.${string}`]: VVideoControlsActionsSlot
-  header: never
-  controls: VVideoControlsActionsSlot
-  play: VVideoControlsPropsSlot
-  progress: VVideoControlsPropsSlot
-  time: VVideoControlsActionsSlot
-  'time.elapsed': VVideoControlsActionsSlot
-  'time.remaining': VVideoControlsActionsSlot
-  'time.total': VVideoControlsActionsSlot
-  prepend: VVideoControlsActionsSlot
-  append: VVideoControlsActionsSlot
-  loader: LoaderSlotProps
-  sources: never
-  error: { error?: MediaError | boolean }
-}
+export type { VVideoSlots }
 
 const allowedVariants = ['background', 'player'] as const
 type Variant = typeof allowedVariants[number]
@@ -92,7 +78,7 @@ export const makeVVideoProps = propsFactory({
     validator: (value: number) => Number.isFinite(value) && value >= 0,
   },
   controlsProps: {
-    type: Object as PropType<VVideoControls['$props']>,
+    type: Object as PropType<VVideoControlsProps & AllowedComponentProps>,
   },
   rounded: [Boolean, Number, String, Array] as PropType<boolean | number | string | (boolean | number | string)[]>,
 
