@@ -81,7 +81,7 @@
                     bars="4"
                     color="primary"
                     height="16"
-                    width="18"
+                    max-width="18"
                     readonly
                   ></v-audio-waveform>
                   <v-icon v-else-if="hovered === track" icon="$play"></v-icon>
@@ -185,7 +185,7 @@
                   @click="repeat = !repeat"
                 ></v-list-item>
                 <v-list-item prepend-icon="mdi-picture-in-picture-bottom-right" title="Open mini-player" @click="isActive.value = false"></v-list-item>
-                <v-list-item prepend-icon="mdi-arrow-expand" title="Fullscreen" @click="isActive.value = false"></v-list-item>
+                <v-list-item prepend-icon="mdi-fullscreen" title="Fullscreen" @click="isActive.value = false"></v-list-item>
               </v-list>
             </v-menu>
           </v-icon-btn>
@@ -194,7 +194,7 @@
         <div v-else class="d-flex align-center justify-end ga-1">
           <v-media-volume v-model="volume"></v-media-volume>
           <v-icon-btn aria-label="Open mini-player" icon="mdi-picture-in-picture-bottom-right" icon-size="20"></v-icon-btn>
-          <v-icon-btn aria-label="Fullscreen" icon="mdi-arrow-expand" icon-size="20"></v-icon-btn>
+          <v-icon-btn aria-label="Fullscreen" icon="mdi-fullscreen" icon-size="20"></v-icon-btn>
         </div>
       </v-sheet>
     </v-footer>
