@@ -44,8 +44,7 @@ Use a wrapper for behavior or slot content. When the app uses wrappers instead o
 </template>
 
 <script setup lang="ts">
-  import type { ComponentSlots } from 'vuetify'
-  import type { VTextFieldProps, VTextFieldSlots } from 'vuetify/lib/components/VTextField/VTextField.types.js'
+  import type { ComponentSlots, VTextFieldProps, VTextFieldSlots } from 'vuetify/types'
 
   interface Props extends /* @vue-ignore */ VTextFieldProps {
     maxLength?: number
@@ -58,4 +57,4 @@ Use a wrapper for behavior or slot content. When the app uses wrappers instead o
 
 `/* @vue-ignore */` keeps Vuetify props out of the wrapper's runtime props. They still type-check, fall through to `v-text-field` as attributes, and leave its [global defaults](/features/global-configuration/) in effect. Declared as runtime props, every unset boolean would become `false` and override those defaults once forwarded.
 
-A component's `VXProps`, `VXSlots` and `VXEmits` types, where it has them, are in `vuetify/lib/components/VX/VX.types.js`. Labs components are in `vuetify/lib/labs/VX/VX.types.js`.
+`vuetify/types` has `VXProps`, `VXSlots` and `VXEmits` for each component that has props, slots or events. Labs components are not included.
