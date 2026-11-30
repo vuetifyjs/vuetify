@@ -56,6 +56,10 @@ export const md3: Blueprint = {
         rounded: 'circle',
       },
     },
+    VDateRangePicker: {
+      elevation: 1,
+      rounded: 'xl',
+    },
     VFileInput: {
       variant: 'outlined',
     },
