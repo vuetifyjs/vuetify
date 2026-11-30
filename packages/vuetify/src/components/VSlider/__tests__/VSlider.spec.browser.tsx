@@ -219,4 +219,131 @@ describe('VSlider', () => {
   })
 
   showcase({ stories })
+
+  it('should place tick legends above the track, mirroring tick labels', async () => {
+    render(() => (
+      <VSlider
+        ticks={{ 0: 'aBottom', 5: 'bBottom', 10: 'cBottom' }}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 0: 'aTop', 5: 'bTop', 10: 'cTop' }}
+      />
+    ))
+
+    const track = screen.getByCSS('.v-slider-track').getBoundingClientRect()
+    const legend = screen.getByText('bTop').getBoundingClientRect()
+    const label = screen.getByText('bBottom').getBoundingClientRect()
+    const gapAbove = track.top - legend.bottom
+    const gapBelow = label.top - track.bottom
+
+    expect(gapBelow).toBeCloseTo(gapAbove, 0)
+  })
+
+  it('should not reserve space above a vertical slider for tick legends', async () => {
+    render(() => (
+      <div style={{ display: 'flex' }}>
+        <VSlider
+          ticks={{ 0: 'aBottom', 5: 'bBottom', 10: 'cBottom' }}
+          min="0"
+          max="10"
+          step="1"
+          showTicks="always"
+          tickLegends={{ 0: 'aTop', 5: 'bTop', 10: 'cTop' }}
+          direction="vertical"
+        />
+        <VSlider
+          ticks={{ 0: 'aBottom', 5: 'bBottom', 10: 'cBottom' }}
+          min="0"
+          max="10"
+          step="1"
+          showTicks="always"
+          direction="vertical"
+        />
+      </div>
+    ))
+
+    const [withLegends, withoutLegends] = screen.getAllByCSS('.v-slider-track')
+
+    expect(withoutLegends.getBoundingClientRect().top).toBeCloseTo(withLegends.getBoundingClientRect().top, 0)
+  })
+
+  it('should place tick legends opposite tick labels in a vertical slider', async () => {
+    render(() => (
+      <VSlider
+        ticks={{ 0: 'aRight', 5: 'bRight', 10: 'cRight' }}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 0: 'aLeft', 5: 'bLeft', 10: 'cLeft' }}
+        direction="vertical"
+      />
+    ))
+
+    const track = screen.getByCSS('.v-slider-track').getBoundingClientRect()
+    const legend = screen.getByText('bLeft').getBoundingClientRect()
+    const label = screen.getByText('bRight').getBoundingClientRect()
+    const gapLeft = track.left - legend.right
+    const gapRight = label.left - track.right
+
+    expect(gapRight).toBeCloseTo(gapLeft, 0)
+  })
+
+  it('should place tick legends by value when ticks is an array', async () => {
+    render(() => (
+      <VSlider
+        ticks={[0, 5, 10]}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 5: 'bTop' }}
+      />
+    ))
+
+    const legend = screen.getByText('bTop').getBoundingClientRect()
+    const label = screen.getByText('5').getBoundingClientRect()
+    const legendCenter = legend.left + legend.width / 2
+    const labelCenter = label.left + label.width / 2
+
+    expect(legendCenter).toBeCloseTo(labelCenter, 0)
+  })
+
+  it('should render the tick-legend slot for each tick', async () => {
+    render(() => (
+      <VSlider
+        ticks={[0, 5, 10]}
+        min="0"
+        max="10"
+        step="1"
+        showTicks="always"
+      >
+        {{ 'tick-legend': ({ tick }) => `Legend ${tick.value}` }}
+      </VSlider>
+    ))
+
+    expect(screen.getByText('Legend 5')).toBeVisible()
+  })
+
+  it('should place tick legends by value when ticks are generated from step', async () => {
+    render(() => (
+      <VSlider
+        modelValue={ 5 }
+        min="1"
+        max="10"
+        step="1"
+        showTicks="always"
+        tickLegends={{ 1: 'Very poor', 5: 'Average', 9: 'Excellent' }}
+      />
+    ))
+
+    const legend = screen.getByText('Average').getBoundingClientRect()
+    const thumb = screen.getByRole('slider').getBoundingClientRect()
+    const legendCenter = legend.left + legend.width / 2
+    const thumbCenter = thumb.left + thumb.width / 2
+
+    expect(legendCenter).toBeCloseTo(thumbCenter, -1)
+  })
 })

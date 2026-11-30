@@ -91,6 +91,7 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
     const {
       activeThumbRef,
       hasLabels,
+      hasLegends,
       max,
       min,
       mousePressed,
@@ -170,6 +171,7 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
             'v-range-slider',
             {
               'v-slider--has-labels': !!slots['tick-label'] || hasLabels.value,
+              'v-slider--has-legends': !!slots['tick-legend'] || hasLegends.value,
               'v-slider--focused': isFocused.value,
               'v-slider--pressed': mousePressed.value,
               'v-slider--disabled': disabled.value,
@@ -241,7 +243,7 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
                   startThumb={ getThumbState(activeThumbRef.value === startThumbRef.value?.$el) }
                   stopThumb={ getThumbState(activeThumbRef.value === stopThumbRef.value?.$el) }
                 >
-                  {{ 'tick-label': slots['tick-label'] }}
+                  {{ 'tick-label': slots['tick-label'], 'tick-legend': slots['tick-legend'] }}
                 </VSliderTrack>
 
                 <VSliderThumb

@@ -7,7 +7,8 @@
   },
   "slots": {
     "thumb-label": "Slot for the thumb label.",
-    "tick-label": "Slot for the tick label."
+    "tick-label": "Slot for the tick label.",
+    "tick-legend": "Slot for the tick legend."
   },
   "events": {
     "end": "Slider value emitted at the end of slider movement.",

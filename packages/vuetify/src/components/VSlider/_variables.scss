@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '../../styles/settings';
+@use '../VInput/variables' as *;
 
 $slider-horizontal-start: 8px !default;
 $slider-horizontal-min-height: 32px !default;
@@ -23,6 +24,9 @@ $slider-tick-background: rgb(var(--v-theme-surface-light)) !default;
 $slider-tick-border-radius: 2px !default;
 $slider-tick-label-margin-top: 8px !default;
 $slider-tick-label-margin-start: 12px !default;
+$slider-tick-legend-margin-bottom: $slider-tick-label-margin-top !default;
+$slider-tick-legend-margin-end: $slider-tick-label-margin-start !default;
+$slider-tick-legend-space: $input-details-min-height + $input-details-padding-above !default;
 $slider-track-border-radius: 6px !default;
 $slider-track-active-size-offset: 2px !default;
 $slider-transition: .3s cubic-bezier(0.25, 0.8, 0.5, 1) !default;

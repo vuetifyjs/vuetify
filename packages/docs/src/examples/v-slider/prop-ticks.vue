@@ -31,6 +31,18 @@
       step="1"
       tick-size="4"
     ></v-slider>
+
+    <div class="text-body-small">Tick labels with legends</div>
+
+    <v-slider
+      :max="9"
+      :min="1"
+      :tick-legends="tickLegends"
+      :ticks="[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      show-ticks="always"
+      step="1"
+      tick-size="4"
+    ></v-slider>
   </div>
 </template>
 
@@ -40,6 +52,14 @@
     1: 'Lemon',
     2: 'Pear',
     3: 'Apple',
+  }
+
+  const tickLegends = {
+    1: 'Very poor',
+    3: 'Fair',
+    5: 'Average',
+    7: 'Good',
+    9: 'Excellent',
   }
 </script>
 
@@ -52,6 +72,13 @@
           1: 'Lemon',
           2: 'Pear',
           3: 'Apple',
+        },
+        tickLegends: {
+          1: 'Very poor',
+          3: 'Fair',
+          5: 'Average',
+          7: 'Good',
+          9: 'Excellent',
         },
       }
     },

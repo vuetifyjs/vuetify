@@ -90,6 +90,7 @@ export const VSlider = genericComponent<VSliderSlots>()({
       trackContainerRef,
       position,
       hasLabels,
+      hasLegends,
       disabled,
       readonly,
       noKeyboard,
@@ -183,6 +184,7 @@ export const VSlider = genericComponent<VSliderSlots>()({
             'v-slider',
             {
               'v-slider--has-labels': !!slots['tick-label'] || hasLabels.value,
+              'v-slider--has-legends': !!slots['tick-legend'] || hasLegends.value,
               'v-slider--focused': isFocused.value,
               'v-slider--pressed': mousePressed.value,
               'v-slider--disabled': disabled.value,
@@ -245,7 +247,7 @@ export const VSlider = genericComponent<VSliderSlots>()({
                   startThumb={ isThumbAtStart ? thumbState : undefined }
                   stopThumb={ isThumbAtStart ? undefined : thumbState }
                 >
-                  {{ 'tick-label': slots['tick-label'] }}
+                  {{ 'tick-label': slots['tick-label'], 'tick-legend': slots['tick-legend'] }}
                 </VSliderTrack>
 
                 { hasPrependInner.value && innerIcon('prepend') }

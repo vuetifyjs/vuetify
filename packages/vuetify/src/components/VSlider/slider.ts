@@ -17,6 +17,7 @@ export type Tick = {
   value: number
   position: number
   label?: string
+  legend?: string
 }
 
 export type SliderVariant = 'default' | 'pill'
@@ -62,6 +63,7 @@ type SliderProvide = {
   vertical: Ref<boolean>
   parsedTicks: Ref<Tick[]>
   hasLabels: Ref<boolean>
+  hasLegends: Ref<boolean>
   isReversed: Ref<boolean>
   indexFromEnd: Ref<boolean>
 }
@@ -120,6 +122,9 @@ export const makeSliderProps = propsFactory({
   },
   ticks: {
     type: [Array, Object] as PropType<readonly number[] | Record<number, string>>,
+  },
+  tickLegends: {
+    type: Object as PropType<Record<number, string>>,
   },
   tickSize: {
     type: [Number, String],
@@ -363,18 +368,28 @@ export const useSlider = ({
         return {
           value,
           position: position(value),
+          legend: props.tickLegends?.[value],
         }
       }) : []
     }
-    if (Array.isArray(props.ticks)) return props.ticks.map(t => ({ value: t, position: position(t), label: t.toString() }))
+    if (Array.isArray(props.ticks)) {
+      return props.ticks.map(t => ({
+        value: t,
+        position: position(t),
+        label: t.toString(),
+        legend: props.tickLegends?.[t],
+      }))
+    }
     return Object.keys(props.ticks).map(key => ({
       value: parseFloat(key),
       position: position(parseFloat(key)),
       label: (props.ticks as Record<string, string>)[key],
+      legend: props.tickLegends?.[parseFloat(key)],
     }))
   })
 
   const hasLabels = computed(() => parsedTicks.value.some(({ label }) => !!label))
+  const hasLegends = computed(() => parsedTicks.value.some(({ legend }) => !!legend))
 
   const data: SliderProvide = {
     activeThumbRef,
@@ -387,6 +402,7 @@ export const useSlider = ({
     getValueText,
     getThumbState,
     hasLabels,
+    hasLegends,
     isReversed,
     indexFromEnd,
     min,
