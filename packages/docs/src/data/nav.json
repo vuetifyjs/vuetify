@@ -127,6 +127,7 @@
       "bottom-sheets",
       "buttons",
       "icon-buttons",
+      "split-buttons",
       "cards",
       "chips",
       "dialogs",
@@ -326,10 +327,6 @@
       },
       {
         "title": "pie-charts",
-        "subfolder": "components"
-      },
-      {
-        "title": "split-buttons",
         "subfolder": "components"
       },
       {

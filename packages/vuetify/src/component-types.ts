@@ -165,6 +165,7 @@ export type {
   VSparklineTooltipEmits,
 } from '@/components/VSparkline/VSparklineTooltip.types'
 export type { VSpeedDialProps, VSpeedDialEmits } from '@/components/VSpeedDial/VSpeedDial.types'
+export type { VSplitBtnProps, VSplitBtnSlots, VSplitBtnEmits } from '@/components/VSplitBtn/VSplitBtn.types'
 export type { VStepperProps, VStepperSlots, VStepperEmits } from '@/components/VStepper/VStepper.types'
 export type { VStepperActionsProps, VStepperActionsSlots, VStepperActionsEmits } from '@/components/VStepper/VStepperActions.types'
 export type { VStepperItemProps, VStepperItemSlots, VStepperItemEmits } from '@/components/VStepper/VStepperItem.types'
