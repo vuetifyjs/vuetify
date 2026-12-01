@@ -133,6 +133,7 @@ export type {
 export type { VMediaVolumeProps, VMediaVolumeEmits } from '@/components/VMediaVolume/VMediaVolume.types'
 export type { VMenuProps, VMenuEmits } from '@/components/VMenu/VMenu.types'
 export type { VMessagesProps, VMessagesSlots } from '@/components/VMessages/VMessages.types'
+export type { VNavigationBtnProps, VNavigationBtnSlots, VNavigationBtnEmits } from '@/components/VNavigationBtn/VNavigationBtn.types'
 export type {
   VNavigationDrawerProps,
   VNavigationDrawerSlots,

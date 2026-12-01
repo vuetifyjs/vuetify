@@ -146,6 +146,7 @@
       "breadcrumbs",
       "floating-action-buttons",
       "footers",
+      "navigation-buttons",
       "navigation-drawers",
       "paginations",
       "speed-dials",
@@ -310,10 +311,6 @@
       },
       {
         "title": "month-pickers",
-        "subfolder": "components"
-      },
-      {
-        "title": "navigation-buttons",
         "subfolder": "components"
       },
       {
