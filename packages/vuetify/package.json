@@ -120,6 +120,9 @@
   },
   "typesVersions": {
     "*": {
+      "util/transitions": [
+        "./lib/components/transitions/createTransition.d.ts"
+      ],
       "*": [
         "*",
         "dist/*",
