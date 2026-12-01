@@ -127,6 +127,6 @@ A **rail** drawer with [v-navigation-btn](/components/navigation-buttons/) desti
 
 #### Rail with list groups
 
-A **rail** drawer with **expand-on-hover** keeps its `v-list-group` items open after it collapses. To close them, track **update:rail** and pass an empty array to the list's **v-model:opened** while the drawer is collapsed.
+A **rail** drawer with **expand-on-hover** keeps its `v-list-group` items open after it collapses. To close them, pass an empty array to the list's **v-model:opened** while the drawer is collapsed. The example also uses the **expanded** prop to expand the drawer on keyboard focus, so that its groups can be used without a mouse.
 
 <ExamplesExample file="v-navigation-drawer/misc-rail-list-groups" />

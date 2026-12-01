@@ -2,10 +2,13 @@
   <v-card>
     <v-layout>
       <v-navigation-drawer
+        :expanded="expanded"
         expand-on-hover
         permanent
         rail
-        @update:rail="collapsed = $event"
+        @focusin="onFocusin"
+        @focusout="onFocusout"
+        @update:expanded="hovered = $event"
       >
         <v-list v-model:opened="opened" density="compact" nav>
           <v-list-item prepend-icon="mdi-view-dashboard" title="Dashboard" value="dashboard"></v-list-item>
@@ -40,14 +43,26 @@
 <script setup>
   import { computed, ref } from 'vue'
 
-  const collapsed = ref(true)
+  const hovered = ref(false)
+  const focused = ref(false)
+  const expanded = computed(() => hovered.value || focused.value)
+
   const expandedGroups = ref([])
   const opened = computed({
-    get: () => collapsed.value ? [] : expandedGroups.value,
+    get: () => expanded.value ? expandedGroups.value : [],
     set: value => {
       expandedGroups.value = value
     },
   })
+
+  // Expand for keyboard users too, but not when an item is clicked with the mouse
+  function onFocusin (event) {
+    focused.value = event.target.matches(':focus-visible')
+  }
+
+  function onFocusout (event) {
+    if (!event.currentTarget.contains(event.relatedTarget)) focused.value = false
+  }
 
   const users = [
     ['Management', 'mdi-account-multiple-outline'],
@@ -59,7 +74,8 @@
 <script>
   export default {
     data: () => ({
-      collapsed: true,
+      hovered: false,
+      focused: false,
       expandedGroups: [],
       users: [
         ['Management', 'mdi-account-multiple-outline'],
@@ -69,13 +85,26 @@
     }),
 
     computed: {
+      expanded () {
+        return this.hovered || this.focused
+      },
       opened: {
         get () {
-          return this.collapsed ? [] : this.expandedGroups
+          return this.expanded ? this.expandedGroups : []
         },
         set (value) {
           this.expandedGroups = value
         },
+      },
+    },
+
+    methods: {
+      // Expand for keyboard users too, but not when an item is clicked with the mouse
+      onFocusin (event) {
+        this.focused = event.target.matches(':focus-visible')
+      },
+      onFocusout (event) {
+        if (!event.currentTarget.contains(event.relatedTarget)) this.focused = false
       },
     },
   }
