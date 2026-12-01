@@ -4,7 +4,6 @@ const POINTS = 96
 const angles = Array.from({ length: POINTS }, (_, i) => i / POINTS * Math.PI * 2)
 
 export const MORPH_INTERVAL = 650
-const ROTATION_DURATION = 4666
 
 function wave (lobes: number, depth: number) {
   return (a: number) => 1 + depth * Math.cos(lobes * a)
@@ -47,7 +46,7 @@ export function morphPath (elapsed: number) {
   const progress = spring((elapsed % MORPH_INTERVAL) / 1000)
   const from = shapes[step % shapes.length]
   const to = shapes[(step + 1) % shapes.length]
-  const rotation = (elapsed / ROTATION_DURATION + (step + progress) / 4) * Math.PI * 2
+  const rotation = (step + progress) / 4 * Math.PI * 2
 
   return angles.map((a, i) => {
     const r = from[i] + (to[i] - from[i]) * progress

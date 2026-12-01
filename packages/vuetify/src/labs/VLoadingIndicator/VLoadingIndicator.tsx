@@ -60,7 +60,10 @@ export const VLoadingIndicator = genericComponent()({
         ref={ root }
         class={[
           'v-loading-indicator',
-          { 'v-loading-indicator--contained': props.contained },
+          {
+            'v-loading-indicator--contained': props.contained,
+            'v-loading-indicator--visible': isIntersecting.value,
+          },
           themeClasses.value,
           sizeClasses.value,
           textColorClasses.value,

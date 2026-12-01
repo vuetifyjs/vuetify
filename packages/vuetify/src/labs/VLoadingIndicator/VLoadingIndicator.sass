@@ -25,11 +25,23 @@
         width: $size
 
   .v-loading-indicator__shape
+    animation: loading-indicator-spin $loading-indicator-rotation-duration linear infinite
     fill: currentColor
     height: var(--v-loading-indicator-shape-size)
     overflow: visible
     position: relative
     width: var(--v-loading-indicator-shape-size)
+
+  .v-loading-indicator:not(.v-loading-indicator--visible) > .v-loading-indicator__shape
+    animation-play-state: paused
+
+  @media (prefers-reduced-motion: reduce)
+    .v-loading-indicator__shape
+      animation: none
+
+  @keyframes loading-indicator-spin
+    to
+      rotate: 360deg
 
   .v-loading-indicator--contained
     &::before
