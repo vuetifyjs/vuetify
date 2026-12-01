@@ -196,6 +196,7 @@
       },
       "heatmaps",
       "highlights",
+      "maps",
       "hotkeys",
       "sparklines",
       "infinite-scroller",
@@ -301,10 +302,6 @@
       },
       {
         "title": "mask-inputs",
-        "subfolder": "components"
-      },
-      {
-        "title": "maps",
         "subfolder": "components"
       },
       {

@@ -6,7 +6,7 @@ meta:
   description: Display an SVG map with selection, tooltips, panning, and zooming.
   keywords: vuetify map component, vue svg map, interactive regions
 features:
-  github: /labs/VMap/
+  github: /components/VMap/
   label: 'C: VMap'
   report: true
 ---
@@ -19,23 +19,9 @@ The `v-map` component turns an SVG file into an interactive map with selectable 
 
 ::: warning
 
-This feature requires [v4.3.2](/getting-started/release-notes/?version=v4.3.2)
+This feature was introduced in [v4.3.2](/getting-started/release-notes/?version=v4.3.2). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VMap` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VMap } from 'vuetify/labs/VMap'
-
-export default createVuetify({
-  components: {
-    VMap,
-  },
-})
-```
 
 ## Usage
 
