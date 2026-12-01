@@ -1,4 +1,5 @@
 ---
+emphasized: true
 meta:
   title: Month pickers
   description: The month picker component allows users to select a specific month and year.
@@ -8,7 +9,7 @@ related:
   - /components/date-inputs/
 features:
   label: 'C: VMonthPicker'
-  github: /labs/VMonthPicker/
+  github: /components/VMonthPicker/
   report: true
 ---
 
@@ -20,17 +21,9 @@ The `v-month-picker` component is a standalone picker that allows users to selec
 
 ::: warning
 
-This feature requires [v4.1.0](/getting-started/release-notes/?version=v4.1.0)
+This feature was introduced in [v4.1.0](/getting-started/release-notes/?version=v4.1.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VMonthPicker` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js
-import { VMonthPicker } from 'vuetify/labs/VMonthPicker'
-```
 
 ## Usage
 

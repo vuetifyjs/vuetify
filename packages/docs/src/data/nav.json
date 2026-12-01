@@ -252,6 +252,7 @@
       { "subheader": "pickers" },
       "color-pickers",
       "date-pickers",
+      "month-pickers",
       "time-pickers",
       { "divider": true },
       { "subheader": "providers" },
@@ -305,10 +306,6 @@
       },
       {
         "title": "mask-inputs",
-        "subfolder": "components"
-      },
-      {
-        "title": "month-pickers",
         "subfolder": "components"
       }
     ]
