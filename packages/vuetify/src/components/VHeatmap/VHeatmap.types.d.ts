@@ -1,6 +1,6 @@
 // Types
-import type { ColorScale } from '@/labs/VHeatmap/colorScale.types'
-import type { HeatmapCell, HeatmapGroup, HeatmapThresholds } from '@/labs/VHeatmap/heatmap.types'
+import type { ColorScale } from '@/components/VHeatmap/colorScale.types'
+import type { HeatmapCell, HeatmapGroup, HeatmapThresholds } from '@/components/VHeatmap/heatmap.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 import type { SelectItemKey } from '@/util/shared.types'
 

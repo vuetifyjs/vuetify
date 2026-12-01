@@ -192,6 +192,7 @@
           "virtual-tables"
         ]
       },
+      "heatmaps",
       "highlights",
       "hotkeys",
       "sparklines",
@@ -293,10 +294,6 @@
       },
       {
         "title": "date-range-pickers",
-        "subfolder": "components"
-      },
-      {
-        "title": "heatmaps",
         "subfolder": "components"
       },
       {

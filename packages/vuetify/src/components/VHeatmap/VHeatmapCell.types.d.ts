@@ -1,5 +1,5 @@
 // Types
-import type { HeatmapCell } from '@/labs/VHeatmap/heatmap.types'
+import type { HeatmapCell } from '@/components/VHeatmap/heatmap.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VHeatmapCellSlots = {

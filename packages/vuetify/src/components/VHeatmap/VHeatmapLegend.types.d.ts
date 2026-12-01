@@ -1,5 +1,5 @@
 // Types
-import type { ColorScale } from '@/labs/VHeatmap/colorScale.types'
+import type { ColorScale } from '@/components/VHeatmap/colorScale.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export interface VHeatmapLegendProps {

@@ -1,6 +1,6 @@
 // Types
-import type { ColorScale } from '@/labs/VHeatmap/colorScale.types'
-import type { PivotCell, PivotGroup } from '@/labs/VHeatmap/pivot.types'
+import type { ColorScale } from '@/components/VHeatmap/colorScale.types'
+import type { PivotCell, PivotGroup } from '@/components/VHeatmap/pivot.types'
 
 export interface HeatmapCell extends PivotCell {
   value: number
