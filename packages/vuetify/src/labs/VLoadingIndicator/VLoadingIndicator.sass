@@ -43,14 +43,14 @@
     to
       rotate: 360deg
 
-  .v-loading-indicator--contained
-    &::before
+  .v-loading-indicator__container
+    border-radius: 50%
+    inset: 0
+    position: absolute
+
+    &--tonal
       background: currentColor
-      border-radius: 50%
-      content: ''
-      inset: 0
       opacity: $loading-indicator-container-opacity
-      position: absolute
 
   @media (forced-colors: active)
     .v-loading-indicator__shape

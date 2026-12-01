@@ -4,6 +4,7 @@ import type { VuetifyComponent } from '@/util/defineComponent.types'
 import type { JSXComponent } from '@/util/shared.types'
 
 export interface VLoadingIndicatorProps {
+  bgColor?: string
   class?: any
   color?: string
   contained?: boolean

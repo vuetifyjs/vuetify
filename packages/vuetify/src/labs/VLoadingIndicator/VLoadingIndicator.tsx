@@ -2,7 +2,7 @@
 import './VLoadingIndicator.sass'
 
 // Composables
-import { useTextColor } from '@/composables/color'
+import { useBackgroundColor, useTextColor } from '@/composables/color'
 import { makeComponentProps } from '@/composables/component'
 import { useElementIntersection } from '@/composables/intersectionObserver'
 import { makeSizeProps, useSize } from '@/composables/size'
@@ -16,6 +16,7 @@ import { morphPath } from './shapes'
 import { convertToUnit, genericComponent, PREFERS_REDUCED_MOTION, propsFactory, useRender } from '@/util'
 
 export const makeVLoadingIndicatorProps = propsFactory({
+  bgColor: String,
   color: String,
   contained: Boolean,
   shapeSize: [Number, String],
@@ -37,6 +38,7 @@ export const VLoadingIndicator = genericComponent()({
     const { themeClasses } = provideTheme(props)
     const { sizeClasses, sizeStyles } = useSize(props)
     const { textColorClasses, textColorStyles } = useTextColor(() => props.color)
+    const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.bgColor)
     const { isIntersecting } = useElementIntersection(root)
 
     const elapsed = shallowRef(0)
@@ -77,6 +79,17 @@ export const VLoadingIndicator = genericComponent()({
         ]}
         role="progressbar"
       >
+        { props.contained && (
+          <span
+            key="container"
+            class={[
+              'v-loading-indicator__container',
+              { 'v-loading-indicator__container--tonal': !props.bgColor },
+              backgroundColorClasses.value,
+            ]}
+            style={ backgroundColorStyles.value }
+          />
+        )}
         <svg class="v-loading-indicator__shape" viewBox="-1 -1 2 2">
           <path d={ path.value } />
         </svg>
