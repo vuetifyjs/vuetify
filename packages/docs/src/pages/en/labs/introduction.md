@@ -84,7 +84,6 @@ The following is a list of available and up-and-coming components for use with L
 | [v-month-picker](/components/month-pickers/)         | A month and year picker component                          | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
 | [v-audio](/components/audio-players/)                | A player for self-hosted audio with a seekable waveform    | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
 | [v-time-input](/components/time-inputs/)             | A text field with guided typing and a time picker          | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
-| [v-checkbox-group](/components/checkbox-groups/)     | Checkboxes with a shared model, label, and validation      | [v4.3.1](/getting-started/release-notes/?version=v4.3.1)   |
 | [v-map](/components/maps/)                           | An interactive self-hosted SVG map                         | [v4.3.2](/getting-started/release-notes/?version=v4.3.2)   |
 | [v-navigation-btn](/components/navigation-buttons/)  | A destination in a navigation rail or bar                  | [v4.3.3](/getting-started/release-notes/?version=v4.3.3)   |
 

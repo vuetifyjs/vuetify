@@ -154,6 +154,7 @@
       { "divider": true },
       { "subheader": "form-inputs-and-controls" },
       "autocompletes",
+      "checkbox-groups",
       "checkboxes",
       "color-inputs",
       "combobox",
@@ -284,10 +285,6 @@
       "introduction",
       {
         "title": "audio-players",
-        "subfolder": "components"
-      },
-      {
-        "title": "checkbox-groups",
         "subfolder": "components"
       },
       {

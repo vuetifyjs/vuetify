@@ -29,6 +29,7 @@ export type { VCarouselProps, VCarouselSlots } from '@/components/VCarousel/VCar
 export type { VCarouselItemProps } from '@/components/VCarousel/VCarouselItem.types'
 export type { VCheckboxProps, VCheckboxSlots, VCheckboxEmits } from '@/components/VCheckbox/VCheckbox.types'
 export type { VCheckboxBtnProps, VCheckboxBtnEmits } from '@/components/VCheckbox/VCheckboxBtn.types'
+export type { VCheckboxGroupProps, VCheckboxGroupSlots, VCheckboxGroupEmits } from '@/components/VCheckboxGroup/VCheckboxGroup.types'
 export type { VChipProps, VChipSlots, VChipEmits } from '@/components/VChip/VChip.types'
 export type { VChipGroupProps, VChipGroupSlots, VChipGroupEmits } from '@/components/VChipGroup/VChipGroup.types'
 export type { VColorInputProps, VColorInputSlots, VColorInputEmits } from '@/components/VColorInput/VColorInput.types'
