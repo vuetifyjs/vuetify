@@ -29,12 +29,20 @@
       & ~ *
         z-index: 1
 
-    &__header
-      position: relative
-      opacity: 0
-      transition: opacity .6s ease-in-out
+    &__overlay
+      position: absolute
+      inset: 0
+      display: grid
+      place-items: center
+      padding: $video-overlay-padding
+      border-radius: inherit
       pointer-events: none
+
+      @media (prefers-reduced-motion: no-preference)
+        transition: padding-bottom .28s settings.$standard-easing
+
       > *
+        grid-area: 1 / 1
         pointer-events: auto
 
     &__content
@@ -78,6 +86,9 @@
     &:has(.v-video-controls:not(.v-video-controls--detached))
       .v-video__content > .v-video__overlay-fill:not(.v-video__poster)
         padding-bottom: var(--v-video-controls-height) // controls size
+
+      .v-video__overlay
+        padding-bottom: calc(var(--v-video-controls-height) + #{$video-overlay-padding})
 
     &__center-icon.v-icon-btn
       border: $video-center-icon-border
@@ -126,31 +137,18 @@
         margin-top: calc(-1 * var(--v-video-controls-height) - #{$video-controls-floating-margin})
         margin-bottom: $video-controls-floating-margin
 
-    &:not(.v-video--playing),
-    &:hover,
-    &:has(:focus-visible)
-      .v-video__header,
+    &--controls-visible .v-video-controls
+      opacity: 1
+
+    &--controls-idle.v-video--playing
+      &,
+      .v-video__content
+        cursor: none
+
       .v-video-controls
-        opacity: 1
-
-    &--controls-auto-hide
-      &.v-video--controls-interacting
-        .v-video__header,
-        .v-video-controls
-          opacity: 1
-
-      &.v-video--controls-idle.v-video--playing
         &,
-        .v-video__content
-          cursor: none
-
-        .v-video__header,
-        .v-video-controls
-          opacity: 0
-
-          &,
-          *
-            pointer-events: none
+        *
+          pointer-events: none
 
     &--rounded
       border-radius: $video-rounded-border-radius

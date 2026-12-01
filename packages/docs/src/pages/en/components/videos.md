@@ -127,11 +127,11 @@ The `error` prop can be used to manually force the error state. This might be us
 
 <ExamplesExample file="v-video/slot-error" />
 
-#### Header
+#### Overlay
 
-Optional **header** slot make it possible to put additional content on top of the video.
+Use the **overlay** slot to place titles, links or navigation over the video. Its children share one cell that centers them, so `align-self-start`, `align-self-end`, `ms-auto` and `me-auto` move them to the edges and corners. Wrap an item in a transition with `v-show="controlsVisible"` to show it together with the controls.
 
-<ExamplesExample file="v-video/slot-header" />
+<ExamplesExample file="v-video/slot-overlay" />
 
 #### Append and prepend
 

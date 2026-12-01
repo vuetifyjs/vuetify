@@ -11,7 +11,7 @@ import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VVideoSlots = {
   [key: `action.${string}`]: VVideoControlsActionsSlot
-  header: never
+  overlay: { controlsVisible: boolean }
   controls: VVideoControlsActionsSlot
   play: VVideoControlsPropsSlot
   progress: VVideoControlsPropsSlot

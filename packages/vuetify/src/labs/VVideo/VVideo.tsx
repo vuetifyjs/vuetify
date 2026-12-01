@@ -26,7 +26,7 @@ import { makeThemeProps, provideTheme } from '@/composables/theme'
 import { MaybeTransition } from '@/composables/transition'
 
 // Utilities
-import { nextTick, onBeforeUnmount, onMounted, shallowRef, toRef, Transition, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, shallowRef, toRef, watch } from 'vue'
 import { createRange, genericComponent, omit, pick, propsFactory, useRender } from '@/util'
 
 // Types
@@ -127,6 +127,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
     const containerRef = shallowRef<HTMLDivElement>()
     const videoRef = shallowRef<HTMLVideoElement>()
     const controlsRef = shallowRef<VVideoControls>()
+    const overlayRef = shallowRef<HTMLDivElement>()
 
     const playing = useProxiedModel(props, 'playing')
     const progress = useProxiedModel(props, 'progress')
@@ -165,10 +166,19 @@ export const VVideo = genericComponent<VVideoSlots>()({
     const controlsAutoHide = toRef(() => hasControls.value &&
       !(props.controlsProps?.detached ?? props.detached) &&
       Number.isFinite(props.controlsHideDelay) && props.controlsHideDelay > 0)
+    const hovered = shallowRef(false)
+    const keyboardFocus = shallowRef(false)
+    const controlsVisible = toRef(() => {
+      if (state.value !== 'loaded') return false
+      const interacting = controlsAutoHide.value && controlsPointer.value !== undefined
+      const idle = controlsAutoHide.value && controlsIdle.value
+      return playing.value ? !idle && (hovered.value || keyboardFocus.value || interacting) : true
+    })
     const controlsClasses = toRef(() => ({
       'v-video--controls-auto-hide': controlsAutoHide.value,
       'v-video--controls-idle': controlsAutoHide.value && controlsIdle.value,
       'v-video--controls-interacting': controlsAutoHide.value && controlsPointer.value !== undefined,
+      'v-video--controls-visible': controlsVisible.value,
     }))
 
     provideDefaults({
@@ -197,7 +207,9 @@ export const VVideo = genericComponent<VVideoSlots>()({
 
     function canHideControls () {
       return isHydrated.value && controlsAutoHide.value && state.value === 'loaded' && playing.value &&
-        !waiting.value && !error.value && controlsPointer.value === undefined
+        !waiting.value && !error.value && controlsPointer.value === undefined &&
+        // overlay items usually hide with v-show, which drops the focused one out of tab order
+        !(keyboardFocus.value && overlayRef.value?.contains(document.activeElement))
     }
 
     function onControlsActivity () {
@@ -215,7 +227,27 @@ export const VVideo = genericComponent<VVideoSlots>()({
       }
     }
 
+    function onPointermove () {
+      hovered.value = true
+      onControlsActivity()
+    }
+
+    function onFocusin (e: FocusEvent) {
+      keyboardFocus.value = e.target !== containerRef.value && (e.target as Element).matches(':focus-visible')
+      onControlsActivity()
+    }
+
+    function onFocusout (e: FocusEvent) {
+      if (!containerRef.value?.contains(e.relatedTarget as Node | null)) keyboardFocus.value = false
+    }
+
+    function onPointerleave (e: PointerEvent) {
+      // touch fires pointerleave right after the tap, so it stays revealed until idle
+      if (e.pointerType !== 'touch') hovered.value = false
+    }
+
     function onControlsPointerDown (e: PointerEvent) {
+      hovered.value = true
       wakeTap = controlsIdle.value && e.pointerType !== 'mouse'
       if (!controlsAutoHide.value || e.button !== 0 || !e.isPrimary) return
 
@@ -549,9 +581,11 @@ export const VVideo = genericComponent<VVideoSlots>()({
           tabindex="-1"
           onKeydown={ onKeydown }
           onKeydownCapture={ onControlsActivity }
-          onPointermoveCapture={ onControlsActivity }
+          onPointermoveCapture={ onPointermove }
+          onPointerleave={ onPointerleave }
           onPointerdownCapture={ onControlsPointerDown }
-          onFocusinCapture={ onControlsActivity }
+          onFocusinCapture={ onFocusin }
+          onFocusout={ onFocusout }
           onClick={ onClick }
         >
           <div
@@ -587,14 +621,6 @@ export const VVideo = genericComponent<VVideoSlots>()({
                 { slots.sources?.() ?? <source src={ props.src } type={ props.type } /> }
               </video>
             )}
-            { props.variant === 'player' &&
-              !!slots.header &&
-              (
-                <div key="header" class="v-video__header">
-                  { slots.header() }
-                </div>
-              )
-            }
             <MaybeTransition transition={ posterTransition }>
               { activeOverlays.poster && (
                 <div class="v-video__overlay-fill v-video__poster">
@@ -625,6 +651,11 @@ export const VVideo = genericComponent<VVideoSlots>()({
                 }
               </div>
             )}
+            { props.variant === 'player' && slots.overlay && (
+              <div ref={ overlayRef } key="overlay" class="v-video__overlay" onClick={ (e: Event) => e.stopPropagation() }>
+                { slots.overlay({ controlsVisible: controlsVisible.value }) }
+              </div>
+            )}
           </div>
           <MaybeTransition key="actions" transition={ props.controlsTransition }>
             { showControls && (
@@ -634,7 +665,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
                 { ...controlsEventHandlers }
               >
                 {{
-                  ...omit(slots, ['header', 'controls', 'loader', 'sources', 'error']),
+                  ...omit(slots, ['overlay', 'controls', 'loader', 'sources', 'error']),
                   default: slots.controls,
                 }}
               </VVideoControls>

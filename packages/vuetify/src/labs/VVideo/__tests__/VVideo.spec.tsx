@@ -6,8 +6,10 @@ import { shallowMount } from '@vue/test-utils'
 import { h, nextTick } from 'vue'
 import { createVuetify } from '@/framework'
 
-function mountVideo () {
+function mountVideo (attachTo?: HTMLElement, slots?: Record<string, () => any>) {
   return shallowMount(VVideo, {
+    attachTo,
+    slots,
     props: { eager: true, playing: true },
     global: {
       plugins: [createVuetify({ ssr: true })],
@@ -75,6 +77,69 @@ describe('VVideo controls inactivity', () => {
     expect(wrapper.classes()).toContain('v-video--controls-idle')
     wrapper.unmount()
     expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('should show controls while the mouse is over the player and keep them after a tap until idle', async () => {
+    const wrapper = mountVideo()
+    const pointer = (type: string, pointerType: string) => {
+      wrapper.element.dispatchEvent(new PointerEvent(type, { button: 0, pointerId: 1, isPrimary: true, pointerType }))
+      return nextTick()
+    }
+    await wrapper.get('video').trigger('loadeddata')
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+
+    await pointer('pointermove', 'mouse')
+    expect(wrapper.classes()).toContain('v-video--controls-visible')
+    await pointer('pointerleave', 'mouse')
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+
+    await pointer('pointerdown', 'touch')
+    document.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1 }))
+    await pointer('pointerleave', 'touch')
+    expect(wrapper.classes()).toContain('v-video--controls-visible')
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+
+    await wrapper.setProps({ playing: false })
+    expect(wrapper.classes()).toContain('v-video--controls-visible')
+    await wrapper.get('video').trigger('emptied')
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+    wrapper.unmount()
+  })
+
+  it('should show controls while a control has keyboard focus until idle', async () => {
+    const wrapper = mountVideo(document.body)
+    await wrapper.get('video').trigger('loadeddata')
+    const button = wrapper.get('button').element as HTMLButtonElement
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+
+    button.focus()
+    await nextTick()
+    expect(wrapper.classes()).toContain('v-video--controls-visible')
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+
+    await wrapper.get('button').trigger('keydown', { key: 'Tab' })
+    expect(wrapper.classes()).toContain('v-video--controls-visible')
+
+    button.blur()
+    await nextTick()
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+    wrapper.unmount()
+  })
+
+  it('should not go idle while an overlay item has keyboard focus', async () => {
+    const wrapper = mountVideo(document.body, { overlay: () => h('button', { class: 'share' }, 'Share') })
+    await wrapper.get('video').trigger('loadeddata')
+
+    ;(wrapper.get('.share').element as HTMLButtonElement).focus()
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(wrapper.classes()).toContain('v-video--controls-visible')
+
+    ;(wrapper.get('.v-video-controls button').element as HTMLButtonElement).focus()
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(wrapper.classes()).not.toContain('v-video--controls-visible')
+    wrapper.unmount()
   })
 
   it('should reveal idle controls on tap without toggling playback', async () => {

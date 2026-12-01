@@ -299,3 +299,25 @@ describe('VVideoControls', () => {
     expect(surface()).toHaveClass('text-blue')
   })
 })
+
+describe('VVideo overlay', () => {
+  it('should center items and move them to the edges with alignment utilities', async () => {
+    render(() => (
+      <VVideo src={ SILENT_WAV } width="400">
+        {{
+          overlay: () => [
+            <div class="corner align-self-start me-auto" style="width: 20px; height: 20px" />,
+            <div class="center" style="width: 20px; height: 20px" />,
+          ],
+        }}
+      </VVideo>
+    ))
+
+    const layer = screen.getByCSS('.v-video__overlay').getBoundingClientRect()
+    const corner = screen.getByCSS('.corner').getBoundingClientRect()
+    const center = screen.getByCSS('.center').getBoundingClientRect()
+    expect(corner.left - layer.left).toBe(12)
+    expect(corner.top - layer.top).toBe(12)
+    expect(center.left + 10).toBeCloseTo(layer.left + layer.width / 2, 0)
+  })
+})
