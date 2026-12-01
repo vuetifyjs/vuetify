@@ -106,6 +106,7 @@ export type { VHoverProps, VHoverSlots, VHoverEmits } from '@/components/VHover/
 export type { VIconProps } from '@/components/VIcon/VIcon.types'
 export type { VIconBtnProps, VIconBtnSlots, VIconBtnEmits } from '@/components/VIconBtn/VIconBtn.types'
 export type { VImgProps, VImgSlots, VImgEmits } from '@/components/VImg/VImg.types'
+export type { VInfiniteCarouselProps, VInfiniteCarouselSlots } from '@/components/VInfiniteCarousel/VInfiniteCarousel.types'
 export type { VInfiniteScrollProps, VInfiniteScrollSlots, VInfiniteScrollEmits } from '@/components/VInfiniteScroll/VInfiniteScroll.types'
 export type { VInputProps, VInputSlots, VInputEmits } from '@/components/VInput/VInput.types'
 export type { VItemProps, VItemSlots, VItemEmits } from '@/components/VItemGroup/VItem.types'

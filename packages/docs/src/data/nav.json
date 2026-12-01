@@ -208,6 +208,7 @@
       { "subheader": "selection" },
       "button-groups",
       "carousels",
+      "infinite-carousels",
       "chip-groups",
       "item-groups",
       "slide-groups",
@@ -295,10 +296,6 @@
       },
       {
         "title": "date-range-pickers",
-        "subfolder": "components"
-      },
-      {
-        "title": "infinite-carousels",
         "subfolder": "components"
       },
       {

@@ -6,7 +6,7 @@ meta:
   description: The infinite carousel component scrolls a strip of content in a seamless loop.
   keywords: vuetify infinite carousel component, vue infinite carousel component, marquee, ticker, logo strip, scrolling banner
 features:
-  github: /labs/VInfiniteCarousel/
+  github: /components/VInfiniteCarousel/
   label: 'C: VInfiniteCarousel'
   report: true
 ---
@@ -19,23 +19,9 @@ The `v-infinite-carousel` component scrolls a strip of content in a seamless loo
 
 ::: warning
 
-This feature requires [v4.3.0](/getting-started/release-notes/?version=v4.3.0)
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VInfiniteCarousel` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VInfiniteCarousel } from 'vuetify/labs/VInfiniteCarousel'
-
-export default createVuetify({
-  components: {
-    VInfiniteCarousel,
-  },
-})
-```
 
 ## Usage
 

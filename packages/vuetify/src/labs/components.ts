@@ -1,7 +1,6 @@
 export * from './VCommandPalette'
 export * from './VDateRangePicker'
 export * from './VMonthPicker'
-export * from './VInfiniteCarousel'
 export * from './VMap'
 export * from './VMaskInput'
 export * from './VPie'
