@@ -127,7 +127,8 @@
         margin-bottom: $video-controls-floating-margin
 
     &:not(.v-video--playing),
-    &:hover
+    &:hover,
+    &:has(:focus-visible)
       .v-video__header,
       .v-video-controls
         opacity: 1
