@@ -5,7 +5,6 @@ import './VCheckboxGroup.sass'
 import { VCheckboxGroupSymbol } from '@/components/VCheckbox/VCheckbox'
 import { makeVInputProps, VInput } from '@/components/VInput/VInput'
 import { VLabel } from '@/components/VLabel'
-import { VSelectionControl } from '@/components/VSelectionControl'
 import { makeSelectionControlGroupProps, VSelectionControlGroup } from '@/components/VSelectionControlGroup/VSelectionControlGroup'
 
 // Composables
@@ -70,7 +69,7 @@ export const VCheckboxGroup = genericComponent<new <T>(
     useRender(() => {
       const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
       const inputProps = VInput.filterProps(props)
-      const controlProps = VSelectionControl.filterProps(props)
+      const controlProps = VSelectionControlGroup.filterProps(props)
       const label = slots.label
         ? slots.label({
           label: props.label,
