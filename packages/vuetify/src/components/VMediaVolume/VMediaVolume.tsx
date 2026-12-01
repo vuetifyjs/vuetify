@@ -11,8 +11,8 @@ import { VSlider } from '@/components/VSlider/VSlider'
 import { makeComponentProps } from '@/composables/component'
 import { injectNestedDefaults } from '@/composables/defaults'
 import { LocaleSymbol, useLocale } from '@/composables/locale'
+import { canSetVolume, getVolumeIcon, useMute } from '@/composables/media'
 import { useProxiedModel } from '@/composables/proxiedModel'
-import { canSetVolume, getVolumeIcon, useMute } from '@/labs/composables/media'
 
 // Directives
 import vTooltip from '@/directives/tooltip'

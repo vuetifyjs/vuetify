@@ -3,10 +3,12 @@ import { VVideo } from '../VVideo'
 import { VVideoControls } from '../VVideoControls'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 
+// Composables
+import { makeSilentWav } from '@/composables/__tests__/wav'
+
 // Utilities
 import { render, screen, userEvent } from '@test'
 import { nextTick, ref } from 'vue'
-import { makeSilentWav } from '@/labs/composables/__tests__/wav'
 
 const SILENT_WAV = makeSilentWav(4)
 

@@ -12,10 +12,10 @@ import { useBackgroundColor } from '@/composables/color'
 import { makeComponentProps } from '@/composables/component'
 import { makeDimensionProps, useDimension } from '@/composables/dimensions'
 import { forwardRefs } from '@/composables/forwardRefs'
+import { useMedia, usePlayhead } from '@/composables/media'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { makeRoundedProps, useRounded } from '@/composables/rounded'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
-import { useMedia, usePlayhead } from '@/labs/composables/media'
 
 // Utilities
 import { onBeforeUnmount, provide, shallowRef } from 'vue'

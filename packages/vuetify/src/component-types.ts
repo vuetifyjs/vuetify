@@ -5,6 +5,9 @@ export type { VAppProps } from '@/components/VApp/VApp.types'
 export type { VAppBarProps, VAppBarEmits } from '@/components/VAppBar/VAppBar.types'
 export type { VAppBarNavIconProps } from '@/components/VAppBar/VAppBarNavIcon.types'
 export type { VAppBarTitleProps } from '@/components/VAppBar/VAppBarTitle.types'
+export type { VAudioProps, VAudioSlots, VAudioEmits } from '@/components/VAudio/VAudio.types'
+export type { VAudioControlsProps, VAudioControlsSlots, VAudioControlsEmits } from '@/components/VAudio/VAudioControls.types'
+export type { VAudioWaveformProps, VAudioWaveformSlots, VAudioWaveformEmits } from '@/components/VAudio/VAudioWaveform.types'
 export type { VAutocompleteProps, VAutocompleteSlots, VAutocompleteEmits } from '@/components/VAutocomplete/VAutocomplete.types'
 export type { VAvatarProps, VAvatarSlots } from '@/components/VAvatar/VAvatar.types'
 export type { VAvatarGroupProps, VAvatarGroupSlots } from '@/components/VAvatarGroup/VAvatarGroup.types'
@@ -122,6 +125,12 @@ export type { VListSubheaderProps } from '@/components/VList/VListSubheader.type
 export type { VLoadingIndicatorProps } from '@/components/VLoadingIndicator/VLoadingIndicator.types'
 export type { VLocaleProviderProps } from '@/components/VLocaleProvider/VLocaleProvider.types'
 export type { VMainProps } from '@/components/VMain/VMain.types'
+export type {
+  VMediaProgressBarProps,
+  VMediaProgressBarSlots,
+  VMediaProgressBarEmits,
+} from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+export type { VMediaVolumeProps, VMediaVolumeEmits } from '@/components/VMediaVolume/VMediaVolume.types'
 export type { VMenuProps, VMenuEmits } from '@/components/VMenu/VMenu.types'
 export type { VMessagesProps, VMessagesSlots } from '@/components/VMessages/VMessages.types'
 export type {

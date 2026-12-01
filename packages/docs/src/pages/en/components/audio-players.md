@@ -6,7 +6,7 @@ meta:
   description: The audio player component wraps the native audio element with a seek bar and a transport row you compose from built-in and custom actions.
   keywords: audio, player, waveform, vuetify audio component, vue audio component
 features:
-  github: /labs/VAudio/
+  github: /components/VAudio/
   label: 'C: VAudio'
   report: true
 ---
@@ -19,23 +19,9 @@ The `v-audio` component is a player for self-hosted audio: a seek bar, a time di
 
 ::: warning
 
-This feature requires [v4.3.0](/getting-started/release-notes/?version=v4.3.0)
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VAudio` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VAudio } from 'vuetify/labs/VAudio'
-
-export default createVuetify({
-  components: {
-    VAudio,
-  },
-})
-```
 
 ## Usage
 

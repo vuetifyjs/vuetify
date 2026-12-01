@@ -6,11 +6,11 @@ import { useTextColor } from '@/composables/color'
 import { makeComponentProps } from '@/composables/component'
 import { makeElevationProps, useElevation } from '@/composables/elevation'
 import { useLocale } from '@/composables/locale'
+import { getSeekStep } from '@/composables/media'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { useElementSize } from '@/composables/resizeObserver'
 import { makeRoundedProps, useRounded } from '@/composables/rounded'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
-import { getSeekStep } from '@/labs/composables/media'
 
 // Utilities
 import { computed, nextTick, shallowRef, toRef, watch } from 'vue'
@@ -33,7 +33,7 @@ import {
 // Types
 import type { PropType } from 'vue'
 import type { VMediaProgressBarChapter, VMediaProgressBarSlots } from './VMediaProgressBar.types'
-import type { MediaSeekStep } from '@/labs/composables/media'
+import type { MediaSeekStep } from '@/composables/media'
 
 export type { VMediaProgressBarChapter, VMediaProgressBarSlots }
 

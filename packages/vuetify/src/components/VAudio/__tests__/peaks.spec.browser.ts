@@ -1,6 +1,8 @@
+// Composables
+import { makeSilentWav } from '@/composables/__tests__/wav'
+
 // Utilities
 import { decodePeaks } from '../peaks'
-import { makeSilentWav } from '@/labs/composables/__tests__/wav'
 
 describe('decodePeaks', () => {
   it('should bucket a whole-file decode by the known duration', async () => {

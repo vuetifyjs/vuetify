@@ -19,11 +19,11 @@ import { makeDimensionProps, useDimension } from '@/composables/dimensions'
 import { useElevation } from '@/composables/elevation'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { useHydration } from '@/composables/hydration'
+import { getSeekStep, useMedia, usePlayhead } from '@/composables/media'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { useRounded } from '@/composables/rounded'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
 import { MaybeTransition } from '@/composables/transition'
-import { getSeekStep, useMedia, usePlayhead } from '@/labs/composables/media'
 
 // Utilities
 import { nextTick, onBeforeUnmount, onMounted, shallowRef, toRef, Transition, watch } from 'vue'

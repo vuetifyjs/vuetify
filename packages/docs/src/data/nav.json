@@ -238,6 +238,9 @@
       "images",
       "parallax",
       { "divider": true },
+      { "subheader": "media" },
+      "audio-players",
+      { "divider": true },
       { "subheader": "pickers" },
       "color-pickers",
       "date-pickers",
@@ -284,10 +287,6 @@
     "activeIcon": "mdi-beaker",
     "items": [
       "introduction",
-      {
-        "title": "audio-players",
-        "subfolder": "components"
-      },
       {
         "title": "command-palettes",
         "subfolder": "components"

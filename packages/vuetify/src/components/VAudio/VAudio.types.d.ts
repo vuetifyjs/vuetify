@@ -1,12 +1,12 @@
 // Types
 import type { ShallowRef, StyleValue } from 'vue'
+import type { VAudioAction, VAudioControls, VAudioControlsActionsSlot, VAudioControlsSlots } from '@/components/VAudio/VAudioControls.types'
 import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VMediaProgressBarChapter, VMediaProgressBarProps } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { LoaderSlotProps } from '@/composables/loader.types'
-import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media.types'
-import type { VAudioAction, VAudioControls, VAudioControlsActionsSlot, VAudioControlsSlots } from '@/labs/VAudio/VAudioControls.types'
-import type { VMediaProgressBarChapter, VMediaProgressBarProps } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
-import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume.types'
+import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VAudioSlots = Omit<VAudioControlsSlots, 'default'> & {

@@ -1,11 +1,11 @@
 // Types
 import type { AllowedComponentProps, ComponentInternalInstance, ShallowRef, StyleValue, TransitionProps } from 'vue'
 import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VMediaProgressBarChapter } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume.types'
 import type { Density } from '@/composables/density.types'
 import type { LoaderSlotProps } from '@/composables/loader.types'
-import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media.types'
-import type { VMediaProgressBarChapter } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
-import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume.types'
+import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media.types'
 import type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsProps, VVideoControlsPropsSlot } from '@/labs/VVideo/VVideoControls.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 

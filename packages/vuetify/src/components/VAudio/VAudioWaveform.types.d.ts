@@ -1,8 +1,8 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { MediaSeekStep } from '@/labs/composables/media.types'
-import type { SampleStrategy } from '@/labs/VAudio/peaks.types'
-import type { VMediaProgressBarChapter, VMediaProgressBarSlots } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
+import type { SampleStrategy } from '@/components/VAudio/peaks.types'
+import type { VMediaProgressBarChapter, VMediaProgressBarSlots } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+import type { MediaSeekStep } from '@/composables/media.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VAudioWaveformSlots = {

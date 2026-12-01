@@ -5,8 +5,8 @@ import './VVideoControls.sass'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider/VDefaultsProvider'
 import { VSpacer } from '@/components/VGrid/VSpacer'
 import { VIconBtn } from '@/components/VIconBtn/VIconBtn'
-import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/labs/VMediaProgressBar/VMediaProgressBar'
-import { VMediaVolume } from '@/labs/VMediaVolume/VMediaVolume'
+import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/components/VMediaProgressBar/VMediaProgressBar'
+import { VMediaVolume } from '@/components/VMediaVolume/VMediaVolume'
 
 // Composables
 import { useBackgroundColor } from '@/composables/color'
@@ -14,10 +14,10 @@ import { injectDefaults, injectNestedDefaults } from '@/composables/defaults'
 import { makeDensityProps, useDensity } from '@/composables/density'
 import { makeElevationProps, useElevation } from '@/composables/elevation'
 import { useLocale } from '@/composables/locale'
+import { parseActions, resolveSeekTarget, useMute } from '@/composables/media'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { makeRoundedProps, useRounded } from '@/composables/rounded'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
-import { parseActions, resolveSeekTarget, useMute } from '@/labs/composables/media'
 
 // Directives
 import vTooltip from '@/directives/tooltip'
@@ -30,9 +30,9 @@ import { clamp, convertToUnit, formatTime, genericComponent, isUndefined, pick, 
 import type { PropType } from 'vue'
 import type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsPropsSlot, VVideoControlsSlots } from './VVideoControls.types'
 import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume'
 import type { VSlider } from '@/components/VSlider'
-import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media'
-import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume'
+import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media'
 
 export type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsPropsSlot, VVideoControlsSlots }
 

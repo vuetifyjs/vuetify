@@ -5,17 +5,17 @@ import './VAudioControls.sass'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VSpacer } from '@/components/VGrid'
 import { VIconBtn } from '@/components/VIconBtn/VIconBtn'
-import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/labs/VMediaProgressBar/VMediaProgressBar'
-import { VMediaVolume } from '@/labs/VMediaVolume/VMediaVolume'
+import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/components/VMediaProgressBar/VMediaProgressBar'
+import { VMediaVolume } from '@/components/VMediaVolume/VMediaVolume'
 
 // Composables
 import { useTextColor } from '@/composables/color'
 import { makeComponentProps } from '@/composables/component'
 import { injectDefaults, injectNestedDefaults } from '@/composables/defaults'
 import { useLocale } from '@/composables/locale'
+import { parseActions, resolveSeekTarget, useMute } from '@/composables/media'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
-import { parseActions, resolveSeekTarget, useMute } from '@/labs/composables/media'
 
 // Utilities
 import { computed, Fragment, shallowRef, toRef } from 'vue'
@@ -31,10 +31,10 @@ import type {
   VAudioControlsTime,
 } from './VAudioControls.types'
 import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VMediaProgressBarProps } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume'
 import type { VSlider } from '@/components/VSlider'
-import type { MediaSeekStep, MediaSeekTarget } from '@/labs/composables/media'
-import type { VMediaProgressBarProps } from '@/labs/VMediaProgressBar/VMediaProgressBar.types'
-import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/labs/VMediaVolume/VMediaVolume'
+import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media'
 
 export type { VAudioAction, VAudioControlsActionsSlot, VAudioControlsPropsSlot, VAudioControlsSlots, VAudioControlsTime }
 

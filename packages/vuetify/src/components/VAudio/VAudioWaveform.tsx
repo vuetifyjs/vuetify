@@ -2,7 +2,7 @@
 import './VAudioWaveform.sass'
 
 // Components
-import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/labs/VMediaProgressBar/VMediaProgressBar'
+import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/components/VMediaProgressBar/VMediaProgressBar'
 
 // Composables
 import { useTextColor } from '@/composables/color'

@@ -1,6 +1,6 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { MediaSeekStep } from '@/labs/composables/media.types'
+import type { MediaSeekStep } from '@/composables/media.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VMediaProgressBarChapter = { start: number | string, title?: string }
