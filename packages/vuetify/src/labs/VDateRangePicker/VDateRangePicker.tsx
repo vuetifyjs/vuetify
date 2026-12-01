@@ -2,6 +2,7 @@
 import './VDateRangePicker.sass'
 
 // Components
+import { VDateRangePickerMonths } from './VDateRangePickerMonths'
 import { VBtn } from '@/components/VBtn'
 import { makeVDatePickerProps, VDatePicker } from '@/components/VDatePicker/VDatePicker'
 import { VSpacer } from '@/components/VGrid'
@@ -9,11 +10,12 @@ import { makeVPickerProps, VPicker } from '@/components/VPicker/VPicker'
 
 // Composables
 import { useDate } from '@/composables/date'
+import { useLocale } from '@/composables/locale'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, nextTick, shallowRef, watch } from 'vue'
-import { genericComponent, omit, pick, propsFactory, useRender } from '@/util'
+import { computed, nextTick, onMounted, onScopeDispose, shallowRef, watch } from 'vue'
+import { genericComponent, omit, pick, propsFactory, SUPPORTS_INTERSECTION, useRender } from '@/util'
 
 // Types
 import type { VDateRangePickerSlots } from './VDateRangePicker.types'
@@ -48,10 +50,19 @@ const datePickerForwardedKeys = [
 ] as const
 
 export const makeVDateRangePickerProps = propsFactory({
+  header: {
+    type: String,
+    default: '$vuetify.datePicker.range.header',
+  },
+  title: {
+    type: String,
+    default: '$vuetify.datePicker.range.title',
+  },
   independentMonths: Boolean,
   modelValue: null,
+  scrollable: Boolean,
 
-  ...omit(makeVPickerProps(), ['divided', 'hideHeader', 'hideTitle', 'landscape', 'title']),
+  ...omit(makeVPickerProps(), ['divided', 'hideTitle', 'landscape', 'title']),
   ...pick(makeVDatePickerProps(), datePickerForwardedKeys),
 }, 'VDateRangePicker')
 
@@ -75,8 +86,19 @@ export const VDateRangePicker = genericComponent<new <
 
   setup (props, { slots }) {
     const adapter = useDate()
+    const { t } = useLocale()
 
     const model = useProxiedModel(props, 'modelValue', [])
+    const header = computed(() => {
+      const dates = (model.value as unknown[])
+        .map(value => adapter.date(value))
+        .filter(date => adapter.isValid(date))
+      const format = dates.length > 1 && !adapter.isSameYear(dates[0], dates[dates.length - 1])
+        ? 'fullDate'
+        : 'shortDate'
+
+      return dates.map(date => adapter.format(date, format)).join(' – ') || t(props.header)
+    })
 
     const today = adapter.date()
     const leftMonth = shallowRef(adapter.getMonth(today))
@@ -116,6 +138,29 @@ export const VDateRangePicker = genericComponent<new <
     const leftPickerRef = shallowRef<{ $el?: HTMLElement, focusDate: (iso: string) => void }>()
     const rightPickerRef = shallowRef<{ $el?: HTMLElement, focusDate: (iso: string) => void }>()
     const previewValue = shallowRef<unknown>()
+    const isOpen = shallowRef(false)
+
+    function onUpdateModel (value: unknown[]) {
+      const start = adapter.date((model.value as unknown[])[0])
+      if ((model.value as unknown[]).length === 1 && !isOpen.value) {
+        // Children always extend a single date; a committed single day should restart on the tapped date
+        const tapped = value.find(date => !adapter.isSameDay(date, start)) ?? start
+        value = [adapter.startOfDay(tapped)]
+      }
+      isOpen.value = value.length === 1
+      previewValue.value = undefined
+      model.value = value
+    }
+
+    let observer: IntersectionObserver | undefined
+    onMounted(() => {
+      if (!SUPPORTS_INTERSECTION || !rootRef.value?.$el) return
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) isOpen.value = false
+      })
+      observer.observe(rootRef.value.$el)
+    })
+    onScopeDispose(() => observer?.disconnect())
 
     function panelContaining (iso: string) {
       if (leftPickerRef.value?.$el?.querySelector(`[data-v-date="${iso}"]`)) return leftPickerRef.value
@@ -199,7 +244,13 @@ export const VDateRangePicker = genericComponent<new <
       syncing = false
     })
 
+    watch(() => props.scrollable, value => {
+      previewValue.value = undefined
+      if (!value) navigateToSelection()
+    })
+
     watch(model, val => {
+      if (props.scrollable) return
       const dates = val as unknown[]
       if (!dates.length) return
 
@@ -275,16 +326,28 @@ export const VDateRangePicker = genericComponent<new <
         <VPicker
           ref={ rootRef }
           { ...pickerProps }
-          class={['v-date-range-picker', props.class]}
+          color={ props.scrollable ? 'transparent' : props.color }
+          class={['v-date-range-picker', { 'v-date-range-picker--scrollable': props.scrollable }, props.class]}
           style={ props.style }
-          hideHeader
+          title={ t(props.title) }
+          hideHeader={ !props.scrollable || props.hideHeader }
           v-slots={{
-            default: () => (
+            header: () => <div class="v-date-range-picker__header">{ header.value }</div>,
+            default: () => props.scrollable ? (
+              <VDateRangePickerMonths
+                { ...VDateRangePickerMonths.filterProps(props) }
+                modelValue={ model.value }
+                onUpdate:modelValue={ onUpdateModel }
+                previewValue={ isOpen.value ? previewValue.value : undefined }
+                onUpdate:previewValue={ (value: unknown) => previewValue.value = value }
+              />
+            ) : (
               <>
                 <VDatePicker
                   ref={ leftPickerRef }
                   { ...datePickerProps }
-                  v-model={ model.value }
+                  modelValue={ model.value }
+                  onUpdate:modelValue={ onUpdateModel }
                   v-model:month={ leftMonth.value }
                   v-model:year={ leftYear.value }
                   class="v-date-range-picker__panel"
@@ -292,7 +355,7 @@ export const VDateRangePicker = genericComponent<new <
                   noAutoNavigation
                   showAdjacentMonths={ false }
                   hideHeader
-                  previewValue={ previewValue.value }
+                  previewValue={ isOpen.value ? previewValue.value : undefined }
                   onUpdate:previewValue={ (value: unknown) => previewValue.value = value }
                   onBoundaryNavigate={ onBoundaryNavigate }
                   v-slots={{
@@ -326,7 +389,8 @@ export const VDateRangePicker = genericComponent<new <
                 <VDatePicker
                   ref={ rightPickerRef }
                   { ...datePickerProps }
-                  v-model={ model.value }
+                  modelValue={ model.value }
+                  onUpdate:modelValue={ onUpdateModel }
                   v-model:month={ rightMonth.value }
                   v-model:year={ rightYear.value }
                   class="v-date-range-picker__panel"
@@ -334,7 +398,7 @@ export const VDateRangePicker = genericComponent<new <
                   noAutoNavigation
                   showAdjacentMonths={ false }
                   hideHeader
-                  previewValue={ previewValue.value }
+                  previewValue={ isOpen.value ? previewValue.value : undefined }
                   onUpdate:previewValue={ (value: unknown) => previewValue.value = value }
                   onBoundaryNavigate={ onBoundaryNavigate }
                   v-slots={{

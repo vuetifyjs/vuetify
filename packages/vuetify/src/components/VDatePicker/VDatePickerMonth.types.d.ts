@@ -47,6 +47,7 @@ export interface VDatePickerMonthProps {
   reverseTransition?: string
   showAdjacentMonths?: boolean
   showWeek?: boolean
+  tabindex?: string | number
   transition?: string
   weekdayFormat?: 'long' | 'short' | 'narrow'
   weekdays?: CalendarWeekdays[]

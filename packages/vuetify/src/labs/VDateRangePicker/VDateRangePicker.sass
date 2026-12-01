@@ -32,6 +32,80 @@
     &__nav-hidden
       opacity: 0
 
+    &--scrollable.v-picker.v-sheet
+      display: inline-flex
+      flex: 1 1 auto
+      flex-direction: column
+      block-size: $date-range-picker-scrollable-height
+      min-block-size: 0
+      inline-size: auto
+      min-inline-size: min(#{$date-range-picker-scrollable-width}, 100%)
+      max-inline-size: 100%
+
+      > .v-picker__body
+        flex: 1 1 auto
+        flex-direction: column
+        min-height: 0
+
+      > .v-picker__header-wrapper,
+      > .v-picker__actions
+        flex: none
+
+      .v-picker-title
+        padding: $date-range-picker-title-padding
+
+      .v-picker-title,
+      .v-picker__header
+        inline-size: 100%
+        max-inline-size: $date-range-picker-fullscreen-max-width
+        margin-inline: auto
+
+    &__header
+      font-size: $date-range-picker-header-font-size
+      line-height: $date-range-picker-header-line-height
+      padding: $date-range-picker-header-padding
+      overflow-wrap: anywhere
+
+    &__calendar
+      display: flex
+      flex: 1 1 auto
+      flex-direction: column
+      min-height: 0
+      min-inline-size: 0
+      overflow: hidden
+
+    &__weekdays,
+    &__month
+      inline-size: 100%
+      max-inline-size: $date-range-picker-fullscreen-max-width
+      margin-inline: auto
+
+    &__weekdays
+      display: flex
+      flex: none
+      padding: $date-range-picker-weekdays-padding
+      border-bottom: thin solid $date-range-picker-divider-color
+
+      > .v-date-picker-month__days-row
+        flex: 1 1 auto
+
+    &__months
+      min-height: 0
+      overflow-anchor: none
+      overscroll-behavior: contain
+      scrollbar-width: none
+
+      &::-webkit-scrollbar
+        display: none
+
+    &__month
+      contain: layout style
+
+    &__month-title
+      padding: $date-range-picker-month-title-padding
+      font-size: $date-range-picker-month-title-font-size
+      font-weight: $date-range-picker-month-title-font-weight
+
     .v-date-picker
       box-shadow: none
       border-radius: 0
