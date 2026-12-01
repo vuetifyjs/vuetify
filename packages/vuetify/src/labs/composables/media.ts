@@ -275,7 +275,7 @@ export function useMedia<T extends HTMLMediaElement> (
   }
 }
 
-export function useMute (volume: Ref<number>, dragging?: Ref<boolean>) {
+export function useMute (volume: Ref<number>, muted: Ref<boolean>, dragging?: Ref<boolean>) {
   let lastVolume = volume.value || 100
 
   watch(volume, value => {
@@ -285,11 +285,11 @@ export function useMute (volume: Ref<number>, dragging?: Ref<boolean>) {
   })
 
   function toggleMuted () {
-    if (volume.value > 0) {
-      lastVolume = volume.value
-      volume.value = 0
+    if (muted.value || !volume.value) {
+      muted.value = false
+      if (!volume.value) volume.value = lastVolume
     } else {
-      volume.value = lastVolume
+      muted.value = true
     }
   }
 

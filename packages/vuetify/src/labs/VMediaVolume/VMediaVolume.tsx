@@ -45,6 +45,7 @@ export const makeVMediaVolumeProps = propsFactory({
     type: Number,
     default: 0,
   },
+  muted: Boolean,
   menuProps: Object as PropType<Pick<VMenuProps,
     'location' | 'offset' | 'openOnHover' | 'openDelay' | 'closeDelay' | 'contentClass' | 'zIndex'
   >>,
@@ -67,6 +68,7 @@ export const VMediaVolume = genericComponent()({
 
   emits: {
     'update:modelValue': (value: number) => true,
+    'update:muted': (value: boolean) => true,
   },
 
   setup (props, { attrs }) {
@@ -75,11 +77,13 @@ export const VMediaVolume = genericComponent()({
     // VSlider mirrors from the injected locale, not from CSS direction
     provide(LocaleSymbol, { ...locale, isRtl: shallowRef(false), rtlClasses: shallowRef('v-locale--is-ltr') })
     const volume = useProxiedModel(props, 'modelValue')
+    const muted = useProxiedModel(props, 'muted')
     const dragging = shallowRef(false)
     const nestedSliderDefaults = injectNestedDefaults<VSlider['$props']>('VSlider')
-    const { toggleMuted } = useMute(volume, dragging)
+    const { toggleMuted } = useMute(volume, muted, dragging)
 
-    const label = toRef(() => props.label ?? t(volume.value > 0 ? '$vuetify.media.mute' : '$vuetify.media.unmute'))
+    const audible = toRef(() => muted.value ? 0 : volume.value)
+    const label = toRef(() => props.label ?? t(audible.value > 0 ? '$vuetify.media.mute' : '$vuetify.media.unmute'))
 
     const hideSlider = toRef(() => props.slider === 'hidden' || !canSetVolume())
     const isInline = toRef(() => !!props.inline)
@@ -91,6 +95,11 @@ export const VMediaVolume = genericComponent()({
     const menu = shallowRef(false)
 
     let pointerType = ''
+
+    function onSlide (value: number) {
+      volume.value = value
+      if (value > 0) muted.value = false
+    }
 
     function onClick (e: MouseEvent | KeyboardEvent) {
       if (hasMenu.value && pointerType === 'touch') {
@@ -104,8 +113,8 @@ export const VMediaVolume = genericComponent()({
     useRender(() => {
       const commonSliderProps = {
         'aria-label': t('$vuetify.media.volume'),
-        modelValue: volume.value,
-        'onUpdate:modelValue': (value: number) => volume.value = value,
+        modelValue: audible.value,
+        'onUpdate:modelValue': onSlide,
         hideDetails: true,
         step: nestedSliderDefaults.value?.step ?? 5,
         thumbSize: nestedSliderDefaults.value?.thumbSize ?? 16,
@@ -149,7 +158,7 @@ export const VMediaVolume = genericComponent()({
           { isSliderFirst.value && slider }
 
           <VIconBtn
-            icon={ getVolumeIcon(volume.value) }
+            icon={ getVolumeIcon(audible.value) }
             aria-label={ label.value }
             disabled={ props.disabled }
             v-tooltip={[{

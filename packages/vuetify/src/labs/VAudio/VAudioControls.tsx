@@ -91,6 +91,7 @@ export const VAudioControls = genericComponent<VAudioControlsSlots>()({
     'update:playing': (value: boolean) => true,
     'update:progress': (value: number) => true,
     'update:volume': (value: number) => true,
+    'update:muted': (value: boolean) => true,
     'update:playbackRate': (value: number) => true,
     'drag:start': (value: number) => true,
     'drag:end': (value: number) => true,
@@ -107,15 +108,15 @@ export const VAudioControls = genericComponent<VAudioControlsSlots>()({
 
     const playing = useProxiedModel(props, 'playing')
     const volume = useProxiedModel(props, 'volume', 100, v => Number(v ?? 100))
+    const muted = useProxiedModel(props, 'muted')
     const playbackRate = useProxiedModel(props, 'playbackRate')
 
     const progress = toRef(() => clamp(props.progress || 0, 0, 100))
 
     const volumeRef = shallowRef<VMediaVolume>()
-    const fallbackMute = useMute(volume)
+    const fallbackMute = useMute(volume, muted)
 
     function toggleMuted () {
-      if (props.muted) return
       (volumeRef.value ?? fallbackMute).toggleMuted()
     }
 
@@ -123,7 +124,7 @@ export const VAudioControls = genericComponent<VAudioControlsSlots>()({
       seek: t('$vuetify.media.seek'),
       volume: t('$vuetify.media.volume'),
       playAction: t(playing.value ? '$vuetify.media.pause' : '$vuetify.media.play'),
-      volumeAction: t(volume.value && !props.muted ? '$vuetify.media.mute' : '$vuetify.media.unmute'),
+      volumeAction: t(volume.value && !muted.value ? '$vuetify.media.mute' : '$vuetify.media.unmute'),
     }))
 
     const elapsedSeconds = toRef(() => progress.value / 100 * props.duration)
@@ -173,6 +174,7 @@ export const VAudioControls = genericComponent<VAudioControlsSlots>()({
       currentTime: currentTime.value,
       duration: props.duration,
       volume,
+      muted: muted.value,
       toggleMuted,
       playbackRate: playbackRate.value,
       setPlaybackRate,
@@ -270,13 +272,12 @@ export const VAudioControls = genericComponent<VAudioControlsSlots>()({
         volume: () => (
           <VMediaVolume
             ref={ volumeRef }
-            modelValue={ props.muted ? 0 : volume.value }
-            onUpdate:modelValue={ v => volume.value = v }
+            v-model={ volume.value }
+            v-model:muted={ muted.value }
             class="v-audio-controls__volume"
             inline={ volumeInline }
             slider={ props.volumeSlider ?? (isProgressInlined ? 'hover' : 'visible') }
             { ...props.volumeProps }
-            disabled={ props.muted }
           />
         ),
       }

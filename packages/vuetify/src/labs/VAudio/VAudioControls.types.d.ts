@@ -31,6 +31,7 @@ export type VAudioControlsActionsSlot = {
   currentTime: VAudioControlsTime
   duration: number
   volume: Ref<number>
+  muted: boolean
   toggleMuted: () => void
   playbackRate: number
   setPlaybackRate: (value: number) => void
@@ -95,6 +96,7 @@ export type VAudioControlsEmits = {
   'update:playing': (value: boolean) => true
   'update:progress': (value: number) => true
   'update:volume': (value: number) => true
+  'update:muted': (value: boolean) => true
   'update:playbackRate': (value: number) => true
   'drag:start': (value: number) => true
   'drag:end': (value: number) => true

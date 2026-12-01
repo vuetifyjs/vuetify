@@ -90,6 +90,7 @@ export type VAudioEmits = {
   'update:playing': (value: boolean) => true
   'update:progress': (value: number) => true
   'update:volume': (value: number) => true
+  'update:muted': (value: boolean) => true
   'update:playbackRate': (value: number) => true
   'update:error': (value: boolean | MediaError) => true
 }

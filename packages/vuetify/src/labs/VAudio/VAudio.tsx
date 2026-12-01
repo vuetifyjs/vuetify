@@ -65,6 +65,7 @@ export const VAudio = genericComponent<VAudioSlots>()({
     'update:playing': (value: boolean) => true,
     'update:progress': (value: number) => true,
     'update:volume': (value: number) => true,
+    'update:muted': (value: boolean) => true,
     'update:playbackRate': (value: number) => true,
     'update:error': (value: MediaError | boolean) => true,
   },
@@ -82,6 +83,7 @@ export const VAudio = genericComponent<VAudioSlots>()({
     const playing = useProxiedModel(props, 'playing')
     const progress = useProxiedModel(props, 'progress')
     const volume = useProxiedModel(props, 'volume', 100, v => Number(v ?? 100))
+    const muted = useProxiedModel(props, 'muted')
     const playbackRate = useProxiedModel(props, 'playbackRate')
     const error = useProxiedModel(props, 'error')
 
@@ -160,7 +162,7 @@ export const VAudio = genericComponent<VAudioSlots>()({
             preload={ props.preload }
             autoplay={ props.autoplay }
             loop={ props.loop }
-            muted={ props.muted }
+            muted={ muted.value }
           >
             { props.src && props.type && (
               <source key="source" src={ props.src } type={ props.type } />
@@ -175,6 +177,7 @@ export const VAudio = genericComponent<VAudioSlots>()({
             class="v-audio__controls"
             v-model:playing={ playing.value }
             v-model:volume={ volume.value }
+            v-model:muted={ muted.value }
             v-model:playbackRate={ playbackRate.value }
             progress={ progress.value }
             duration={ duration.value }

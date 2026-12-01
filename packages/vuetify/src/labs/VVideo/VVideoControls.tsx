@@ -119,6 +119,7 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
     'update:playing': (value: boolean) => true,
     'update:progress': (value: number) => true,
     'update:volume': (value: number) => true,
+    'update:muted': (value: boolean) => true,
     'click:fullscreen': () => true,
   },
 
@@ -138,11 +139,12 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
     const playing = useProxiedModel(props, 'playing')
     const progress = useProxiedModel(props, 'progress')
     const volume = useProxiedModel(props, 'volume', 100, (v?: number | string) => Number(v ?? 100))
+    const muted = useProxiedModel(props, 'muted')
     const volumeRef = shallowRef<VMediaVolume>()
     const progressBarDefaults = injectNestedDefaults<VMediaProgressBar['$props']>('VMediaProgressBar')
     const sliderDefaults = injectNestedDefaults<VSlider['$props']>('VSlider')
     const defaults = injectDefaults()
-    const fallbackMute = useMute(volume)
+    const fallbackMute = useMute(volume, muted)
 
     const actions = toRef(() => {
       const list = isUndefined(props.actions)
@@ -196,7 +198,6 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
     )
 
     function toggleMuted () {
-      if (props.muted) return
       (volumeRef.value ?? fallbackMute).toggleMuted()
     }
 
@@ -216,7 +217,7 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
         seek: t('$vuetify.media.seek'),
         volume: t('$vuetify.media.volume'),
         playAction: t(playing.value ? '$vuetify.media.pause' : '$vuetify.media.play'),
-        volumeAction: t(volume.value && !props.muted ? '$vuetify.media.mute' : '$vuetify.media.unmute'),
+        volumeAction: t(volume.value && !muted.value ? '$vuetify.media.mute' : '$vuetify.media.unmute'),
         fullscreenAction: t(props.fullscreen ? '$vuetify.media.exitFullscreen' : '$vuetify.media.enterFullscreen'),
       }
     })
@@ -303,6 +304,7 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
         seek,
         skipTo,
         volume,
+        muted: muted.value,
         toggleMuted,
         fullscreen: props.fullscreen,
         toggleFullscreen,
@@ -353,12 +355,11 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
           <VMediaVolume
             ref={ volumeRef }
             key="volume-control"
-            modelValue={ props.muted ? 0 : volume.value }
+            v-model={ volume.value }
+            v-model:muted={ muted.value }
             label={ labels.value.volumeAction }
-            onUpdate:modelValue={ v => volume.value = v }
             slider={ props.volumeSlider }
             { ...props.volumeProps }
-            disabled={ props.muted }
           />
         ),
         fullscreen: () => (

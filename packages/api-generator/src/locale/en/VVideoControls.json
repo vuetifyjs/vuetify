@@ -18,7 +18,7 @@
     "hideProgressBar": "Hides the progress bar, including the stacked one.",
     "hideThumb": "Hides the progress bar thumb.",
     "hideVolume": "**Deprecated**, use **actions** instead.",
-    "muted": "Locks the volume control in the muted state.",
+    "muted": "Mutes playback without changing **volume**. Use with `v-model:muted`.",
     "pills": "Makes the container transparent and shows inner actions in separated boxes.",
     "playing": "Playing state. Switches the play button to the pause icon.",
     "playProps": "Props passed to the default play button, e.g. `color`, `variant` or `size`.",
@@ -37,11 +37,12 @@
   "events": {
     "update:playing": "Emitted when the playing state changes.",
     "update:progress": "Emitted when the playback progress changes.",
+    "update:muted": "Emitted when the muted state changes.",
     "update:volume": "Emitted when the volume value changes.",
     "click:fullscreen": "Emitted when the fullscreen button is clicked."
   },
   "exposed": {
-    "toggleMuted": "Switches between 0 and the last non-zero volume. Does nothing while **muted**."
+    "toggleMuted": "Mutes, or unmutes and restores the last non-zero volume when the volume is 0."
   },
   "slots": {
     "progress": "Replaces the progress bar, also when it is stacked. Receives `props` to bind on `v-media-progress-bar`.",

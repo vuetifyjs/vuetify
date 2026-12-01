@@ -123,6 +123,7 @@ export type VVideoEmits = {
   'update:playing': (value: boolean) => true
   'update:progress': (value: number) => true
   'update:volume': (value: number) => true
+  'update:muted': (value: boolean) => true
 }
 
 export declare const VVideo: VuetifyComponent<

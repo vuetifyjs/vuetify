@@ -42,12 +42,28 @@ describe('VMediaVolume', () => {
 
   it('should mute on tap when the slider is hidden', () => {
     const volume = ref(50)
-    render(() => <VMediaVolume v-model={ volume.value } slider="hidden" />)
+    const muted = ref(false)
+    render(() => <VMediaVolume v-model={ volume.value } v-model:muted={ muted.value } slider="hidden" />)
 
     tap(screen.getByRole('button'))
 
-    expect(volume.value).toBe(0)
+    expect(muted.value).toBe(true)
+    expect(volume.value).toBe(50)
     expect(screen.queryByRole('slider')).toBeNull()
+  })
+
+  it('should show 0 while muted and unmute when the slider moves', async () => {
+    const volume = ref(50)
+    const muted = ref(true)
+    render(() => <VMediaVolume v-model={ volume.value } v-model:muted={ muted.value } inline />)
+
+    const slider = screen.getByRole('slider')
+    expect(slider).toHaveAttribute('aria-valuenow', '0')
+
+    slider.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(muted.value).toBe(false)
+    expect(volume.value).toBe(5)
   })
 
   it('should keep slider keys from reaching the player', async () => {

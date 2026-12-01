@@ -63,18 +63,20 @@ describe('VVideo', () => {
     expect(video().currentTime).toBeLessThan(1)
   })
 
-  it('should unmute to the volume set before muting with the keyboard', async () => {
-    const volume = ref(100)
-    render(() => <VVideo src={ SILENT_WAV } eager v-model:volume={ volume.value } />)
+  it('should mute with the keyboard and keep the volume', async () => {
+    const volume = ref(30)
+    const muted = ref(false)
+    render(() => <VVideo src={ SILENT_WAV } eager v-model:volume={ volume.value } v-model:muted={ muted.value } />)
     await whenLoaded()
 
-    volume.value = 30
     await userEvent.click(video())
     await userEvent.keyboard('m')
-    expect(volume.value).toBe(0)
+    expect(muted.value).toBe(true)
+    expect(video().muted).toBe(true)
+    expect(volume.value).toBe(30)
 
     await userEvent.click(screen.getByRole('button', { name: 'Unmute' }))
-    expect(volume.value).toBe(30)
+    expect(muted.value).toBe(false)
   })
 
   it('should sync playing and volume both ways', async () => {
@@ -166,16 +168,16 @@ describe('VVideo', () => {
     await context.close()
   })
 
-  it('should lock the volume when muted', async () => {
+  it('should unmute when the volume goes up from the keyboard', async () => {
     const volume = ref(50)
-    render(() => <VVideo src={ SILENT_WAV } eager muted v-model:volume={ volume.value } />)
+    const muted = ref(true)
+    render(() => <VVideo src={ SILENT_WAV } eager v-model:muted={ muted.value } v-model:volume={ volume.value } />)
     await whenLoaded()
 
-    expect(screen.getByRole('button', { name: 'Unmute' })).toHaveClass('v-icon-btn--disabled')
-
     await userEvent.click(video())
-    await userEvent.keyboard('{ArrowUp}m')
-    expect(volume.value).toBe(50)
+    await userEvent.keyboard('{ArrowUp}')
+    expect(muted.value).toBe(false)
+    expect(volume.value).toBe(60)
   })
 
   it('should keep playback state when controlsProps tries to override it', async () => {

@@ -30,6 +30,7 @@ export type VVideoControlsActionsSlot = {
   seek: (target: MediaSeekTarget) => void
   skipTo: (percent: number) => void
   volume: Ref<number>
+  muted: boolean
   playing: boolean
   progress: number
   currentTime: { elapsed: string, remaining: string, total: string }
@@ -112,6 +113,7 @@ export type VVideoControlsEmits = {
   'update:playing': (value: boolean) => true
   'update:progress': (value: number) => true
   'update:volume': (value: number) => true
+  'update:muted': (value: boolean) => true
   'click:fullscreen': () => true
 }
 

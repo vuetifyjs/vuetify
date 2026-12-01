@@ -110,6 +110,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
     'update:playing': (value: boolean) => true,
     'update:progress': (value: number) => true,
     'update:volume': (value: number) => true,
+    'update:muted': (value: boolean) => true,
   },
 
   setup (props, { attrs, emit, slots }) {
@@ -129,6 +130,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
     const playing = useProxiedModel(props, 'playing')
     const progress = useProxiedModel(props, 'progress')
     const volume = useProxiedModel(props, 'volume', 100, (v?: number | string) => Number(v ?? 100))
+    const muted = useProxiedModel(props, 'muted')
     const error = useProxiedModel(props, 'error')
 
     const fullscreen = shallowRef(false)
@@ -306,12 +308,11 @@ export const VVideo = genericComponent<VVideoSlots>()({
           break
         }
         case e.key === 'ArrowUp': {
-          if (props.muted) break
+          muted.value = false
           volume.value = Math.min(volume.value + 10, 100)
           break
         }
         case e.key === 'ArrowDown': {
-          if (props.muted) break
           volume.value = Math.max(volume.value - 10, 0)
           break
         }
@@ -445,6 +446,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
         duration: duration.value,
         buffer: props.hideBuffer ? 0 : buffered.value,
         volume: volume.value,
+        muted: muted.value,
       }
 
       const controlsEventHandlers = {
@@ -452,6 +454,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
         'onUpdate:playing': (v: boolean) => playing.value = v,
         'onUpdate:progress': (v: number) => seek({ to: `${v}%` }),
         'onUpdate:volume': (v: number) => volume.value = v,
+        'onUpdate:muted': (v: boolean) => muted.value = v,
         onClick: (e: Event) => e.stopPropagation(),
       }
 
@@ -552,7 +555,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
                 { ...omit(attrs, ['controlslist', 'class', 'style']) }
                 controlslist={ controlslist }
                 autoplay={ props.autoplay }
-                muted={ props.muted }
+                muted={ muted.value }
                 playsinline
                 ref={ videoRef }
                 onLoadeddata={ onLoadeddata }

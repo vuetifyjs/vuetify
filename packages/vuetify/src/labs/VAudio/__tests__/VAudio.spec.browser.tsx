@@ -75,25 +75,42 @@ describe('VAudio', () => {
     await expect.poll(() => audio().currentTime).toBeCloseTo(2, 1)
   })
 
-  it('should lock the volume when muted', () => {
-    render(() => <VAudio src={ SILENT_WAV } actions="play progress volume" muted />)
+  it('should sync muted both ways without changing the volume', async () => {
+    const muted = ref(true)
+    const volume = ref(30)
+    render(() => (
+      <VAudio
+        src={ SILENT_WAV }
+        actions="play progress volume"
+        v-model:muted={ muted.value }
+        v-model:volume={ volume.value }
+      />
+    ))
+    expect(audio().muted).toBe(true)
 
-    expect(screen.getByRole('button', { name: 'Unmute' })).toHaveClass('v-icon-btn--disabled')
-    expect(screen.getByCSS('.v-media-volume .v-slider')).toHaveClass('v-input--disabled')
+    await userEvent.click(screen.getByRole('button', { name: 'Unmute' }))
+    expect(muted.value).toBe(false)
+    expect(audio().muted).toBe(false)
+    expect(volume.value).toBe(30)
+
+    muted.value = true
+    await expect.poll(() => audio().muted).toBe(true)
   })
 
-  it('should restore the volume when unmuted without a volume action', async () => {
+  it('should toggle muted without a volume action', async () => {
     const vm = ref<VAudio>()
+    const muted = ref(false)
     const volume = ref(30)
-    render(() => <VAudio ref={ vm } src={ SILENT_WAV } v-model:volume={ volume.value } />)
+    render(() => <VAudio ref={ vm } src={ SILENT_WAV } v-model:muted={ muted.value } v-model:volume={ volume.value } />)
 
     vm.value!.toggleMuted()
     await nextTick()
-    expect(volume.value).toBe(0)
-
-    vm.value!.toggleMuted()
-    await nextTick()
+    expect(muted.value).toBe(true)
     expect(volume.value).toBe(30)
+
+    vm.value!.toggleMuted()
+    await nextTick()
+    expect(muted.value).toBe(false)
   })
 
   it('should let a custom volume slot change the volume', async () => {
