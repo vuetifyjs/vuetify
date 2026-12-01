@@ -411,10 +411,9 @@ export function formatValue (format: ValueFormat, value: number, max: number, pe
 }
 
 export function getDecimals (value: number) {
-  const trimmedStr = value.toString().trim()
-  return trimmedStr.includes('.')
-    ? (trimmedStr.length - trimmedStr.indexOf('.') - 1)
-    : 0
+  const [significand, exponent = 0] = String(value).split('e')
+  const [, fraction = ''] = significand.split('.')
+  return Math.max(0, fraction.length - Number(exponent))
 }
 
 export function padEnd (str: string, length: number, char = '0') {
