@@ -11,6 +11,7 @@ import { VTab, VTabs } from '@/components/VTabs'
 import { VTextarea } from '@/components/VTextarea'
 import { VTextField } from '@/components/VTextField'
 import { VTooltip } from '@/components/VTooltip'
+import { VWindow, VWindowItem } from '@/components/VWindow'
 
 // Utilities
 import { commands, render, screen, touch, userEvent, wait } from '@test'
@@ -566,6 +567,41 @@ describe('VMenu', () => {
     await expect.poll(() => screen.queryByTestId('menu-content')).toBeVisible()
     await userEvent.click(outside, { button: 'middle' })
     await expect.poll(() => screen.queryByTestId('menu-content')).toBeNull()
+  })
+
+  describe('window inside a menu above the activator', () => {
+    beforeEach(() => commands.setReduceMotionDisabled())
+
+    afterEach(() => commands.setReduceMotionEnabled())
+
+    it('should keep views pinned to the bottom edge while the height animates', async () => {
+      const view = ref('short')
+      render(() => (
+        <div style="padding-top: 400px">
+          <VMenu location="top" transition={ false }>
+            {{
+              activator: ({ props }: any) => <button { ...props } data-testid="activator">Open</button>,
+              default: () => (
+                <VWindow v-model={ view.value } data-testid="window">
+                  <VWindowItem value="short"><div data-testid="short" style="height: 50px" /></VWindowItem>
+                  <VWindowItem value="tall"><div data-testid="tall" style="height: 200px" /></VWindowItem>
+                </VWindow>
+              ),
+            }}
+          </VMenu>
+        </div>
+      ))
+
+      await userEvent.click(screen.getByTestId('activator'))
+      await commands.waitStable('.v-overlay__content')
+
+      view.value = 'tall'
+      await wait(100)
+
+      const bottom = screen.getByTestId('window').getBoundingClientRect().bottom
+      expect(screen.getByTestId('short').getBoundingClientRect().bottom).toBeCloseTo(bottom, 0)
+      expect(screen.getByTestId('tall').getBoundingClientRect().bottom).toBeCloseTo(bottom, 0)
+    })
   })
 
   describe('cascade close', () => {

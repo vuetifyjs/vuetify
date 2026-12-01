@@ -167,6 +167,12 @@ You can override bottom panel to have achieve minimalistic design.
 
 <ExamplesExample file="v-video/misc-mini" />
 
+### Settings menu
+
+A menu in the `append` slot can switch playback speed through the exposed `video` element. Quality levels need an adaptive stream, e.g. HLS through hls.js.
+
+<ExamplesExample file="v-video/misc-settings-menu" />
+
 <!--
 ### Progress tracker
 
