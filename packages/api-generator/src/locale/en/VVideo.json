@@ -53,6 +53,7 @@
     "seek": "Moves the playback position with `{ to }` or `{ by }`. Numbers are seconds, strings ending in `%` are relative to the duration, e.g. `seek({ to: '50%' })` or `seek({ by: -10 })`.",
     "skipTo": "**Deprecated**, use **seek** with a percent string, e.g. `seek({ to: '50%' })`.",
     "toggleFullscreen": "Toggles fullscreen mode.",
+    "togglePictureInPicture": "Enters or leaves Picture-in-Picture. Does nothing when `document.pictureInPictureEnabled` is false.",
     "toggleMuted": "Mutes, or unmutes and restores the last non-zero volume when the volume is 0.",
     "video": "The native `<video>` element."
   }

@@ -90,6 +90,7 @@ export const makeVVideoProps = propsFactory({
     'buffer',
     'fullscreen',
     'gap',
+    'pictureInPicture',
     'rounded',
     'tile',
     'variant',
@@ -134,6 +135,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
     const error = useProxiedModel(props, 'error')
 
     const fullscreen = shallowRef(false)
+    const pictureInPicture = shallowRef(false)
     const triggered = shallowRef(false)
     const eagerTriggered = shallowRef(false)
     const loaded = shallowRef(false)
@@ -396,6 +398,20 @@ export const VVideo = genericComponent<VVideoSlots>()({
       fullscreen.value = true
     }
 
+    const pictureInPictureListeners: Record<string, () => void> = {
+      onEnterpictureinpicture: () => pictureInPicture.value = true,
+      onLeavepictureinpicture: () => pictureInPicture.value = false,
+    }
+
+    async function togglePictureInPicture () {
+      if (!document.pictureInPictureEnabled || !videoRef.value) return
+      if (document.pictureInPictureElement === videoRef.value) {
+        await document.exitPictureInPicture()
+      } else {
+        await videoRef.value.requestPictureInPicture()
+      }
+    }
+
     function onVideoFullscreenExit () {
       fullscreen.value = false
       focusContainer()
@@ -440,6 +456,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
         variant: props.controlsVariant,
         ...props.controlsProps,
         fullscreen: fullscreen.value,
+        pictureInPicture: pictureInPicture.value,
         hideFullscreen: props.hideFullscreen || props.noFullscreen,
         playing: playing.value,
         progress: progress.value,
@@ -451,6 +468,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
 
       const controlsEventHandlers = {
         'onClick:fullscreen': () => toggleFullscreen(),
+        'onClick:pictureInPicture': () => togglePictureInPicture(),
         'onUpdate:playing': (v: boolean) => playing.value = v,
         'onUpdate:progress': (v: number) => seek({ to: `${v}%` }),
         'onUpdate:volume': (v: number) => volume.value = v,
@@ -560,6 +578,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
                 ref={ videoRef }
                 onLoadeddata={ onLoadeddata }
                 onEmptied={ onEmptied }
+                { ...pictureInPictureListeners }
                 onClick={ onVideoClick }
                 onDblclick={ onDoubleClick }
                 onTouchend={ onTouchend }
@@ -642,6 +661,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
         seek,
         skipTo,
         toggleFullscreen,
+        togglePictureInPicture,
       }, controlsRef),
     }
   },

@@ -38,6 +38,8 @@ export type VVideoControlsActionsSlot = {
   toggleMuted: () => void
   fullscreen: boolean
   toggleFullscreen: () => void
+  pictureInPicture: boolean
+  togglePictureInPicture: () => void
   labels: Record<string, string>
 }
 
@@ -66,6 +68,7 @@ export interface VVideoControlsProps {
   hideVolume?: boolean
   hoverElevation?: string | number
   muted?: boolean
+  pictureInPicture?: boolean
   pills?: boolean
   playing?: boolean
   playProps?: VIconBtnProps
@@ -98,6 +101,7 @@ type VVideoControlsDefaultKeys =
   | 'hideThumb'
   | 'hideVolume'
   | 'muted'
+  | 'pictureInPicture'
   | 'pills'
   | 'playing'
   | 'progress'
@@ -115,6 +119,7 @@ export type VVideoControlsEmits = {
   'update:volume': (value: number) => true
   'update:muted': (value: boolean) => true
   'click:fullscreen': () => true
+  'click:pictureInPicture': () => true
 }
 
 export declare const VVideoControls: VuetifyComponent<

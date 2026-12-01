@@ -131,7 +131,23 @@ export declare const VVideo: VuetifyComponent<
   VVideoDefaultKeys,
   VVideoEmits,
   VVideoSlots,
-  { retry: () => void, seek: (target: MediaSeekTarget) => void, skipTo: (percent: number) => void, toggleFullscreen: () => Promise<void>, _: ComponentInternalInstance, toggleMuted: () => void, _allExposed: { toggleMuted: () => void } | { retry: () => void, seek: (target: MediaSeekTarget) => void, skipTo: (percent: number) => void, toggleFullscreen: () => Promise<void> }, video: ShallowRef<HTMLVideoElement | undefined, HTMLVideoElement | undefined> }
+  {
+    retry: () => void
+    seek: (target: MediaSeekTarget) => void
+    skipTo: (percent: number) => void
+    toggleFullscreen: () => Promise<void>
+    togglePictureInPicture: () => Promise<void>
+    _: ComponentInternalInstance
+    toggleMuted: () => void
+    _allExposed: { toggleMuted: () => void } | {
+      retry: () => void
+      seek: (target: MediaSeekTarget) => void
+      skipTo: (percent: number) => void
+      toggleFullscreen: () => Promise<void>
+      togglePictureInPicture: () => Promise<void>
+    }
+    video: ShallowRef<HTMLVideoElement | undefined, HTMLVideoElement | undefined>
+  }
 >
 export type VVideo = InstanceType<typeof VVideo>
 

@@ -19,6 +19,7 @@
     "hideThumb": "Hides the progress bar thumb.",
     "hideVolume": "**Deprecated**, use **actions** instead.",
     "muted": "Mutes playback without changing **volume**. Use with `v-model:muted`.",
+    "pictureInPicture": "Picture-in-Picture state, passed to slots as **pictureInPicture**.",
     "pills": "Makes the container transparent and shows inner actions in separated boxes.",
     "playing": "Playing state. Switches the play button to the pause icon.",
     "playProps": "Props passed to the default play button, e.g. `color`, `variant` or `size`.",
@@ -39,7 +40,8 @@
     "update:progress": "Emitted when the playback progress changes.",
     "update:muted": "Emitted when the muted state changes.",
     "update:volume": "Emitted when the volume value changes.",
-    "click:fullscreen": "Emitted when the fullscreen button is clicked."
+    "click:fullscreen": "Emitted when the fullscreen button is clicked.",
+    "click:pictureInPicture": "Emitted when **togglePictureInPicture** is called from a slot."
   },
   "exposed": {
     "toggleMuted": "Mutes, or unmutes and restores the last non-zero volume when the volume is 0."

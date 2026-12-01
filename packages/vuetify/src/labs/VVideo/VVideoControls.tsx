@@ -66,6 +66,7 @@ export const makeVVideoControlsProps = propsFactory({
   hideProgressBar: Boolean,
   hideThumb: Boolean,
   fullscreen: Boolean,
+  pictureInPicture: Boolean,
   floating: Boolean,
   splitTime: Boolean,
   pills: Boolean,
@@ -121,6 +122,7 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
     'update:volume': (value: number) => true,
     'update:muted': (value: boolean) => true,
     'click:fullscreen': () => true,
+    'click:pictureInPicture': () => true,
   },
 
   setup (props, { emit, slots }) {
@@ -247,6 +249,10 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
       emit('click:fullscreen')
     }
 
+    function togglePictureInPicture () {
+      emit('click:pictureInPicture')
+    }
+
     useRender(() => {
       const sizes = props.pills
         ? [36, 30, 24]
@@ -308,6 +314,8 @@ export const VVideoControls = genericComponent<VVideoControlsSlots>()({
         toggleMuted,
         fullscreen: props.fullscreen,
         toggleFullscreen,
+        pictureInPicture: props.pictureInPicture,
+        togglePictureInPicture,
         labels: labels.value,
       }
 
