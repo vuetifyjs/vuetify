@@ -114,6 +114,7 @@ export type { VListItemActionProps } from '@/components/VList/VListItemAction.ty
 export type { VListItemMediaProps } from '@/components/VList/VListItemMedia.types'
 export type { VListItemSubtitleProps } from '@/components/VList/VListItemSubtitle.types'
 export type { VListSubheaderProps } from '@/components/VList/VListSubheader.types'
+export type { VLoadingIndicatorProps } from '@/components/VLoadingIndicator/VLoadingIndicator.types'
 export type { VLocaleProviderProps } from '@/components/VLocaleProvider/VLocaleProvider.types'
 export type { VMainProps } from '@/components/VMain/VMain.types'
 export type { VMenuProps, VMenuEmits } from '@/components/VMenu/VMenu.types'

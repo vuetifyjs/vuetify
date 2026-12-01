@@ -218,6 +218,7 @@
       "banners",
       "empty-states",
       "hover",
+      "loading-indicators",
       "progress",
       "progress-circular",
       "progress-linear",
@@ -303,10 +304,6 @@
       },
       {
         "title": "infinite-carousels",
-        "subfolder": "components"
-      },
-      {
-        "title": "loading-indicators",
         "subfolder": "components"
       },
       {
