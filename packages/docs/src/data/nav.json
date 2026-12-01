@@ -173,6 +173,7 @@
       "switches",
       "text-fields",
       "textareas",
+      "time-inputs",
       { "divider": true },
       { "subheader": "data-and-display" },
       "calendars",
@@ -312,10 +313,6 @@
       },
       {
         "title": "pie-charts",
-        "subfolder": "components"
-      },
-      {
-        "title": "time-inputs",
         "subfolder": "components"
       }
     ]

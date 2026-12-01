@@ -12,7 +12,7 @@ related:
 features:
   label: 'C: VTimeInput'
   report: true
-  github: /labs/VTimeInput/
+  github: /components/VTimeInput/
 ---
 
 # Time inputs
@@ -23,17 +23,9 @@ The `v-time-input` component combines a text field with a time picker. It is mea
 
 ::: warning
 
-This feature requires [v4.3.0](/getting-started/release-notes/?version=v4.3.0)
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VTimeInput` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js
-import { VTimeInput } from 'vuetify/labs/VTimeInput'
-```
 
 ## Usage
 

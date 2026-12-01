@@ -212,6 +212,7 @@ export type { VTabsWindowItemProps } from '@/components/VTabs/VTabsWindowItem.ty
 export type { VTextFieldProps, VTextFieldSlots, VTextFieldEmits } from '@/components/VTextField/VTextField.types'
 export type { VTextareaProps, VTextareaSlots, VTextareaEmits } from '@/components/VTextarea/VTextarea.types'
 export type { VThemeProviderProps } from '@/components/VThemeProvider/VThemeProvider.types'
+export type { VTimeInputProps, VTimeInputSlots, VTimeInputEmits } from '@/components/VTimeInput/VTimeInput.types'
 export type { VTimePickerProps, VTimePickerSlots, VTimePickerEmits } from '@/components/VTimePicker/VTimePicker.types'
 export type { VTimePickerClockProps, VTimePickerClockEmits } from '@/components/VTimePicker/VTimePickerClock.types'
 export type { VTimePickerControlsProps, VTimePickerControlsEmits } from '@/components/VTimePicker/VTimePickerControls.types'

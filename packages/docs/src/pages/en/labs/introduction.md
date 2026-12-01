@@ -80,7 +80,6 @@ The following is a list of available and up-and-coming components for use with L
 | [v-command-palette](/components/command-palettes/)   | A searchable command palette component                     | [v3.12.0](/getting-started/release-notes/?version=v3.12.0) |
 | [v-date-range-picker](/components/date-range-pickers/) | A dual-month range picker component                      | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
 | [v-month-picker](/components/month-pickers/)         | A month and year picker component                          | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
-| [v-time-input](/components/time-inputs/)             | A text field with guided typing and a time picker          | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
 | [v-map](/components/maps/)                           | An interactive self-hosted SVG map                         | [v4.3.2](/getting-started/release-notes/?version=v4.3.2)   |
 
 ::: warning
