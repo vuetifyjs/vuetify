@@ -93,6 +93,8 @@ describe('mask', () => {
       [{ mask: 'A##', text: 'A12' }, true],
       [{ mask: 'A##', text: 'a12' }, false],
       [{ mask: 'A##', text: 'A1' }, false],
+      [{ mask: '\\#(###)', text: '#(123)' }, true],
+      [{ mask: '\\#(###)', text: '#(12)' }, false],
       [{ mask: '', text: '' }, false],
       [{ mask: '', text: 'abc' }, false],
     ])('should check if the text is complete for the mask', (props, expected) => {
