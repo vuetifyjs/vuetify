@@ -6,7 +6,7 @@ meta:
   description: The video component acts as a customizable wrapper for native video element.
   keywords: video, player, vuetify video component, vue video component
 features:
-  github: /labs/VVideo/
+  github: /components/VVideo/
   label: 'C: VVideo'
   report: true
 ---
@@ -17,19 +17,11 @@ The `v-video` component is useful for background video or as a customizable play
 
 <PageFeatures />
 
-## Installation
+::: warning
 
-Labs components require manual import and registration with the Vuetify instance.
+This feature was introduced in [v3.9.3](/getting-started/release-notes/?version=v3.9.3). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VVideo` (labs).
 
-```js { resource="src/plugins/vuetify.js" }
-import { VVideo } from 'vuetify/labs/VVideo'
-
-export default createVuetify({
-  components: {
-    VVideo,
-  },
-})
-```
+:::
 
 ## Usage
 
@@ -68,7 +60,7 @@ The `v-video` component has several props that allow you to customize its appear
 
 #### Actions
 
-The **actions** prop lists the controls to render, in order: `play`, `progress`, `time`, `elapsed`, `remaining`, `volume`, `fullscreen` and `-` for a spacer. Without `progress` in the list, the progress bar is stacked on top of the control bar. Any other name renders the `action.<name>` slot. With **pills**, every action gets its own box, and actions wrapped in parentheses share one, e.g. `play (prev next) progress (volume fullscreen)`. A `-` inside parentheses splits the box in two. In the array form, a nested array is one box. Names are delimited with spaces or commas. Use **hide-controls** to remove the control bar entirely.
+The **actions** prop lists the controls to render, in order: `play`, `progress`, `time`, `elapsed`, `remaining`, `volume`, `fullscreen` and `-` for a spacer. Without `progress` in the list, the progress bar is stacked on top of the control bar. Any other name renders the `action.<name>` slot. With **pills**, every action gets its own box, and actions wrapped in parentheses share one. A `-` inside parentheses splits the box in two. In the array form, a nested array is one box. Names are delimited with spaces or commas. Use **hide-controls** to remove the control bar entirely.
 
 <ExamplesExample file="v-video/prop-actions" />
 

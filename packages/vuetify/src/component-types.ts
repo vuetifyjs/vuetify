@@ -223,6 +223,8 @@ export type { VTreeviewProps, VTreeviewEmits } from '@/components/VTreeview/VTre
 export type { VTreeviewGroupProps } from '@/components/VTreeview/VTreeviewGroup.types'
 export type { VTreeviewItemProps, VTreeviewItemSlots, VTreeviewItemEmits } from '@/components/VTreeview/VTreeviewItem.types'
 export type { VValidationProps, VValidationSlots, VValidationEmits } from '@/components/VValidation/VValidation.types'
+export type { VVideoProps, VVideoSlots, VVideoEmits } from '@/components/VVideo/VVideo.types'
+export type { VVideoControlsProps, VVideoControlsSlots, VVideoControlsEmits } from '@/components/VVideo/VVideoControls.types'
 export type { VVirtualScrollProps } from '@/components/VVirtualScroll/VVirtualScroll.types'
 export type { VWindowProps, VWindowSlots, VWindowEmits } from '@/components/VWindow/VWindow.types'
 export type { VWindowItemProps, VWindowItemEmits } from '@/components/VWindow/VWindowItem.types'

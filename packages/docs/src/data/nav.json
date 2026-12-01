@@ -240,6 +240,7 @@
       { "divider": true },
       { "subheader": "media" },
       "audio-players",
+      "videos",
       { "divider": true },
       { "subheader": "pickers" },
       "color-pickers",
@@ -321,10 +322,6 @@
       },
       {
         "title": "time-inputs",
-        "subfolder": "components"
-      },
-      {
-        "title": "videos",
         "subfolder": "components"
       }
     ]

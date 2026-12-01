@@ -33,7 +33,7 @@ import { createRange, genericComponent, omit, pick, propsFactory, useRender } fr
 import type { AllowedComponentProps, Component, PropType, TransitionProps } from 'vue'
 import type { VVideoSlots } from './VVideo.types'
 import type { VVideoControlsVariant } from './VVideoControls'
-import type { VVideoControlsProps } from '@/labs/VVideo/VVideoControls.types'
+import type { VVideoControlsProps } from '@/components/VVideo/VVideoControls.types'
 
 export type { VVideoSlots }
 
