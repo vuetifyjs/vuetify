@@ -219,7 +219,7 @@ export function useMask (props: MaskProps) {
     if (!text) return false
 
     const maskedText = maskText(text)
-    return maskedText.length === mask.value.length && isValid(text)
+    return maskedText.length === mask.value.replace(/\\(.)/g, '$1').length && isValid(text)
   }
 
   return {
