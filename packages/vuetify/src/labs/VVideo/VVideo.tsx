@@ -510,12 +510,13 @@ export const VVideo = genericComponent<VVideoSlots>()({
         size: '70',
       }
 
+      const showPoster = state.value !== 'loaded' && state.value !== 'error'
       const activeOverlays = {
-        playIcon: props.variant === 'player' &&
-          state.value === 'loaded' &&
-          !props.hideOverlay &&
-          !playing.value,
-        poster: state.value !== 'loaded' && state.value !== 'error',
+        playIcon: props.variant === 'player' && (
+          showPoster ||
+          (state.value === 'loaded' && !props.hideOverlay)
+        ),
+        poster: showPoster,
         loading: props.variant === 'player' &&
           state.value !== 'error' &&
           (
@@ -586,13 +587,6 @@ export const VVideo = genericComponent<VVideoSlots>()({
                 { slots.sources?.() ?? <source src={ props.src } type={ props.type } /> }
               </video>
             )}
-            <Transition name="fade-transition">
-              { activeOverlays.playIcon && (
-                <div class="v-video__overlay-fill">
-                  { overlayPlayIcon }
-                </div>
-              )}
-            </Transition>
             { props.variant === 'player' &&
               !!slots.header &&
               (
@@ -604,19 +598,15 @@ export const VVideo = genericComponent<VVideoSlots>()({
             <MaybeTransition transition={ posterTransition }>
               { activeOverlays.poster && (
                 <div class="v-video__overlay-fill v-video__poster">
-                  <VImg cover src={ props.image }>
-                    <div
-                      class={[
-                        'v-video__overlay-fill',
-                        ...roundedClasses.value,
-                      ]}
-                    >
-                      { props.variant === 'player' && overlayPlayIcon }
-                    </div>
-                  </VImg>
+                  <VImg cover src={ props.image } />
                 </div>
               )}
             </MaybeTransition>
+            { activeOverlays.playIcon && (
+              <div key="play-overlay" class="v-video__overlay-fill v-video__play-overlay">
+                { overlayPlayIcon }
+              </div>
+            )}
             { activeOverlays.loading && (
               <div key="loading-overlay" class="v-video__overlay-fill">
                 { slots.loader?.({ color: props.color, isActive: true }) ?? loadingIndicator }

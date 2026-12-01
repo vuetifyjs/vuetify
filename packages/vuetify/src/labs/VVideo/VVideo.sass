@@ -65,7 +65,16 @@
         border-radius: inherit
         inset: 0
 
-    // the poster keeps its position while fading out under the controls
+    &__play-overlay
+      transition: opacity .3s settings.$standard-easing, visibility .3s
+
+      @media (prefers-reduced-motion: no-preference)
+        transition: opacity .3s settings.$standard-easing, visibility .3s, padding-bottom .28s settings.$standard-easing
+
+    &--playing &__play-overlay
+      opacity: 0
+      visibility: hidden
+
     &:has(.v-video-controls:not(.v-video-controls--detached))
       .v-video__content > .v-video__overlay-fill:not(.v-video__poster)
         padding-bottom: var(--v-video-controls-height) // controls size
@@ -78,6 +87,8 @@
 
       &.v-video__center-icon--play
         opacity: $video-center-icon-opacity
+        // fast loads move the icon before it becomes visible
+        animation: v-video-center-icon-in .3s settings.$standard-easing $video-center-icon-appear-delay backwards
 
     &__content:hover &__center-icon--play
       transform: $video-center-icon-hover-transform
@@ -146,6 +157,10 @@
     &:fullscreen .v-video__content
       min-height: 100% !important
       min-width: 100% !important
+
+  @keyframes v-video-center-icon-in
+    from
+      opacity: 0
 
   .poster-fade-out
     &-leave-active
