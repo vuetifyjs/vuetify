@@ -364,16 +364,16 @@ export const VMonthPicker = genericComponent<new <
                                   const previewed = range.isInPreviewRange(monthValue)
                                   const selected = range.isSelected(monthValue) && !rangeMiddle
 
-                                  const variant = isListView.value
-                                    ? (selected ? 'tonal' : 'text')
-                                    : (selected ? 'flat' : (month.isCurrent ? 'outlined' : 'text'))
+                                  const variant = selected
+                                    ? 'flat'
+                                    : (month.isCurrent && !isListView.value ? 'outlined' : 'text')
 
                                   const icon = isListView.value && selected ? props.selectedIcon : undefined
 
                                   const btnProps = {
-                                    color: (selected || (month.isCurrent && !isListView.value))
-                                      ? props.color
-                                      : undefined,
+                                    color: selected
+                                      ? (props.color ?? 'surface-variant')
+                                      : (month.isCurrent && !isListView.value ? props.color : undefined),
                                     disabled: props.disabled || month.isDisabled,
                                     readonly: props.readonly,
                                     rounded: isListView.value ? 0 : true,
