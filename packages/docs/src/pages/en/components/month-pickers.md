@@ -57,7 +57,7 @@ The `v-month-picker` component is built on top of `v-picker` and reuses internal
 
 #### Allowed months
 
-The `allowed-months` prop restricts which months can be selected. It accepts an array of month numbers (0-11) or a function that returns a boolean.
+The `allowed-months` prop restricts which months can be selected. Month numbers (0-11) apply to every year. Use `YYYY-MM` strings or the function's second argument, the year, to target specific months.
 
 <ExamplesExample file="v-month-picker/prop-allowed-months" />
 

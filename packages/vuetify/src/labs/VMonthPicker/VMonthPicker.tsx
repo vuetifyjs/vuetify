@@ -54,7 +54,7 @@ export const makeVMonthPickerProps = propsFactory({
   min: String,
   max: String,
   multiple: [Boolean, String] as PropType<boolean | 'range'>,
-  allowedMonths: [Array, Function] as PropType<number[] | ((date: number) => boolean)>,
+  allowedMonths: [Array, Function] as PropType<(number | string)[] | ((month: number, year: number) => boolean)>,
   allowedYears: [Array, Function] as PropType<VDatePickerYears['$props']['allowedYears']>,
   monthsColumns: {
     type: [Number, String],
@@ -205,10 +205,10 @@ export const VMonthPicker = genericComponent<new <
 
     function isMonthAllowed (month: number) {
       if (Array.isArray(props.allowedMonths) && props.allowedMonths.length) {
-        return props.allowedMonths.includes(month)
+        return props.allowedMonths.includes(month) || props.allowedMonths.includes(getMonthValue(month))
       }
       if (isFunction(props.allowedMonths)) {
-        return props.allowedMonths(month)
+        return props.allowedMonths(month, year.value)
       }
       return true
     }

@@ -144,4 +144,19 @@ describe('VMonthPicker', () => {
     await userEvent.click(monthButtons[0]) // January (deselect)
     expect(model.value).toHaveLength(2)
   })
+
+  it('should restrict allowed months to a specific year', async () => {
+    const year = new Date().getFullYear()
+
+    render(() => (
+      <VMonthPicker allowedMonths={[0, `${year}-03`]} />
+    ))
+
+    const enabled = () => [...screen.getByCSS('.v-month-picker__months-content').querySelectorAll('.v-btn:not(:disabled)')]
+      .map(el => el.getAttribute('data-v-month'))
+    expect(enabled()).toEqual(['0', '2'])
+
+    await userEvent.click(screen.getByCSS('.v-month-picker__controls').querySelectorAll('.v-btn')[2])
+    await expect.poll(enabled).toEqual(['0'])
+  })
 })

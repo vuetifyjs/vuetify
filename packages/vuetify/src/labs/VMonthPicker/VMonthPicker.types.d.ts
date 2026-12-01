@@ -21,7 +21,7 @@ export type VMonthPickerSlots = {
 }
 
 export interface VMonthPickerProps {
-  allowedMonths?: number[] | ((date: number) => boolean)
+  allowedMonths?: (number | string)[] | ((month: number, year: number) => boolean)
   allowedYears?: number[] | ((date: number) => boolean)
   bgColor?: string
   border?: string | number | boolean

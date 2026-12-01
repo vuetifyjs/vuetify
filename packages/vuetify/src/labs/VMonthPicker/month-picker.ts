@@ -20,7 +20,7 @@ export interface MonthPickerProps {
   min?: string
   max?: string
   multiple?: boolean | 'range'
-  allowedMonths?: number[] | ((date: number) => boolean)
+  allowedMonths?: (number | string)[] | ((month: number, year: number) => boolean)
 }
 
 export function useMonthPicker (props: MonthPickerProps, model: Ref<readonly string[]>) {
