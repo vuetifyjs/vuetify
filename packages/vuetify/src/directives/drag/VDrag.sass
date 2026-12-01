@@ -1,0 +1,38 @@
+@use '../../styles/tools'
+@use './variables' as *
+
+@include tools.layer('components')
+  .v-drag__handle
+    cursor: grab
+    touch-action: none
+
+  .v-drag--active
+    cursor: grabbing
+    user-select: none
+
+    *
+      cursor: grabbing !important
+
+  .v-drag--dragging
+    @include tools.elevation($drag-elevation)
+
+  .v-theme--dark.v-drag--dragging,
+  .v-theme--dark .v-drag--dragging
+    $overlay: rgba(var(--v-theme-on-surface), $drag-overlay-opacity)
+    background-image: linear-gradient($overlay, $overlay)
+
+  .v-drag--source
+    outline: $drag-source-outline
+    outline-offset: -2px
+    background: transparent !important
+    box-shadow: none !important
+
+    > *
+      visibility: hidden
+
+@media (forced-colors: active)
+  .v-drag--dragging
+    outline: 2px solid Highlight
+
+  .v-drag--source
+    outline-color: GrayText

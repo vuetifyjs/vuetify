@@ -1,0 +1,3 @@
+{
+  "value": "Takes an `onDrop` function or an options object with `group`, `canDrop` and `onDrop`. Both callbacks receive `{ source: 'drag', data }`, where `data` comes from [v-drag](/api/v-drag-directive/). `onDrop` also receives `{ pointer, x, y }`, where `x` and `y` place the dragged copy inside the zone."
+}
