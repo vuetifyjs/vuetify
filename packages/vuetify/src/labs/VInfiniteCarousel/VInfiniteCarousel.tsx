@@ -7,6 +7,7 @@ import { VIconBtn } from '@/components/VIconBtn'
 // Composables
 import { makeComponentProps } from '@/composables/component'
 import { makeDimensionProps, useDimension } from '@/composables/dimensions'
+import { useElementIntersection } from '@/composables/intersectionObserver'
 import { useRtl } from '@/composables/locale'
 import { useResizeObserver } from '@/composables/resizeObserver'
 import { makeTagProps } from '@/composables/tag'
@@ -91,7 +92,6 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
     const probeRef = ref<HTMLElement>()
     const items = shallowRef<HTMLElement[]>([])
     const copies = shallowRef(1)
-    const isDragging = shallowRef(false)
     const isHovering = shallowRef(false)
     const viewportSize = shallowRef(0)
     const loopDistance = shallowRef(0)
@@ -103,6 +103,8 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
 
     const speed = toRef(() => Math.max(0, Number(props.speed) || 0))
     const loopDuration = toRef(() => speed.value ? loopDistance.value / speed.value * 1000 : 1000)
+
+    const { isIntersecting } = useElementIntersection(containerRef)
 
     const viewportRef = shallowRef<HTMLElement>()
     const contentRef = shallowRef<HTMLElement>()
@@ -145,6 +147,8 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
     }
 
     let animation: Animation | undefined
+    let dragShift: number | null = null
+    let isDragging = false
 
     function syncAnimation () {
       cancelStep()
@@ -169,17 +173,19 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
       })
       seek(previousShift)
 
-      if (isPaused()) animation.pause()
+      if (dragShift != null) animation.cancel()
+      else if (isPaused()) animation.pause()
     }
 
     watch([isVertical, speed, () => props.reverse, loopOffset], syncAnimation, { flush: 'post' })
     watch(() => props.direction, onResize, { flush: 'post' })
-    watch(() => props.paused, paused => {
-      if (paused) animation?.pause()
+    watch([() => props.paused, isIntersecting], () => {
+      if (isPaused()) animation?.pause()
       else resume()
     })
 
     function currentShift () {
+      if (dragShift != null) return dragShift
       if (!animation) return 0
 
       // read from the animation, props already hold the values it is about to be rebuilt with
@@ -194,6 +200,14 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
       if (!animation || !loopDistance.value) return
 
       const wrapped = ((value % loopDistance.value) + loopDistance.value) % loopDistance.value
+
+      if (dragShift != null) {
+        const offset = isMirrored.value ? wrapped : -wrapped
+        dragShift = wrapped
+        trackRef.value!.style.transform = isVertical.value ? `translateY(${offset}px)` : `translateX(${offset}px)`
+        return
+      }
+
       const progress = wrapped / loopDistance.value
 
       animation.currentTime = Math.min((props.reverse ? 1 - progress : progress) * duration, duration - 1)
@@ -204,20 +218,33 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
     let lastStepTime = 0
 
     function advanceStep (now: number) {
-      const decayed = pendingShift * (1 - Math.exp(-(now - lastStepTime) / STEP_DECAY))
+      const elapsed = now - lastStepTime
+      const decayed = pendingShift * (1 - Math.exp(-elapsed / STEP_DECAY))
+      const drift = isPaused() ? 0 : (props.reverse ? -1 : 1) * speed.value * elapsed / 1000
 
       lastStepTime = now
       pendingShift -= decayed
-      seek(currentShift() + decayed)
+      seek(currentShift() + decayed + drift)
 
       stepFrame = Math.abs(pendingShift) > 0.5 ? requestAnimationFrame(advanceStep) : 0
-      if (!stepFrame) pendingShift = 0
+      if (!stepFrame) {
+        pendingShift = 0
+        endStep()
+      }
     }
 
     function cancelStep () {
       cancelAnimationFrame(stepFrame)
       stepFrame = 0
       pendingShift = 0
+      endStep()
+    }
+
+    function endStep () {
+      if (isDragging || dragShift == null) return
+
+      releasePosition()
+      resume()
     }
 
     function resolveShiftDistance () {
@@ -245,6 +272,7 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
       pendingShift += amount
 
       if (!stepFrame) {
+        if (dragShift == null) holdPosition()
         lastStepTime = performance.now()
         stepFrame = requestAnimationFrame(advanceStep)
       }
@@ -309,8 +337,9 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
       const container = containerRef.value
 
       return props.paused ||
+        !isIntersecting.value ||
         !speed.value ||
-        isDragging.value ||
+        isDragging ||
         (props.pauseOnHover && isHovering.value) ||
         PREFERS_REDUCED_MOTION() ||
         !!container?.matches(':focus-visible') ||
@@ -334,6 +363,26 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
     let dragOrigin: { coordinate: number, shift: number } | null = null
     let hasDragged = false
 
+    function setDragging (value: boolean) {
+      isDragging = value
+      containerRef.value?.classList.toggle('v-infinite-carousel--dragging', value)
+    }
+
+    function holdPosition () {
+      dragShift = currentShift()
+      animation?.cancel()
+      seek(dragShift)
+    }
+
+    function releasePosition () {
+      if (dragShift == null) return
+
+      const shift = dragShift
+      dragShift = null
+      trackRef.value!.style.transform = ''
+      seek(shift)
+    }
+
     function onPointerdown (e: PointerEvent) {
       if (!isDraggable.value || e.button !== 0 || !animation) return
       if ((e.target as HTMLElement).closest('.v-infinite-carousel__controls')) return
@@ -349,11 +398,12 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
 
       const delta = (isVertical.value ? e.clientY : e.clientX) - dragOrigin.coordinate
 
-      if (!isDragging.value) {
+      if (!isDragging) {
         if (Math.abs(delta) < DRAG_THRESHOLD) return
 
-        isDragging.value = true
+        setDragging(true)
         hasDragged = true
+        holdPosition()
         containerRef.value?.setPointerCapture(e.pointerId)
       }
 
@@ -362,7 +412,8 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
 
     function onPointerup () {
       dragOrigin = null
-      isDragging.value = false
+      setDragging(false)
+      releasePosition()
       resume()
     }
 
@@ -469,7 +520,6 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
               'v-infinite-carousel--vertical': isVertical.value,
               'v-infinite-carousel--mask': !!props.mask,
               'v-infinite-carousel--draggable': isDraggable.value && copies.value > 1,
-              'v-infinite-carousel--dragging': isDragging.value,
               'v-infinite-carousel--show-arrows-on-hover': props.showArrows === 'hover',
             },
             props.class,

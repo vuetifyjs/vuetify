@@ -117,12 +117,6 @@ A common use for an infinite carousel is an endless row of logos or partner name
 
 <ExamplesExample file="v-infinite-carousel/misc-logo-strip" />
 
-#### Floating bubbles
-
-Items do not have to sit in a straight row. A single tile with absolutely positioned content loops like any other.
-
-<ExamplesExample file="v-infinite-carousel/misc-bubbles" />
-
 #### External controls
 
 Controls can live anywhere on the page. Grab the component with a template ref and call its exposed `slide('prev')` or `slide('next')`, which moves the content by `shift-distance` like the built-in arrows. A play/pause toggle only needs to flip `paused`.

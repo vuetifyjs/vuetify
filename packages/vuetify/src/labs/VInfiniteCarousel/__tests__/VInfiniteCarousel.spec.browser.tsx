@@ -355,6 +355,27 @@ describe('VInfiniteCarousel', () => {
     expect(animation.playState).toBe(playState)
   })
 
+  it('pauses the loop while scrolled out of view', async () => {
+    const offset = shallowRef('0px')
+    render(() => (
+      <div style={{ width: '200px', marginTop: offset.value }}>
+        <VInfiniteCarousel mask={ false }>
+          { Array.from({ length: 10 }, (_, i) => (
+            <span style="width: 100px">{ `item ${i}` }</span>
+          ))}
+        </VInfiniteCarousel>
+      </div>
+    ))
+
+    await waitIdle()
+
+    const animation = document.querySelector('.v-infinite-carousel__track')!.getAnimations()[0]
+    animation.play()
+
+    offset.value = '200vh'
+    await expect.poll(() => animation.playState).toBe('paused')
+  })
+
   it('ignores drag when draggable is false', async () => {
     renderCarousel({ draggable: false })
 
