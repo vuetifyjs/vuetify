@@ -45,10 +45,10 @@ function createFilter (v: string): ((v: File) => boolean) {
   const typesToMatch = types.filter(x => !extensionsToMatch.includes(x) && !wildcards.includes(x))
 
   return (file: File): boolean => {
-    const extension = file.name.split('.').at(-1)?.toLowerCase() ?? ''
+    const name = file.name.toLowerCase()
     const typeGroup = file.type.split('/').at(0)?.toLowerCase() ?? ''
     return typesToMatch.includes(file.type) ||
-      extensionsToMatch.includes(`.${extension}`) ||
+      extensionsToMatch.some(ext => name.endsWith(ext)) ||
       wildcards.includes(`${typeGroup}/*`)
   }
 }
