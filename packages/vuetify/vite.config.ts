@@ -21,8 +21,11 @@ const files = fg.sync(['src/components/**/index.ts', 'src/labs/**/index.ts'], { 
 const components = files.filter(file => file.startsWith('src/labs') || !block.some(name => file.includes(`/${name}/`)))
 const map = new Map(components.flatMap(file => {
   const src = readFileSync(file, { encoding: 'utf8' })
-  const matches = src.matchAll(/export const (V\w+)|export { (V\w+) }/gm)
-  return Array.from(matches, m => [m[1] || m[2], file.replace('src/', '@/').replace('.ts', '')])
+  const names = [
+    ...Array.from(src.matchAll(/export const (V\w+)/g), m => m[1]),
+    ...Array.from(src.matchAll(/export {([^}]+)}/g), m => m[1].match(/\bV\w+(?=\s*(?:,|$))/g) ?? []).flat(),
+  ]
+  return names.map(name => [name, file.replace('src/', '@/').replace('.ts', '')])
 }))
 
 const viteSSR = process.env.TEST ? () => null : (await import('vite-ssr/plugin.js').then(m => m.default))
