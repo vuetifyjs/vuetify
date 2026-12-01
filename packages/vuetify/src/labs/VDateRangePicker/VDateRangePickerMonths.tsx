@@ -1,6 +1,6 @@
 // Components
-import { VDateRangePickerVirtualScroll } from './VDateRangePickerVirtualScroll'
 import { makeVDatePickerMonthProps, VDatePickerMonth } from '@/components/VDatePicker/VDatePickerMonth'
+import { VVirtualScroll } from '@/components/VVirtualScroll'
 
 // Composables
 import { useDateRangeMonths } from './dateRangePicker'
@@ -133,13 +133,13 @@ export const VDateRangePickerMonths = genericComponent()({
             </div>
           </div>
         )}
-        <VDateRangePickerVirtualScroll
+        <VVirtualScroll
           ref={ virtualRef }
           class="v-date-range-picker__months"
           items={ months.value }
           itemKey="index"
           itemHeight={ 320 }
-          _overscan={ 2 }
+          overscan={ 2 }
           onScrollPassive={ onScroll }
           onWheelPassive={ onInteraction }
           onTouchstartPassive={ onInteraction }
@@ -178,7 +178,7 @@ export const VDateRangePickerMonths = genericComponent()({
               </div>
             ),
           }}
-        </VDateRangePickerVirtualScroll>
+        </VVirtualScroll>
       </div>
     ))
 

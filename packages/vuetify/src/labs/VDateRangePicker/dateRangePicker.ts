@@ -5,21 +5,21 @@ import { useRtl } from '@/composables/locale'
 import { useResizeObserver } from '@/composables/resizeObserver'
 
 // Utilities
-import { computed, nextTick, onMounted, onScopeDispose, shallowRef, toRef, watch } from 'vue'
+import { computed, nextTick, onMounted, onScopeDispose, shallowReactive, shallowRef, toRef, watch } from 'vue'
 import { clamp, createRange, isFunction } from '@/util'
 
 // Types
 import type { Ref } from 'vue'
-import type { VDateRangePickerVirtualScroll } from './VDateRangePickerVirtualScroll'
 import type { VDatePickerMonth } from '@/components/VDatePicker/VDatePickerMonth'
+import type { VVirtualScroll } from '@/components/VVirtualScroll/VVirtualScroll'
 import type { CalendarProps } from '@/composables/calendar'
 
 export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly unknown[]>) {
   const adapter = useDate()
   const { isRtl } = useRtl()
   const { minDate, maxDate, clampDate } = useCalendarRange(props)
-  const virtualRef = shallowRef<VDateRangePickerVirtualScroll>()
-  const monthRefs = new Map<number, VDatePickerMonth>()
+  const virtualRef = shallowRef<VVirtualScroll>()
+  const monthRefs = shallowReactive(new Map<number, VDatePickerMonth>())
   const monthRefSetters = new Map<number, (month: unknown) => void>()
   let pendingFocus: string | undefined
   let anchorDate: unknown
@@ -53,8 +53,7 @@ export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly un
   const focusedDate = shallowRef<string>()
   const activeDate = toRef(() => focusedDate.value ?? adapter.toISO(clampDate(selection.value[0] ?? adapter.date())))
   const activeIndex = toRef(() => monthIndex(adapter.date(activeDate.value)))
-  const isActiveRendered = toRef(() => !!virtualRef.value?.computedItems
-    .some(item => (item.raw as { index: number }).index === activeIndex.value))
+  const isActiveRendered = toRef(() => monthRefs.has(activeIndex.value))
 
   function onFocusin (e: FocusEvent) {
     const iso = (e.target as HTMLElement).dataset?.vDate

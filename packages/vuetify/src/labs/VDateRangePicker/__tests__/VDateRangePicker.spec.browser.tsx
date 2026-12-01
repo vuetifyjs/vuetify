@@ -586,6 +586,33 @@ describe('VDateRangePicker', () => {
       await expect.poll(() => document.activeElement).toBe(dayBtn('2026-05-15'))
     })
 
+    it('keeps the tab stop when the active month is scrolled out of the virtual list', async () => {
+      render(() => (
+        <>
+          <button>before</button>
+          <VDateRangePicker
+            modelValue={['2026-08-15']}
+            min="2026-01-01"
+            max="2026-12-31"
+            height={ 480 }
+            scrollable
+          />
+        </>
+      ))
+
+      const months = screen.getByCSS('.v-date-range-picker__months')
+      await expect.poll(() => dayBtn('2026-08-15')).not.toBeNull()
+      expect(months.tabIndex).toBe(-1)
+
+      await scroll({ top: 0 }, months)
+      await expect.poll(() => dayBtn('2026-08-15')).toBeNull()
+      await expect.poll(() => months.tabIndex).toBe(0)
+
+      screen.getByText('before').focus()
+      await userEvent.tab()
+      await expect.poll(() => document.activeElement).toBe(dayBtn('2026-08-15'))
+    })
+
     it('respects minimum, maximum and allowed dates', async () => {
       render(() => (
         <VDateRangePicker
