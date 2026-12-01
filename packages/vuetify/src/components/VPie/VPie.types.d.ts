@@ -1,7 +1,7 @@
 // Types
 import type { TransitionProps } from 'vue'
+import type { PieItem, TextTemplate } from '@/components/VPie/pie.types'
 import type { Density } from '@/composables/density.types'
-import type { PieItem, TextTemplate } from '@/labs/VPie/pie.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VPieSlots = {

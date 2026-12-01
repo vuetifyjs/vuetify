@@ -194,15 +194,18 @@
           "virtual-tables"
         ]
       },
-      "heatmaps",
       "highlights",
       "maps",
       "hotkeys",
-      "sparklines",
       "infinite-scroller",
       "tables",
       "treeview",
       "virtual-scroller",
+      { "divider": true },
+      { "subheader": "charts" },
+      "heatmaps",
+      "pie-charts",
+      "sparklines",
       { "divider": true },
       { "subheader": "grids" },
       "grids",
@@ -306,10 +309,6 @@
       },
       {
         "title": "month-pickers",
-        "subfolder": "components"
-      },
-      {
-        "title": "pie-charts",
         "subfolder": "components"
       }
     ]
