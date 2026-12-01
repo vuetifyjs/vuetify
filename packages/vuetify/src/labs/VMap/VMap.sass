@@ -3,14 +3,17 @@
 
 @include tools.layer('components')
   .v-map
+    border-radius: inherit
     height: $map-container-height
     isolation: isolate
     overflow: hidden
     position: relative
     width: 100%
 
+    // the root draws the focus ring; Chrome still paints its own on mouse focus otherwise
     &__svg
       display: block
+      outline: none
       fill: var(--v-map-base-color, #{$map-base-color})
       height: 100%
       stroke: var(--v-map-base-stroke, #{$map-base-stroke})
@@ -33,10 +36,10 @@
       &:focus
         outline: none
 
-    &:not(&--disabled)
-      .v-map__svg:focus-visible
-        outline: $map-container-outline-width solid currentColor
-        outline-offset: -$map-container-outline-offset
+    // drawn on the root, so classes on the component can restyle or round it
+    &:not(&--disabled):has(> .v-map__svg:focus-visible)
+      outline: $map-container-outline-width solid currentColor
+      outline-offset: -$map-container-outline-offset
 
     &__selected-fill
       fill: var(--v-map-selected-color, #{$map-selected-color})
@@ -60,8 +63,64 @@
       color: var(--v-map-hover-color, #{$map-hover-color})
       opacity: var(--v-map-hover-opacity, #{$map-hover-opacity})
 
+    &__dots
+      fill: none
+      pointer-events: none
+      stroke: var(--v-map-base-color, #{$map-dot-color})
+      stroke-linecap: round
+      stroke-width: calc(var(--v-map-dot-cell) * #{$map-dot-size})
+
+    &__marker
+      color: $map-marker-color
+      cursor: pointer
+      fill: none
+      outline: none
+      stroke-linecap: round
+
+      > *
+        transition: $map-marker-transition
+
+    // sized by transform, not the r property, which older Safari ignores in CSS
+    &__marker-target
+      fill: currentColor
+      fill-opacity: 0
+      stroke: none
+      transition: $map-marker-hover-transition
+      transform: scale(calc(#{$map-marker-target-size} / 2 / 1px))
+
+    &__marker-dot
+      stroke: currentColor
+      stroke-width: $map-marker-size
+
+    &__marker-gap, &__marker-ring
+      stroke-width: 0
+
+    &__marker-gap
+      stroke: rgb(var(--v-theme-surface))
+
+    &__marker-ring
+      stroke: currentColor
+
+    &__marker:hover
+      .v-map__marker-target
+        fill-opacity: $map-marker-hover-opacity
+
+    &__marker:hover, &__marker:focus-visible, &__marker--active
+      .v-map__marker-dot
+        stroke-width: $map-marker-active-size
+
+    &__marker:focus-visible
+      .v-map__marker-gap
+        stroke-width: calc(#{$map-marker-active-size} + #{$map-marker-ring-gap * 2})
+
+      .v-map__marker-ring
+        stroke-width: calc(#{$map-marker-active-size} + #{($map-marker-ring-gap + $map-marker-ring-width) * 2})
+
+    &__marker-popup
+      padding: $map-marker-popup-padding
+
     &--disabled
-      .v-map__region
+      .v-map__region, .v-map__marker
         cursor: default
 
     &__status
@@ -88,3 +147,19 @@
 
       &__region-focus *
         stroke: Highlight
+
+      &__dots
+        stroke: CanvasText
+
+      &__marker
+        color: Highlight
+
+      &__marker-gap
+        stroke: Canvas
+
+      &__marker-ring
+        stroke: CanvasText
+
+  @media (prefers-reduced-motion: reduce)
+    .v-map__marker > *
+      transition: none

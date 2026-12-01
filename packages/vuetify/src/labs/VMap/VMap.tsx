@@ -2,6 +2,8 @@
 import './VMap.sass'
 
 // Components
+import { VMenu } from '@/components/VMenu'
+import { VSheet } from '@/components/VSheet'
 import { VTooltip } from '@/components/VTooltip'
 
 // Composables
@@ -11,9 +13,11 @@ import { makeComponentProps } from '@/composables/component'
 import { makeDimensionProps, useDimension } from '@/composables/dimensions'
 import { useLocale } from '@/composables/locale'
 import { useProxiedModel } from '@/composables/proxiedModel'
+import { useElementSize } from '@/composables/resizeObserver'
 
 // Utilities
 import { cloneVNode, computed, h, onMounted, onScopeDispose, shallowRef, toRef, useId, watch } from 'vue'
+import { dotGridPath, sampleDotGrid, snapToDot } from './dots'
 import { parseMapSvg } from './svg'
 import {
   EventProp,
@@ -30,11 +34,12 @@ import {
 
 // Types
 import type { PropType, VNode } from 'vue'
+import type { MapDotGrid } from './dots'
 import type { MapDocument, MapNode, MapRegion } from './svg'
 import type { MapPoint } from './viewport'
-import type { MapRegionData, MapRegionItem, VMapSlots } from './VMap.types'
+import type { MapMarker, MapRegionData, MapRegionItem, VMapSlots } from './VMap.types'
 
-export type { MapRegionData, MapRegionItem, VMapSlots }
+export type { MapMarker, MapRegionData, MapRegionItem, VMapSlots }
 
 const panOffsets: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
@@ -50,6 +55,9 @@ const definitionTags = new Set(['defs', 'clipPath', 'mask'])
 
 export const makeVMapProps = propsFactory({
   svg: String,
+  variant: { type: String as PropType<'default' | 'dots'>, default: 'default' },
+  dotColumns: { type: [Number, String], default: 130 },
+  markers: Array as PropType<readonly MapMarker[]>,
   modelValue: { type: [String, Array] as PropType<string | readonly string[] | null>, default: null },
   selectable: Boolean,
   multiple: Boolean,
@@ -71,6 +79,7 @@ export const makeVMapProps = propsFactory({
   wheelZoom: Boolean,
   hideTooltip: Boolean,
   disabled: Boolean,
+  'onClick:marker': EventProp<[MouseEvent | KeyboardEvent, { marker: MapMarker }]>(),
   'onClick:region': EventProp<[MouseEvent | KeyboardEvent, { region: MapRegionItem, reveal: VMapSlots['default']['reveal'] }]>(),
   ...makeComponentProps(),
   ...makeDimensionProps(),
@@ -86,6 +95,7 @@ export const VMap = genericComponent<VMapSlots>()({
     'update:zoom': (value: number) => true,
     'update:center': (value: MapPoint | null | undefined) => true,
     'click:region': (event: MouseEvent | KeyboardEvent, value: { region: MapRegionItem, reveal: VMapSlots['default']['reveal'] }) => true,
+    'click:marker': (event: MouseEvent | KeyboardEvent, value: { marker: MapMarker }) => true,
     'update:highlighted': (value: string | readonly string[] | null) => true,
     load: (regions: MapRegion[]) => true,
     error: (value: Error) => true,
@@ -121,6 +131,28 @@ export const VMap = genericComponent<VMapSlots>()({
     // includes the own hover so a one-way :highlighted binding still shows pointer feedback
     const highlights = toRef(() => props.disabled ? new Set() : new Set([...wrapInArray(highlight.value), hovered.value]))
 
+    const isDots = toRef(() => props.variant === 'dots')
+    const dotGrid = shallowRef<MapDotGrid>()
+    // computed, not toRef: the path string is rebuilt only when the grid changes, not on every pan frame
+    const dotPath = computed(() => dotGrid.value ? dotGridPath(dotGrid.value) : undefined)
+    const svgSize = useElementSize(element)
+    // markers grow with zoom, but by its square root, so they neither vanish when zoomed out nor cover the map when zoomed in
+    const markerScale = toRef(() => {
+      const view = navigation.viewBox.value
+      const { width, height } = svgSize
+      if (!view || !width.value || !height.value) return 1
+      const pixel = Math.max(view.width / width.value, view.height / height.value)
+      return pixel * Math.sqrt(navigation.scale.value / navigation.minimum.value)
+    })
+    const markerItems = computed(() => (props.markers ?? []).map(marker => ({
+      marker,
+      ...(isDots.value && dotGrid.value ? snapToDot(dotGrid.value, marker) : marker),
+    })))
+    // kept after closing: the menu leave transition still measures the activator
+    const popupMarker = shallowRef<{ index: number, element: SVGGElement }>()
+    const popupOpen = shallowRef(false)
+    const menu = shallowRef<VMenu>()
+
     onMounted(() => { mounted.value = true })
 
     watch([mounted, () => props.svg], ([mounted]) => {
@@ -138,6 +170,53 @@ export const VMap = genericComponent<VMapSlots>()({
         emit('error', error.value)
       }
     })
+
+    let sampling = 0
+    watch([map, isDots, () => props.dotColumns], async ([parsed, dots, columns]) => {
+      const run = ++sampling
+      dotGrid.value = undefined
+      if (!parsed || !dots || !props.svg) return
+      try {
+        const grid = await sampleDotGrid(props.svg, parsed.viewBox, Math.max(1, Math.round(Number(columns))))
+        if (run === sampling) dotGrid.value = grid
+      } catch (value) {
+        if (run !== sampling) return
+        error.value = value instanceof Error ? value : new Error(String(value))
+        emit('error', error.value)
+      }
+    })
+
+    watch(() => props.markers, () => { popupOpen.value = false })
+
+    function onMarkerClick (event: MouseEvent | KeyboardEvent, index: number) {
+      if (props.disabled || (navigation.isClickSuppressed() && event instanceof MouseEvent)) return
+      const marker = markerItems.value[index].marker
+      const hasPopup = !!slots['marker-popup'] || !isNullOrUndefined(marker.title)
+      const toggle = popupOpen.value && popupMarker.value?.index === index
+      popupOpen.value = hasPopup && !toggle
+      if (popupOpen.value) popupMarker.value = { index, element: event.currentTarget as SVGGElement }
+      emit('click:marker', event, { marker })
+    }
+
+    function onMarkerKeydown (event: KeyboardEvent, index: number) {
+      if (!['Enter', ' '].includes(event.key)) return
+      event.preventDefault()
+      event.stopPropagation()
+      onMarkerClick(event, index)
+    }
+
+    function onMarkerFocus (event: FocusEvent) {
+      const marker = event.currentTarget as SVGGElement
+      // never fit: a marker is only a few pixels wide, so fitting would jump to max zoom
+      if (marker.matches(':focus-visible')) navigation.reveal(marker, false)
+    }
+
+    // a click on another marker reaches the previous menu as click-outside after the new one opened; stale menus are ignored
+    function onMenuUpdate (value: boolean, index: number) {
+      if (value || index !== popupMarker.value?.index) return
+      popupOpen.value = false
+      if (menu.value?.contentEl?.contains(document.activeElement)) popupMarker.value?.element.focus({ preventScroll: true })
+    }
 
     watch(hovered, id => {
       highlight.value = id ?? null
@@ -322,6 +401,28 @@ export const VMap = genericComponent<VMapSlots>()({
       )
     }
 
+    // keyed per marker: switching markers replaces the menu instead of moving a closing one
+    function MarkerPopup () {
+      const popup = popupMarker.value
+      const marker = popup && props.markers?.[popup.index]
+      if (!marker) return null
+      return (
+        <VMenu
+          key={ popup.index }
+          ref={ menu }
+          modelValue={ popupOpen.value }
+          onUpdate:modelValue={ (value: boolean) => onMenuUpdate(value, popup.index) }
+          activator={ popup.element }
+          openOnClick={ false }
+          location="top"
+        >
+          { slots['marker-popup']?.({ marker }) ?? (
+            <VSheet class="v-map__marker-popup" elevation="4" rounded="lg">{ marker.title }</VSheet>
+          )}
+        </VMenu>
+      )
+    }
+
     useRender(() => (
       <div
         class={[
@@ -354,7 +455,7 @@ export const VMap = genericComponent<VMapSlots>()({
             role="group"
             aria-label={ props.label && t(props.label) }
             aria-disabled={ props.disabled || undefined }
-            tabindex={ !props.disabled && !map.value.regions.length ? 0 : -1 }
+            tabindex={ !props.disabled && (isDots.value || !map.value.regions.length) ? 0 : -1 }
             onClick={ selectRegion }
             onKeydown={ onKeydown }
             onPointerdown={ navigation.onPointerdown }
@@ -369,15 +470,56 @@ export const VMap = genericComponent<VMapSlots>()({
             onFocusin={ onFocus }
             onFocusout={ onFocusout }
           >
-            <g { ...map.value.attributes }>
-              { map.value.children.map(child => renderNode(child, undefined, map.value!.attributes.fill)) }
-            </g>
-            <g { ...pick(map.value.attributes, ['transform', 'clip-path', 'mask']) } aria-hidden="true">
-              { renderLayer(map.value.children, selection.value, 'outline', map.value.attributes.fill) }
-              { renderLayer(map.value.children, new Set(props.disabled ? [] : [focusRing.value]), 'focus', map.value.attributes.fill) }
-              { renderLayer(map.value.children, highlights.value, 'overlay', map.value.attributes.fill) }
-            </g>
+            { isDots.value ? (
+              dotGrid.value && (
+                <path
+                  key="dots"
+                  class="v-map__dots"
+                  d={ dotPath.value }
+                  style={{ '--v-map-dot-cell': `${dotGrid.value.cell}px` }}
+                />
+              )
+            ) : (
+              <>
+                <g { ...map.value.attributes }>
+                  { map.value.children.map(child => renderNode(child, undefined, map.value!.attributes.fill)) }
+                </g>
+                <g { ...pick(map.value.attributes, ['transform', 'clip-path', 'mask']) } aria-hidden="true">
+                  { renderLayer(map.value.children, selection.value, 'outline', map.value.attributes.fill) }
+                  { renderLayer(map.value.children, new Set(props.disabled ? [] : [focusRing.value]), 'focus', map.value.attributes.fill) }
+                  { renderLayer(map.value.children, highlights.value, 'overlay', map.value.attributes.fill) }
+                </g>
+              </>
+            )}
             { slots.map?.({ regions: regions.value, selected: selected.value, viewBox: navigation.viewBox.value }) }
+            { markerItems.value.map(({ marker, x, y }, index) => {
+              const active = popupOpen.value && popupMarker.value?.index === index
+              return (
+                <g
+                  key={ index }
+                  class={['v-map__marker', { 'v-map__marker--active': active }]}
+                  style={{ color: resolveColor(marker.color) }}
+                  transform={ `translate(${x} ${y}) scale(${markerScale.value})` }
+                  role="button"
+                  tabindex={ props.disabled ? -1 : 0 }
+                  aria-label={ marker.title }
+                  aria-expanded={ active }
+                  aria-disabled={ props.disabled || undefined }
+                  onClick={ (event: MouseEvent) => onMarkerClick(event, index) }
+                  onKeydown={ (event: KeyboardEvent) => onMarkerKeydown(event, index) }
+                  onFocus={ onMarkerFocus }
+                >
+                  <circle class="v-map__marker-target" r="1" />
+                  { slots.marker?.({ marker, active }) ?? (
+                    <>
+                      <path class="v-map__marker-ring" d="M0 0h0" />
+                      <path class="v-map__marker-gap" d="M0 0h0" />
+                      <path class="v-map__marker-dot" d="M0 0h0" />
+                    </>
+                  )}
+                </g>
+              )
+            })}
           </svg>
         )}
 
@@ -400,7 +542,9 @@ export const VMap = genericComponent<VMapSlots>()({
           reveal,
         })}
 
-        { mounted.value && !props.hideTooltip && <MapTooltip /> }
+        { mounted.value && !props.hideTooltip && <MapTooltip key="tooltip" /> }
+
+        { mounted.value && <MarkerPopup key="marker-popup" /> }
       </div>
     ))
 

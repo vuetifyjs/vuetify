@@ -128,6 +128,14 @@ The `map` slot renders inside the SVG, in the map's own coordinates. Interactive
 
 <ExamplesExample file="v-map/slot-map" />
 
+### Dots and markers
+
+Use **variant** `dots` to draw the map as a grid of dots, and **dot-columns** to set its density. Regions cannot be hovered, selected, or focused in this variant.
+
+Use **markers** for points that open a popup on click, with the `marker-popup` slot for custom content. Markers use the coordinates of the SVG viewBox. With dots, a marker over land moves onto the dot of its grid cell, while one at sea stays where it is.
+
+<ExamplesExample file="v-map/prop-markers" />
+
 Placing points by latitude and longitude requires the projection the SVG was made with.
 
 ### Server rendering

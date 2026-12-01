@@ -220,4 +220,78 @@ describe('VMap', () => {
       reveal: expect.any(Function),
     })
   })
+
+  it('should draw a dot grid and snap markers on land, but not at sea', async () => {
+    const markers = [{ x: 31, y: 47, title: 'Land' }, { x: 200, y: 100, title: 'Sea' }]
+    render(() => <VMap svg={ MAP } variant="dots" dotColumns={ 20 } markers={ markers } />)
+    await whenLoaded()
+    await expect.poll(() => screen.queryByCSS('.v-map__dots')?.getAttribute('d')?.match(/M/g)?.length).toBe(128)
+    expect(screen.queryByRole('button', { name: 'West' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Land' }).getAttribute('transform')).toMatch(/^translate\(30 50\)/)
+    expect(screen.getByRole('button', { name: 'Sea' }).getAttribute('transform')).toMatch(/^translate\(200 100\)/)
+  })
+
+  it('should toggle the marker popup and return focus on Escape', async () => {
+    const onClick = vi.fn()
+    const markers = [{ x: 100, y: 100, title: 'Office', people: 12 }]
+    render(() => <VMap svg={ MAP } markers={ markers } onClick:marker={ onClick } />)
+    await whenLoaded()
+    const marker = screen.getByRole('button', { name: 'Office' })
+    await userEvent.click(marker)
+    await expect.poll(() => screen.queryByText('Office')).toBeVisible()
+    expect(marker).toHaveAttribute('aria-expanded', 'true')
+    expect(onClick).toHaveBeenCalledWith(expect.any(MouseEvent), { marker: expect.objectContaining({ people: 12 }) })
+    await userEvent.click(marker)
+    await expect.poll(() => marker.getAttribute('aria-expanded')).toBe('false')
+
+    const lock = await commands.getLock()
+    try {
+      marker.focus()
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => screen.queryByCSS('.v-map__marker-popup')).toBeVisible()
+      ;(screen.getByCSS('.v-map__marker-popup') as HTMLElement).focus()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => marker.getAttribute('aria-expanded')).toBe('false')
+      await expect.poll(() => document.activeElement).toBe(marker)
+    } finally {
+      await commands.releaseLock(lock)
+    }
+  })
+
+  it('should pan to a keyboard-focused marker without zooming', async () => {
+    const zoom = shallowRef(4)
+    const center = shallowRef<{ x: number, y: number } | null>(null)
+    const markers = [{ x: 30, y: 30, title: 'Corner' }]
+    render(() => <VMap svg={ MAP } markers={ markers } v-model:zoom={ zoom.value } v-model:center={ center.value } hideTooltip />)
+    await whenLoaded()
+    const marker = screen.getByRole('button', { name: 'Corner' })
+    expect(marker.getBoundingClientRect().width).toBeCloseTo(96, 0)
+    const lock = await commands.getLock()
+    try {
+      ;(screen.getByCSS('[data-v-map-region="east"]') as unknown as SVGElement).focus()
+      await userEvent.tab()
+      expect(marker).toHaveFocus()
+      await expect.poll(() => center.value?.x ?? 200).toBeLessThan(100)
+      expect(zoom.value).toBe(4)
+    } finally {
+      await commands.releaseLock(lock)
+    }
+  })
+
+  it('should move the popup straight to another marker', async () => {
+    const markers = [{ x: 100, y: 100, title: 'First' }, { x: 300, y: 100, title: 'Second' }]
+    render(() => <VMap svg={ MAP } markers={ markers } hideTooltip />)
+    await whenLoaded()
+    await userEvent.click(screen.getByRole('button', { name: 'First' }))
+    await expect.poll(() => screen.queryByCSS('.v-map__marker-popup')?.textContent).toBe('First')
+    await userEvent.click(screen.getByRole('button', { name: 'Second' }))
+    expect(screen.getByRole('button', { name: 'Second' })).toHaveAttribute('aria-expanded', 'true')
+    await expect.poll(() => screen.queryByCSS('.v-map__marker-popup')?.textContent).toBe('Second')
+    // outlasts the 40ms timer VMenu uses to close after a click outside
+    await new Promise(resolve => setTimeout(resolve, 100))
+    expect(screen.getByRole('button', { name: 'Second' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.queryAllByCSS('.v-map__marker-popup').map(popup => popup.textContent)).toEqual(['Second'])
+    await userEvent.click(screen.getByRole('button', { name: 'Second' }))
+    await expect.poll(() => screen.getByRole('button', { name: 'Second' }).getAttribute('aria-expanded')).toBe('false')
+  })
 })
