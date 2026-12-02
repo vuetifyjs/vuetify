@@ -1,5 +1,5 @@
 <template>
-  <div class="board position-relative border border-dashed" style="height: 224px">
+  <div class="board position-relative border border-dashed overflow-hidden" style="height: 224px">
     <v-card
       v-for="node in nodes"
       :key="node.name"

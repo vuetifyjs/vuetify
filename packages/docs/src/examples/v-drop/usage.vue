@@ -1,6 +1,6 @@
 <template>
-  <div class="library">
-    <div class="d-flex flex-column ga-2">
+  <v-row>
+    <v-col class="d-flex flex-column ga-2" cols="12" sm="7">
       <div class="text-label-large">Tracks</div>
       <v-card
         v-for="track in tracks"
@@ -27,9 +27,9 @@
         </div>
       </v-card>
       <div v-if="!tracks.length" class="text-medium-emphasis text-body-medium pa-4">All tracks sorted into playlists</div>
-    </div>
+    </v-col>
 
-    <div class="d-flex flex-column ga-2">
+    <v-col class="d-flex flex-column ga-2" cols="12" sm="5">
       <div class="text-label-large">Playlists</div>
       <v-card
         v-for="playlist in playlists"
@@ -52,8 +52,8 @@
           </div>
         </div>
       </v-card>
-    </div>
-  </div>
+    </v-col>
+  </v-row>
 </template>
 
 <script setup>
@@ -99,12 +99,6 @@
 </script>
 
 <style scoped>
-  .library {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 24px;
-  }
-
   .zone {
     outline: 2px dashed transparent;
     outline-offset: -2px;

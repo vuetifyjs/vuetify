@@ -1,6 +1,6 @@
 <template>
-  <div class="d-flex ga-4">
-    <div class="d-flex flex-column ga-2">
+  <div class="d-flex flex-column flex-sm-row ga-4">
+    <div class="d-flex flex-wrap flex-sm-column ga-2">
       <v-chip
         v-for="(kind, key) in kinds"
         :key="key"
@@ -65,7 +65,7 @@
   let id = 0
   const nodes = ref([
     { id: id++, kind: 'lb', name: 'lb-1', at: { x: 16, y: 16 } },
-    { id: id++, kind: 'node', name: 'node-1', at: { x: 256, y: 16 } },
+    { id: id++, kind: 'node', name: 'node-1', at: { x: 48, y: 96 } },
   ])
 
   function add (payload, drop) {
