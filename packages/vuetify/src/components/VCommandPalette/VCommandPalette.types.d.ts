@@ -1,13 +1,13 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
 import type { Component, ComponentPublicInstance, StyleValue, TransitionProps } from 'vue'
+import type { VCommandPaletteItem } from '@/components/VCommandPalette/commandPalette.types'
 import type { VListChildrenSlots, VListProps } from '@/components/VList/VList.types'
 import type { LocationStrategyFunction } from '@/components/VOverlay/locationStrategies.types'
 import type { ScrollStrategyFunction } from '@/components/VOverlay/scrollStrategies.types'
 import type { OverlaySlots } from '@/components/VOverlay/VOverlay.types'
 import type { Density } from '@/composables/density.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
-import type { VCommandPaletteItem } from '@/labs/VCommandPalette/commandPalette.types'
 import type { Anchor } from '@/util/anchor.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 

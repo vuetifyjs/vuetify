@@ -38,6 +38,8 @@ export type { VChipGroupProps, VChipGroupSlots, VChipGroupEmits } from '@/compon
 export type { VColorInputProps, VColorInputSlots, VColorInputEmits } from '@/components/VColorInput/VColorInput.types'
 export type { VColorPickerProps, VColorPickerEmits } from '@/components/VColorPicker/VColorPicker.types'
 export type { VComboboxProps, VComboboxSlots, VComboboxEmits } from '@/components/VCombobox/VCombobox.types'
+export type { VCommandPaletteProps, VCommandPaletteSlots, VCommandPaletteEmits } from '@/components/VCommandPalette/VCommandPalette.types'
+export type { VCommandPaletteItemProps, VCommandPaletteItemSlots } from '@/components/VCommandPalette/VCommandPaletteItem.types'
 export type { VConfirmEditProps, VConfirmEditSlots, VConfirmEditEmits } from '@/components/VConfirmEdit/VConfirmEdit.types'
 export type { VCounterProps, VCounterSlots } from '@/components/VCounter/VCounter.types'
 export type { VDataIteratorProps, VDataIteratorSlots, VDataIteratorEmits } from '@/components/VDataIterator/VDataIterator.types'

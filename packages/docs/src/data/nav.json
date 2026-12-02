@@ -144,6 +144,7 @@
       "app-bars",
       "bottom-navigation",
       "breadcrumbs",
+      "command-palettes",
       "floating-action-buttons",
       "footers",
       "navigation-buttons",
@@ -299,10 +300,6 @@
     "activeIcon": "mdi-beaker",
     "items": [
       "introduction",
-      {
-        "title": "command-palettes",
-        "subfolder": "components"
-      },
       {
         "title": "mask-inputs",
         "subfolder": "components"
