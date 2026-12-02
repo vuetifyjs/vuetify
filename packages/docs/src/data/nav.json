@@ -252,6 +252,7 @@
       { "subheader": "pickers" },
       "color-pickers",
       "date-pickers",
+      "date-range-pickers",
       "month-pickers",
       "time-pickers",
       { "divider": true },
@@ -300,10 +301,6 @@
       "introduction",
       {
         "title": "command-palettes",
-        "subfolder": "components"
-      },
-      {
-        "title": "date-range-pickers",
         "subfolder": "components"
       },
       {

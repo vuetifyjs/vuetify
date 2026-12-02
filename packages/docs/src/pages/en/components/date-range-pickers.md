@@ -1,4 +1,5 @@
 ---
+emphasized: true
 meta:
   title: Date range pickers
   description: The date range picker component lets users select a start and end date with adjacent calendars or vertically scrolling months.
@@ -9,7 +10,7 @@ related:
   - /components/month-pickers/
 features:
   label: 'C: VDateRangePicker'
-  github: /labs/VDateRangePicker/
+  github: /components/VDateRangePicker/
   report: true
 ---
 
@@ -21,17 +22,9 @@ The `v-date-range-picker` component lets users select a contiguous date range. I
 
 ::: warning
 
-This feature requires [v4.1.0](/getting-started/release-notes/?version=v4.1.0)
+This feature was introduced in [v4.1.0](/getting-started/release-notes/?version=v4.1.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.6** may require import from `vuetify/labs/VDateRangePicker` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js
-import { VDateRangePicker } from 'vuetify/labs/VDateRangePicker'
-```
 
 ## Usage
 

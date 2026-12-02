@@ -26,15 +26,15 @@ Components available through Labs are considered **NOT** production ready and on
 
 ## Usage
 
-Using a Labs component is as simple as importing from `vuetify/labs`. The following example shows how to import and bootstrap `v-date-range-picker` in your component:
+Using a Labs component is as simple as importing from `vuetify/labs`. The following example shows how to import and bootstrap `v-command-palette` in your component:
 
 ```html
 <template>
-  <v-date-range-picker />
+  <v-command-palette />
 </template>
 
 <script setup>
-  import { VDateRangePicker } from 'vuetify/labs/VDateRangePicker'
+  import { VCommandPalette } from 'vuetify/labs/VCommandPalette'
 </script>
 ```
 
@@ -42,16 +42,16 @@ Alternatively you can make the component available globally by importing it in y
 
 ```js { resource="src/plugins/vuetify.js" }
 import { createVuetify } from 'vuetify'
-import { VDateRangePicker } from 'vuetify/labs/VDateRangePicker'
+import { VCommandPalette } from 'vuetify/labs/VCommandPalette'
 
 export default createVuetify({
   components: {
-    VDateRangePicker,
+    VCommandPalette,
   },
 })
 ```
 
-When Vuetify instantiates it will register `VDateRangePicker` as a usable component within templates.
+When Vuetify instantiates it will register `VCommandPalette` as a usable component within templates.
 
 If you wish to install all available Vuetify components use the following code snippet:
 
@@ -77,7 +77,6 @@ The following is a list of available and up-and-coming components for use with L
 | Component                                            | Description                                                | Min Version                                                |
 |------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
 | [v-command-palette](/components/command-palettes/)   | A searchable command palette component                     | [v3.12.0](/getting-started/release-notes/?version=v3.12.0) |
-| [v-date-range-picker](/components/date-range-pickers/) | A dual-month range picker component                      | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
 
 ::: warning
 Lab component APIs are **NOT** finalized and can and will change. You should **EXPECT** for things to break during the course of development.

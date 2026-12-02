@@ -71,6 +71,11 @@ export type {
   VDatePickerMonthsEmits,
 } from '@/components/VDatePicker/VDatePickerMonths.types'
 export type { VDatePickerYearsProps, VDatePickerYearsSlots, VDatePickerYearsEmits } from '@/components/VDatePicker/VDatePickerYears.types'
+export type {
+  VDateRangePickerProps,
+  VDateRangePickerSlots,
+  VDateRangePickerEmits,
+} from '@/components/VDateRangePicker/VDateRangePicker.types'
 export type { VDefaultsProviderProps } from '@/components/VDefaultsProvider/VDefaultsProvider.types'
 export type { VDialogProps, VDialogEmits } from '@/components/VDialog/VDialog.types'
 export type { VDividerProps } from '@/components/VDivider/VDivider.types'
