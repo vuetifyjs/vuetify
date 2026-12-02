@@ -76,6 +76,7 @@ export interface VDatePickerProps {
   showAdjacentMonths?: boolean
   showWeek?: boolean
   style?: StyleValue
+  tabindex?: string | number
   tag?: string | JSXComponent
   text?: string
   theme?: string

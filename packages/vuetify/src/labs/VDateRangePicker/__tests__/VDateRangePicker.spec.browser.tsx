@@ -1,11 +1,12 @@
 // Components
 import { VDateRangePicker } from '../VDateRangePicker'
+import { VDialog } from '@/components/VDialog'
 
 // Utilities
-import { render, screen, userEvent } from '@test'
+import { isClickable, page, render, screen, scroll, userEvent, waitIdle } from '@test'
 import { within } from '@testing-library/vue'
 import { commands } from 'vitest/browser'
-import { nextTick, ref } from 'vue'
+import { nextTick, ref, shallowRef } from 'vue'
 
 const cell = (iso: string) => screen.queryByCSS(`[data-v-date="${iso}"]`)
 const dayBtn = (iso: string) => cell(iso) as HTMLButtonElement | null
@@ -80,13 +81,13 @@ describe('VDateRangePicker', () => {
   })
 
   it('hover preview in one panel updates the preview band in the other', async () => {
-    // Seed the model with a single range-start so the picker opens on April 2026 with no rangeEnd yet.
-    const model = ref<unknown[]>(['2026-04-10'])
+    const model = ref<unknown[]>(['2026-04-10', '2026-04-11'])
     render(() => (
       <VDateRangePicker v-model={ model.value } />
     ))
 
     await expect.poll(() => dayBtn('2026-05-15')).not.toBeNull()
+    await userEvent.click(dayBtn('2026-04-10')!)
 
     // Hover over a date in the right panel — preview should extend from Apr 10 through May 15
     // across both panels (without the cross-panel sync, only the right panel would show preview).
@@ -95,6 +96,262 @@ describe('VDateRangePicker', () => {
     // Cells between Apr 10 and May 15 should now carry preview classes in BOTH panels.
     await expect.poll(() => dayWrapper('2026-04-20')).toHaveClass('v-date-picker-month__day--preview-middle')
     await expect.poll(() => dayWrapper('2026-05-05')).toHaveClass('v-date-picker-month__day--preview-middle')
+  })
+
+  describe('scrollable', () => {
+    it('does not submit a form when selecting a day', async () => {
+      const model = shallowRef<unknown[]>(['2026-04-15'])
+      const submit = vi.fn((event: SubmitEvent) => event.preventDefault())
+      render(() => (
+        <form onSubmit={ submit }>
+          <VDateRangePicker
+            v-model={ model.value }
+            min="2026-04-01"
+            max="2026-04-30"
+            scrollable
+          />
+        </form>
+      ))
+
+      await userEvent.click(screen.getByRole('button', { name: /April 20, 2026/ }))
+      await expect.poll(() => model.value).toEqual([new Date(2026, 3, 20)])
+      expect(submit).not.toHaveBeenCalled()
+    })
+
+    it('starts a new range after a single day and selects across months', async () => {
+      const model = ref<unknown[]>(['2026-04-15'])
+      render(() => (
+        <VDateRangePicker
+          v-model={ model.value }
+          min="2026-04-01"
+          max="2026-05-31"
+          height={ 480 }
+          scrollable
+        />
+      ))
+
+      await userEvent.click(dayBtn('2026-04-30')!)
+      await expect.poll(() => model.value).toEqual([new Date(2026, 3, 30)])
+
+      await expect.poll(() => dayBtn('2026-05-02')).not.toBeNull()
+      await userEvent.click(dayBtn('2026-05-02')!)
+      await expect.poll(() => model.value).toEqual([
+        new Date(2026, 3, 30),
+        new Date(2026, 4, 2, 23, 59, 59, 999),
+      ])
+    })
+
+    it.each([false, true])('selects across months with the keyboard with RTL %s', async rtl => {
+      const lock = await commands.getLock()
+
+      try {
+        const model = shallowRef<unknown[]>(['2026-04-15', '2026-04-20'])
+        render(() => (
+          <div dir={ rtl ? 'rtl' : 'ltr' }>
+            <VDateRangePicker
+              v-model={ model.value }
+              min="2026-04-01"
+              max="2026-06-30"
+              height={ 360 }
+              scrollable
+            />
+          </div>
+        ), null, { locale: { rtl: { en: rtl } } })
+
+        await userEvent.click(dayBtn('2026-04-30')!)
+        await userEvent.keyboard(rtl ? '{ArrowLeft}' : '{ArrowRight}')
+        await expect.poll(() => document.activeElement?.getAttribute('data-v-date')).toBe('2026-05-01')
+
+        const months = screen.getByCSS('.v-date-range-picker__months')
+        await expect.poll(() => dayBtn('2026-05-01')!.getBoundingClientRect().bottom)
+          .toBeLessThanOrEqual(months.getBoundingClientRect().bottom + 1)
+
+        await userEvent.keyboard('{Enter}')
+        await expect.poll(() => model.value).toEqual([
+          new Date(2026, 3, 30),
+          new Date(2026, 4, 1, 23, 59, 59, 999),
+        ])
+      } finally {
+        await commands.releaseLock(lock)
+      }
+    })
+
+    it('keeps a single tab stop, also when the active month is scrolled out', async () => {
+      render(() => (
+        <>
+          <button>before</button>
+          <VDateRangePicker
+            modelValue={['2026-08-15']}
+            min="2026-01-01"
+            max="2026-12-31"
+            height={ 480 }
+            scrollable
+          />
+          <button>after</button>
+        </>
+      ))
+
+      const months = screen.getByCSS('.v-date-range-picker__months')
+      await expect.poll(() => dayBtn('2026-08-15')).not.toBeNull()
+      screen.getByText('before').focus()
+
+      await userEvent.tab()
+      await expect.poll(() => document.activeElement).toBe(dayBtn('2026-08-15'))
+      await userEvent.tab()
+      expect(document.activeElement).toBe(screen.getByText('after'))
+
+      await scroll({ top: 0 }, months)
+      await expect.poll(() => dayBtn('2026-08-15')).toBeNull()
+
+      screen.getByText('before').focus()
+      await userEvent.tab()
+      await expect.poll(() => document.activeElement).toBe(dayBtn('2026-08-15'))
+    })
+
+    it('respects minimum, maximum and allowed dates', async () => {
+      render(() => (
+        <VDateRangePicker
+          modelValue={['2026-04-12']}
+          min="2026-04-10"
+          max="2026-05-10"
+          allowedDates={['2026-04-10', '2026-04-12', '2026-05-10']}
+          scrollable
+        />
+      ))
+
+      await expect.poll(() => dayBtn('2026-05-10')).not.toBeNull()
+      expect(screen.getByRole('button', { name: /April 9, 2026/ })).toBeDisabled()
+      expect(screen.getByRole('button', { name: /April 11, 2026/ })).toBeDisabled()
+      expect(dayBtn('2026-04-10')).toBeEnabled()
+      expect(dayBtn('2026-04-12')).toBeEnabled()
+      expect(dayBtn('2026-05-10')).toBeEnabled()
+      expect(screen.getByRole('button', { name: /May 11, 2026/ })).toBeDisabled()
+    })
+
+    it.each(['readonly', 'disabled'] as const)('prevents date selection when %s', async state => {
+      const lock = await commands.getLock()
+
+      try {
+        const model = ref<unknown[]>(['2026-04-15'])
+        render(() => (
+          <VDateRangePicker
+            v-model={ model.value }
+            min="2026-04-01"
+            max="2026-05-31"
+            readonly={ state === 'readonly' }
+            disabled={ state === 'disabled' }
+            scrollable
+          />
+        ))
+
+        const date = screen.getByRole('button', { name: /April 20, 2026/ })
+        await expect(isClickable(date)).resolves.toBe(false)
+        date.focus()
+        await userEvent.keyboard('{Enter}')
+        expect(model.value).toEqual(['2026-04-15'])
+      } finally {
+        await commands.releaseLock(lock)
+      }
+    })
+
+    it('opens an unbounded calendar on the selected date', async () => {
+      render(() => (
+        <VDateRangePicker modelValue={['2026-02-28']} height={ 480 } scrollable />
+      ))
+
+      const months = screen.getByCSS('.v-date-range-picker__months')
+      await expect.poll(() => dayBtn('2026-02-28')).not.toBeNull()
+      await waitIdle()
+
+      await expect.poll(() => dayBtn('2026-02-28')!.getBoundingClientRect().top)
+        .toBeGreaterThanOrEqual(months.getBoundingClientRect().top)
+      await expect.poll(() => dayBtn('2026-02-28')!.getBoundingClientRect().bottom)
+        .toBeLessThanOrEqual(months.getBoundingClientRect().bottom)
+    })
+
+    it('keeps the selected month visible after a fullscreen dialog opens', async () => {
+      const lock = await commands.getLock()
+
+      try {
+        await page.viewport(390, 844)
+        await commands.setReduceMotionDisabled()
+        const afterEnter = vi.fn()
+        render(() => (
+          <VDialog fullscreen onAfterEnter={ afterEnter }>
+            {{
+              activator: ({ props }) => <button { ...props }>Open picker</button>,
+              default: () => (
+                <VDateRangePicker
+                  modelValue={['2026-11-05', '2026-11-09']}
+                  scrollable
+                />
+              ),
+            }}
+          </VDialog>
+        ))
+
+        await userEvent.click(screen.getByRole('button', { name: 'Open picker' }))
+        await expect.poll(() => afterEnter).toHaveBeenCalledTimes(1)
+        await waitIdle()
+        await waitIdle()
+
+        const months = screen.getByCSS('.v-date-range-picker__months')
+        await expect.poll(() => dayBtn('2026-11-05')).not.toBeNull()
+        await expect.poll(() => dayBtn('2026-11-05')!.getBoundingClientRect().top)
+          .toBeGreaterThanOrEqual(months.getBoundingClientRect().top)
+        await expect.poll(() => dayBtn('2026-11-09')!.getBoundingClientRect().bottom)
+          .toBeLessThanOrEqual(months.getBoundingClientRect().bottom)
+      } finally {
+        await commands.setReduceMotionEnabled()
+        await commands.releaseLock(lock)
+      }
+    })
+
+    it('follows an externally selected range to another month', async () => {
+      const model = ref<unknown[]>(['2026-04-15', '2026-04-20'])
+      render(() => (
+        <VDateRangePicker
+          v-model={ model.value }
+          min="2026-01-01"
+          max="2026-12-31"
+          scrollable
+        />
+      ))
+
+      await expect.poll(() => cell('2026-04-15')).not.toBeNull()
+      model.value = ['2026-10-03', '2026-10-20']
+
+      const months = screen.getByCSS('.v-date-range-picker__months')
+      await expect.poll(() => dayBtn('2026-10-03')).not.toBeNull()
+      await expect.poll(() => dayBtn('2026-10-03')!.getBoundingClientRect().top)
+        .toBeGreaterThanOrEqual(months.getBoundingClientRect().top)
+      await expect.poll(() => dayBtn('2026-10-03')!.getBoundingClientRect().bottom)
+        .toBeLessThanOrEqual(months.getBoundingClientRect().bottom)
+    })
+
+    it('switches between the panel and scrollable layouts without losing the range', async () => {
+      const scrollable = ref(false)
+      const model = ref<unknown[]>(['2026-04-15', '2026-05-20'])
+      render(() => (
+        <VDateRangePicker
+          v-model={ model.value }
+          min="2026-04-01"
+          max="2026-06-30"
+          scrollable={ scrollable.value }
+        />
+      ))
+
+      expect(screen.queryAllByCSS('.v-date-range-picker__panel')).toHaveLength(2)
+
+      scrollable.value = true
+      await expect.poll(() => screen.queryAllByCSS('.v-date-range-picker__months')).toHaveLength(1)
+      expect(cell('2026-04-15')).not.toBeNull()
+
+      scrollable.value = false
+      await expect.poll(() => screen.queryAllByCSS('.v-date-range-picker__panel')).toHaveLength(2)
+      expect(cell('2026-05-20')).not.toBeNull()
+      expect(model.value).toEqual(['2026-04-15', '2026-05-20'])
+    })
   })
 
   describe('auto-navigate on model change', () => {

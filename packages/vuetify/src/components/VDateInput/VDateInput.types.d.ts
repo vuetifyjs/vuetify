@@ -134,6 +134,7 @@ export interface VDateInputProps {
   singleLine?: boolean
   style?: StyleValue
   suffix?: string
+  tabindex?: string | number
   tag?: string | JSXComponent
   text?: string
   theme?: string
