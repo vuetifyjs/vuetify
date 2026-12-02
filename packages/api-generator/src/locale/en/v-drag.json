@@ -1,5 +1,5 @@
 {
-  "value": "Takes an `onEnd` function, `false` to disable, or an options object. Options: `position` (controlled `{ x, y }` offset), `axis`, `bounds` (`'parent'`, `'viewport'`, an element or a selector matched with `closest`), `grid` (snap step in px, also the keyboard step), `handle` and `cancel` (selectors), `threshold` (px before a free move starts), `disabled`, and the `onStart`, `onMove` and `onEnd` callbacks. Returning `false` from `onStart` cancels the drag. Set `data` and `group` to drag a copy to a [v-drop](/api/v-drop-directive/) zone instead.",
+  "value": "Takes an `onEnd` function or an options object. `false`, `null` and other falsy values disable it.\n\n- **position**: controlled `{ x, y }` offset\n- **axis**: `x` or `y`\n- **bounds**: `parent`, `viewport`, an element, or a selector matched with `closest`\n- **grid**: snap step in px, also the keyboard step\n- **handle**, **cancel**: selectors for where a drag can or can't start\n- **threshold**: px the pointer moves before a free move starts\n- **disabled**\n- **onStart**, **onMove**, **onEnd**: callbacks; returning `false` from `onStart` cancels the drag\n- **data**, **group**: drag a copy to a [v-drop](/api/v-drop-directive/) zone instead",
   "modifiers": {
     "x": "Moves only horizontally.",
     "y": "Moves only vertically.",

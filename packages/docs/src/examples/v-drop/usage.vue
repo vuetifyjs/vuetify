@@ -20,13 +20,13 @@
           </v-avatar>
           <div class="flex-1-1 min-w-0">
             <div class="text-body-large text-truncate">{{ track.title }}</div>
-            <div class="muted text-body-small text-truncate">{{ track.artist }}</div>
+            <div class="text-medium-emphasis text-body-small text-truncate">{{ track.artist }}</div>
           </div>
           <v-chip :text="`${track.bpm} BPM`"></v-chip>
-          <span class="muted text-body-small">{{ duration(track.seconds) }}</span>
+          <span class="text-medium-emphasis text-body-small">{{ duration(track.seconds) }}</span>
         </div>
       </v-card>
-      <div v-if="!tracks.length" class="muted text-body-medium pa-4">All tracks sorted into playlists</div>
+      <div v-if="!tracks.length" class="text-medium-emphasis text-body-medium pa-4">All tracks sorted into playlists</div>
     </div>
 
     <div class="d-flex flex-column ga-2">
@@ -46,7 +46,7 @@
           </v-avatar>
           <div class="flex-1-1 min-w-0">
             <div class="text-body-large">{{ playlist.name }}</div>
-            <div class="muted text-body-small">
+            <div class="text-medium-emphasis text-body-small">
               {{ dragged && !accepts(playlist, dragged) ? playlist.rule : summary(playlist) }}
             </div>
           </div>
@@ -105,10 +105,6 @@
     gap: 24px;
   }
 
-  .muted {
-    opacity: var(--v-medium-emphasis-opacity);
-  }
-
   .zone {
     outline: 2px dashed transparent;
     outline-offset: -2px;
@@ -123,7 +119,7 @@
     opacity: .35;
   }
 
-  .zone.v-drop--over {
+  .zone[data-v-drop-over] {
     outline-style: solid;
     scale: 1.03;
   }

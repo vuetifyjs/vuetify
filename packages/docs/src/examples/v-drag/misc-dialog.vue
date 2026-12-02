@@ -5,8 +5,9 @@
         <v-btn v-bind="activatorProps" text="Open dialog"></v-btn>
       </template>
 
+      <!-- viewport keeps the whole card on screen -->
       <v-card v-drag.viewport.handle>
-        <v-card-title class="cursor-move" data-drag-handle>Drag me by the title</v-card-title>
+        <v-card-title tabindex="0" data-drag-handle>Drag me by the title</v-card-title>
         <v-card-text>
           <v-text-field label="Name" hide-details></v-text-field>
         </v-card-text>

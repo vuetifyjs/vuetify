@@ -6,18 +6,27 @@
         :key="key"
         :prepend-icon="kind.icon"
         :text="kind.label"
+        tabindex="0"
         label
         v-drag="{ data: key, group: 'cluster' }"
       ></v-chip>
     </div>
 
-    <div ref="canvas" class="canvas flex-1-1" v-drop="{ group: 'cluster', onDrop: add }">
+    <div
+      ref="board"
+      class="board position-relative border border-dashed flex-1-1"
+      style="height: 320px"
+      v-drop="{ group: 'cluster', onDrop: add }"
+    >
       <v-card
         v-for="node in nodes"
         :key="node.id"
-        class="node rounded-lg"
+        class="node position-absolute top-0 left-0"
         color="surface-variant"
+        height="64"
+        rounded="lg"
         tabindex="0"
+        width="224"
         v-drag.parent="{ position: node.at, grid: 16, onEnd: s => node.at = { x: s.x, y: s.y } }"
         @keydown.backspace="remove(node)"
         @keydown.delete="remove(node)"
@@ -26,12 +35,12 @@
           <v-icon :icon="kinds[node.kind].icon" size="28"></v-icon>
           <div class="min-w-0">
             <div class="text-title-medium text-truncate">{{ node.name }}</div>
-            <div class="spec text-body-small text-truncate">{{ kinds[node.kind].spec }}</div>
+            <div class="opacity-70 text-body-small text-truncate">{{ kinds[node.kind].spec }}</div>
           </div>
         </div>
         <v-btn
           :aria-label="`Remove ${node.name}`"
-          class="remove"
+          class="remove position-absolute top-0 right-0 ma-1"
           density="compact"
           icon="mdi-close"
           size="small"
@@ -47,15 +56,15 @@
   import { ref, useTemplateRef } from 'vue'
 
   const kinds = {
-    lb: { label: 'Load balancer', icon: 'mdi-scale-balance', spec: 'L7 · 2 replicas' },
+    lb: { label: 'Load balancer', icon: 'mdi-call-split', spec: 'L7 · 2 replicas' },
     node: { label: 'k8s node', icon: 'mdi-server', spec: '8 vCPU · 32 GB' },
     shard: { label: 'pg shard', icon: 'mdi-database', spec: '120 GB · primary' },
   }
   const counts = { lb: 1, node: 1, shard: 0 }
-  const canvas = useTemplateRef('canvas')
+  const board = useTemplateRef('board')
   let id = 0
   const nodes = ref([
-    { id: id++, kind: 'lb', name: 'ingress-1', at: { x: 16, y: 16 } },
+    { id: id++, kind: 'lb', name: 'lb-1', at: { x: 16, y: 16 } },
     { id: id++, kind: 'node', name: 'node-1', at: { x: 256, y: 16 } },
   ])
 
@@ -65,10 +74,10 @@
     nodes.value.push({
       id: id++,
       kind,
-      name: `${kind === 'lb' ? 'ingress' : kind}-${++counts[kind]}`,
+      name: `${kind}-${++counts[kind]}`,
       at: {
-        x: snap(drop.x, canvas.value.clientWidth - 224),
-        y: snap(drop.y, canvas.value.clientHeight - 64),
+        x: snap(drop.x, board.value.clientWidth - 224),
+        y: snap(drop.y, board.value.clientHeight - 64),
       },
     })
   }
@@ -79,32 +88,14 @@
 </script>
 
 <style scoped>
-  .canvas {
-    position: relative;
-    height: 320px;
-    border: thin dashed rgba(var(--v-border-color), var(--v-border-opacity));
+  .board {
     background-image: radial-gradient(circle, rgba(var(--v-theme-on-surface), .2) 1.5px, transparent 2px);
     background-size: 16px 16px;
     background-position: -8px -8px;
     background-repeat: repeat;
   }
 
-  .node {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 224px;
-    height: 64px;
-  }
-
-  .spec {
-    opacity: var(--v-medium-emphasis-opacity);
-  }
-
   .remove {
-    position: absolute;
-    top: 2px;
-    inset-inline-end: 2px;
     opacity: 0;
     transition: opacity .15s;
   }

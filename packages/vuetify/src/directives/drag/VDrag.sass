@@ -2,7 +2,7 @@
 @use './variables' as *
 
 @include tools.layer('components')
-  .v-drag__handle
+  [data-v-drag-handle]
     cursor: grab
     touch-action: none
 
@@ -13,15 +13,7 @@
     *
       cursor: grabbing !important
 
-  .v-drag--dragging
-    @include tools.elevation($drag-elevation)
-
-  .v-theme--dark.v-drag--dragging,
-  .v-theme--dark .v-drag--dragging
-    $overlay: rgba(var(--v-theme-on-surface), $drag-overlay-opacity)
-    background-image: linear-gradient($overlay, $overlay)
-
-  .v-drag--source
+  [data-v-drag-source]
     outline: $drag-source-outline
     outline-offset: -2px
     background: transparent !important
@@ -30,9 +22,13 @@
     > *
       visibility: hidden
 
+@include tools.layer('overrides')
+  [data-v-dragging]
+    @include tools.elevation($drag-elevation)
+
 @media (forced-colors: active)
-  .v-drag--dragging
+  [data-v-dragging]
     outline: 2px solid Highlight
 
-  .v-drag--source
+  [data-v-drag-source]
     outline-color: GrayText

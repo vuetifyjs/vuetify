@@ -1,11 +1,11 @@
 <template>
-  <v-sheet class="editor mx-auto pa-4" max-width="600" border rounded>
+  <v-sheet class="d-flex flex-column mx-auto pa-4" height="240" max-width="600" border rounded>
     <v-toolbar
-      class="toolbar"
+      class="align-self-start w-auto"
       color="surface-variant"
       density="compact"
       rounded
-      v-drag.parent.handle="{ position, onEnd: s => position = { x: s.x, y: s.y } }"
+      v-drag.parent.handle="{ position, onMove }"
     >
       <v-icon
         aria-label="Move toolbar"
@@ -19,7 +19,7 @@
       <v-btn icon="mdi-format-underline"></v-btn>
     </v-toolbar>
 
-    <div class="text-body-small text-medium-emphasis position">x: {{ position.x }}, y: {{ position.y }}</div>
+    <div class="mt-auto text-end text-body-small text-medium-emphasis">x: {{ position.x }}, y: {{ position.y }}</div>
   </v-sheet>
 </template>
 
@@ -27,21 +27,8 @@
   import { shallowRef } from 'vue'
 
   const position = shallowRef({ x: 0, y: 0 })
+
+  function onMove ({ x, y }) {
+    position.value = { x: Math.round(x), y: Math.round(y) }
+  }
 </script>
-
-<style scoped>
-  .editor {
-    position: relative;
-    height: 240px;
-  }
-
-  .toolbar {
-    width: max-content;
-  }
-
-  .position {
-    position: absolute;
-    bottom: 12px;
-    inset-inline-end: 16px;
-  }
-</style>

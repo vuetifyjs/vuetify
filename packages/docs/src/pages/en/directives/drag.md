@@ -29,7 +29,7 @@ This feature requires [v4.4.0](/getting-started/release-notes/?version=v4.4.0)
 
 ## Usage
 
-Drag the toolbar by its grip. The directive writes the CSS `translate` property and leaves `transform` untouched.
+The directive writes the CSS `translate` property and leaves `transform` untouched.
 
 <ExamplesExample file="v-drag/usage" />
 
@@ -47,11 +47,7 @@ Drag the toolbar by its grip. The directive writes the CSS `translate` property 
 
 ### Position
 
-Without `position` the directive keeps the offset itself. With `position` the element returns to that value after every drag, so write the new one back in `onEnd`.
-
-### Keyboard
-
-Arrow keys move a focused element without `data` by the `grid` step, or 8px without one. Hold Shift to move four steps at once. The directive does not make the element focusable, so add `tabindex="0"` to the element or its handle.
+Without `position` the directive keeps the offset itself. With `position` the element returns to that value after every drag, so write the new one back in `onMove` or `onEnd`.
 
 ### Drop zones
 
@@ -76,3 +72,9 @@ Use `grid` to snap the position to a step.
 Inputs never start a drag. Use `cancel` to exclude other elements.
 
 <ExamplesExample file="v-drag/misc-dialog" />
+
+## Accessibility
+
+A `data-drag-handle` on a plain `div` can't take focus, so add `tabindex="0"` to it. Without a handle, add it to the element itself. Buttons and other focusable elements need nothing.
+
+Arrow keys move a focused element without `data` by the `grid` step, or 8px without one. Hold Shift to move four steps at once.

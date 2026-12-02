@@ -37,22 +37,41 @@ export interface DropZone {
   drop: (payload: DropPayload, position: DropPosition) => void
 }
 
-const THRESHOLD = 3
+type SourceDrag = { type: string, value: DragSource }
 
-let dnd: DragDropContext | null = null
-let downTarget: Element | null = null
-let current: { source: DragSource, preview: HTMLElement, dropped: boolean, via: DragVia } | null = null
-const sources = new Map<unknown, DragSource>()
+interface CurrentDrag {
+  source: DragSource
+  preview: HTMLElement
+  via: DragVia
+  dropped: boolean
+}
+
+const POINTER_THRESHOLD = 3
+
+let context: DragDropContext<SourceDrag> | null = null
+let current: CurrentDrag | null = null
+let pointerdownTarget: Element | null = null
 
 function createPreview (el: HTMLElement) {
   const rect = el.getBoundingClientRect()
   const clone = el.cloneNode(true) as HTMLElement
+
   clone.removeAttribute('id')
   clone.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'))
   clone.setAttribute('aria-hidden', 'true')
-  clone.classList.add('v-drag--dragging')
-  // Inline, because the cloned element's own classes (.v-card etc.) would override a stylesheet rule
+  clone.setAttribute('data-v-dragging', '')
+
+  // The clone leaves the source's subtree, so it carries theme, direction and inherited text color along
+  for (const marker of ['theme--', 'locale--is-']) {
+    const scope = el.closest(`[class*="${marker}"]`)
+    const scopeClass = scope && Array.from(scope.classList).find(className => className.includes(marker))
+    if (scopeClass) clone.classList.add(scopeClass)
+  }
+
+  const style = getComputedStyle(el)
   Object.assign(clone.style, {
+    color: style.color,
+    direction: style.direction,
     position: 'fixed',
     top: `${rect.top}px`,
     left: `${rect.left}px`,
@@ -62,8 +81,13 @@ function createPreview (el: HTMLElement) {
     zIndex: '2600',
     pointerEvents: 'none',
   })
-  if (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)') clone.style.backgroundColor = 'rgb(var(--v-theme-surface))'
-  ;(el.closest('.v-application') ?? document.body).appendChild(clone)
+
+  const transparent = style.backgroundColor === 'rgba(0, 0, 0, 0)'
+  if (transparent) clone.style.backgroundColor = 'rgb(var(--v-theme-surface))'
+
+  const container = el.closest('.v-application') ?? document.body
+  container.appendChild(clone)
+
   return clone
 }
 
@@ -72,108 +96,142 @@ export function suppressClick () {
     e.stopPropagation()
     e.preventDefault()
   }
+
   window.addEventListener('click', stop, { capture: true, once: true })
   setTimeout(() => window.removeEventListener('click', stop, { capture: true }))
 }
 
-function end (pointer: Point) {
+function startDrag (source: DragSource, origin: Point, via: DragVia) {
+  if (source.onStart(origin, via) === false) return false
+
+  current = {
+    source,
+    preview: createPreview(source.el()),
+    via,
+    dropped: false,
+  }
+
+  source.el().setAttribute('data-v-drag-source', '')
+  getSelection()?.removeAllRanges()
+  document.documentElement.classList.add('v-drag--active')
+
+  return true
+}
+
+function endDrag (pointer: Point) {
   if (!current) return
-  const { source, preview, dropped, via } = current
+
+  const { source, preview, via, dropped } = current
   current = null
+
   preview.remove()
-  source.el().classList.remove('v-drag--source')
+  source.el().removeAttribute('data-v-drag-source')
   document.documentElement.classList.remove('v-drag--active')
+
   if (via === 'pointer') suppressClick()
   source.onEnd(dropped, pointer, via)
 }
 
-function ensure () {
-  if (dnd) return dnd
-  effectScope(true).run(() => {
-    dnd = useDragDrop({
-      adapters: [new PointerAdapter({ threshold: THRESHOLD }), new KeyboardAdapter()],
-      onBeforeStart: drag => {
-        const source = sources.get(drag.id)
-        if (!source) return false
-        if (drag.via === 'pointer' && (!downTarget || !source.canStart(downTarget))) return false
-        const via = drag.via === 'keyboard' ? 'keyboard' : 'pointer'
-        if (source.onStart(drag.origin, via) === false) return false
-        current = { source, preview: createPreview(source.el()), dropped: false, via }
-        source.el().classList.add('v-drag--source')
-        getSelection()?.removeAllRanges()
-        document.documentElement.classList.add('v-drag--active')
-        return true
-      },
-      onMove: drag => {
-        if (!current) return
-        current.preview.style.translate = `${drag.delta.x}px ${drag.delta.y}px`
-        current.source.onMove(drag.current, current.via)
-      },
-      onDrop: drag => end(drag.current),
-      onCancel: drag => end(drag.current),
-    })
+function createContext () {
+  return useDragDrop<SourceDrag>({
+    adapters: [
+      new PointerAdapter({ threshold: POINTER_THRESHOLD }),
+      new KeyboardAdapter(),
+    ],
+    onBeforeStart: drag => {
+      const source = drag.value
+      const via = drag.via === 'keyboard' ? 'keyboard' : 'pointer'
+
+      if (via === 'pointer') {
+        if (!pointerdownTarget || !source.canStart(pointerdownTarget)) return false
+      }
+
+      return startDrag(source, drag.origin, via)
+    },
+    onMove: drag => {
+      if (!current) return
+
+      current.preview.style.translate = `${drag.delta.x}px ${drag.delta.y}px`
+      current.source.onMove(drag.current, current.via)
+    },
+    onDrop: drag => endDrag(drag.current),
+    onCancel: drag => endDrag(drag.current),
   })
+}
+
+function listen () {
   document.addEventListener('pointerdown', e => {
-    downTarget = e.target as Element
+    pointerdownTarget = e.target as Element
   }, true)
+
   // KeyboardAdapter already cancels keyboard drags on Escape
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && current?.via === 'pointer') {
-      e.preventDefault()
-      e.stopPropagation()
-      dnd!.cancel()
-    }
+    if (e.key !== 'Escape' || current?.via !== 'pointer') return
+
+    e.preventDefault()
+    e.stopPropagation()
+    context?.cancel()
   }, true)
-  // Holding a touch drag must not scroll the page; only a non-passive touchmove can stop it
-  document.addEventListener('touchmove', e => {
-    if (current) e.preventDefault()
-  }, { passive: false })
-  return dnd!
+}
+
+function getContext () {
+  if (context) return context
+
+  context = effectScope(true).run(createContext)!
+  listen()
+
+  return context
 }
 
 export function registerSource (source: DragSource) {
-  const context = ensure()
+  const context = getContext()
   const ticket = context.draggables.register({
     el: source.el,
     type: source.group() ?? '',
-    value: source.data(),
+    value: source,
     disabled: source.disabled,
   })
-  sources.set(ticket.id, source)
-  return () => {
-    sources.delete(ticket.id)
-    context.draggables.unregister(ticket.id)
-  }
+
+  return () => context.draggables.unregister(ticket.id)
 }
 
 export function registerZone (zone: DropZone) {
-  const context = ensure()
+  const context = getContext()
   const ticket = context.zones.register({
     el: zone.el,
-    accept: drag => drag.type === (zone.group() ?? '') && zone.canDrop({ source: 'drag', data: drag.value }),
+    accept: drag => {
+      if (drag.type !== (zone.group() ?? '')) return false
+
+      return zone.canDrop({ source: 'drag', data: drag.value.data() })
+    },
     onBeforeDrop: drag => drag.willAccept,
     onDrop: (drag, position) => {
       if (!current) return
+
       current.dropped = true
+
       const el = zone.el()
       const area = el.getBoundingClientRect()
-      const copy = current.preview.getBoundingClientRect()
-      zone.drop({ source: 'drag', data: drag.value }, {
+      const preview = current.preview.getBoundingClientRect()
+
+      zone.drop({ source: 'drag', data: drag.value.data() }, {
         pointer: position.pointer,
-        x: copy.left - area.left - el.clientLeft + el.scrollLeft,
-        y: copy.top - area.top - el.clientTop + el.scrollTop,
+        x: preview.left - area.left - el.clientLeft + el.scrollLeft,
+        y: preview.top - area.top - el.clientTop + el.scrollTop,
       })
     },
   })
+
   const scope = effectScope(true)
   scope.run(() => {
     watch(() => ticket.isOver.value && ticket.willAccept.value, over => {
-      zone.el().classList.toggle('v-drop--over', over)
+      zone.el().toggleAttribute('data-v-drop-over', over)
     })
   })
+
   return () => {
     scope.stop()
-    zone.el().classList.remove('v-drop--over')
+    zone.el().removeAttribute('data-v-drop-over')
     context.zones.unregister(ticket.id)
   }
 }

@@ -13,40 +13,61 @@ export interface DropDirectiveOptions<T = unknown> {
 }
 
 export interface DropDirectiveBinding extends Omit<DirectiveBinding, 'value'> {
-  value?: DropDirectiveOptions | DropDirectiveOptions['onDrop'] | null
+  value?: DropDirectiveOptions | DropDirectiveOptions['onDrop'] | false | null
 }
 
-const zones = new WeakMap<HTMLElement, { options: DropDirectiveOptions, destroy: () => void }>()
+interface DropInstance {
+  options: DropDirectiveOptions
+  destroy: () => void
+}
 
-function normalize (value: DropDirectiveBinding['value']): DropDirectiveOptions | null {
+const instances = new WeakMap<HTMLElement, DropInstance>()
+
+function normalize (binding: DropDirectiveBinding): DropDirectiveOptions | null {
+  const { value } = binding
   if (!value) return null
-  return isFunction(value) ? { onDrop: value } : value
+  if (isFunction(value)) return { onDrop: value }
+
+  return value
+}
+
+function setup (el: HTMLElement, options: DropDirectiveOptions) {
+  const instance: DropInstance = {
+    options,
+    destroy: () => {},
+  }
+
+  instance.destroy = registerZone({
+    el: () => el,
+    group: () => instance.options.group,
+    canDrop: payload => instance.options.canDrop?.(payload) !== false,
+    drop: (payload, position) => instance.options.onDrop(payload, position),
+  })
+
+  instances.set(el, instance)
 }
 
 function mounted (el: HTMLElement, binding: DropDirectiveBinding) {
-  const options = normalize(binding.value)
-  if (!options) return
-  const entry = { options, destroy: () => {} }
-  entry.destroy = registerZone({
-    el: () => el,
-    group: () => entry.options.group,
-    canDrop: payload => entry.options.canDrop?.(payload) !== false,
-    drop: (payload, position) => entry.options.onDrop(payload, position),
-  })
-  zones.set(el, entry)
+  const options = normalize(binding)
+  if (options) setup(el, options)
 }
 
 function updated (el: HTMLElement, binding: DropDirectiveBinding) {
-  const options = normalize(binding.value)
-  const entry = zones.get(el)
+  const options = normalize(binding)
   if (!options) return unmounted(el)
-  if (!entry) return mounted(el, binding)
-  entry.options = options
+
+  const instance = instances.get(el)
+  if (!instance) return setup(el, options)
+
+  instance.options = options
 }
 
 function unmounted (el: HTMLElement) {
-  zones.get(el)?.destroy()
-  zones.delete(el)
+  const instance = instances.get(el)
+  if (!instance) return
+
+  instance.destroy()
+  instances.delete(el)
 }
 
 export const Drop = {
