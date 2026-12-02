@@ -23,18 +23,7 @@ import { clamp, consoleWarn, genericComponent, normalizeMinusSign, omit, propsFa
 
 // Types
 import type { PropType } from 'vue'
-import type { VTextFieldSlots } from '@/components/VTextField/VTextField'
-
-type ControlSlot = {
-  props: Record<string, unknown>
-}
-
-type VNumberInputSlots = Omit<VTextFieldSlots, 'default'> & {
-  increment: ControlSlot
-  decrement: ControlSlot
-}
-
-type ControlVariant = 'default' | 'stacked' | 'split' | 'hidden'
+import type { ControlVariant, VNumberInputSlots } from './VNumberInput.types'
 
 const makeVNumberInputProps = propsFactory({
   controlVariant: {
@@ -80,7 +69,7 @@ const makeVNumberInputProps = propsFactory({
     validator: (v: any) => !v || (v.length === 1 && !/[0-9+-]/.test(v)),
   },
 
-  ...omit(makeVTextFieldProps(), ['modelValue', 'validationValue']),
+  ...omit(makeVTextFieldProps(), ['hideSpinButtons', 'modelValue', 'validationValue']),
 }, 'VNumberInput')
 
 export const VNumberInput = genericComponent<VNumberInputSlots>()({
@@ -310,6 +299,7 @@ export const VNumberInput = genericComponent<VNumberInputSlots>()({
       if (result === null) return
 
       e.preventDefault()
+      if (!result) return
 
       inputElement.value = result.text
       inputElement.setSelectionRange(result.cursor, result.cursor)

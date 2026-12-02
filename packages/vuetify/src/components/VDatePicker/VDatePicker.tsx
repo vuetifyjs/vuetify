@@ -23,28 +23,11 @@ import { computed, nextTick, shallowRef, toRef, watch } from 'vue'
 import { convertToUnit, genericComponent, isFunction, omit, pickWithRest, propsFactory, useRender, wrapInArray } from '@/util'
 
 // Types
-import type { VDatePickerControlsDefaultSlotProps } from './VDatePickerControls'
-import type { VDatePickerHeaderSlots } from './VDatePickerHeader'
-import type { DatePickerDay, VDatePickerMonthSlots } from './VDatePickerMonth'
-import type { VDatePickerMonthsSlots } from './VDatePickerMonths'
-import type { VDatePickerYearsSlots } from './VDatePickerYears'
-import type { VPickerSlots } from '@/components/VPicker/VPicker'
+import type { VDatePickerSlots } from './VDatePicker.types'
+import type { DatePickerDay } from './VDatePickerMonth'
 import type { EventProp, GenericProps } from '@/util'
 
-// Types
-export type VDatePickerSlots =
-  & Omit<VPickerSlots, 'header' | 'default'>
-  & Omit<VDatePickerHeaderSlots, 'default'>
-  & VDatePickerYearsSlots
-  & VDatePickerMonthsSlots
-  & VDatePickerMonthSlots
-  & {
-    header: {
-      header: string
-      transition: string
-    }
-    controls: VDatePickerControlsDefaultSlotProps
-  }
+export type { VDatePickerSlots }
 
 export const makeVDatePickerProps = propsFactory({
   // TODO: implement in v3.5
@@ -165,7 +148,7 @@ export const VDatePicker = genericComponent<new <
     const header = computed(() => {
       if (props.multiple === 'range' && model.value.length === 2) {
         const [startDate, endDate] = model.value
-        const daysBetween = adapter.getDiff(endDate, startDate, 'days') + 1
+        const daysBetween = daysDiff(adapter, startDate, endDate) + 1
 
         return t('$vuetify.datePicker.itemsSelected', daysBetween)
       }

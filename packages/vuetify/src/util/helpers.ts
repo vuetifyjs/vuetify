@@ -31,6 +31,7 @@ import type {
   VNodeChild,
 } from 'vue'
 import { isBoolean, isFunction, isNull, isNullOrUndefined, isNumber, isString, isUndefined } from './v0'
+import type { SelectItemKey, TemplateRef, UnionToIntersection, ValueFormat } from '@/util/shared.types'
 
 export function getNestedValue (obj: any, path: readonly (string | number)[], fallback?: any): any {
   const last = path.length - 1
@@ -58,11 +59,7 @@ export function getObjectValueByPath (obj: any, path?: string | null, fallback?:
   return getNestedValue(obj, path.split('.'), fallback)
 }
 
-export type SelectItemKey<T = Record<string, any>> =
-  | boolean | null | undefined // Ignored
-  | string // Lookup by key, can use dot notation for nested objects
-  | readonly (string | number)[] // Nested lookup by key, each array item is a key in the next level
-  | ((item: T, fallback?: any) => any)
+export type { SelectItemKey }
 
 export function getPropertyFromItem (
   item: any,
@@ -193,7 +190,7 @@ export function keys<O extends {}> (o: O) {
 }
 
 export function has<T extends string> (obj: object, key: T[]): obj is Record<T, unknown> {
-  return key.every(k => obj.hasOwnProperty(k))
+  return key.every(k => Object.hasOwn(obj, k))
 }
 
 type MaybePick<
@@ -403,7 +400,7 @@ export function clamp (value: number, min = 0, max = 1) {
   return Math.max(min, Math.min(max, value))
 }
 
-export type ValueFormat = string | ((ctx: { value: number, max: number, percent: number }) => string)
+export type { ValueFormat }
 
 export function formatValue (format: ValueFormat, value: number, max: number, percent: number): string {
   if (isFunction(format)) return format({ value, max, percent })
@@ -414,10 +411,9 @@ export function formatValue (format: ValueFormat, value: number, max: number, pe
 }
 
 export function getDecimals (value: number) {
-  const trimmedStr = value.toString().trim()
-  return trimmedStr.includes('.')
-    ? (trimmedStr.length - trimmedStr.indexOf('.') - 1)
-    : 0
+  const [significand, exponent = 0] = String(value).split('e')
+  const [, fraction = ''] = significand.split('.')
+  return Math.max(0, fraction.length - Number(exponent))
 }
 
 export function padEnd (str: string, length: number, char = '0') {
@@ -451,7 +447,8 @@ export function humanReadableFileSize (bytes: number, base: 1000 | 1024 = 1000):
 
   const prefix = base === 1024 ? ['Ki', 'Mi', 'Gi'] : ['k', 'M', 'G']
   let unit = -1
-  while (Math.abs(bytes) >= base && unit < prefix.length - 1) {
+  // compare the rounded value so that 999.95 kB becomes 1.0 MB instead of 1000.0 kB
+  while (Number(Math.abs(bytes).toFixed(1)) >= base && unit < prefix.length - 1) {
     bytes /= base
     ++unit
   }
@@ -570,8 +567,7 @@ export class CircularBuffer<T = never> {
   }
 }
 
-export type UnionToIntersection<U> =
-  (U extends any ? (k: U) => void : never) extends ((k: infer I) => void) ? I : never
+export type { UnionToIntersection }
 
 export function getEventCoordinates (e: MouseEvent | TouchEvent) {
   if ('touches' in e) {
@@ -773,11 +769,7 @@ export function defer (timeout: number, cb: () => void) {
   return () => window.clearTimeout(timeoutId)
 }
 
-export type TemplateRef = {
-  (target: Element | ComponentPublicInstance | null): void
-  value: HTMLElement | ComponentPublicInstance | null | undefined
-  readonly el: HTMLElement | undefined
-}
+export type { TemplateRef }
 export function templateRef () {
   const el = shallowRef<HTMLElement | ComponentPublicInstance | null>()
   const fn = (target: HTMLElement | ComponentPublicInstance | null) => {

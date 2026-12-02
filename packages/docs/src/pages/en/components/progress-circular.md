@@ -1,5 +1,4 @@
 ---
-emphasized: true
 meta:
   nav: Progress circular
   title: Progress circular component

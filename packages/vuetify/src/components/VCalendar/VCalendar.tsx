@@ -45,49 +45,17 @@ import type { PropType } from 'vue'
 import type {
   CalendarCategory, CalendarCategoryTextFunction,
   CalendarDayBodySlotScope,
-  CalendarDaySlotScope, CalendarEvent, CalendarEventParsed,
+  CalendarDaySlotScope,
   CalendarTimestamp,
 } from './types'
-import type { EventProp, GenericProps, JSXComponent } from '@/util'
-
-// Types
-interface VCalendarRenderProps {
-  start: CalendarTimestamp
-  end: CalendarTimestamp
-  component: JSXComponent & { filterProps: <T>(props: T) => Partial<T> }
-  maxDays: number
-  categories: CalendarCategory[]
-}
-
-interface EventSlotScope {
-  event: CalendarEvent
-  outside: boolean
-  singline: boolean
-  overlapsNoon: boolean
-  formatTime: (withTime: CalendarTimestamp, ampm: boolean) => string
-  timeSummary: () => string
-  eventSummary: () => JSX.Element
-  eventParsed: CalendarEventParsed
-  day: CalendarDaySlotScope
-  start: boolean
-  end: boolean
-  timed: boolean
-}
-
-interface DaySlotScope extends CalendarTimestamp {
-  outside: boolean
-  index: number
-  week: CalendarTimestamp[]
-}
-
-interface DayHeaderSlotScope extends CalendarTimestamp {
-  index: number
-  week: CalendarTimestamp[]
-}
-
-interface CalendarDayCategorySlotScope extends CalendarDayBodySlotScope {
-  category: CalendarCategory
-}
+import type {
+  CalendarDayCategorySlotScope,
+  DayHeaderSlotScope,
+  DaySlotScope,
+  EventSlotScope,
+  VCalendarRenderProps,
+} from './VCalendar.types'
+import type { EventProp, GenericProps } from '@/util'
 
 export const VCalendar = genericComponent<new (
   props: {
@@ -331,52 +299,18 @@ export const VCalendar = genericComponent<new (
 
     function getCategoryList (categories: CalendarCategory[]): CalendarCategory[] {
       if (!base.noEvents.value) {
-        const categoryMap: any = categories.reduce((map: any, category, index) => {
-          if (isObject(category) && category.categoryName) map[category.categoryName] = { index, count: 0 }
-          else if (isString(category)) map[category] = { index, count: 0 }
-          return map
-        }, {})
-
-        if (!props.categoryHideDynamic || !props.categoryShowAll) {
-          let categoryLength = categories.length
-
-          base.parsedEvents.value.forEach(ev => {
-            let category = ev.category
-
-            if (!isString(category)) {
-              category = props.categoryForInvalid
-            }
-
-            if (!category) {
-              return
-            }
-
-            if (category in categoryMap) {
-              categoryMap[category].count++
-            } else if (!props.categoryHideDynamic) {
-              categoryMap[category] = {
-                index: categoryLength++,
-                count: 1,
-              }
-            }
-          })
-        }
+        const usedCategories = new Set<string>()
 
         if (!props.categoryShowAll) {
-          for (const category in categoryMap) {
-            if (categoryMap[category].count === 0) {
-              delete categoryMap[category]
-            }
+          for (const event of base.parsedEvents.value) {
+            const category = isString(event.category) ? event.category : props.categoryForInvalid
+            if (category) usedCategories.add(category)
           }
         }
 
         categories = categories.filter((category: CalendarCategory) => {
-          if (isObject(category) && category.categoryName) {
-            return categoryMap.hasOwnProperty(category.categoryName)
-          } else if (isString(category)) {
-            return categoryMap.hasOwnProperty(category)
-          }
-          return false
+          const name = isObject(category) ? category.categoryName : category
+          return isString(name) && !!name && (props.categoryShowAll || usedCategories.has(name))
         })
       }
       return categories

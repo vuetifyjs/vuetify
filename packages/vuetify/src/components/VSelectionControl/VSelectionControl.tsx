@@ -27,34 +27,11 @@ import {
 } from '@/util'
 
 // Types
-import type { CSSProperties, ExtractPropTypes, Ref, VNode, WritableComputedRef } from 'vue'
-import type { IconValue } from '@/composables/icons'
+import type { ExtractPropTypes } from 'vue'
+import type { SelectionControlSlot, VSelectionControlSlots } from './VSelectionControl.types'
 import type { EventProp, GenericProps } from '@/util'
 
-export type SelectionControlSlot = {
-  model: WritableComputedRef<boolean>
-  textColorClasses: Ref<string[]>
-  textColorStyles: Ref<CSSProperties>
-  backgroundColorClasses: Ref<string[]>
-  backgroundColorStyles: Ref<CSSProperties>
-  inputNode: VNode
-  icon: IconValue | undefined
-  props: {
-    onBlur: (e: Event) => void
-    onFocus: (e: FocusEvent) => void
-    id: string
-  }
-}
-
-export type VSelectionControlSlots = {
-  default: {
-    backgroundColorClasses: Ref<string[]>
-    backgroundColorStyles: Ref<CSSProperties>
-  }
-  label: { label: string | undefined, props: Record<string, unknown> }
-  description: never
-  input: SelectionControlSlot
-}
+export type { SelectionControlSlot, VSelectionControlSlots }
 
 export const makeVSelectionControlProps = propsFactory({
   indeterminate: Boolean,
@@ -204,11 +181,14 @@ export const VSelectionControl = genericComponent<new <T>(
       isChecked: () => model.value,
     })
 
-    group?.onForceUpdate(() => {
+    function syncChecked () {
       if (input.value) {
         input.value.checked = model.value
+        input.value.indeterminate = props.indeterminate
       }
-    })
+    }
+
+    group?.onForceUpdate(syncChecked)
 
     function onFocus (e: FocusEvent) {
       if (props.disabled) return
@@ -241,10 +221,8 @@ export const VSelectionControl = genericComponent<new <T>(
         return
       }
 
-      if (props.readonly && group) {
-        nextTick(() => group.forceUpdate())
-      }
       model.value = (e.target as HTMLInputElement).checked
+      nextTick(group ? group.forceUpdate : syncChecked)
     }
 
     useRender(() => {

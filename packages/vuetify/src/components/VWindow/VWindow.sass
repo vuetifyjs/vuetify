@@ -9,6 +9,7 @@
     &__container
       display: flex
       flex-direction: column
+      justify-content: var(--v-overlay-content-justify, flex-start)
       height: inherit
       position: relative
       transition: $window-transition
@@ -95,7 +96,6 @@
       &-leave-from,
       &-leave-to
         position: absolute
-        top: 0
         width: 100%
 
     &-x-transition
@@ -135,7 +135,6 @@
       &-leave-from,
       &-leave-to
         position: absolute
-        top: 0
         width: 100%
 
       &-enter-from,

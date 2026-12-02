@@ -23,10 +23,7 @@ import { clamp, convertToUnit, genericComponent, isNullOrUndefined, isObject, pr
 
 // Types
 import type { PropType } from 'vue'
-
-type VProgressLinearSlots = {
-  default: { value: number, buffer: number }
-}
+import type { VProgressLinearSlots } from './VProgressLinear.types'
 
 export const makeVProgressLinearProps = propsFactory({
   absolute: Boolean,
@@ -119,7 +116,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
       textColorStyles: trackColorStyles,
     } = useTextColor(() => props.bgColor)
     const { roundedClasses, roundedStyles } = useRounded(props)
-    const { isIntersecting } = useElementIntersection(root)
+    const { isIntersecting } = useElementIntersection(() => props.active ? root.value : undefined, { immediate: false })
     const { state: revealState, duration: revealDuration } = useReveal(props)
 
     const max = computed(() => parseFloat(props.max))

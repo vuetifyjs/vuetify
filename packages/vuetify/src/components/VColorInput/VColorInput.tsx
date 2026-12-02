@@ -10,6 +10,7 @@ import { makeVTextFieldProps, VTextField } from '@/components/VTextField/VTextFi
 
 // Composables
 import { makeFocusProps } from '@/composables/focus'
+import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { closeWhenFocusLeaves, useOpenOnFocus } from '@/composables/openOnFocus'
 import { useProxiedModel } from '@/composables/proxiedModel'
@@ -20,18 +21,11 @@ import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
-import type { VTextFieldSlots } from '@/components/VTextField/VTextField'
+import type { VColorInputActionsSlot, VColorInputSlots } from './VColorInput.types'
+import type { VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
+import type { VMenuProps } from '@/components/VMenu/VMenu.types'
 
-export type VColorInputActionsSlot = {
-  save: () => void
-  cancel: () => void
-  isPristine: boolean
-}
-
-export type VColorInputSlots = Omit<VTextFieldSlots, 'default'> & {
-  actions: VColorInputActionsSlot
-  default: never
-}
+export type { VColorInputActionsSlot, VColorInputSlots }
 
 const availablePipLocations = ['prepend', 'prepend-inner', 'append', 'append-inner'] as const
 export type PipLocation = typeof availablePipLocations[number]
@@ -39,7 +33,7 @@ export type PipLocation = typeof availablePipLocations[number]
 export const makeVColorInputProps = propsFactory({
   hidePip: Boolean,
   colorPip: Boolean,
-  menuProps: Object as PropType<VMenu['$props']>,
+  menuProps: Object as PropType<VMenuProps>,
   openOnFocus: Boolean,
   pipIcon: {
     type: String,
@@ -54,12 +48,14 @@ export const makeVColorInputProps = propsFactory({
     type: String as PropType<VAvatar['$props']['variant']>,
     default: 'text',
   },
-  pickerProps: Object as PropType<VColorPicker['$props']>,
+  pickerProps: Object as PropType<VColorPickerProps>,
 
   ...makeFocusProps(),
   ...makeVConfirmEditProps(),
-  ...makeVTextFieldProps(),
+  ...omit(makeVTextFieldProps(), ['hideSpinButtons']),
   ...omit(makeVColorPickerProps(), [
+    'disabled',
+    'readonly',
     'location',
     'height',
     'minHeight',
@@ -79,11 +75,12 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
   setup (props, { slots }) {
     const model = useProxiedModel(props, 'modelValue')
     const menu = shallowRef(false)
+    const form = useForm(props)
     const vMenuRef = shallowRef<VMenu>()
     const vTextFieldRef = shallowRef<VTextField>()
     const isFocused = shallowRef(props.focused)
 
-    const isInteractive = computed(() => !props.disabled && !props.readonly)
+    const isInteractive = computed(() => !form.isDisabled.value && !form.isReadonly.value)
 
     const display = computed(() => model.value || null)
 
@@ -126,6 +123,8 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
       const confirmEditProps = VConfirmEdit.filterProps(props)
       const colorPickerProps = {
         ...VColorPicker.filterProps(omit(props, [
+          'disabled',
+          'readonly',
           'active',
           'bgColor',
           'color',
@@ -134,6 +133,8 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
           'minWidth',
           'width',
         ])),
+        disabled: form.isDisabled.value,
+        readonly: form.isReadonly.value,
         ...props.pickerProps,
       }
       const textFieldProps = VTextField.filterProps(props)
@@ -166,11 +167,11 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
           modelValue={ display.value }
           onKeydown={ isInteractive.value ? onKeydown : undefined }
           focused={ menu.value || isFocused.value }
-          onClick:control={ !props.disabled ? onClick : undefined }
-          onClick:prependInner={ !props.disabled ? onClick : undefined }
+          onClick:control={ !form.isDisabled.value ? onClick : undefined }
+          onClick:prependInner={ !form.isDisabled.value ? onClick : undefined }
           onUpdate:focused={ event => isFocused.value = event }
           onBlur={ onBlur }
-          onClick:appendInner={ !props.disabled ? onClick : undefined }
+          onClick:appendInner={ !form.isDisabled.value ? onClick : undefined }
           onUpdate:modelValue={ val => {
             model.value = val
           }}

@@ -8,16 +8,16 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, nextTick, onBeforeMount, ref, shallowRef, toRef } from 'vue'
-import { genericComponent, propsFactory, useRender } from '@/util'
+import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
-import type { VTextFieldSlots } from '@/components/VTextField/VTextField'
+import type { VMaskInputSlots } from './VMaskInput.types'
 
-export type VMaskInputSlots = VTextFieldSlots
+export type { VMaskInputSlots }
 
 export const makeVMaskInputProps = propsFactory({
   returnMaskedValue: Boolean,
-  ...makeVTextFieldProps(),
+  ...omit(makeVTextFieldProps(), ['hideSpinButtons']),
   ...makeMaskProps(),
 }, 'VMaskInput')
 
@@ -115,6 +115,20 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       if (e.key === 'Backspace' && hasSelection) {
         e.preventDefault()
         deleteSelection(e)
+      }
+    }
+
+    function onBeforeinput (e: InputEvent) {
+      const inputElement = e.target as HTMLInputElement
+      const start = inputElement.selectionStart ?? 0
+      const end = inputElement.selectionEnd ?? 0
+
+      if (!props.mask || e.inputType !== 'insertText' || !e.data || start === end) return
+
+      const value = inputElement.value
+      const settle = (text: string) => mask.unmask(mask.mask(text))
+      if (settle(value.slice(0, start) + e.data + value.slice(end)) === settle(value.slice(0, start) + value.slice(end))) {
+        e.preventDefault()
       }
     }
 
@@ -227,6 +241,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
           onCut={ onCut }
           onPaste={ onPaste }
           onKeydown={ onKeyDown }
+          onBeforeinput={ onBeforeinput }
         >
           {{ ...slots }}
         </VTextField>

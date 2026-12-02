@@ -57,22 +57,13 @@ import {
 
 // Types
 import type { PropType, Ref } from 'vue'
+import type { Value } from './VCombobox.types'
 import type { VFieldSlots } from '@/components/VField/VField'
 import type { VInputSlots } from '@/components/VInput/VInput'
 import type { FilteredOrder } from '@/composables/filter'
 import type { ListItem } from '@/composables/list-items'
 import type { GenericProps, SelectItemKey } from '@/util'
-
-type Primitive = string | number | boolean | symbol
-
-type Val <T, ReturnObject extends boolean> = string | ([T] extends [Primitive]
-  ? T
-  : (ReturnObject extends true ? T : any))
-
-type Value <T, ReturnObject extends boolean, Multiple extends boolean> =
-  Multiple extends true
-    ? readonly Val<T, ReturnObject>[]
-    : Val<T, ReturnObject> | null
+import type { ItemType } from '@/util/shared.types'
 
 export const makeVComboboxProps = propsFactory({
   alwaysFilter: Boolean,
@@ -97,10 +88,8 @@ export const makeVComboboxProps = propsFactory({
   ...omit(makeVTextFieldProps({
     modelValue: null,
     role: 'combobox',
-  }), ['validationValue', 'dirty']),
+  }), ['validationValue', 'dirty', 'hideSpinButtons']),
 }, 'VCombobox')
-
-type ItemType<T> = T extends readonly (infer U)[] ? U : never
 
 export const VCombobox = genericComponent<new <
   T extends readonly any[],
@@ -488,7 +477,7 @@ export const VCombobox = genericComponent<new <
 
     /** @param set - null means toggle */
     function select (item: ListItem | undefined, set: boolean | null = true, keepMenu = false) {
-      if (!item || item.props.disabled) return
+      if (form.isDisabled.value || !item || item.props.disabled) return
 
       const comparator = props.valueComparator || deepEqual
 

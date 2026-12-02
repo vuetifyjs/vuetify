@@ -2,33 +2,12 @@
 import { computed, inject, provide, readonly, ref, toRef, watch } from 'vue'
 import { createVuetifyAdapter } from '@/locale/adapters/vuetify'
 import { createV0Rtl } from '@/util'
+
 // Types
-import type { InjectionKey, Ref, ShallowRef } from 'vue'
+import type { InjectionKey, Ref } from 'vue'
+import type { LocaleInstance, LocaleMessages, LocaleOptions } from './locale.types'
 
-export interface LocaleMessages {
-  [key: string]: LocaleMessages | string
-}
-
-export interface LocaleOptions {
-  decimalSeparator?: string
-  numericGroupSeparator?: string
-  messages?: LocaleMessages
-  locale?: string
-  fallback?: string
-  adapter?: LocaleInstance
-}
-
-export interface LocaleInstance {
-  name: string
-  decimalSeparator: ShallowRef<string>
-  numericGroupSeparator: ShallowRef<string>
-  messages: Ref<LocaleMessages>
-  current: Ref<string>
-  fallback: Ref<string>
-  t: (key: string, ...params: unknown[]) => string
-  n: (value: number) => string
-  provide: (props: LocaleOptions) => LocaleInstance
-}
+export type { LocaleInstance, LocaleMessages, LocaleOptions }
 
 export const LocaleSymbol: InjectionKey<LocaleInstance & RtlInstance> = Symbol.for('vuetify:locale')
 
@@ -120,10 +99,12 @@ function genDefaults () {
     srCyrl: false,
     srLatn: false,
     sv: false,
+    tg: false,
     th: false,
     tr: false,
     az: false,
     uk: false,
+    uz: false,
     vi: false,
     zhHans: false,
     zhHant: false,
@@ -131,7 +112,8 @@ function genDefaults () {
 }
 
 export function createRtl (i18n: LocaleInstance, options?: RtlOptions): RtlInstance {
-  const rtl = ref<Record<string, boolean>>(options?.rtl ?? genDefaults())
+  // spread/copy to avoid server-side memory leak when options.rtl is shared between requests
+  const rtl = ref<Record<string, boolean>>(options?.rtl ? { ...options.rtl } : genDefaults())
   const direction = createV0Rtl()
 
   // The locale map stays the driver. Sync flush keeps isRtl current in the
