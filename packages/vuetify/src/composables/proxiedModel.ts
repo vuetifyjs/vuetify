@@ -11,6 +11,13 @@ import type { EventProp } from '@/util'
 
 type InnerVal<T> = T extends any[] ? Readonly<T> : T
 
+const ExternalValue = Symbol('External value')
+
+// V8 can keep an accessor in shape metadata after its component unmounts.
+function getExternalValue (this: { [ExternalValue]: () => unknown }) {
+  return this[ExternalValue]()
+}
+
 // Composables
 export function useProxiedModel<
   Props extends object & { [key in Prop as `onUpdate:${Prop}`]: EventProp | undefined },
@@ -66,8 +73,9 @@ export function useProxiedModel<
     },
   }) as any as Ref<InnerVal<Inner>> & { readonly externalValue: Props[Prop] }
 
-  Object.defineProperty(model, 'externalValue', {
-    get: () => isControlled.value ? props[prop] : internal.value,
+  Object.defineProperties(model, {
+    [ExternalValue]: { value: () => isControlled.value ? props[prop] : internal.value },
+    externalValue: { get: getExternalValue },
   })
 
   return model
