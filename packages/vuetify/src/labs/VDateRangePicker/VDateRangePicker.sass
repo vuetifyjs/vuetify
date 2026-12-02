@@ -34,22 +34,17 @@
 
     &--scrollable.v-picker.v-sheet
       display: inline-flex
+
+    &--scrollable
       flex: 1 1 auto
       flex-direction: column
       block-size: $date-range-picker-scrollable-height
-      min-block-size: 0
-      inline-size: auto
       min-inline-size: min(#{$date-range-picker-scrollable-width}, 100%)
       max-inline-size: 100%
 
       > .v-picker__body
         flex: 1 1 auto
         flex-direction: column
-        min-height: 0
-
-      > .v-picker__header-wrapper,
-      > .v-picker__actions
-        flex: none
 
       .v-picker-title
         padding: $date-range-picker-title-padding
@@ -70,8 +65,6 @@
       display: flex
       flex: 1 1 auto
       flex-direction: column
-      min-height: 0
-      min-inline-size: 0
       overflow: hidden
 
     &__weekdays,
@@ -82,15 +75,13 @@
 
     &__weekdays
       display: flex
-      flex: none
       padding: $date-range-picker-weekdays-padding
-      border-bottom: thin solid $date-range-picker-divider-color
+      border-block-end: thin solid $date-range-picker-divider-color
 
       > .v-date-picker-month__days-row
         flex: 1 1 auto
 
     &__months
-      min-height: 0
       overflow-anchor: none
       overscroll-behavior: contain
       scrollbar-width: none
