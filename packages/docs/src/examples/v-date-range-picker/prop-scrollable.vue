@@ -1,75 +1,67 @@
 <template>
-  <div class="mx-auto" style="max-width: 400px">
+  <div class="mx-auto py-8" style="max-width: 400px">
     <v-dialog
       v-model="dialog"
-      :fullscreen="fullscreen"
+      :fullscreen="mobile"
       width="auto"
+      @after-leave="confirm?.cancel()"
     >
       <template v-slot:activator="{ props: activatorProps }">
         <v-text-field
-          :model-value="formattedRange"
-          label="Trip dates"
+          :model-value="range.map(formatDate).join(' – ')"
+          label="Date range"
           prepend-inner-icon="mdi-calendar-range"
           variant="outlined"
           v-bind="activatorProps"
+          clearable
           hide-details
           readonly
+          @click:clear="range = []"
         ></v-text-field>
       </template>
 
-      <v-card>
-        <v-toolbar color="transparent" density="compact">
-          <v-btn
-            aria-label="Close date picker"
-            icon="mdi-close"
-            @click="dialog = false"
-          ></v-btn>
+      <v-confirm-edit
+        ref="confirm"
+        v-model="range"
+        hide-actions
+        @cancel="dialog = false"
+        @save="dialog = false"
+      >
+        <template v-slot:default="{ model: proxy, save, cancel, isPristine }">
+          <v-card :rounded="mobile ? 0 : 'lg'">
+            <v-toolbar v-if="mobile" color="transparent">
+              <v-btn aria-label="Close" icon="mdi-close" @click="cancel"></v-btn>
+              <v-spacer></v-spacer>
+              <v-btn :disabled="isPristine" text="Save" @click="save"></v-btn>
+            </v-toolbar>
 
-          <v-toolbar-title>
-            <span v-if="compact" class="d-block text-wrap text-body-1">{{ selection }}</span>
-            <span v-else>Trip dates</span>
-          </v-toolbar-title>
-
-          <v-btn
-            :disabled="range.length !== 2"
-            color="primary"
-            text="Done"
-            @click="dialog = false"
-          ></v-btn>
-        </v-toolbar>
-
-        <v-date-range-picker
-          v-model="range"
-          :hide-header="compact"
-          :max="max"
-          :min="min"
-          color="primary"
-          hide-title
-          scrollable
-        ></v-date-range-picker>
-      </v-card>
+            <v-date-range-picker v-model="proxy.value" scrollable>
+              <template v-if="!mobile" v-slot:footer>
+                <v-btn :disabled="!proxy.value.length" text="Clear" @click="proxy.value = []"></v-btn>
+                <v-spacer></v-spacer>
+                <v-btn text="Cancel" @click="cancel"></v-btn>
+                <v-btn :disabled="isPristine" text="Save" @click="save"></v-btn>
+              </template>
+            </v-date-range-picker>
+          </v-card>
+        </template>
+      </v-confirm-edit>
     </v-dialog>
   </div>
 </template>
 
 <script setup>
-  import { computed, shallowRef, toRef } from 'vue'
+  import { shallowRef } from 'vue'
   import { useDate, useDisplay } from 'vuetify'
 
   const adapter = useDate()
-  const { mobile, width, height } = useDisplay()
-  const compact = toRef(() => width.value > height.value && height.value < 500)
-  const fullscreen = toRef(() => mobile.value || compact.value)
+  const { xs: mobile } = useDisplay()
   const today = adapter.date()
-  const min = adapter.startOfMonth(today)
-  const max = adapter.endOfMonth(adapter.addMonths(today, 11))
-
   const dialog = shallowRef(false)
-  const range = shallowRef([today, adapter.addDays(today, 6)])
-  const selection = toRef(() => range.value
-    .map(value => adapter.format(adapter.date(value), 'fullDate'))
-    .join(' – ') || 'Trip dates')
-  const formattedRange = computed(() => range.value
-    .map(date => adapter.format(date, 'keyboardDate'))
-    .join(' – '))
+  const confirm = shallowRef()
+  const range = shallowRef([today, adapter.addDays(today, 4)])
+
+  function formatDate (value) {
+    return adapter.format(adapter.date(value), 'keyboardDate')
+  }
 </script>
