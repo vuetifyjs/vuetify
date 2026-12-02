@@ -3,7 +3,7 @@ import './VDrag.sass'
 
 // Utilities
 import { nextTick } from 'vue'
-import { registerSource, suppressClick } from './source'
+import { activate, deactivate, registerSource, suppressClick } from './source'
 import { clamp, isFunction, isObject, isString } from '@/util'
 
 // Types
@@ -30,6 +30,7 @@ export interface DragDirectiveOptions<T = unknown> {
   axis?: 'x' | 'y'
   bounds?: 'parent' | 'viewport' | string | Element
   grid?: number | [number, number]
+  translate?: boolean
   data?: T
   group?: string
   onStart?: (state: DragState<T>) => boolean | void
@@ -107,7 +108,9 @@ function toTranslate (offset: Point) {
   return `${offset.x}px ${offset.y}px`
 }
 
-function applyOffset (el: HTMLElement, offset: Point) {
+function applyOffset (el: HTMLElement, { offset, options }: DragInstance) {
+  if (options.translate === false) return
+
   const atOrigin = offset.x === 0 && offset.y === 0
   el.style.translate = atOrigin ? '' : toTranslate(offset)
 }
@@ -165,6 +168,7 @@ function gridSteps ({ grid }: DragDirectiveOptions) {
 function createFreeMove (el: HTMLElement, instance: DragInstance) {
   let press: {
     pointerId: number
+    target: Element
     origin: Point
     startOffset: Point
     limits: Limits
@@ -207,11 +211,15 @@ function createFreeMove (el: HTMLElement, instance: DragInstance) {
       y: axis === 'x' ? from.y : clamp(snap(from.y + delta.y, stepY), limits.minY, limits.maxY),
     }
 
-    applyOffset(el, instance.offset)
+    applyOffset(el, instance)
   }
 
   function finish (pointer: Point, via: DragState['via']) {
     instance.options.onEnd?.(state(pointer, via))
+    if (instance.options.translate === false) {
+      instance.offset = { x: 0, y: 0 }
+      return
+    }
     if (!instance.options.position) return
 
     // Wait for onEnd to write the new position back before restoring it
@@ -220,18 +228,18 @@ function createFreeMove (el: HTMLElement, instance: DragInstance) {
       if (!position) return
 
       instance.offset = { ...position }
-      applyOffset(el, instance.offset)
+      applyOffset(el, instance)
     })
   }
 
-  function start () {
+  function start (target: Element) {
     getSelection()?.removeAllRanges()
-    document.documentElement.classList.add('v-drag--active')
+    activate(target)
     el.setAttribute('data-v-dragging', '')
   }
 
   function stop () {
-    if (press?.started) document.documentElement.classList.remove('v-drag--active')
+    if (press?.started) deactivate()
     press = null
     el.removeAttribute('data-v-dragging')
 
@@ -249,6 +257,7 @@ function createFreeMove (el: HTMLElement, instance: DragInstance) {
 
     press = {
       pointerId: e.pointerId,
+      target,
       origin: { x: e.clientX, y: e.clientY },
       startOffset: { ...instance.offset },
       limits: measureLimits(),
@@ -275,7 +284,7 @@ function createFreeMove (el: HTMLElement, instance: DragInstance) {
 
       if (instance.options.onStart?.(state(pointer, 'pointer')) === false) return stop()
       press.started = true
-      start()
+      start(press.target)
     }
 
     moveBy(delta, press.startOffset, press.limits)
@@ -387,7 +396,7 @@ function setup (el: HTMLElement, options: DragDirectiveOptions) {
   if (isSource(options)) {
     instance.destroy = createSource(el, instance)
   } else {
-    applyOffset(el, instance.offset)
+    applyOffset(el, instance)
     instance.destroy = createFreeMove(el, instance)
   }
 
@@ -421,7 +430,7 @@ function updated (el: HTMLElement, binding: DragDirectiveBinding) {
   if (position.x === instance.offset.x && position.y === instance.offset.y) return
 
   instance.offset = { ...position }
-  applyOffset(el, instance.offset)
+  applyOffset(el, instance)
 }
 
 function unmounted (el: HTMLElement) {
@@ -434,10 +443,10 @@ function unmounted (el: HTMLElement) {
 }
 
 function getSSRProps (binding: DragDirectiveBinding) {
-  const position = normalize(binding)?.position
-  if (!position) return {}
+  const options = normalize(binding)
+  if (!options?.position || options.translate === false) return {}
 
-  return { style: { translate: toTranslate(position) } }
+  return { style: { translate: toTranslate(options.position) } }
 }
 
 export const Drag = {

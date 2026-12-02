@@ -91,6 +91,21 @@ function createPreview (el: HTMLElement) {
   return clone
 }
 
+const GENERIC_CURSORS = ['auto', 'default', 'pointer', 'grab']
+
+export function activate (target: Element | null) {
+  const root = document.documentElement
+  const cursor = target && getComputedStyle(target).cursor
+  if (cursor && !GENERIC_CURSORS.includes(cursor)) root.style.setProperty('--v-drag-cursor', cursor)
+  root.classList.add('v-drag--active')
+}
+
+export function deactivate () {
+  const root = document.documentElement
+  root.style.removeProperty('--v-drag-cursor')
+  root.classList.remove('v-drag--active')
+}
+
 export function suppressClick () {
   function stop (e: Event) {
     e.stopPropagation()
@@ -113,7 +128,7 @@ function startDrag (source: DragSource, origin: Point, via: DragVia) {
 
   source.el().setAttribute('data-v-drag-source', '')
   getSelection()?.removeAllRanges()
-  document.documentElement.classList.add('v-drag--active')
+  activate(via === 'pointer' ? pointerdownTarget : null)
 
   return true
 }
@@ -126,7 +141,7 @@ function endDrag (pointer: Point) {
 
   preview.remove()
   source.el().removeAttribute('data-v-drag-source')
-  document.documentElement.classList.remove('v-drag--active')
+  deactivate()
 
   if (via === 'pointer') suppressClick()
   source.onEnd(dropped, pointer, via)

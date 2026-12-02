@@ -7,11 +7,11 @@
     touch-action: none
 
   .v-drag--active
-    cursor: grabbing
+    cursor: var(--v-drag-cursor, grabbing)
     user-select: none
 
     *
-      cursor: grabbing !important
+      cursor: var(--v-drag-cursor, grabbing) !important
 
   [data-v-drag-source]
     outline: $drag-source-outline
