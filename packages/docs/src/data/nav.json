@@ -280,6 +280,8 @@
     "activeIcon": "mdi-function",
     "items": [
       "click-outside",
+      "drag",
+      "drop",
       "intersect",
       "mutate",
       "resize",
