@@ -113,7 +113,7 @@ export function useActivator (
       value === (
         (props.openOnHover && isHovered) ||
         (openOnFocus.value && isFocused)
-      ) && !(props.openOnHover && isActive.value && !isTop.value)
+      ) && !((props.openOnHover || openOnFocus.value) && isActive.value && !isTop.value)
     ) {
       if (isActive.value !== value) {
         firstEnter = true
@@ -214,7 +214,7 @@ export function useActivator (
       isFocused = false
       e.stopPropagation()
 
-      runCloseDelay({ minDelay: 1 })
+      if (shouldCloseOnLeave()) runCloseDelay({ minDelay: 1 })
     },
   }
 
@@ -268,7 +268,7 @@ export function useActivator (
         if (!next || contentEl.value?.contains(next)) return
 
         isFocused = false
-        runCloseDelay({ minDelay: 1 })
+        if (shouldCloseOnLeave()) runCloseDelay({ minDelay: 1 })
       }
     }
 
