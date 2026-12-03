@@ -301,6 +301,10 @@
     "items": [
       "introduction",
       {
+        "title": "date-time-inputs",
+        "subfolder": "components"
+      },
+      {
         "title": "mask-inputs",
         "subfolder": "components"
       }

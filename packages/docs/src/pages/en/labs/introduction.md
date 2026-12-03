@@ -77,6 +77,7 @@ The following is a list of available and up-and-coming components for use with L
 | Component                                            | Description                                                | Min Version                                                |
 |------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
 | [v-mask-input](/components/mask-inputs/)             | A text field that formats input against a mask             | [v3.9.0](/getting-started/release-notes/?version=v3.9.0)   |
+| [v-date-time-input](/components/date-time-inputs/)   | A text field with a date picker and a time picker          | [v4.4.0](/getting-started/release-notes/?version=v4.4.0)   |
 
 ::: warning
 Lab component APIs are **NOT** finalized and can and will change. You should **EXPECT** for things to break during the course of development.
