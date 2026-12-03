@@ -56,6 +56,7 @@ export interface VListProps {
   returnObject?: boolean
   rounded?: string | number | boolean
   selectable?: boolean
+  segmented?: boolean
   selected?: any
   selectStrategy?: SelectStrategyProp
   slim?: boolean
@@ -87,6 +88,7 @@ type VListDefaultKeys =
   | 'openStrategy'
   | 'returnObject'
   | 'rounded'
+  | 'segmented'
   | 'selectable'
   | 'selectStrategy'
   | 'slim'

@@ -330,6 +330,7 @@ export const VCommandPalette = genericComponent<VCommandPaletteSlots>()({
                       key="list"
                       ref={ listRef }
                       class="v-command-palette__list v-list--navigable"
+                      segmented={ false }
                       density={ props.density }
                       items={ itemsForList.value }
                       itemType="type"

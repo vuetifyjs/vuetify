@@ -647,6 +647,7 @@ export const VAutocomplete = genericComponent<new <
                         key="autocomplete-list"
                         ref={ listRef }
                         class="v-list--navigable"
+                        segmented={ false }
                         filterable
                         selected={ selectedValues.value }
                         selectStrategy={ props.multiple ? 'independent' : 'single-independent' }

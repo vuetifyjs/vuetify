@@ -108,6 +108,12 @@ Shaped lists have rounded borders on one side of the `v-list-item`.
 
 <ExamplesExample file="v-list/prop-shaped" />
 
+#### Segmented
+
+Use **segmented** to make each item appear as a separate surface.
+
+<ExamplesExample file="v-list/prop-segmented" />
+
 #### Sub group
 
 Using the `v-list-group` component you can create sub-groups of items.

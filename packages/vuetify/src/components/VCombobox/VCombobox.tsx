@@ -723,6 +723,7 @@ export const VCombobox = genericComponent<new <
                         key="combobox-list"
                         ref={ listRef }
                         class="v-list--navigable"
+                        segmented={ false }
                         filterable
                         selected={ selectedValues.value }
                         selectStrategy={ props.multiple ? 'independent' : 'single-independent' }

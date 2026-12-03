@@ -593,6 +593,7 @@ export const VSelect = genericComponent<VSelectGeneric>()({
                         key="select-list"
                         ref={ listRef }
                         class="v-list--navigable"
+                        segmented={ false }
                         selected={ selectedValues.value }
                         selectStrategy={ props.multiple ? 'independent' : 'single-independent' }
                         tabindex="-1"

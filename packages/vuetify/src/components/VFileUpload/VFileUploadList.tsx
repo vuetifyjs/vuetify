@@ -7,7 +7,7 @@ import { makeVListProps, VList } from '@/components/VList/VList'
 // Utilities
 import { createCommentVNode, inject } from 'vue'
 import { getFileKey } from './fileKey'
-import { genericComponent, propsFactory, useRender } from '@/util'
+import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
@@ -20,11 +20,11 @@ export const makeVFileUploadListProps = propsFactory({
   showSize: Boolean,
   files: Array as PropType<File[]>,
 
-  ...makeVListProps({
+  ...omit(makeVListProps({
     border: false,
     elevation: 0,
     lines: false as const,
-  }),
+  }), ['segmented']),
 }, 'VFileUploadList')
 
 export const VFileUploadList = genericComponent<VFileUploadListSlots>()({
@@ -46,6 +46,7 @@ export const VFileUploadList = genericComponent<VFileUploadListSlots>()({
       return (
         <VList
           { ...listProps }
+          segmented={ false }
           disabled={ disabled }
           class={[
             'v-file-upload-list',

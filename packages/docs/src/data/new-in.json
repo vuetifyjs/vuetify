@@ -445,10 +445,14 @@
     "props": {
       "indent": "3.11.0",
       "itemsRegistration": "3.11.0",
-      "prependGap": "3.11.0"
+      "prependGap": "3.11.0",
+      "segmented": "4.4.0"
     },
     "exposed": {
       "activeDescendant": "4.3.0"
+    },
+    "examples": {
+      "prop-segmented": "4.4.0"
     }
   },
   "VListItem": {
