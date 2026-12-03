@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex flex-wrap justify-center ga-6">
+  <div class="d-flex flex-wrap justify-center align-start ga-6">
     <v-video
       v-model:playing="playing"
       :src="videos[0].src"
