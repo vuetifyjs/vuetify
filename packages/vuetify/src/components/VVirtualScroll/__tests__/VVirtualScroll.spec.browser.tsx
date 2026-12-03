@@ -109,6 +109,22 @@ describe('VVirtualScroll', () => {
     expect(screen.getAllByCSS('.v-virtual-scroll__item').length).toBeLessThan(50)
   })
 
+  it('fits the initial window to the viewport in renderless mode', async () => {
+    render(() => (
+      <div style="position: relative; height: 400px; overflow: auto">
+        <VVirtualScroll items={ createRange(200) } renderless>
+          {{
+            default: ({ item, itemRef }) => (
+              <div ref={ itemRef } style="height: 40px">{ item }</div>
+            ),
+          }}
+        </VVirtualScroll>
+      </div>
+    ))
+
+    await expect.poll(() => screen.getAllByText(/^\d+$/).length).toBeLessThan(20)
+  })
+
   it('reuses the same elements', async () => {
     const items = createRange(1000)
 

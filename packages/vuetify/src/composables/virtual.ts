@@ -69,6 +69,8 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   const markerRef = ref<HTMLElement>()
   /** markerRef's offsetTop, lazily evaluated */
   let markerOffset = 0
+  /** The initial window is a guess that scrolling alone never shrinks */
+  let fitWindow = false
 
   const { height: containerHeight } = useElementSize(containerRef)
   const viewportHeight = computed(() => {
@@ -111,6 +113,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
 
     unwatch()
     markerOffset = markerRef.value!.offsetTop
+    fitWindow = true
     updateOffsets.immediate()
     calculateVisibleItems()
 
@@ -241,7 +244,8 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     const endIndex = (isUndefined(overscan) ? calculateIndex(viewportEnd + BUFFER_PX) : calculateIndex(viewportEnd) + overscan) + 1
     const end = clamp(endIndex, start + 1, items.value.length)
 
-    if (!isUndefined(overscan)) {
+    if (!isUndefined(overscan) || fitWindow) {
+      fitWindow = false
       first.value = start
       last.value = end
     } else if (
