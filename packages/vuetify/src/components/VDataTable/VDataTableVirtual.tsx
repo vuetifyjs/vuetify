@@ -20,7 +20,7 @@ import { MaybeTransition } from '@/composables/transition'
 import { makeVirtualProps, useVirtual } from '@/composables/virtual'
 
 // Utilities
-import { cloneVNode, computed, Fragment, isVNode, nextTick, shallowRef, toRef, toRefs, watch } from 'vue'
+import { cloneVNode, computed, Fragment, isVNode, nextTick, shallowRef, toRaw, toRef, toRefs, watch } from 'vue'
 import { convertToUnit, genericComponent, omit, pickWithRest, propsFactory, useRender } from '@/util'
 
 // Types
@@ -124,6 +124,13 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
     })
     const { expanded, isExpanded, toggleExpand } = provideExpanded(props)
 
+    // Rows are recreated on every change, sizes need a key that survives it
+    function getRowKey (item: typeof flatItems.value[number]) {
+      return item.type === 'item'
+        ? item.key ?? toRaw(item.raw)
+        : `${item.type}:${item.id}`
+    }
+
     const {
       containerRef,
       markerRef,
@@ -135,7 +142,12 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
       handleScrollend,
       calculateVisibleItems,
       scrollToIndex,
-    } = useVirtual(props, flatItems)
+    } = useVirtual({
+      get itemHeight () { return props.itemHeight },
+      get height () { return props.height },
+      get overscan () { return props.overscan },
+      itemKey: getRowKey as SelectItemKey,
+    }, flatItems)
 
     const displayItems = computed(() =>
       computedItems.value
@@ -145,29 +157,36 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
         }))
     )
 
-    // one virtual size per index = item row + optional expanded rows
-    const rowHeights = new Map<number, number>()
-    const expandedHeights = new Map<number, number[]>()
+    // one virtual size per index = item row + optional expanded rows, keyed by row so it survives item changes
+    const rowHeights = new Map<unknown, number>()
+    const expandedHeights = new Map<unknown, number[]>()
+
+    function keyAt (index: number) {
+      const item = flatItems.value[index]
+      return item && getRowKey(item)
+    }
 
     function updateSize (index: number) {
-      const expanded = expandedHeights.get(index)?.reduce((sum, height) => sum + (height || 0), 0) ?? 0
-      handleItemResize(index, (rowHeights.get(index) ?? 0) + expanded)
+      const key = keyAt(index)
+      const expanded = expandedHeights.get(key)?.reduce((sum, height) => sum + (height || 0), 0) ?? 0
+      handleItemResize(index, (rowHeights.get(key) ?? 0) + expanded)
     }
 
     function setRowHeight (index: number, height: number) {
-      rowHeights.set(index, height)
+      rowHeights.set(keyAt(index), height)
       updateSize(index)
     }
 
     function setExpandedHeight (index: number, row: number, height: number) {
-      const heights = expandedHeights.get(index) ?? []
+      const key = keyAt(index)
+      const heights = expandedHeights.get(key) ?? []
       heights[row] = height
-      expandedHeights.set(index, heights)
+      expandedHeights.set(key, heights)
       updateSize(index)
     }
 
     function trimExpandedHeights (index: number, count: number) {
-      const heights = expandedHeights.get(index)
+      const heights = expandedHeights.get(keyAt(index))
       if (!heights || heights.length <= count) return
 
       heights.length = count
@@ -176,17 +195,22 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
 
     watch(expanded, () => {
       if (!slots['expanded-row']) return
-      for (const index of [...expandedHeights.keys()]) {
+      for (const key of [...expandedHeights.keys()]) {
+        const index = flatItems.value.findIndex(item => getRowKey(item) === key)
         const item = flatItems.value[index]
         if (item?.type === 'item' && isExpanded(item)) continue
-        expandedHeights.delete(index)
-        updateSize(index)
+        expandedHeights.delete(key)
+        if (~index) updateSize(index)
       }
     })
 
-    watch(flatItems, () => {
-      rowHeights.clear()
-      expandedHeights.clear()
+    watch(flatItems, items => {
+      const keys = new Set(items.map(getRowKey))
+      for (const heights of [rowHeights, expandedHeights]) {
+        for (const key of heights.keys()) {
+          if (!keys.has(key)) heights.delete(key)
+        }
+      }
     })
 
     useOptions({

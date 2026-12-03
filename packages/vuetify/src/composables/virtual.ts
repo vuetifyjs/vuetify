@@ -3,7 +3,7 @@ import { useDisplay } from '@/composables/display'
 import { useElementSize } from '@/composables/resizeObserver'
 
 // Utilities
-import { computed, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onScopeDispose, ref, shallowRef, toRaw, watch } from 'vue'
 import { clamp, debounce, getPropertyFromItem, IN_BROWSER, isNullOrUndefined, isUndefined, propsFactory } from '@/util'
 
 // Types
@@ -83,6 +83,11 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     return !!(containerRef.value && markerRef.value && viewportHeight.value && itemHeight.value)
   })
 
+  function getSizeKey (item: T) {
+    return getPropertyFromItem(item, props.itemKey, toRaw(item))
+  }
+
+  let sizeKeys = items.value.map(getSizeKey)
   let sizes = Array.from<number | null>({ length: items.value.length })
   let offsets = Array.from<number>({ length: items.value.length })
   let heights = new Map<number, number>()
@@ -90,6 +95,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   let targetScrollIndex = -1
   let targetScrollPosition: ScrollToPosition = 'start'
   let targetScrollHeight = 0
+  let anchorShift = 0
 
   function getSize (index: number) {
     return sizes[index] || itemHeight.value
@@ -287,6 +293,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
 
   function scrollToIndex (index: number, position: ScrollToPosition = 'start') {
     if (targetScrollIndex !== index) targetScrollHeight = 0
+    anchorShift = 0
 
     const offset = calculateOffset(index)
     if (!containerRef.value || (index && !offset)) {
@@ -348,10 +355,44 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   })
 
   watch(items, () => {
-    sizes = Array.from({ length: items.value.length })
+    const scrollTop = containerRef.value?.scrollTop ?? 0
+    const viewStart = calculateIndex(scrollTop - markerOffset)
+    const viewEnd = calculateIndex(scrollTop - markerOffset + viewportHeight.value)
+    const previousKeys = sizeKeys
+    const previousOffset = offsets[viewStart] ?? 0
+    const knownSizes = new Map(previousKeys.map((key, index) => [key, sizes[index]]))
+
+    sizeKeys = items.value.map(getSizeKey)
+    sizes = sizeKeys.map(key => knownSizes.get(key) ?? null)
     offsets = Array.from({ length: items.value.length })
     heights = new Map()
+    for (const size of sizes) {
+      if (size) heights.set(size, (heights.get(size) ?? 0) + 1)
+    }
     updateOffsets.immediate()
+
+    // Native scroll anchoring is suppressed by paddingTop on an ancestor and missing in Safari < 27.
+    // Assign an absolute scrollTop so it doesn't add up where native anchoring did apply (renderless)
+    let anchor = scrollTop > markerOffset && !~targetScrollIndex ? sizeKeys.indexOf(previousKeys[viewStart]) : -1
+    for (let index = viewStart; ~anchor && index <= Math.min(viewEnd, previousKeys.length - 1); index++) {
+      if (sizeKeys[anchor + index - viewStart] !== previousKeys[index]) anchor = -1
+    }
+    if (~anchor) {
+      const length = last.value - first.value
+      first.value = clamp(first.value + anchor - viewStart, 0, Math.max(0, items.value.length - 1))
+      last.value = clamp(first.value + length, first.value + 1, items.value.length)
+      paddingTop.value = calculateOffset(first.value)
+      paddingBottom.value = calculateOffset(items.value.length) - calculateOffset(last.value)
+      anchorShift = (offsets[anchor] ?? 0) - previousOffset
+      if (anchorShift) {
+        nextTick(() => {
+          if (!anchorShift || !containerRef.value) return
+          containerRef.value.scrollTop = scrollTop + anchorShift
+          lastScrollTop = containerRef.value.scrollTop
+          anchorShift = 0
+        })
+      }
+    }
     calculateVisibleItems()
   }, { deep: 1 })
 

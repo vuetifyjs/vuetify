@@ -7,6 +7,8 @@ import { render, screen, scroll, waitIdle } from '@test'
 import { nextTick, ref } from 'vue'
 import { createRange } from '@/util'
 
+type Item = { id: number, height: number }
+
 describe('VVirtualScroll', () => {
   it('only renders visible items', async () => {
     const items = createRange(1000)
@@ -123,6 +125,55 @@ describe('VVirtualScroll', () => {
     ))
 
     await expect.poll(() => screen.getAllByText(/^\d+$/).length).toBeLessThan(20)
+  })
+
+  describe.each([
+    ['default', false, 'auto'],
+    ['renderless', true, 'auto'],
+    ['renderless without native scroll anchoring', true, 'none'],
+  ] as const)('keeps visible items in place (%s)', (_, renderless, overflowAnchor) => {
+    it.each([
+      ['appending', (list: Item[]) => list.push({ id: 80, height: 40 })],
+      ['prepending', (list: Item[]) => list.unshift(...[81, 82, 83].map(id => ({ id, height: 72 })))],
+      ['removing from the start', (list: Item[]) => list.splice(0, 3)],
+    ])('%s', async (__, mutate) => {
+      const items = ref<Item[]>(createRange(80).map(id => ({ id, height: id >= 30 && id < 50 ? 160 : 40 })))
+
+      render(() => renderless ? (
+        <div class="scroller" style={{ position: 'relative', height: '400px', overflow: 'auto', overflowAnchor }}>
+          <VVirtualScroll items={ items.value } itemKey="id" renderless>
+            {{
+              default: ({ item, itemRef }) => (
+                <div ref={ itemRef } style={{ height: `${item.height}px` }}>{ item.id }</div>
+              ),
+            }}
+          </VVirtualScroll>
+        </div>
+      ) : (
+        <VVirtualScroll class="scroller" height="400" items={ items.value } itemKey="id">
+          {{
+            default: ({ item }) => (
+              <div style={{ height: `${item.height}px` }}>{ item.id }</div>
+            ),
+          }}
+        </VVirtualScroll>
+      ))
+
+      const root = screen.getByCSS('.scroller')
+      for (let top = 300; top <= 2100; top += 300) {
+        await scroll({ top }, root)
+      }
+      await waitIdle()
+
+      const anchor = screen.getByText('36')
+      const top = anchor.getBoundingClientRect().top
+
+      mutate(items.value)
+      await waitIdle()
+
+      expect(anchor.isConnected).toBe(true)
+      expect(anchor.getBoundingClientRect().top).toBeCloseTo(top, 0)
+    })
   })
 
   it('reuses the same elements', async () => {
