@@ -6,6 +6,7 @@ import { makeVMediaProgressBarProps, VMediaProgressBar } from '@/labs/VMediaProg
 
 // Composables
 import { useTextColor } from '@/composables/color'
+import { makeDimensionProps, useDimension } from '@/composables/dimensions'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { useElementSize } from '@/composables/resizeObserver'
 
@@ -16,7 +17,6 @@ import { VAudioSymbol } from './shared'
 import {
   clamp,
   consoleWarn,
-  convertToUnit,
   easingPatterns,
   genericComponent,
   IN_BROWSER,
@@ -75,6 +75,7 @@ export const makeVAudioWaveformProps = propsFactory({
   mirror: [Boolean, Number, String],
   live: [Boolean, String] as PropType<boolean | 'spectrum'>,
 
+  ...omit(makeDimensionProps(), ['height']),
   ...omit(makeVMediaProgressBarProps({ height: 32 }), ['variant']),
 }, 'VAudioWaveform')
 
@@ -94,6 +95,7 @@ export const VAudioWaveform = genericComponent<VAudioWaveformSlots>()({
     const model = useProxiedModel(props, 'modelValue')
     const { textColorClasses: bgColorClasses, textColorStyles: bgColorStyles } = useTextColor(() => props.bgColor)
     const { textColorClasses, textColorStyles } = useTextColor(() => props.color)
+    const { dimensionStyles } = useDimension(props)
     const resizeRef = templateRef()
     const { width } = useElementSize(() => resizeRef.el)
 
@@ -385,7 +387,7 @@ export const VAudioWaveform = genericComponent<VAudioWaveformSlots>()({
               props.class,
             ]}
             style={[
-              { height: convertToUnit(props.height) },
+              dimensionStyles.value,
               textColorStyles.value,
               props.style,
             ]}
@@ -412,6 +414,7 @@ export const VAudioWaveform = genericComponent<VAudioWaveformSlots>()({
           ]}
           style={[
             { '--v-audio-waveform-step': barWidth.value + barGap.value },
+            omit(dimensionStyles.value, ['height']),
             props.style,
           ]}
           modelValue={ model.value }

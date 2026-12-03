@@ -35,8 +35,8 @@ export const makeVRadioGroupProps = propsFactory({
     default: 'auto',
   },
 
-  ...omit(makeVInputProps(), ['direction', 'glow']),
-  ...omit(makeSelectionControlGroupProps(), ['multiple']),
+  ...omit(makeVInputProps(), ['direction', 'glow', 'hideSpinButtons']),
+  ...omit(makeSelectionControlGroupProps(), ['multiple', 'theme']),
 
   trueIcon: {
     type: IconValue,

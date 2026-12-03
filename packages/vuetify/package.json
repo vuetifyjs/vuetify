@@ -1,7 +1,7 @@
 {
   "name": "vuetify",
   "description": "Vue Material Component Framework",
-  "version": "4.3.2",
+  "version": "4.3.6",
   "author": {
     "name": "John Leider",
     "email": "john@vuetifyjs.com"
@@ -215,7 +215,7 @@
     "vue-router": "catalog:"
   },
   "peerDependencies": {
-    "typescript": ">=4.7",
+    "typescript": ">=5.4",
     "vite-plugin-vuetify": ">=2.1.0",
     "vue": "^3.5.0 || ^3.6.0-0",
     "webpack-plugin-vuetify": ">=3.1.0"

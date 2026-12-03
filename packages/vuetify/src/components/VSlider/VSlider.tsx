@@ -20,7 +20,7 @@ import { useElementSize } from '@/composables/resizeObserver'
 
 // Utilities
 import { computed, ref, toRef } from 'vue'
-import { convertToUnit, filterInputAttrs, genericComponent, propsFactory, useRender } from '@/util'
+import { convertToUnit, filterInputAttrs, genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { VSliderThumbSlots } from './VSliderThumb'
@@ -36,7 +36,7 @@ export type VSliderSlots = VInputSlots & VSliderThumbSlots & VSliderTrackSlots &
 export const makeVSliderProps = propsFactory({
   ...makeFocusProps(),
   ...makeSliderProps(),
-  ...makeVInputProps(),
+  ...omit(makeVInputProps(), ['hideSpinButtons']),
 
   appendInnerIcon: IconValue,
   centered: Boolean,

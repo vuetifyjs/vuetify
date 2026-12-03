@@ -319,7 +319,7 @@ export const VAudioControls = genericComponent<VAudioControlsSlots>()({
         return slot?.(slotProps.value) ?? actionRenderers[name]?.()
       }
 
-      const [gap, progressGap] = Array.isArray(props.gap) ? props.gap : [props.gap, props.gap]
+      const [gap, progressGap] = Array.isArray(props.gap) ? props.gap : [props.gap]
 
       return (
         <div
