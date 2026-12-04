@@ -154,6 +154,7 @@ export type { VNumberInputProps, VNumberInputSlots, VNumberInputEmits } from '@/
 export type { VOtpFieldProps } from '@/components/VOtpInput/VOtpField.types'
 export type { VOtpGroupProps } from '@/components/VOtpInput/VOtpGroup.types'
 export type { VOtpInputProps, VOtpInputSlots, VOtpInputEmits } from '@/components/VOtpInput/VOtpInput.types'
+export type { VPasswordInputProps, VPasswordInputSlots, VPasswordInputEmits } from '@/components/VPasswordInput/VPasswordInput.types'
 export type { VOverlayProps, VOverlayEmits } from '@/components/VOverlay/VOverlay.types'
 export type { VPaginationProps, VPaginationSlots, VPaginationEmits } from '@/components/VPagination/VPagination.types'
 export type { VParallaxProps } from '@/components/VParallax/VParallax.types'

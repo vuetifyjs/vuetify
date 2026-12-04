@@ -114,6 +114,15 @@ export default {
     second: 'Second',
     notAllowed: 'Value is not allowed',
   },
+  passwordInput: {
+    toggle: 'Show password',
+    strength: {
+      weak: 'Weak',
+      fair: 'Fair',
+      good: 'Good',
+      strong: 'Strong',
+    },
+  },
   pagination: {
     ariaLabel: {
       root: 'Pagination Navigation',

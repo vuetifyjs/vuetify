@@ -54,6 +54,8 @@ export interface IconAliases {
   eyeDropper: IconValue
   upload: IconValue
   color: IconValue
+  eye: IconValue
+  eyeOff: IconValue
   // Font Awesome does not have most of these icons!
   command: IconValue
   ctrl: IconValue

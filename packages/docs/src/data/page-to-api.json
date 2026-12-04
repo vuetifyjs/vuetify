@@ -135,6 +135,7 @@
   "components/otp-input": ["VOtpInput", "VOtpField", "VOtpGroup", "VOtpSeparator"],
   "components/overlays": ["VOverlay"],
   "components/paginations": ["VPagination"],
+  "components/password-inputs": ["VPasswordInput"],
   "components/parallax": ["VParallax"],
   "components/pie-charts": ["VPie", "VPieSegment", "VPieTooltip"],
   "components/progress": ["VProgress"],
