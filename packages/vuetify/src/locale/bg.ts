@@ -114,6 +114,9 @@ export default {
     second: 'Секунди',
     notAllowed: 'Стойността не е разрешена',
   },
+  passwordInput: {
+    toggle: 'Покажи паролата',
+  },
   pagination: {
     ariaLabel: {
       root: 'Странициране',

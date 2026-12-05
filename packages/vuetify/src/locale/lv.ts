@@ -114,6 +114,9 @@ export default {
     second: 'Sekundes',
     notAllowed: 'Vērtība nav atļauta',
   },
+  passwordInput: {
+    toggle: 'Rādīt paroli',
+  },
   pagination: {
     ariaLabel: {
       root: 'Navigācija lapošanā',

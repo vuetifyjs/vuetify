@@ -114,6 +114,9 @@ export default {
     second: 'វិនាទី',
     notAllowed: 'តម្លៃមិនត្រូវបានអនុញ្ញាតទេ',
   },
+  passwordInput: {
+    toggle: 'បង្ហាញពាក្យសម្ងាត់',
+  },
   pagination: {
     ariaLabel: {
       root: 'ការរុករកទំព័រ',

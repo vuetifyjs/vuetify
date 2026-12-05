@@ -114,6 +114,9 @@ export default {
     second: '秒',
     notAllowed: '値は許可されていません',
   },
+  passwordInput: {
+    toggle: 'パスワードを表示',
+  },
   pagination: {
     ariaLabel: {
       root: 'ページネーションナビゲーション',

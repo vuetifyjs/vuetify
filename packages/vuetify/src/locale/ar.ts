@@ -114,6 +114,9 @@ export default {
     second: 'ثواني',
     notAllowed: 'القيمة غير مسموح بها',
   },
+  passwordInput: {
+    toggle: 'إظهار كلمة المرور',
+  },
   pagination: {
     ariaLabel: {
       root: 'الإنتقال بين الصفحات',

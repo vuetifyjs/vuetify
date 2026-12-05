@@ -114,6 +114,9 @@ export default {
     second: 'Сония',
     notAllowed: 'Ин қимат иҷозат дода нашудааст',
   },
+  passwordInput: {
+    toggle: 'Нишон додани парол',
+  },
   pagination: {
     ariaLabel: {
       root: 'Паймоиш дар саҳифаҳо',

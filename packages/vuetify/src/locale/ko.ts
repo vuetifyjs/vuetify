@@ -114,6 +114,9 @@ export default {
     second: '초',
     notAllowed: '값이 허용되지 않습니다',
   },
+  passwordInput: {
+    toggle: '비밀번호 표시',
+  },
   pagination: {
     ariaLabel: {
       root: '페이지 탐색',

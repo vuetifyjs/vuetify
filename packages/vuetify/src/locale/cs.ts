@@ -114,6 +114,9 @@ export default {
     second: 'Sekundy',
     notAllowed: 'Hodnota není povolena',
   },
+  passwordInput: {
+    toggle: 'Zobrazit heslo',
+  },
   pagination: {
     ariaLabel: {
       root: 'Navigace po stránkách',

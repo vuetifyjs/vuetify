@@ -114,6 +114,9 @@ export default {
     second: 'Sekunnit',
     notAllowed: 'Arvo ei ole sallittu',
   },
+  passwordInput: {
+    toggle: 'Näytä salasana',
+  },
   pagination: {
     ariaLabel: {
       root: 'Sivutuksen navigointi',

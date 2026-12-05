@@ -114,6 +114,9 @@ export default {
     second: 'Sekundės',
     notAllowed: 'Reikšmė neleidžiama',
   },
+  passwordInput: {
+    toggle: 'Rodyti slaptažodį',
+  },
   pagination: {
     ariaLabel: {
       root: 'Puslapio naršymas',

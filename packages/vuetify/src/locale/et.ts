@@ -114,6 +114,9 @@ export default {
     second: 'Sekund',
     notAllowed: 'Väärtus ei ole lubatud',
   },
+  passwordInput: {
+    toggle: 'Näita parooli',
+  },
   pagination: {
     ariaLabel: {
       root: 'Lehekülgede navigeerimine',

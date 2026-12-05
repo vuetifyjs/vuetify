@@ -114,6 +114,9 @@ export default {
     second: 'วินาที',
     notAllowed: 'ค่าไม่ได้รับอนุญาต',
   },
+  passwordInput: {
+    toggle: 'แสดงรหัสผ่าน',
+  },
   pagination: {
     ariaLabel: {
       root: 'การนำทางไปยังหน้า',

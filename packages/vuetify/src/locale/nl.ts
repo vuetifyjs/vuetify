@@ -114,6 +114,9 @@ export default {
     second: 'Seconden',
     notAllowed: 'Waarde is niet toegestaan',
   },
+  passwordInput: {
+    toggle: 'Wachtwoord tonen',
+  },
   pagination: {
     ariaLabel: {
       root: 'Pagina navigatie',

@@ -114,6 +114,9 @@ export default {
     second: 'Sekudy',
     notAllowed: 'Wartość jest niedozwolona',
   },
+  passwordInput: {
+    toggle: 'Pokaż hasło',
+  },
   pagination: {
     ariaLabel: {
       root: 'Nawigacja paginacyjna',

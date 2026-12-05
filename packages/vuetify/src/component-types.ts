@@ -157,6 +157,7 @@ export type { VOtpInputProps, VOtpInputSlots, VOtpInputEmits } from '@/component
 export type { VOverlayProps, VOverlayEmits } from '@/components/VOverlay/VOverlay.types'
 export type { VPaginationProps, VPaginationSlots, VPaginationEmits } from '@/components/VPagination/VPagination.types'
 export type { VParallaxProps } from '@/components/VParallax/VParallax.types'
+export type { VPasswordInputProps, VPasswordInputSlots, VPasswordInputEmits } from '@/components/VPasswordInput/VPasswordInput.types'
 export type { VPieProps, VPieSlots } from '@/components/VPie/VPie.types'
 export type { VPieSegmentProps, VPieSegmentEmits } from '@/components/VPie/VPieSegment.types'
 export type { VPieTooltipProps, VPieTooltipSlots } from '@/components/VPie/VPieTooltip.types'

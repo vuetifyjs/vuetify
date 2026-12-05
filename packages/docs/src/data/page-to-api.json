@@ -136,6 +136,7 @@
   "components/overlays": ["VOverlay"],
   "components/paginations": ["VPagination"],
   "components/parallax": ["VParallax"],
+  "components/password-inputs": ["VPasswordInput"],
   "components/pie-charts": ["VPie", "VPieSegment", "VPieTooltip"],
   "components/progress": ["VProgress"],
   "components/progress-circular": ["VProgressCircular"],

@@ -114,6 +114,9 @@ export default {
     second: '秒',
     notAllowed: '值不允许',
   },
+  passwordInput: {
+    toggle: '显示密码',
+  },
   pagination: {
     ariaLabel: {
       root: '分页导航',

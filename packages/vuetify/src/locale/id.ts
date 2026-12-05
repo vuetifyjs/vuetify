@@ -114,6 +114,9 @@ export default {
     second: 'Detik',
     notAllowed: 'Nilai tidak diizinkan',
   },
+  passwordInput: {
+    toggle: 'Tampilkan kata sandi',
+  },
   pagination: {
     ariaLabel: {
       root: 'Navigasi Halaman',

@@ -114,6 +114,9 @@ export default {
     second: 'Sekunde',
     notAllowed: 'Vrijednost nije dopuštena',
   },
+  passwordInput: {
+    toggle: 'Prikaži lozinku',
+  },
   pagination: {
     ariaLabel: {
       root: 'Navigacija stranicama',

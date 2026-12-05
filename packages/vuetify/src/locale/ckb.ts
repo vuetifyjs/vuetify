@@ -114,6 +114,9 @@ export default {
     second: 'چرکە',
     notAllowed: 'بەهاکە ڕێگەپێدراو نییە',
   },
+  passwordInput: {
+    toggle: 'پیشاندانی وشەی نهێنی',
+  },
   pagination: {
     ariaLabel: {
       root: 'ڕێنیشاندەری پەڕەگۆڕکێ',

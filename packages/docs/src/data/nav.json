@@ -167,6 +167,7 @@
       "inputs",
       "number-inputs",
       "otp-input",
+      "password-inputs",
       "radio-buttons",
       "range-sliders",
       "selects",

@@ -114,6 +114,9 @@ export default {
     second: 'Δευτερόλεπτα',
     notAllowed: 'Η τιμή δεν επιτρέπεται',
   },
+  passwordInput: {
+    toggle: 'Εμφάνιση κωδικού πρόσβασης',
+  },
   pagination: {
     ariaLabel: {
       root: 'Πλοήγηση με προορισμούς',

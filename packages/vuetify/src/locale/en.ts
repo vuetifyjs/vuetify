@@ -114,6 +114,9 @@ export default {
     second: 'Second',
     notAllowed: 'Value is not allowed',
   },
+  passwordInput: {
+    toggle: 'Show password',
+  },
   pagination: {
     ariaLabel: {
       root: 'Pagination Navigation',
