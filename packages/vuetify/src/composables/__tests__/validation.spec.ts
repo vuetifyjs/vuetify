@@ -1,9 +1,10 @@
 // Composables
+import { createForm, makeFormProps } from '../form'
 import { makeValidationProps, useValidation } from '../validation'
 
 // Utilities
-import { mount } from '@vue/test-utils'
-import { defineComponent, nextTick } from 'vue'
+import { flushPromises, mount } from '@vue/test-utils'
+import { defineComponent, h, nextTick } from 'vue'
 
 // Types
 import type { ValidationProps } from '../validation'
@@ -19,6 +20,86 @@ describe('validation', () => {
       render: () => {}, // eslint-disable-line vue/require-render-return
     }), { props })
   }
+
+  function mountForm () {
+    const Input = defineComponent({
+      props: makeValidationProps(),
+      emits: ['update:modelValue'],
+      setup (props) {
+        return useValidation(props, 'validation')
+      },
+      render: () => {}, // eslint-disable-line vue/require-render-return
+    })
+
+    return mount(defineComponent({
+      props: {
+        ...makeFormProps(),
+        inputName: String,
+        inputValue: { type: String, default: 'valid' },
+        showInput: { type: Boolean, default: true },
+      },
+      emits: ['update:modelValue'],
+      setup (props) {
+        return createForm(props)
+      },
+      render () {
+        return this.showInput ? h(Input, {
+          name: this.inputName,
+          modelValue: this.inputValue,
+          rules: [(value: string) => !!value || 'Required'],
+        }) : null
+      },
+    }), { props: { inputName: 'original' } })
+  }
+
+  it('should keep validation state when the input name changes', async () => {
+    const wrapper = mountForm()
+    await flushPromises()
+
+    expect(wrapper.vm.items.map(({ id, isValid }) => ({ id, isValid }))).toEqual([{ id: 'original', isValid: true }])
+
+    await wrapper.setProps({ inputName: 'renamed' })
+    expect(wrapper.vm.items.map(({ id, isValid }) => ({ id, isValid }))).toEqual([{ id: 'renamed', isValid: true }])
+
+    await wrapper.setProps({ inputValue: '' })
+    await flushPromises()
+    expect(wrapper.vm.isValid).toBe(false)
+    expect(wrapper.vm.errors).toEqual([{ id: 'renamed', errorMessages: ['Required'] }])
+
+    await wrapper.setProps({ inputName: 'renamed-again' })
+    expect(wrapper.vm.errors).toEqual([{ id: 'renamed-again', errorMessages: ['Required'] }])
+
+    await wrapper.setProps({ inputValue: 'valid' })
+    await flushPromises()
+    expect(wrapper.vm.isValid).toBe(true)
+  })
+
+  it('should fall back to the generated id when the input name is removed', async () => {
+    const wrapper = mountForm()
+    await flushPromises()
+
+    await wrapper.setProps({ inputName: undefined })
+    const id = wrapper.vm.items[0].id
+    expect(id).not.toBe('original')
+    expect(id).toBeTruthy()
+
+    await wrapper.setProps({ inputValue: '' })
+    await flushPromises()
+    expect(wrapper.vm.errors).toEqual([{ id, errorMessages: ['Required'] }])
+
+    await wrapper.setProps({ showInput: false })
+    expect(wrapper.vm.items).toHaveLength(0)
+  })
+
+  it('should unregister inputs after their name changes', async () => {
+    const wrapper = mountForm()
+    await flushPromises()
+
+    await wrapper.setProps({ inputName: 'renamed' })
+    await wrapper.setProps({ showInput: false })
+
+    expect(wrapper.vm.items).toHaveLength(0)
+  })
 
   it.each([
     ['', [], []],

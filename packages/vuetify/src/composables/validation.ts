@@ -153,6 +153,11 @@ export function useValidation (
     })
   })
 
+  watch(uid, id => {
+    const item = form.items?.value.find(item => item.vm === vm)
+    if (item) item.id = id
+  })
+
   onBeforeUnmount(() => {
     form.unregister?.(uid.value)
   })
