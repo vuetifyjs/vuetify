@@ -4,7 +4,6 @@
       <v-swipe
         v-for="item in items"
         :key="item.id"
-        :ref="el => swipes[item.id] = el"
         :threshold="72"
         :trigger-delay="50"
         end-color="error"
@@ -19,27 +18,7 @@
           :subtitle="item.subtitle"
           :title="item.title"
           link
-        >
-          <template v-slot:append>
-            <v-menu>
-              <template v-slot:activator="{ props }">
-                <v-btn
-                  v-bind="props"
-                  color="medium-emphasis"
-                  density="comfortable"
-                  icon="mdi-dots-vertical"
-                  variant="text"
-                  @click.stop
-                ></v-btn>
-              </template>
-
-              <v-list density="compact">
-                <v-list-item prepend-icon="mdi-check" title="Mark as done" @click="swipes[item.id].swipe('start')"></v-list-item>
-                <v-list-item prepend-icon="mdi-delete" title="Delete" @click="swipes[item.id].swipe('end')"></v-list-item>
-              </v-list>
-            </v-menu>
-          </template>
-        </v-list-item>
+        ></v-list-item>
       </v-swipe>
     </v-list>
 
@@ -60,7 +39,6 @@
   ]
 
   const items = ref([...notifications])
-  const swipes = {}
 
   function remove (item) {
     items.value = items.value.filter(v => v !== item)
@@ -83,9 +61,6 @@
     data: () => ({
       items: [...notifications],
     }),
-    created () {
-      this.swipes = {}
-    },
     methods: {
       remove (item) {
         this.items = this.items.filter(v => v !== item)

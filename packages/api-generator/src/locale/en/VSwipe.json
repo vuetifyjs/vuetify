@@ -14,13 +14,11 @@
     "triggerDelay": "Time in milliseconds the drag has to stay past **threshold** before ending it triggers the action."
   },
   "events": {
-    "swipe": "Emitted with the side when a drag ends past **threshold**. With **dismiss**, it waits until the content has slid out and collapsed. With **reveal**, the model updates instead.",
-    "swipe:start": "Emitted after `swipe` when the side is `start`.",
-    "swipe:end": "Emitted after `swipe` when the side is `end`."
+    "swipe": "Emitted with the side when a drag ends past **threshold**. With **dismiss**, it waits until the content has slid out and collapsed. With **reveal**, the model updates instead."
   },
   "slots": {
-    "start": "Custom actions in place of **start-icon**, shown when dragging toward the inline end. Receives `armed` and the current `offset`.",
-    "end": "Custom actions in place of **end-icon**, shown when dragging toward the inline start. Receives `armed` and the current `offset`."
+    "start": "Custom actions in place of **start-icon**, shown when dragging toward the inline end.",
+    "end": "Custom actions in place of **end-icon**, shown when dragging toward the inline start."
   },
   "exposed": {
     "reset": "Brings dismissed or revealed content back to its resting position.",

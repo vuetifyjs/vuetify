@@ -3,12 +3,12 @@
     <v-swipe
       :start-icon="saved ? 'mdi-bookmark-outline' : 'mdi-bookmark'"
       :threshold="60"
-      :trigger-delay="200"
+      :trigger-delay="150"
       class="mx-auto"
       rounded="lg"
       start-color="primary"
       style="max-width: 400px"
-      @swipe:start="saved = !saved"
+      @swipe="saved = !saved"
     >
       <v-card
         rounded="lg"

@@ -7,11 +7,13 @@ export type Side = 'start' | 'end'
 
 export type VSwipeActionSlot = {
   armed: boolean
-  offset: number
 }
 
 export type VSwipeSlots = {
-  default: never
+  default: {
+    reset: () => void
+    swipe: (side: Side) => Promise<void>
+  }
   start: VSwipeActionSlot
   end: VSwipeActionSlot
 }
@@ -45,8 +47,6 @@ type VSwipeDefaultKeys =
 export type VSwipeEmits = {
   'update:modelValue': (side: Side | null) => true
   swipe: (side: Side) => true
-  'swipe:start': () => true
-  'swipe:end': () => true
 }
 
 export type VSwipeExposed = {

@@ -52,7 +52,6 @@ function getVelocity (samples: Sample[]) {
 export function useSwipe (props: SwipeProps, model: Ref<Side | null | undefined>, options: SwipeOptions) {
   const dragOffset = shallowRef<number | null>(null)
   const dismissed = shallowRef<Side | null>(null)
-  const nudged = shallowRef<Side | null>(null)
   const held = shallowRef(false)
 
   let startOffset = 0
@@ -74,7 +73,6 @@ export function useSwipe (props: SwipeProps, model: Ref<Side | null | undefined>
   const offset = computed(() => {
     if (dragging.value) return dragOffset.value!
     if (dismissed.value) return signOf(dismissed.value) * options.width()
-    if (nudged.value) return signOf(nudged.value) * props.threshold
     if (revealed.value) return signOf(model.value!) * props.reveal!
 
     return 0
@@ -102,7 +100,7 @@ export function useSwipe (props: SwipeProps, model: Ref<Side | null | undefined>
   onScopeDispose(() => clearTimeout(delayTimeout))
 
   function start () {
-    if (dismissed.value || nudged.value) return false
+    if (dismissed.value) return false
 
     startOffset = offset.value
     samples = [{ x: startOffset, time: performance.now() }]
@@ -149,7 +147,6 @@ export function useSwipe (props: SwipeProps, model: Ref<Side | null | undefined>
     dragging,
     offset,
     side,
-    nudged,
     signOf,
     start,
     move,

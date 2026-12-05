@@ -4,43 +4,46 @@
       <v-swipe
         v-for="file in files"
         :key="file.id"
-        :ref="el => swipes[file.id] = el"
         v-model="revealed[file.id]"
-        :reveal="126"
+        :reveal="130"
       >
         <template v-slot:end>
-          <div class="actions">
-            <v-btn color="primary" icon="mdi-pin" variant="tonal" @click="close(file)"></v-btn>
-            <v-btn color="primary" icon="mdi-share-variant" variant="tonal" @click="close(file)"></v-btn>
-            <v-btn color="primary" icon="mdi-delete" variant="flat" @click="remove(file)"></v-btn>
-          </div>
+          <v-defaults-provider :defaults="{ VBtn: { color: 'primary', height: '100%', rounded: 'pill', width: 40 } }">
+            <div class="d-flex ga-1 h-100">
+              <v-btn icon="mdi-pin" variant="tonal" @click="close(file)"></v-btn>
+              <v-btn icon="mdi-share-variant" variant="tonal" @click="close(file)"></v-btn>
+              <v-btn icon="mdi-delete" variant="flat" @click="remove(file)"></v-btn>
+            </div>
+          </v-defaults-provider>
         </template>
 
-        <v-list-item
-          :subtitle="file.subtitle"
-          :title="file.title"
-          prepend-icon="mdi-file-document-outline"
-          link
-        >
-          <template v-slot:append>
-            <v-menu>
-              <template v-slot:activator="{ props }">
-                <v-btn
-                  v-bind="props"
-                  color="medium-emphasis"
-                  density="comfortable"
-                  icon="mdi-dots-vertical"
-                  variant="text"
-                  @click.stop
-                ></v-btn>
-              </template>
+        <template v-slot:default="{ swipe }">
+          <v-list-item
+            :subtitle="file.subtitle"
+            :title="file.title"
+            prepend-icon="mdi-file-document-outline"
+            link
+          >
+            <template v-slot:append>
+              <v-menu>
+                <template v-slot:activator="{ props }">
+                  <v-btn
+                    v-bind="props"
+                    color="medium-emphasis"
+                    density="comfortable"
+                    icon="mdi-dots-vertical"
+                    variant="text"
+                    @click.stop
+                  ></v-btn>
+                </template>
 
-              <v-list density="compact">
-                <v-list-item title="Show actions" @click="swipes[file.id].swipe('end')"></v-list-item>
-              </v-list>
-            </v-menu>
-          </template>
-        </v-list-item>
+                <v-list density="compact">
+                  <v-list-item title="Show actions" @click="swipe('end')"></v-list-item>
+                </v-list>
+              </v-menu>
+            </template>
+          </v-list-item>
+        </template>
       </v-swipe>
     </v-list>
   </v-sheet>
@@ -56,7 +59,6 @@
     { id: 4, title: 'Release plan', subtitle: 'Owned by you' },
   ])
   const revealed = reactive({})
-  const swipes = {}
 
   function close (file) {
     revealed[file.id] = null
@@ -78,9 +80,6 @@
       ],
       revealed: {},
     }),
-    created () {
-      this.swipes = {}
-    },
     methods: {
       close (file) {
         this.revealed[file.id] = null
@@ -91,18 +90,3 @@
     },
   }
 </script>
-
-<style scoped>
-  .actions {
-    display: flex;
-    gap: 2px;
-    height: 100%;
-  }
-
-  .actions .v-btn {
-    height: 100%;
-    width: 40px;
-    min-width: 0;
-    border-radius: 9999px;
-  }
-</style>

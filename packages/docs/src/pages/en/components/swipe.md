@@ -49,9 +49,9 @@ Use **start-icon** and **end-icon** to place an action behind each side, and **s
 
 For custom actions, use the **start** and **end** slots. They receive `armed`, which turns true at the same moment.
 
-Without **dismiss** or **reveal**, the content springs back when the drag ends and emits `swipe` with the side. Listen to `swipe:start` or `swipe:end` to handle each side separately.
+Without **dismiss** or **reveal**, the content springs back when the drag ends and emits `swipe` with the side.
 
-Swiping is a shortcut. Keep the same actions reachable another way, such as a menu or a details page. Call the exposed `swipe(side)` method from there to run the action with the same animation.
+Swiping is a shortcut. Keep the same actions reachable another way, such as a menu or a details page. Call `swipe(side)` from the default slot props or the exposed method to run the action with the same animation.
 
 ## Examples
 
@@ -70,3 +70,9 @@ Use **reveal** to keep the content open at a given width when the drag ends. `v-
 Change **start-icon** with the state to make the swipe a toggle. Set **rounded** to match the corners of the wrapped content, such as a card.
 
 <ExamplesExample file="v-swipe/misc-toggle" />
+
+#### Undo
+
+Remove the item as soon as the swipe ends and send the request in the background. A [v-snackbar-queue](/components/snackbar-queue/) offers **Undo** on success and puts the item back on failure. The menu runs the same swipe through `swipe` from the default slot props.
+
+<ExamplesExample file="v-swipe/misc-undo" />

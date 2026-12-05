@@ -59,8 +59,6 @@ export const VSwipe = genericComponent<VSwipeSlots>()({
   emits: {
     'update:modelValue': (side: Side | null) => true,
     swipe: (side: Side) => true,
-    'swipe:start': () => true,
-    'swipe:end': () => true,
   },
 
   setup (props, { emit, slots }) {
@@ -76,7 +74,6 @@ export const VSwipe = genericComponent<VSwipeSlots>()({
       dragging,
       offset,
       side,
-      nudged,
       signOf,
       start,
       move,
@@ -129,9 +126,6 @@ export const VSwipe = genericComponent<VSwipeSlots>()({
       }
 
       emit('swipe', target)
-
-      if (target === 'start') emit('swipe:start')
-      else emit('swipe:end')
     }
 
     function onEnd () {
@@ -140,13 +134,7 @@ export const VSwipe = genericComponent<VSwipeSlots>()({
     }
 
     async function swipe (target: Side) {
-      if (dragging.value || dismissed.value || nudged.value) return
-
-      if (isNullOrUndefined(props.reveal) && !props.dismiss) {
-        nudged.value = target
-        await settle()
-        nudged.value = null
-      }
+      if (dragging.value || dismissed.value) return
 
       await commit(target)
     }
@@ -176,7 +164,7 @@ export const VSwipe = genericComponent<VSwipeSlots>()({
     }
 
     useRender(() => {
-      const slotProps = { armed: armed.value, offset: Math.abs(offset.value) }
+      const slotProps = { armed: armed.value }
 
       return (
         <div
@@ -250,7 +238,7 @@ export const VSwipe = genericComponent<VSwipeSlots>()({
               onEnd,
             }}
           >
-            { slots.default?.() }
+            { slots.default?.({ reset, swipe }) }
           </div>
         </div>
       )

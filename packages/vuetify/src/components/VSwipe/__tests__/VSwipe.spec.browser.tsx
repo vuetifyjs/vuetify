@@ -21,10 +21,9 @@ const slots = {
 describe('VSwipe', () => {
   it('should emit the side after dismissing', async () => {
     const onSwipe = vi.fn()
-    const onSwipeStart = vi.fn()
 
     render(() => (
-      <VSwipe dismiss onSwipe={ onSwipe } { ...{ 'onSwipe:start': onSwipeStart } } v-slots={ slots }>
+      <VSwipe dismiss onSwipe={ onSwipe } v-slots={ slots }>
         <div data-testid="content" style="height: 48px">Item</div>
       </VSwipe>
     ))
@@ -34,7 +33,6 @@ describe('VSwipe', () => {
 
     await drag(120)
     await expect.poll(() => onSwipe).toHaveBeenCalledExactlyOnceWith('start')
-    expect(onSwipeStart).toHaveBeenCalledTimes(1)
   })
 
   it('should map a rightward drag to the end side in RTL', async () => {
