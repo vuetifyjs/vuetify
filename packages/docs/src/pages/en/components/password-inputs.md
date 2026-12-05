@@ -43,7 +43,7 @@ This feature requires [v4.4.0](/getting-started/release-notes/?version=v4.4.0)
 
 ## Guide
 
-Without **strength-meter**, the input sets `autocomplete="current-password"`. With **strength-meter**, it sets `autocomplete="new-password"`. Pass **autocomplete** to override either value. Use `autocomplete="suppress"` for secrets that are not the user's login, such as API keys, to also ask password managers to ignore the field.
+Without **strength-meter**, the input sets `autocomplete="current-password"`. With **strength-meter**, it sets `autocomplete="new-password"`. Pass **autocomplete** to override either value. Use `autocomplete="suppress"` for secrets that are not the user's login, such as API keys. It also asks password managers to ignore the field.
 
 The password is masked again when its form is submitted, and when the page is restored from the back/forward cache.
 
@@ -51,9 +51,9 @@ The password is masked again when its form is submitted, and when the page is re
 
 #### Strength meter
 
-Use **strength-meter** to show a meter below the field. The meter is hidden from screen readers. Requirements belong in **hint** or **rules**, where they are announced.
+Use **strength-meter** to show a meter below the field. The built-in meter is hidden from screen readers. Requirements belong in **hint** or **rules**, where they are announced.
 
-The built-in scorer only checks length and character variety, and it has no dictionary. It is a hint for users, not a security check. For real estimates, pass a function that returns a number from `0` to `1`, for example `v => zxcvbn.check(v).score / 4` with [zxcvbn-ts](https://zxcvbn-ts.github.io/zxcvbn/). Its dictionaries are large, so load them lazily.
+The built-in scoring function only checks length and character variety, and it has no dictionary. For a better estimate, pass a function that returns a number from `0` to `1`, for example `v => zxcvbn.check(v).score / 4` with [zxcvbn-ts](https://zxcvbn-ts.github.io/zxcvbn/). Its dictionaries are large, so load them lazily.
 
 <ExamplesExample file="v-password-input/prop-strength-meter" />
 
@@ -71,7 +71,7 @@ Bind **v-model:masked** to control visibility from outside the field. Combine it
 
 #### Masked icon
 
-Apps disagree on whether the icon shows the current state or the action. By default the open eye means "click to show". Swap **masked-icon** and **unmasked-icon** to use the other convention.
+By default the icon shows the action: an open eye on a masked field means "click to show". Swap **masked-icon** and **unmasked-icon** to show the current state instead.
 
 <ExamplesExample file="v-password-input/prop-masked-icon" />
 
