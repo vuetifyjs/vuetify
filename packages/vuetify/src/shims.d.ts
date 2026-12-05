@@ -22,7 +22,7 @@ interface ViewTransitionTypesInit {
 
 declare global {
   interface ViewTransition {
-    finished: Promise<void>
+    readonly finished: Promise<void>
   }
   interface Document {
     startViewTransition (init: ViewTransitionTypesInit): ViewTransition

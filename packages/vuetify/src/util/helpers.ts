@@ -752,11 +752,11 @@ export function ensureValidVNode (vnodes: VNodeArrayChildren): VNodeArrayChildre
     : null
 }
 
-type Slot<T> = [T] extends [never] ? () => VNodeChild : (arg: T) => VNodeChild
+type RenderableSlot<T> = [T] extends [never] ? () => VNodeChild : (arg: T) => VNodeChild
 
-export function renderSlot <T> (slot: Slot<never> | undefined, fallback?: Slot<never> | undefined): VNodeChild
-export function renderSlot <T> (slot: Slot<T> | undefined, props: T, fallback?: Slot<T> | undefined): VNodeChild
-export function renderSlot (slot?: Slot<unknown>, props?: unknown, fallback?: Slot<unknown>) {
+export function renderSlot <T> (slot: RenderableSlot<never> | undefined, fallback?: RenderableSlot<never> | undefined): VNodeChild
+export function renderSlot <T> (slot: RenderableSlot<T> | undefined, props: T, fallback?: RenderableSlot<T> | undefined): VNodeChild
+export function renderSlot (slot?: RenderableSlot<unknown>, props?: unknown, fallback?: RenderableSlot<unknown>) {
   // TODO: check if slot returns elements: #18308
   return slot?.(props) ?? fallback?.(props)
 }
