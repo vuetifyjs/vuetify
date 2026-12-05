@@ -7,7 +7,7 @@ meta:
 features:
   label: 'C: VMaskInput'
   report: true
-  github: /labs/VMaskInput/
+  github: /components/VMaskInput/
 ---
 
 # Mask Inputs
@@ -16,19 +16,11 @@ The `v-mask-input` component allows you to enforce a format on user input accord
 
 <PageFeatures />
 
-## Installation
+::: warning
 
-Labs components require manual import and registration with the Vuetify instance.
+This feature was introduced in [v3.9.0](/getting-started/release-notes/?version=v3.9.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.6** may require import from `vuetify/labs/VMaskInput` (labs).
 
-```js { resource="src/plugins/vuetify.js" }
-import { VMaskInput } from 'vuetify/labs/VMaskInput'
-
-export default createVuetify({
-  components: {
-    VMaskInput,
-  },
-})
-```
+:::
 
 ## Usage
 

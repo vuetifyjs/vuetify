@@ -165,6 +165,7 @@
       "file-upload",
       "forms",
       "inputs",
+      "mask-inputs",
       "number-inputs",
       "otp-input",
       "password-inputs",
@@ -301,11 +302,7 @@
     "inactiveIcon": "mdi-beaker-outline",
     "activeIcon": "mdi-beaker",
     "items": [
-      "introduction",
-      {
-        "title": "mask-inputs",
-        "subfolder": "components"
-      }
+      "introduction"
     ]
   },
   {

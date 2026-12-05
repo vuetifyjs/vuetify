@@ -134,6 +134,7 @@ export type { VLoadingIndicatorProps } from '@/components/VLoadingIndicator/VLoa
 export type { VLocaleProviderProps } from '@/components/VLocaleProvider/VLocaleProvider.types'
 export type { VMainProps } from '@/components/VMain/VMain.types'
 export type { VMapProps, VMapSlots, VMapEmits } from '@/components/VMap/VMap.types'
+export type { VMaskInputProps, VMaskInputSlots, VMaskInputEmits } from '@/components/VMaskInput/VMaskInput.types'
 export type {
   VMediaProgressBarProps,
   VMediaProgressBarSlots,

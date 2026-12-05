@@ -26,15 +26,15 @@ Components available through Labs are considered **NOT** production ready and on
 
 ## Usage
 
-Using a Labs component is as simple as importing from `vuetify/labs`. The following example shows how to import and bootstrap `v-mask-input` in your component:
+Using a Labs component is as simple as importing from `vuetify/labs`. The following example shows how to import and bootstrap a hypothetical `v-example` component:
 
 ```html
 <template>
-  <v-mask-input />
+  <v-example />
 </template>
 
 <script setup>
-  import { VMaskInput } from 'vuetify/labs/VMaskInput'
+  import { VExample } from 'vuetify/labs/VExample'
 </script>
 ```
 
@@ -42,16 +42,16 @@ Alternatively you can make the component available globally by importing it in y
 
 ```js { resource="src/plugins/vuetify.js" }
 import { createVuetify } from 'vuetify'
-import { VMaskInput } from 'vuetify/labs/VMaskInput'
+import { VExample } from 'vuetify/labs/VExample'
 
 export default createVuetify({
   components: {
-    VMaskInput,
+    VExample,
   },
 })
 ```
 
-When Vuetify instantiates it will register `VMaskInput` as a usable component within templates.
+When Vuetify instantiates it will register `VExample` as a usable component within templates.
 
 If you wish to install all available Vuetify components use the following code snippet:
 
@@ -72,11 +72,7 @@ export default createVuetify({
 
 ## Available Components
 
-The following is a list of available and up-and-coming components for use with Labs:
-
-| Component                                            | Description                                                | Min Version                                                |
-|------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
-| [v-mask-input](/components/mask-inputs/)             | A text field that formats input against a mask             | [v3.9.0](/getting-started/release-notes/?version=v3.9.0)   |
+No components are in Labs right now. See the [roadmap](/introduction/roadmap/) for what is coming next.
 
 ::: warning
 Lab component APIs are **NOT** finalized and can and will change. You should **EXPECT** for things to break during the course of development.

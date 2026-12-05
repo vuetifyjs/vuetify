@@ -34,11 +34,9 @@ The following is a list of all planned components for the year 2026.
 
 | Name                                     | Entering Labs | Production Release |
 |------------------------------------------|---------------|--------------------|
-| [v-mask-input](/components/mask-inputs/) | *             | v4.4.0 (beta.1)    |
+| [v-mask-input](/components/mask-inputs/) | v3.9.0        | v4.4.0 (beta.1)    |
 | v-date-time-input                        | n/a           | v4.4.0 (beta.1)    |
 | v-password-input                         | n/a           | v4.4.0 (beta.1)    |
-
-\* Already in Labs { .text-body-small }
 
 <!--
 ### Other components and features
@@ -47,8 +45,6 @@ The following is a list of all planned components for the year 2026.
 |----------------|---------------|--------------------|
 | something cool | n/a           | Q1 2027            |
 
-\* Already in Labs { .text-body-small }
--->
 
 ## Released
 
