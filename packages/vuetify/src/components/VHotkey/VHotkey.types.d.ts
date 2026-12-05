@@ -30,9 +30,11 @@ export interface VHotkeyProps {
   inline?: boolean
   keyMap?: KeyMapConfig
   keys?: string
+  label?: string
   platform?: 'auto' | 'pc' | 'mac'
   prefix?: string
   rounded?: string | number | boolean
+  separator?: string
   style?: StyleValue
   suffix?: string
   theme?: string

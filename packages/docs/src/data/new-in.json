@@ -411,6 +411,12 @@
       "prop-loading": "4.1.0"
     }
   },
+  "VHotkey": {
+    "props": {
+      "label": "4.4.0",
+      "separator": "4.4.0"
+    }
+  },
   "VIcon": {
     "props": {
       "opacity": "3.8.0"
