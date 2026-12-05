@@ -1,220 +1,123 @@
+// Composables
+import { createSegmentMask } from './segments'
+import { createTokenMask } from './tokens'
+
 // Utilities
-import { computed } from 'vue'
-import { isObject, isString, propsFactory } from '@/util'
+import { computed, toRef } from 'vue'
+import { consoleError, isArray, isFunction, isString } from '@/util'
 
 // Types
-import type { PropType } from 'vue'
-import type { MaskItem, MaskOptions } from './mask.types'
+import type { MaskContext, MaskEditResult, MaskEngine, MaskOptions, MaskPattern, MaskSegment, MaskToken } from './mask.types'
 
-export type { MaskItem, MaskOptions }
+export type { MaskContext, MaskEditResult, MaskEngine, MaskOptions, MaskPattern, MaskSegment, MaskToken }
 
 export interface MaskProps {
-  mask: string | MaskOptions | undefined
+  mask: MaskOptions['mask'] | MaskOptions | undefined
 }
 
-export const makeMaskProps = propsFactory({
-  mask: [String, Object] as PropType<string | MaskOptions>,
-}, 'mask')
+const removedPresets = ['credit-card', 'date', 'date-time', 'iso-date', 'iso-date-time', 'phone', 'social', 'time', 'time-with-seconds']
 
-export const defaultDelimiters = /[-!$%^&*()_+|~=`{}[\]:";'<>?,./\\ ]/
+// moves a value to another engine, the caret stays after the same number of filled places
+export function remask (from: MaskEngine, to: MaskEngine, value: string, caret: number): MaskEditResult {
+  const places = Array.from(value.slice(0, caret)).filter((_, index) => !from.isDelimiter(value, index)).length
+  const next = to.format(from.unformat(value))
+  let at = 0
 
-const presets: Record<string, string> = {
-  'credit-card': '#### - #### - #### - ####',
-  date: '##/##/####',
-  'date-time': '##/##/#### ##:##',
-  'iso-date': '####-##-##',
-  'iso-date-time': '####-##-## ##:##',
-  phone: '(###) ### - ####',
-  social: '###-##-####',
-  time: '##:##',
-  'time-with-seconds': '##:##:##',
+  for (let seen = 0; at < next.length && seen < places; at++) {
+    if (!to.isDelimiter(next, at)) seen++
+  }
+
+  return { value: next, caret: at }
 }
 
-const defaultTokens: Record<string, MaskItem> = {
-  '#': {
-    pattern: /[0-9]/,
-  },
-  A: {
-    pattern: /[A-Z]/i,
-    convert: v => v.toUpperCase(),
-  },
-  a: {
-    pattern: /[a-z]/i,
-    convert: v => v.toLowerCase(),
-  },
-  N: {
-    pattern: /[0-9A-Z]/i,
-    convert: v => v.toUpperCase(),
-  },
-  n: {
-    pattern: /[0-9a-z]/i,
-    convert: v => v.toLowerCase(),
-  },
-  X: {
-    pattern: defaultDelimiters,
-  },
-}
+export function createMask (options: MaskOptions): MaskContext {
+  const { mask, tokens, slot = '_' } = options
+  const strip = new RegExp(String.raw`[^\p{L}\p{N}${slot.replace(/[\\\]^-]/g, String.raw`\$&`)}]`, 'gu')
 
-export function useMask (props: MaskProps) {
-  const mask = computed(() => {
-    if (isString(props.mask)) {
-      if (props.mask in presets) return presets[props.mask]
-      return props.mask
-    }
-    return props.mask?.mask ?? ''
-  })
-  const tokens = computed(() => {
-    return {
-      ...defaultTokens,
-      ...(isObject(props.mask) ? props.mask.tokens : null),
-    }
-  })
-
-  function isMask (char: string): boolean {
-    return char in tokens.value
+  function build (pattern: MaskPattern): MaskEngine {
+    if (isString(pattern)) return createTokenMask(pattern, tokens, slot)
+    if (isArray(pattern)) return createSegmentMask(pattern, slot)
+    return pattern
   }
 
-  function maskValidates (mask: string, char: string): boolean {
-    if (!isString(char) || !isMask(mask)) return false
-    const item = tokens.value[mask]
-    if (item.pattern) return item.pattern.test(char)
-    return item.test(char)
+  if (isString(mask) && removedPresets.includes(mask)) {
+    consoleError(`Mask preset '${mask}' was removed, pass the pattern instead`)
   }
 
-  function convert (mask: string, char: string): string {
-    const item = tokens.value[mask]
-    return item.convert ? item.convert(char) : char
+  const engine = isFunction(mask) ? undefined : build(mask)
+
+  function resolve (value: string) {
+    return engine ?? build((mask as (value: string) => MaskPattern)(value.replace(strip, '')))
   }
 
-  function maskText (text: string | null | undefined): string {
-    const trimmedText = text?.trim().replace(/\s+/g, ' ')
-
-    if (!isString(trimmedText)) return ''
-
-    if (!mask.value.length || !trimmedText.length) return trimmedText
-
-    let textIndex = 0
-    let maskIndex = 0
-    let newText = ''
-
-    while (maskIndex < mask.value.length) {
-      const mchar = mask.value[maskIndex]
-      const tchar = trimmedText[textIndex]
-
-      // Escaped character in mask, the next mask character is inserted
-      if (mchar === '\\') {
-        newText += mask.value[maskIndex + 1]
-        maskIndex += 2
-        continue
-      }
-
-      if (!isMask(mchar)) {
-        newText += mchar
-        if (tchar === mchar) {
-          textIndex++
-        }
-      } else if (maskValidates(mchar, tchar)) {
-        newText += convert(mchar, tchar)
-        textIndex++
-      } else if (textIndex < trimmedText.length) {
-        // No match, try the next input character
-        textIndex++
-        continue
-      } else {
-        break
-      }
-
-      maskIndex++
-    }
-    return newText
+  // a function mask picks its engine from the value the edit leads to
+  function settle (from: MaskEngine, next: MaskEditResult) {
+    const to = resolve(next.value)
+    return to.template === from.template
+      ? next
+      : remask(from, to, next.value, next.caret)
   }
 
-  function unmaskText (text: string | null): string | null {
-    if (!isString(text)) return null
+  function insert (value: string, start: number, end: number, text: string) {
+    const from = resolve(value)
+    const to = resolve(value.slice(0, start) + text + value.slice(end))
 
-    if (!mask.value.length || !text.length) return text
-
-    let result = ''
-    const unmaskMap = getUnmaskMap(text)
-    for (let i = 0; i < text.length; i++) {
-      if (!unmaskMap[i]) result += text[i]
-    }
-    return result
-  }
-
-  function isDelimiter (text: string, index: number): boolean {
-    if (!mask.value.length || !text.length) return false
-    return !!getUnmaskMap(text)[index]
-  }
-
-  function getUnmaskMap (text: string | null): boolean[] {
-    if (!isString(text) || !mask.value.length || !text.length) return []
-
-    let textIndex = 0
-    let maskIndex = 0
-    const result = Array.from({ length: text.length }, () => true)
-
-    while (true) {
-      const mchar = mask.value[maskIndex]
-      const tchar = text[textIndex]
-
-      if (!isString(tchar)) break
-
-      if (!isString(mchar)) {
-        result[textIndex] = false
-        textIndex++
-        continue
-      }
-
-      // Escaped character in mask, skip the next input character
-      if (mchar === '\\') {
-        if (tchar === mask.value[maskIndex + 1]) {
-          textIndex++
-        }
-        maskIndex += 2
-        continue
-      }
-
-      if (maskValidates(mchar, tchar)) {
-        // masked char
-        result[textIndex] = false
-        textIndex++
-        maskIndex++
-        continue
-      } else if (mchar !== tchar) {
-        // input doesn't match mask, skip forward until it does
-        while (true) {
-          const mchar = mask.value[maskIndex++]
-          if (!isString(mchar) || maskValidates(mchar, tchar)) break
-        }
-        continue
-      }
-
-      textIndex++
-      maskIndex++
+    if (to.template === from.template) {
+      return settle(from, from.insert(value, start, end, text))
     }
 
-    return result
+    const moved = remask(from, to, value, start)
+    const next = to.insert(moved.value, moved.caret, remask(from, to, value, end).caret, text)
+
+    return next.value === moved.value
+      ? { value, caret: start }
+      : settle(to, next)
   }
 
-  function isValid (text: string): boolean {
-    if (!text) return false
-
-    return unmaskText(text) === unmaskText(maskText(text))
-  }
-
-  function isComplete (text: string): boolean {
-    if (!text) return false
-
-    const maskedText = maskText(text)
-    return maskedText.length === mask.value.length && isValid(text)
+  function erase (value: string, start: number, end: number, forward: boolean) {
+    const from = resolve(value)
+    return settle(from, from.erase(value, start, end, forward))
   }
 
   return {
-    isDelimiter,
-    isValid,
-    isComplete,
-    mask: maskText,
-    unmask: unmaskText,
+    resolve,
+    format: value => resolve(value).format(value),
+    unformat: text => resolve(text).unformat(text),
+    isDelimiter: (text, index) => resolve(text).isDelimiter(text, index),
+    isComplete: text => resolve(text).isComplete(text),
+    hint: text => resolve(text).hint(text),
+    insert,
+    erase,
+  }
+}
+
+export function toMaskOptions (mask: MaskProps['mask']): MaskOptions {
+  return isString(mask) || isArray(mask) || isFunction(mask) || (mask && !('mask' in mask))
+    ? { mask: mask ?? '' }
+    : mask ?? { mask: '' }
+}
+
+export function useMask (props: MaskProps) {
+  const core = computed(() => createMask(toMaskOptions(props.mask)))
+
+  function mask (text: string | null | undefined) {
+    return isString(text) ? core.value.format(text) : ''
+  }
+
+  function unmask (text: string | null | undefined) {
+    return isString(text) ? core.value.unformat(text) : null
+  }
+
+  return {
+    isDelimiter: (text: string, index: number) => core.value.isDelimiter(text, index),
+    isValid: (text: string) => !!text && unmask(text) === unmask(mask(text)),
+    isComplete: (text: string) => core.value.isComplete(text),
+    mask,
+    unmask,
+    insert: (value: string, start: number, end: number, text: string) =>
+      core.value.insert(value, start, end, text),
+    erase: (value: string, start: number, end: number, forward: boolean) =>
+      core.value.erase(value, start, end, forward),
+    template: toRef(() => core.value.resolve('').template),
   }
 }

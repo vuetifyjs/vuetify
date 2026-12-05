@@ -1,3 +1,7 @@
 {
-  "description": "Input with configurable character-pattern masking."
+  "description": "Input with configurable character-pattern masking.",
+  "props": {
+    "mask": "Pattern string, `{ mask, tokens }` object, array of separators and segments, or a function that returns a pattern for the current value.",
+    "returnMaskedValue": "Emits the value with the mask's literals included. Segment masks always do."
+  }
 }

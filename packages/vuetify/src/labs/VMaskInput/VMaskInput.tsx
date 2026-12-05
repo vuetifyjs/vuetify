@@ -1,24 +1,31 @@
+// Styles
+import './VMaskInput.sass'
+
 // Components
 import { makeVTextFieldProps, VTextField } from '@/components/VTextField/VTextField'
 
 // Composables
+import { useFocus } from '@/composables/focus'
 import { forwardRefs } from '@/composables/forwardRefs'
-import { makeMaskProps, useMask } from '@/composables/mask'
+import { useLocale } from '@/composables/locale'
+import { createMask, remask, toMaskOptions } from '@/composables/mask'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, nextTick, onBeforeMount, ref, shallowRef, toRef } from 'vue'
+import { computed, nextTick, onBeforeMount, ref, toRef, watch } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
+import type { PropType } from 'vue'
 import type { VMaskInputSlots } from './VMaskInput.types'
+import type { MaskEditResult, MaskProps } from '@/composables/mask'
 
 export type { VMaskInputSlots }
 
 export const makeVMaskInputProps = propsFactory({
   returnMaskedValue: Boolean,
   ...omit(makeVTextFieldProps(), ['hideSpinButtons']),
-  ...makeMaskProps(),
+  mask: [String, Object, Array, Function] as PropType<MaskProps['mask']>,
 }, 'VMaskInput')
 
 export const VMaskInput = genericComponent<VMaskInputSlots>()({
@@ -32,70 +39,58 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
 
   setup (props, { slots, emit }) {
     const vTextFieldRef = ref<VTextField>()
-
-    const inputAction = shallowRef()
-    const caretPosition = shallowRef(0)
-
-    const mask = useMask(props)
-    const returnMaskedValue = computed(() => props.mask && props.returnMaskedValue)
+    const { isFocused } = useFocus(props)
+    const { isRtl } = useLocale()
+    const mask = computed(() => props.mask ? createMask(toMaskOptions(props.mask)) : undefined)
+    const returnMaskedValue = toRef(() => !!props.mask && props.returnMaskedValue)
 
     const model = useProxiedModel(
       props,
       'modelValue',
       undefined,
-      // Always display masked value in input when mask is applied
-      val => props.mask ? mask.mask(mask.unmask(val)) : val,
-      val => {
-        if (props.mask) {
-          // E.g. mask is #-# and the input value is '2-23'
-          // model-value should be enforced to '2-2'
-          const newMaskedValue = mask.mask(mask.unmask(val))
-          const newUnmaskedValue = mask.unmask(newMaskedValue)
+      value => mask.value ? mask.value.format(String(value ?? '')) : value,
+      value => {
+        if (!mask.value) return value
 
-          const newCaretPosition = getNewCaretPosition({
-            oldValue: model.value,
-            newValue: newMaskedValue,
-            oldCaret: caretPosition.value,
-          })
-
-          vTextFieldRef.value!.value = newMaskedValue
-          vTextFieldRef.value!.setSelectionRange(newCaretPosition, newCaretPosition)
-
-          return returnMaskedValue.value ? mask.mask(newUnmaskedValue) : newUnmaskedValue
-        }
-        return val
+        const masked = mask.value.format(value ?? '')
+        return returnMaskedValue.value ? masked : mask.value.unformat(masked)
       },
     )
 
-    const validationValue = toRef(() => returnMaskedValue.value ? model.value : mask.unmask(model.value))
+    const text = toRef(() => String(model.value ?? ''))
+    const engine = computed(() => mask.value?.resolve(text.value))
+    const validationValue = toRef(() => !mask.value || returnMaskedValue.value
+      ? model.value
+      : mask.value.unformat(text.value)
+    )
 
-    function getNewCaretPosition ({
-      oldValue,
-      newValue,
-      oldCaret,
-    }: {
-      oldValue: string
-      newValue: string
-      oldCaret: number
-    }): number {
-      if (!newValue) return 0
-      if (!oldValue) return newValue.length
+    // goes last so the developer's messages win, it has no message of its own
+    const rules = toRef(() => [
+      ...props.rules,
+      () => !mask.value || !text.value || mask.value.isComplete(text.value),
+    ])
 
-      let newCaret: number
+    const hint = computed(() => {
+      if (!engine.value) return ''
 
-      if (inputAction.value === 'Backspace') {
-        newCaret = oldCaret - 1
-        while (newCaret > 0 && mask.isDelimiter(newValue, newCaret - 1)) newCaret--
-      } else if (inputAction.value === 'Delete') {
-        newCaret = oldCaret
-      } else { // insertion
-        newCaret = oldCaret + 1
-        while (mask.isDelimiter(newValue, newCaret)) newCaret++
-        if (mask.isDelimiter(newValue, oldCaret)) newCaret++
-      }
+      return props.placeholder?.length === engine.value.template.length
+        ? props.placeholder.slice(text.value.length)
+        : engine.value.hint(text.value)
+    })
 
-      return newCaret
-    }
+    // a value the new mask holds differently is emitted again, the caret stays after the same places
+    watch(engine, (next, previous) => {
+      if (!next || !previous || next.template === previous.template) return
+
+      const value = returnMaskedValue.value ? text.value : next.unformat(text.value)
+      if (value !== model.externalValue) emit('update:modelValue', value)
+
+      const inputElement = vTextFieldRef.value?.$el.querySelector('input') as HTMLInputElement | null
+      if (!isFocused.value || !inputElement || inputElement.value === text.value) return
+
+      const { caret } = remask(previous, next, inputElement.value, inputElement.selectionStart ?? 0)
+      nextTick(() => inputElement.setSelectionRange(caret, caret))
+    })
 
     onBeforeMount(() => {
       if (props.returnMaskedValue) {
@@ -103,147 +98,100 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       }
     })
 
-    function onKeyDown (e: KeyboardEvent) {
-      if (e.metaKey) return
-
-      const inputElement = e.target as HTMLInputElement
-
-      caretPosition.value = inputElement.selectionStart || 0
-      inputAction.value = e.key
-
-      const hasSelection = inputElement.selectionStart !== inputElement.selectionEnd
-      if (e.key === 'Backspace' && hasSelection) {
-        e.preventDefault()
-        deleteSelection(e)
-      }
+    function apply (inputElement: HTMLInputElement, next: MaskEditResult) {
+      inputElement.value = next.value
+      inputElement.setSelectionRange(next.caret, next.caret)
+      model.value = next.value
     }
 
     function onBeforeinput (e: InputEvent) {
+      if (!mask.value || !e.cancelable) return
+
+      const inputElement = e.target as HTMLInputElement
+      const { value } = inputElement
+      const start = inputElement.selectionStart ?? 0
+      const end = inputElement.selectionEnd ?? 0
+
+      if (e.inputType.startsWith('insert')) {
+        e.preventDefault()
+        const inserted = e.data ?? e.dataTransfer?.getData('text/plain') ?? ''
+        const next = mask.value.insert(value, start, end, inserted)
+
+        if (next.value !== value || next.caret !== start) {
+          apply(inputElement, next)
+        }
+      } else if (e.inputType.startsWith('delete')) {
+        e.preventDefault()
+        // word and line deletes take one place, a range would need the browser's idea of a word
+        apply(inputElement, mask.value.erase(value, start, end, e.inputType.includes('Forward')))
+      }
+    }
+
+    function onCut (e: ClipboardEvent) {
+      if (!mask.value) return
+
+      e.preventDefault()
+
       const inputElement = e.target as HTMLInputElement
       const start = inputElement.selectionStart ?? 0
       const end = inputElement.selectionEnd ?? 0
 
-      if (!props.mask || e.inputType !== 'insertText' || !e.data || start === end) return
-
-      const value = inputElement.value
-      const settle = (text: string) => mask.unmask(mask.mask(text))
-      if (settle(value.slice(0, start) + e.data + value.slice(end)) === settle(value.slice(0, start) + value.slice(end))) {
-        e.preventDefault()
-      }
+      e.clipboardData?.setData('text/plain', inputElement.value.slice(start, end))
+      apply(inputElement, mask.value.erase(inputElement.value, start, end, false))
     }
 
-    async function onCut (e: Event) {
-      e.preventDefault()
+    function onPaste (e: ClipboardEvent) {
+      if (!mask.value) return
 
-      await copySelectionToClipboard(e)
-      await deleteSelection(e)
-    }
-
-    async function onPaste (e: ClipboardEvent) {
       e.preventDefault()
 
       const inputElement = e.target as HTMLInputElement
-      const pastedString = e.clipboardData?.getData('text') || ''
+      const start = inputElement.selectionStart ?? 0
+      const end = inputElement.selectionEnd ?? 0
+      const pasted = e.clipboardData?.getData('text')
 
-      if (!pastedString) return
+      if (!pasted) return
 
-      const pastedCharacters = [...pastedString]
-
-      const hasSelection = inputElement.selectionStart !== inputElement.selectionEnd
-
-      if (hasSelection) {
-        replaceSelection(inputElement, pastedCharacters)
-      } else {
-        insertCharacters(inputElement, pastedCharacters)
-      }
-    }
-
-    async function copySelectionToClipboard (e: Event) {
-      const inputElement = e.target as HTMLInputElement
-      const start = inputElement.selectionStart || 0
-      const end = inputElement.selectionEnd || 0
-      const selectedText = inputElement.value.substring(start, end)
-      await navigator.clipboard.writeText(selectedText)
-    }
-
-    async function deleteSelection (e: Event) {
-      const inputElement = e.target as HTMLInputElement
-      const curStart = inputElement.selectionStart || 0
-      caretPosition.value = inputElement.selectionEnd || 0
-
-      while (caretPosition.value > curStart) {
-        const success = await simulateBackspace(inputElement)
-        if (!success) break
-      }
-    }
-
-    async function simulateBackspace (inputElement: HTMLInputElement) {
-      inputAction.value = 'Backspace'
-      model.value = inputElement.value.slice(0, caretPosition.value - 1) + inputElement.value.slice(caretPosition.value)
-      inputAction.value = ''
-      if (caretPosition.value === inputElement.selectionEnd) return false
-      caretPosition.value = inputElement.selectionEnd || 0
-      await nextTick()
-      return true
-    }
-
-    async function insertCharacters (inputElement: HTMLInputElement, pastedCharacters: string[]) {
-      for (let i = 0; i < pastedCharacters.length; i++) {
-        await insertCharacter(inputElement, pastedCharacters[i])
-      }
-    }
-
-    async function insertCharacter (inputElement: HTMLInputElement, character: string) {
-      caretPosition.value = inputElement.selectionEnd || 0
-      model.value = inputElement.value.slice(0, caretPosition.value) + character + inputElement.value.slice(caretPosition.value)
-      await nextTick()
-    }
-
-    async function replaceSelection (inputElement: HTMLInputElement, pastedCharacters: string[]) {
-      caretPosition.value = inputElement.selectionStart || 0
-      for (let i = 0; i < pastedCharacters.length; i++) {
-        const nextIndex = await replaceCharacter(caretPosition.value, pastedCharacters[i])
-        if (nextIndex !== -1) {
-          caretPosition.value = nextIndex
-        }
-      }
-    }
-
-    async function replaceCharacter (index: number, character: string) {
-      let targetIndex = index
-
-      // Find next non-delimiter position
-      while (targetIndex < model.value.length && mask.isDelimiter(model.value, targetIndex)) {
-        targetIndex++
-      }
-
-      const newValue = model.value.slice(0, targetIndex) + character + model.value.slice(targetIndex + 1)
-
-      if (mask.isValid(newValue)) {
-        model.value = newValue
-        await nextTick()
-        return targetIndex + 1
-      }
-      return -1
+      apply(inputElement, mask.value.insert(inputElement.value, start, end, pasted))
     }
 
     useRender(() => {
       const textFieldProps = VTextField.filterProps(props)
+      const showHint = props.mask &&
+        isFocused.value &&
+        !isRtl.value &&
+        !!hint.value &&
+        (!!text.value || !props.placeholder)
 
       return (
         <VTextField
           { ...textFieldProps }
           v-model={ model.value }
+          focused={ isFocused.value }
+          onUpdate:focused={ (value: boolean) => isFocused.value = value }
           ref={ vTextFieldRef }
           class={['v-mask-input', props.class]}
           style={ props.style }
+          rules={ rules.value }
           validationValue={ validationValue.value }
           onCut={ onCut }
           onPaste={ onPaste }
-          onKeydown={ onKeyDown }
           onBeforeinput={ onBeforeinput }
         >
-          {{ ...slots }}
+          {{
+            ...slots,
+            // a default slot that comes and goes would make the text field swap its input element
+            default: props.mask ? slotProps => (
+              <>
+                { showHint && (
+                  <div class="v-mask-input__hint" aria-hidden="true">
+                    <span>{ text.value }</span>{ hint.value }
+                  </div>
+                )}
+                { slots.default?.(slotProps) }
+              </>
+            ) : slots.default,
+          }}
         </VTextField>
       )
     })

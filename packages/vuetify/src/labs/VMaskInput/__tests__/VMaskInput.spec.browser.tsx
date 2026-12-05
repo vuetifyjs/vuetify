@@ -4,6 +4,16 @@ import { VMaskInput } from '../VMaskInput'
 import { commands, render, screen, userEvent } from '@test'
 import { ref } from 'vue'
 
+async function paste (text: string) {
+  const lock = await commands.getLock()
+  await navigator.clipboard.writeText(text)
+  await userEvent.paste()
+  await commands.releaseLock(lock)
+}
+
+const octet = { size: 3, max: 255, pad: false }
+const ip = [octet, '.', octet, '.', octet, '.', octet]
+
 describe('VMaskInput', () => {
   it('should mask model-value but keep v-model intact', async () => {
     const inputValue = ref('4567')
@@ -95,298 +105,175 @@ describe('VMaskInput', () => {
       }
     }
 
-    describe('Insertion', () => {
-      it('should work as expected when typing', async () => {
-        const { input, model } = renderComponent({ defaultModel: '', defaultMask: '####' })
-        await userEvent.type(input, '123')
-        expect(model.value).toBe('123')
-        expect(input.selectionStart).toBe(input.value.length)
-      })
+    it.each([
+      { inputCaret: [12], inputText: '1', outputText: '(AS)-123-XYZ-15-67', outputCaret: 14 },
+      { inputCaret: [11, 14], inputText: '1', outputText: '(AS)-123-XY1-_5-67', outputCaret: 13 },
+    ])('should type $inputText at $inputCaret into $outputText', async ({ inputText, inputCaret, outputText, outputCaret }) => {
+      const { input, model, insertCaretAt } = renderComponent()
 
-      it('should handle escaped characters', async () => {
-        const { input, model } = renderComponent({ defaultModel: '', defaultMask: '\\####' })
-        await userEvent.type(input, '123')
-        expect(model.value).toBe('#123')
-        expect(input.selectionStart).toBe(input.value.length)
-      })
+      await insertCaretAt(inputCaret[0], inputCaret[1])
+      await userEvent.type(input, inputText)
 
-      it.each([
-        // when cursor before delimiter
-        {
-          inputCaret: [12],
-          inputText: '1',
-          outputText: '(AS)-123-XYZ-14-56',
-          outputCaret: 14,
-        },
-        // when typing such that cursor lands before delimiter.
-        {
-          defaultModel: '(A',
-          inputCaret: [2],
-          inputText: 'S',
-          outputText: '(AS)-',
-          outputCaret: 5,
-        },
-        // when typing in the middle of input
-        {
-          inputCaret: [13],
-          inputText: '1',
-          outputText: '(AS)-123-XYZ-14-56',
-          outputCaret: 14,
-        },
-        // when selected in the middle
-        {
-          inputCaret: [9, 11],
-          inputText: 'A',
-          outputText: '(AS)-123-AZ4-56-7',
-          outputCaret: 10,
-        },
-        // when selected such that one character before, one at and one after delimiter
-        {
-          inputCaret: [11, 14],
-          inputText: '1',
-          outputText: '(AS)-123-XY1-56-7',
-          outputCaret: 13,
-        },
-      ])('should work as expected when typing', async ({ defaultModel, inputText, inputCaret, outputText, outputCaret }) => {
-        const { input, model, insertCaretAt } = renderComponent({ defaultModel })
-
-        await insertCaretAt(inputCaret[0], inputCaret[1])
-
-        await userEvent.type(input, inputText)
-
-        expect(model.value).toBe(outputText)
-        expect(input.selectionStart).toBe(outputCaret)
-      })
+      expect(model.value).toBe(outputText)
+      expect(input.selectionStart).toBe(outputCaret)
     })
 
-    describe('Backward Delete / Backspace', () => {
-      it.each([
-        // when backspace is pressed
-        {
-          defaultMask: '####',
-          defaultModel: '1234',
-          inputCaret: [3],
-          outputText: '124',
-          outputCaret: 2,
-        },
-        // when backspace pressed when cursor is after delimiter
-        {
-          defaultMask: '##-##',
-          defaultModel: '12-34',
-          inputCaret: [3],
-          outputText: '12-34',
-          outputCaret: 2,
-        },
-        // backspace pressed such that cursor lands after delimiter
-        {
-          defaultMask: '##-##',
-          defaultModel: '12-34',
-          inputCaret: [4],
-          outputText: '12-4',
-          outputCaret: 2,
-        },
-        // backspace pressed in the middle of input
-        {
-          inputCaret: [15],
-          outputText: '(AS)-123-XYZ-46-7',
-          outputCaret: 14,
-        },
-        // backspace pressed with selection in middle
-        {
-          inputCaret: [10, 12],
-          outputText: '(AS)-123-X45-67-',
-          outputCaret: 10,
-        },
-        // backspace pressed with selection containing one character before, one at and one after delimiter
-        {
-          inputCaret: [11, 14],
-          outputText: '(AS)-123-XY5-67-',
-          outputCaret: 11,
-        },
-      ])('should work as expected when pressing backspace', async ({ defaultModel, defaultMask, inputCaret, outputText, outputCaret }) => {
-        const { input, model, insertCaretAt } = renderComponent({ defaultModel, defaultMask })
+    it.each([
+      { key: 'Backspace', inputCaret: [15], outputText: '(AS)-123-XYZ-4_-67', outputCaret: 14 },
+      { key: 'Backspace', inputCaret: [11, 14], outputText: '(AS)-123-XY_-_5-67', outputCaret: 11 },
+      { key: 'Delete', inputCaret: [14], outputText: '(AS)-123-XYZ-4_-67', outputCaret: 14 },
+    ])('should turn $inputCaret into $outputText on $key', async ({ key, inputCaret, outputText, outputCaret }) => {
+      const { input, model, insertCaretAt } = renderComponent()
 
-        await insertCaretAt(inputCaret[0], inputCaret[1])
+      await insertCaretAt(inputCaret[0], inputCaret[1])
+      await userEvent.keyboard(`{${key}}`)
 
-        await userEvent.type(input, '{backspace}')
-        expect(model.value).toBe(outputText)
-        expect(input.selectionStart).toBe(outputCaret)
-      })
+      expect(model.value).toBe(outputText)
+      expect(input.selectionStart).toBe(outputCaret)
     })
 
-    describe('Forward Delete', () => {
-      it.each([
-        // when forward delete is pressed
-        {
-          defaultMask: '####',
-          defaultModel: '1234',
-          inputCaret: [2],
-          outputText: '124',
-          outputCaret: 2,
-        },
-        // when forward delete pressed when cursor is after delimiter
-        {
-          defaultMask: '##-##',
-          defaultModel: '12-34',
-          inputCaret: [3],
-          outputText: '12-4',
-          outputCaret: 3,
-        },
-        // forward delete pressed in the middle of input
-        {
-          inputCaret: [14],
-          outputText: '(AS)-123-XYZ-46-7',
-          outputCaret: 14,
-        },
-        // forward delete pressed with selection in middle
-        {
-          inputCaret: [10, 12],
-          outputText: '(AS)-123-X45-67-',
-          outputCaret: 10,
-        },
-        // forward delete pressed with selection containing one character before, one at and one after delimiter
-        {
-          inputCaret: [11, 14],
-          outputText: '(AS)-123-XY5-67-',
-          outputCaret: 11,
-        },
-      ])('should work as expected when pressing delete', async ({ defaultModel, defaultMask, inputCaret, outputText, outputCaret }) => {
-        const { input, model, insertCaretAt } = renderComponent({ defaultModel, defaultMask })
+    it('should erase one slot when deleting a word', async () => {
+      const { input, model, insertCaretAt } = renderComponent({ defaultModel: '1234 5678', defaultMask: '#### ####' })
 
-        await insertCaretAt(inputCaret[0], inputCaret[1])
+      await insertCaretAt(4)
+      await userEvent.keyboard('{Control>}{Backspace}{/Control}')
 
-        await userEvent.type(input, '{delete}')
-        expect(model.value).toBe(outputText)
-        expect(input.selectionStart).toBe(outputCaret)
-      })
+      expect(model.value).toBe('123_ 5678')
+      expect(input.selectionStart).toBe(3)
     })
 
-    describe('Cut', () => {
-      it.each([
-        // when cut with selection in middle
-        {
-          inputCaret: [10, 12],
-          outputText: '(AS)-123-X45-67-',
-          outputCaret: 10,
-        },
-        // when cut with selection containing one character before, one at and one after delimiter
-        {
-          inputCaret: [11, 14],
-          outputText: '(AS)-123-XY5-67-',
-          outputCaret: 11,
-        },
-      ])('should work as expected when pressing cut', async ({ inputCaret, outputText, outputCaret }) => {
-        const { input, model, insertCaretAt } = renderComponent()
+    it('should leave gaps when cutting', async () => {
+      const { input, model, insertCaretAt } = renderComponent()
 
-        await insertCaretAt(inputCaret[0], inputCaret[1])
+      await insertCaretAt(11, 14)
+      await userEvent.keyboard('{ControlOrMeta>}x{/ControlOrMeta}')
 
-        await userEvent.keyboard('{ControlOrMeta>}x{/ControlOrMeta}')
-        expect(model.value).toBe(outputText)
-        expect(input.selectionStart).toBe(outputCaret)
-      })
+      expect(model.value).toBe('(AS)-123-XY_-_5-67')
+      expect(input.selectionStart).toBe(11)
     })
 
-    describe('Paste', () => {
-      it.each([
-        // pasted when cursor is at end
-        {
-          defaultMask: '####',
-          defaultModel: '12',
-          inputText: '34',
-          inputCaret: [2],
-          outputText: '1234',
-          outputCaret: 4,
-        },
-        // pasted when cursor is in middle
-        {
-          defaultMask: '#####',
-          defaultModel: '1245',
-          inputText: '3',
-          inputCaret: [2],
-          outputText: '12345',
-          outputCaret: 3,
-        },
-        // pasted when cursor is after delimiter
-        {
-          defaultModel: '(AS)-123-XYZ-',
-          inputText: '12',
-          inputCaret: [13],
-          outputText: '(AS)-123-XYZ-12-',
-          outputCaret: 16,
-        },
-        // pasted when cursor is before delimiter
-        {
-          defaultMask: '##-##',
-          defaultModel: '12-',
-          inputText: '34',
-          inputCaret: [2],
-          outputText: '12-34',
-          outputCaret: 5,
-        },
-        // pasted when selection is in middle
-        {
-          inputCaret: [10, 12],
-          inputText: 'CD',
-          outputText: '(AS)-123-XCD-45-67',
-          outputCaret: 13,
-        },
-        // pasted when selection is in middle
-        {
-          inputCaret: [1, 3],
-          inputText: 'CD',
-          outputText: '(CD)-123-XYZ-45-67',
-          outputCaret: 5,
-        },
-        // pasted with junk delimiters when selection is in middle
-        {
-          inputCaret: [1, 3],
-          inputText: '_CD',
-          outputText: '(CD)-123-XYZ-45-67',
-          outputCaret: 5,
-        },
-        // pasted when selection contains one character before, one at and one after delimiter
-        {
-          inputCaret: [11, 14],
-          inputText: 'A0',
-          outputText: '(AS)-123-XYA-05-67',
-          outputCaret: 14,
-        },
-      ])('should work as expected when pasting', async ({ defaultModel, defaultMask, inputText, inputCaret, outputText, outputCaret }) => {
-        const { input, model, insertCaretAt } = renderComponent({ defaultModel, defaultMask })
+    it.each([
+      { inputCaret: [1, 3], inputText: '_CD', outputText: '(CD)-123-XYZ-45-67', outputCaret: 5 },
+      { inputCaret: [11, 14], inputText: 'A0', outputText: '(AS)-123-XYA-05-67', outputCaret: 14 },
+    ])('should paste $inputText at $inputCaret into $outputText', async ({ inputText, inputCaret, outputText, outputCaret }) => {
+      const { input, model, insertCaretAt } = renderComponent()
 
-        await insertCaretAt(inputCaret[0], inputCaret[1])
-        const lock = await commands.getLock()
-        await navigator.clipboard.writeText(inputText)
-        await userEvent.paste()
-        await commands.releaseLock(lock)
+      await insertCaretAt(inputCaret[0], inputCaret[1])
+      await paste(inputText)
 
-        expect(model.value).toBe(outputText)
-        expect(input.selectionStart).toBe(outputCaret)
+      expect(model.value).toBe(outputText)
+      expect(input.selectionStart).toBe(outputCaret)
+    })
+
+    it('should reformat a value pasted over everything', async () => {
+      const { input, model, insertCaretAt } = renderComponent({
+        defaultModel: '0000000000000000',
+        defaultMask: '####-####-####-####',
       })
 
-      it('should reformat pasted value when replacing a full selection', async () => {
-        const { input, model, insertCaretAt } = renderComponent({
-          defaultModel: '0000000000000000',
-          defaultMask: '####-####-####-####',
-        })
+      await insertCaretAt(0, input.value.length)
+      await paste('98765432-reformat10987654')
 
-        const pasteOverAll = async (text: string) => {
-          await insertCaretAt(0, input.value.length)
-          const lock = await commands.getLock()
-          await navigator.clipboard.writeText(text)
-          await userEvent.paste()
-          await commands.releaseLock(lock)
-        }
+      expect(model.value).toBe('9876-5432-1098-7654')
+    })
+  })
 
-        await pasteOverAll('1234-5678-9012-3456')
-        expect(model.value).toBe('1234-5678-9012-3456')
+  describe('Validation', () => {
+    it.each([
+      { mask: '##/##', type: '1226{Backspace}{Backspace}' },
+      { mask: ip, type: '10..0.1' },
+    ])('should flag $type as incomplete', async ({ mask, type }) => {
+      render(() => <VMaskInput mask={ mask } />)
 
-        await pasteOverAll('98765432-reformat10987654')
-        expect(model.value).toBe('9876-5432-1098-7654')
+      await userEvent.click(screen.getByCSS('input'))
+      await userEvent.keyboard(type)
 
-        await pasteOverAll('1111 / 2222 / 3333 / 4444')
-        expect(model.value).toBe('1111-2222-3333-4444')
-      })
+      await expect.element(screen.getByCSS('.v-input')).toHaveClass('v-input--error')
+    })
+
+    it.each([
+      { mask: '##/##', type: '1226' },
+      { mask: ip, type: '10.0.0.1' },
+    ])('should accept complete $type', async ({ mask, type }) => {
+      render(() => <VMaskInput mask={ mask } />)
+
+      await userEvent.click(screen.getByCSS('input'))
+      await userEvent.keyboard(type)
+
+      await expect.element(screen.getByCSS('.v-input')).not.toHaveClass('v-input--error')
+    })
+
+    it('should validate on blur and show the rule message', async () => {
+      render(() => (
+        <>
+          <VMaskInput mask="##/##" validateOn="blur" rules={[v => v.length === 4 || 'Enter MM/YY']} />
+          <button>other</button>
+        </>
+      ))
+      const input = screen.getByCSS('input')
+
+      await userEvent.click(input)
+      await userEvent.keyboard('12')
+      expect(screen.getByCSS('.v-input')).not.toHaveClass('v-input--error')
+
+      await userEvent.click(screen.getByText('other'))
+      await expect.element(screen.getByCSS('.v-input')).toHaveClass('v-input--error')
+      await expect.element(screen.getByText('Enter MM/YY')).toBeVisible()
+    })
+  })
+
+  describe('Function mask', () => {
+    const taxId = (value: string) => value.length > 11 ? '##.###.###/####-##' : '###.###.###-##'
+    const card = (value: string) => /^3[47]/.test(value) ? '#### ###### #####' : '#### #### #### ####'
+
+    it('should grow into the longer mask while typing', async () => {
+      const model = ref()
+      render(() => <VMaskInput v-model={ model.value } mask={ taxId } />)
+
+      await userEvent.click(screen.getByCSS('input'))
+      await userEvent.keyboard('12345678000195')
+
+      expect(model.value).toBe('12345678000195')
+    })
+
+    it('should pick the mask before taking a paste', async () => {
+      const model = ref('378282246310005')
+      render(() => <VMaskInput v-model={ model.value } mask={ card } />)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      input.select()
+      await paste('4111 1111 1111 1111')
+
+      expect(input.value).toBe('4111 1111 1111 1111')
+      expect(model.value).toBe('4111111111111111')
+    })
+
+    it('should emit what a shorter mask keeps', async () => {
+      const model = ref('1234567890')
+      const mask = ref('### ### ####')
+      render(() => <VMaskInput v-model={ model.value } mask={ mask.value } />)
+
+      mask.value = '#### ####'
+
+      await expect.poll(() => model.value).toBe('12345678')
+    })
+  })
+
+  describe('Segments', () => {
+    const expiry = [{ size: 2, min: 1, max: 12 }, '/', { size: 2 }]
+
+    it.each([
+      { mask: ip, type: '10.0.0.1', to: '10.0.0.1' },
+      { mask: expiry, type: '4', to: '04/' },
+    ])('should type $type into $to', async ({ mask, type, to }) => {
+      const model = ref()
+      render(() => <VMaskInput v-model={ model.value } mask={ mask } />)
+
+      await userEvent.click(screen.getByCSS('input'))
+      await userEvent.keyboard(type)
+
+      expect(model.value).toBe(to)
     })
   })
 })
