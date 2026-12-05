@@ -162,6 +162,7 @@
     "VStepperWindow",
     "VStepperWindowItem"
   ],
+  "components/swipe": ["VSwipe"],
   "components/switches": ["VSwitch"],
   "components/system-bars": ["VSystemBar"],
   "components/tables": ["VTable"],

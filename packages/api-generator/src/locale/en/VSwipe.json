@@ -1,0 +1,27 @@
+{
+  "description": "Wraps content that the user can drag sideways to show actions placed behind it.",
+  "props": {
+    "disabled": "Prevents dragging the content.",
+    "dismiss": "Slides the content out and collapses its height after a swipe past **threshold**, then emits `swipe`.",
+    "endColor": "Color of the **end-icon** action. Tints the icon, then fills the background once ending the drag would trigger it.",
+    "endIcon": "Creates a [v-icon](/api/v-icon/) action behind the content, shown when dragging toward the inline start.",
+    "modelValue": "The side whose actions are revealed. Used with **reveal**.",
+    "reveal": "When the drag ends past **threshold**, keeps the content shifted aside by this many pixels. Takes precedence over **dismiss**.",
+    "rounded": "Rounds the actions behind the content. Set it to match the corners of the wrapped content.",
+    "startColor": "Color of the **start-icon** action. Tints the icon, then fills the background once ending the drag would trigger it.",
+    "startIcon": "Creates a [v-icon](/api/v-icon/) action behind the content, shown when dragging toward the inline end.",
+    "threshold": "Drag distance in pixels needed to trigger the action.",
+    "triggerDelay": "Time in milliseconds the drag has to stay past **threshold** before ending it triggers the action."
+  },
+  "events": {
+    "swipe": "Emitted with the side when a drag ends past **threshold**. With **dismiss**, it waits until the content has slid out and collapsed. With **reveal**, the model updates instead."
+  },
+  "slots": {
+    "start": "Custom actions in place of **start-icon**, shown when dragging toward the inline end.",
+    "end": "Custom actions in place of **end-icon**, shown when dragging toward the inline start."
+  },
+  "exposed": {
+    "reset": "Brings dismissed or revealed content back to its resting position.",
+    "swipe": "Runs the swipe toward the given side with the same animation and outcome as a finished drag."
+  }
+}

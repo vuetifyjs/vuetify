@@ -215,6 +215,7 @@ export type {
   VStepperVerticalItemSlots,
   VStepperVerticalItemEmits,
 } from '@/components/VStepperVertical/VStepperVerticalItem.types'
+export type { VSwipeProps, VSwipeSlots, VSwipeEmits } from '@/components/VSwipe/VSwipe.types'
 export type { VSwitchProps, VSwitchSlots, VSwitchEmits } from '@/components/VSwitch/VSwitch.types'
 export type { VSystemBarProps } from '@/components/VSystemBar/VSystemBar.types'
 export type { VTableProps, VTableSlots } from '@/components/VTable/VTable.types'

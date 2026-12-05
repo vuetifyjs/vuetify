@@ -1,0 +1,15 @@
+@use '../../styles/settings';
+
+// VSwipe
+$swipe-border-radius: settings.$border-radius-root !default;
+$swipe-transition-duration: .2s !default;
+$swipe-transition-timing-function: settings.$standard-easing !default;
+$swipe-collapse-delay: $swipe-transition-duration - .05s !default;
+$swipe-collapse-duration: .15s !default;
+$swipe-action-background: rgba(var(--v-theme-surface-variant), .12) !default;
+$swipe-action-color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)) !default;
+$swipe-action-padding-inline: 24px !default;
+$swipe-action-fill-duration: .6s !default;
+$swipe-action-fade-duration: .2s !default;
+// horizontal center of a default 24px icon
+$swipe-action-fill-origin: $swipe-action-padding-inline + 12px !default;
