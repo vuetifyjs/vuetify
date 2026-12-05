@@ -77,7 +77,7 @@ Apps disagree on whether the icon shows the current state or the action. By defa
 
 ### Slots
 
-#### Strength meter
+#### Custom strength meter
 
 Use the **strength-meter** slot to replace the meter. It receives the `score` from `0` to `1` and the current `level`.
 
