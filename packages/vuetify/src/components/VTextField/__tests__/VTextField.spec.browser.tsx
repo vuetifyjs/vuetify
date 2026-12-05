@@ -31,6 +31,35 @@ const stories = Object.fromEntries(Object.entries({
 )]))
 
 describe('VTextField', () => {
+  it.each([10, 20])('scales floating labels with a %ipx root font size', fontSize => {
+    const root = document.documentElement
+    const initialFontSize = root.style.fontSize
+    root.style.fontSize = `${fontSize}px`
+
+    try {
+      render(() => (
+        <div>
+          { variants.map(variant => (
+            <VTextField label={ variant } variant={ variant } />
+          ))}
+        </div>
+      ))
+
+      for (const variant of variants) {
+        const labels = screen.getAllByText(variant)
+        const resting = labels.find(label => !label.classList.contains('v-field-label--floating'))!
+        const floating = labels.find(label => label.classList.contains('v-field-label--floating'))!
+        const restingSize = parseFloat(getComputedStyle(resting).fontSize)
+        const floatingSize = parseFloat(getComputedStyle(floating).fontSize)
+
+        expect(restingSize).toBe(fontSize)
+        expect(floatingSize).toBeCloseTo(restingSize * 0.75)
+      }
+    } finally {
+      root.style.fontSize = initialFontSize
+    }
+  })
+
   it('validates input on mount', async () => {
     const rule = vi.fn(v => v?.length > 4 || 'Error!')
 
