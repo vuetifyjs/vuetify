@@ -4,7 +4,7 @@ import type { VTextField, VTextFieldSlots } from '@/components/VTextField/VTextF
 import type { Density } from '@/composables/density.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
-import type { MaskOptions } from '@/composables/mask/mask.types'
+import type { MaskOptions, MaskPattern } from '@/composables/mask/mask.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
@@ -41,7 +41,7 @@ export interface VMaskInputProps {
   indentDetails?: boolean
   label?: string
   loading?: string | boolean
-  mask?: string | MaskOptions
+  mask?: MaskPattern | ((value: string) => MaskPattern) | MaskOptions
   maxErrors?: string | number
   maxWidth?: string | number
   messages?: string | readonly string[]
