@@ -122,7 +122,7 @@ export function provideGroupBy (options: {
       for (const item of group.items) {
         if ('type' in item && item.type === 'group') {
           arr.push(...dive(item))
-        } else {
+        } else if (item.type !== 'group-summary') {
           arr.push(item as T)
         }
       }

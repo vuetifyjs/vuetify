@@ -5,6 +5,9 @@ import { VDataTable } from '..'
 import { render, screen, userEvent } from '@test'
 import { nextTick, ref } from 'vue'
 
+// Types
+import type { VDataTableSlotProps } from '../VDataTable'
+
 const DESSERT_HEADERS = [
   { title: 'Dessert', key: 'name' },
   { title: 'Calories', key: 'calories' },
@@ -21,6 +24,31 @@ const DESSERT_ITEMS = [
 ]
 
 describe('VDataTable group-by', () => {
+  it.each([
+    { groups: ['category'] },
+    { groups: ['category', 'name'] },
+  ])('should expose only data rows to slots when group summaries are rendered %#', ({ groups }) => {
+    const footer = vi.fn((slotProps: VDataTableSlotProps<any>) => <tr><td>{ slotProps.items.length }</td></tr>)
+    render(() => (
+      <VDataTable
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS }
+        groupBy={ groups.map(key => ({ key })) }
+        openAll
+        itemsPerPage={ -1 }
+      >
+        {{
+          'group-summary': () => <tr><td>Group summary</td></tr>,
+          tfoot: footer,
+        }}
+      </VDataTable>
+    ))
+
+    const slotProps = footer.mock.lastCall![0]
+    expect(slotProps.items).toEqual(DESSERT_ITEMS)
+    expect(slotProps.internalItems.every(item => item.type === 'item')).toBe(true)
+  })
+
   it('should render only group headers when no groups are opened', () => {
     render(() => (
       <VDataTable
