@@ -130,6 +130,7 @@ export function useValidation (
     }
   })
   const isValidating = shallowRef(false)
+  let validationRun = 0
   let isResetting = false
   const validationClasses = computed(() => {
     return {
@@ -189,6 +190,8 @@ export function useValidation (
   }
 
   async function resetValidation () {
+    validationRun++
+    isValidating.value = false
     isPristine.value = true
     if (!validateOn.value.lazy) {
       await validate(!validateOn.value.eager)
@@ -198,6 +201,7 @@ export function useValidation (
   }
 
   async function validate (silent = false) {
+    const run = ++validationRun
     const results = []
 
     isValidating.value = true
@@ -209,6 +213,8 @@ export function useValidation (
 
       const handler = isFunction(rule) ? rule : () => rule
       const result = await handler(validationModel.value)
+
+      if (run !== validationRun) return internalErrorMessages.value
 
       if (result === true) continue
 

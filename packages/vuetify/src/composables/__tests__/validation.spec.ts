@@ -20,6 +20,80 @@ describe('validation', () => {
     }), { props })
   }
 
+  it('should keep the latest validation result when async rules finish out of order', async () => {
+    let resolveFirst!: (result: string) => void
+    const firstResult = new Promise<string>(resolve => { resolveFirst = resolve })
+    const rule = vi.fn()
+      .mockReturnValueOnce(firstResult)
+      .mockResolvedValue(true)
+    const wrapper = mountFunction({
+      rules: [rule],
+      validateOn: 'input lazy',
+    })
+
+    await wrapper.setProps({ modelValue: 'invalid' })
+    expect(wrapper.vm.isValidating).toBe(true)
+
+    await wrapper.setProps({ modelValue: 'valid' })
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.vm.isValid).toBe(true)
+
+    resolveFirst('Invalid value')
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.vm.errorMessages).toEqual([])
+    expect(wrapper.vm.isValid).toBe(true)
+  })
+
+  it('should keep validating while the latest async rule is pending', async () => {
+    let resolveFirst!: (result: boolean) => void
+    let resolveSecond!: (result: boolean) => void
+    const firstResult = new Promise<boolean>(resolve => { resolveFirst = resolve })
+    const secondResult = new Promise<boolean>(resolve => { resolveSecond = resolve })
+    const rule = vi.fn()
+      .mockReturnValueOnce(firstResult)
+      .mockReturnValueOnce(secondResult)
+    const wrapper = mountFunction({
+      rules: [rule],
+      validateOn: 'input lazy',
+    })
+
+    await wrapper.setProps({ modelValue: 'first' })
+    await wrapper.setProps({ modelValue: 'second' })
+    resolveFirst(true)
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.vm.isValidating).toBe(true)
+
+    resolveSecond(true)
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.vm.isValidating).toBe(false)
+    expect(wrapper.vm.isValid).toBe(true)
+  })
+
+  it('should discard a pending async result when lazy validation is reset', async () => {
+    let resolveRule!: (result: string) => void
+    const result = new Promise<string>(resolve => { resolveRule = resolve })
+    const wrapper = mountFunction({
+      rules: [() => result],
+      validateOn: 'input lazy',
+    })
+
+    await wrapper.setProps({ modelValue: 'invalid' })
+    expect(wrapper.vm.isValidating).toBe(true)
+
+    await wrapper.vm.resetValidation()
+    expect(wrapper.vm.isValidating).toBe(false)
+
+    resolveRule('Invalid value')
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.vm.errorMessages).toEqual([])
+    expect(wrapper.vm.isPristine).toBe(true)
+  })
+
   it.each([
     ['', [], []],
     ['', ['foo'], ['foo']],
