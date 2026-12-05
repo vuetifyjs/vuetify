@@ -90,3 +90,9 @@ Use the **strength-meter** slot to replace the meter. It receives the `score` fr
 This example lists the requirements in a menu while the field is focused and not empty. An empty field leaves room for the password manager's suggestions. The same checks drive **rules**.
 
 <ExamplesExample file="v-password-input/misc-requirements" />
+
+#### Caps Lock warning
+
+Read `getModifierState('CapsLock')` in key events and in `mousedown`. The click that brings the user back to the field picks up Caps Lock toggled in another window.
+
+<ExamplesExample file="v-password-input/misc-caps-lock" />
