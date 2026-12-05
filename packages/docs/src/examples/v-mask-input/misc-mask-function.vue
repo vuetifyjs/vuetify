@@ -2,7 +2,7 @@
   <v-container max-width="400">
     <v-mask-input
       v-model="taxId"
-      :mask="value => value.length > 11 ? '##.###.###/####-##' : '###.###.###-##'"
+      :mask="taxIdMask"
       hint="CPF or CNPJ"
       label="Brazilian Tax ID"
       persistent-hint
@@ -14,4 +14,5 @@
   import { shallowRef } from 'vue'
 
   const taxId = shallowRef(null)
+  const taxIdMask = value => value.length > 11 ? '##.###.###/####-##' : '###.###.###-##'
 </script>

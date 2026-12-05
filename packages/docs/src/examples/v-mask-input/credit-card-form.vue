@@ -52,7 +52,7 @@
       <v-col cols="6">
         <v-mask-input
           v-model="expiryDate"
-          :mask="[{ size: 2, min: 1, max: 12 }, '/', { size: 2 }]"
+          :mask="expiryDateMask"
           :rules="[
             v => !!v || 'Expiry date is required',
             v => validateExpiryDate(v) || 'Invalid expiry date'
@@ -95,6 +95,7 @@
   const expiryDate = shallowRef(null)
   const cvv = shallowRef(null)
 
+  const expiryDateMask = [{ size: 2, min: 1, max: 12 }, '/', { size: 2 }]
   const genericBrand = { name: 'Card', color: '#757575', mask: '#### #### #### ####', cvv: 3 }
 
   const brand = computed(() => findBrand(cardNumber.value ?? ''))
