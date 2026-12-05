@@ -265,7 +265,8 @@
       { "subheader": "miscellaneous" },
       "lazy",
       "no-ssr",
-      "pull-to-refresh"
+      "pull-to-refresh",
+      "swipe"
     ]
   },
   {
