@@ -2,7 +2,7 @@
 import { VDataTable } from '..'
 
 // Utilities
-import { render, screen, userEvent } from '@test'
+import { commands, render, screen, userEvent } from '@test'
 import { nextTick, ref } from 'vue'
 
 const DESSERT_HEADERS = [
@@ -21,6 +21,38 @@ const DESSERT_ITEMS = [
 ]
 
 describe('VDataTable group-by', () => {
+  it.each([
+    { from: 1, to: 3 },
+    { from: 3, to: 1 },
+  ])('should shift-select the data row range across group headers %#', async ({ from, to }) => {
+    const selected = ref<string[]>([])
+    render(() => (
+      <VDataTable
+        v-model={ selected.value }
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS }
+        groupBy={[{ key: 'category' }]}
+        itemValue="name"
+        itemsPerPage={ -1 }
+        showSelect
+        openAll
+      />
+    ))
+
+    const checkboxes = screen.getAllByRole('checkbox', { name: 'Select row' })
+    const lock = await commands.getLock()
+    try {
+      await userEvent.click(checkboxes[from])
+      await userEvent.keyboard('{Shift>}')
+      await userEvent.click(checkboxes[to])
+    } finally {
+      await userEvent.keyboard('{/Shift}')
+      await commands.releaseLock(lock)
+    }
+
+    expect(selected.value.toSorted()).toEqual(DESSERT_ITEMS.slice(1, 4).map(item => item.name).toSorted())
+  })
+
   it('should render only group headers when no groups are opened', () => {
     render(() => (
       <VDataTable
