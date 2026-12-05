@@ -25,6 +25,14 @@ import type { PasswordScorer, PasswordStrengthLevel, VPasswordInputSlots } from 
 
 export type { PasswordScorer, PasswordStrengthLevel, VPasswordInputSlots }
 
+const passwordManagerIgnoreAttrs = {
+  'data-1p-ignore': '',
+  'data-lpignore': 'true',
+  'data-bwignore': 'true',
+  'data-form-type': 'other',
+  'data-protonpass-ignore': 'true',
+}
+
 export const makeVPasswordInputProps = propsFactory({
   hideToggle: Boolean,
   masked: {
@@ -39,15 +47,10 @@ export const makeVPasswordInputProps = propsFactory({
     type: IconValue,
     default: '$eyeOff',
   },
-  strength: [Boolean, Function] as PropType<boolean | PasswordScorer>,
+  strengthMeter: [Boolean, Function] as PropType<boolean | PasswordScorer>,
   strengthLevels: {
     type: Array as PropType<readonly PasswordStrengthLevel[]>,
-    default: () => ([
-      { text: '$vuetify.passwordInput.strength.weak', color: 'error' },
-      { text: '$vuetify.passwordInput.strength.fair' },
-      { text: '$vuetify.passwordInput.strength.good' },
-      { text: '$vuetify.passwordInput.strength.strong' },
-    ]),
+    default: () => ([{ color: 'error' }, {}, {}]),
   },
 
   ...omit(makeVTextFieldProps(), ['hideSpinButtons', 'type']),
@@ -75,31 +78,40 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
 
     const { score, index, level } = usePasswordStrength({
       value: model,
-      scorer: () => isFunction(props.strength) ? props.strength : scorePassword,
+      scorer: () => isFunction(props.strengthMeter) ? props.strengthMeter : scorePassword,
       levels: () => props.strengthLevels,
     })
     const { textColorClasses, textColorStyles } = useTextColor(() => level.value?.color)
 
+    // a revealed value submitted as type="text" can end up in autofill suggestions of other inputs
     let form: HTMLFormElement | null = null
-    function onSubmit () {
+    function mask () {
       masked.value = true
     }
+    function onPageshow (e: PageTransitionEvent) {
+      if (e.persisted) mask()
+    }
     onMounted(() => {
-      form = vTextFieldRef.value?.$el.closest('form')
-      form?.addEventListener('submit', onSubmit)
+      form = vTextFieldRef.value?.form ?? null
+      form?.addEventListener('submit', mask)
+      window.addEventListener('pageshow', onPageshow)
+
+      // VTextField forwards data-* attributes to its root, password managers read them on the input
+      if (props.autocomplete === 'suppress') {
+        Object.entries(passwordManagerIgnoreAttrs).forEach(([name, value]) => vTextFieldRef.value?.setAttribute(name, value))
+      }
     })
     onBeforeUnmount(() => {
-      form?.removeEventListener('submit', onSubmit)
+      form?.removeEventListener('submit', mask)
+      window.removeEventListener('pageshow', onPageshow)
     })
 
     useRender(() => {
       const textFieldProps = VTextField.filterProps(props)
-      const hasStrength = !!props.strength
-      const levelText = level.value ? t(level.value.text) : undefined
+      const hasMeter = !!props.strengthMeter
 
       const toggleNode = !props.hideToggle && (
         <VIcon
-          key="toggle"
           tag="button"
           type="button"
           class="v-password-input__toggle"
@@ -108,12 +120,17 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
           aria-label={ t('$vuetify.passwordInput.toggle') }
           aria-pressed={ !masked.value }
           aria-controls={ id.value }
+          data-state={ masked.value ? 'hidden' : 'visible' }
           onClick={ () => masked.value = !masked.value }
         />
       )
 
-      const strengthNode = hasStrength && (
-        slots.strength?.({ value: model.value, score: score.value, index: index.value, level: level.value }) ?? (
+      const meterNode = hasMeter && (
+        slots['strength-meter'] ? (
+          <div class="v-password-input__meter">
+            { slots['strength-meter']({ value: model.value, score: score.value, index: index.value, level: level.value }) }
+          </div>
+        ) : (
           <>
             <VProgressLinear
               class="v-password-input__meter"
@@ -125,12 +142,14 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
               rounded
               aria-hidden="true"
             />
-            <div
-              class={['v-password-input__strength', textColorClasses.value]}
-              style={ textColorStyles.value }
-            >
-              { levelText }
-            </div>
+            { level.value?.text && (
+              <div
+                class={['v-password-input__strength-label', textColorClasses.value]}
+                style={ textColorStyles.value }
+              >
+                { t(level.value.text) }
+              </div>
+            )}
           </>
         )
       )
@@ -143,13 +162,14 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
           id={ id.value }
           class={[
             'v-password-input',
-            { 'v-password-input--strength': hasStrength },
+            { 'v-password-input--strength-meter': hasMeter },
             props.class,
           ]}
           style={ props.style }
+          data-state={ masked.value ? 'hidden' : 'visible' }
           type={ masked.value ? 'password' : 'text' }
-          hideDetails={ hasStrength && props.hideDetails === true ? 'auto' : props.hideDetails }
-          autocomplete={ props.autocomplete ?? (hasStrength ? 'new-password' : 'current-password') }
+          hideDetails={ hasMeter && props.hideDetails === true ? 'auto' : props.hideDetails }
+          autocomplete={ props.autocomplete ?? (hasMeter ? 'new-password' : 'current-password') }
           spellcheck="false"
           autocapitalize="none"
           autocorrect="off"
@@ -162,10 +182,10 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
                 { toggleNode }
               </>
             ) : undefined,
-            details: (slots.details || hasStrength) ? (...args) => (
+            details: (slots.details || hasMeter) ? (...args) => (
               <>
                 { slots.details?.(...args) }
-                { strengthNode }
+                { meterNode }
               </>
             ) : undefined,
           }}

@@ -43,25 +43,23 @@ This feature requires [v4.4.0](/getting-started/release-notes/?version=v4.4.0)
 
 ## Guide
 
-`v-password-input` accepts the same props as [v-text-field](/components/text-fields/), except **type**.
+Without **strength-meter**, the input sets `autocomplete="current-password"`. With **strength-meter**, it sets `autocomplete="new-password"`. Pass **autocomplete** to override either value. Use `autocomplete="suppress"` for secrets that are not the user's login, such as API keys, to also ask password managers to ignore the field.
 
-Without **strength**, the input sets `autocomplete="current-password"`. With **strength**, it sets `autocomplete="new-password"`. Pass **autocomplete** to override either value.
-
-The password is masked again when its form is submitted.
+The password is masked again when its form is submitted, and when the page is restored from the back/forward cache.
 
 ### Props
 
-#### Strength
+#### Strength meter
 
-Use **strength** to show a meter and a level label below the field. The label sits in the messages area, so screen readers announce it when the level changes.
+Use **strength-meter** to show a meter below the field. The meter is hidden from screen readers. Requirements belong in **hint** or **rules**, where they are announced.
 
-The built-in scorer only checks length and character variety, and it has no dictionary. It is a hint for users, not a security check. For real estimates, pass a function that returns a number from `0` to `1`, for example `v => zxcvbn(v).score / 4`.
+The built-in scorer only checks length and character variety, and it has no dictionary. It is a hint for users, not a security check. For real estimates, pass a function that returns a number from `0` to `1`, for example `v => zxcvbn.check(v).score / 4` with [zxcvbn-ts](https://zxcvbn-ts.github.io/zxcvbn/). Its dictionaries are large, so load them lazily.
 
-<ExamplesExample file="v-password-input/prop-strength" />
+<ExamplesExample file="v-password-input/prop-strength-meter" />
 
 #### Strength levels
 
-Use **strength-levels** to change the labels, colors or number of levels. The meter shows one segment per level.
+Use **strength-levels** to change the colors or number of levels, or to add visible labels. The meter shows one segment per level.
 
 <ExamplesExample file="v-password-input/prop-strength-levels" />
 
@@ -77,11 +75,19 @@ Apps disagree on whether the icon shows the current state or the action. By defa
 
 <ExamplesExample file="v-password-input/prop-masked-icon" />
 
+### Slots
+
+#### Strength meter
+
+Use the **strength-meter** slot to replace the meter. It receives the `score` from `0` to `1` and the current `level`.
+
+<ExamplesExample file="v-password-input/slot-strength-meter" />
+
 ### Misc
 
 #### Requirements checklist
 
-Requirements are easier to follow when they are visible while typing. This example shows them in a menu while the field is focused, and uses the same checks for **strength** and **rules**.
+This example lists the requirements in a menu while the field is focused and not empty. An empty field leaves room for the password manager's suggestions. The same checks drive **rules**.
 
 <ExamplesExample file="v-password-input/misc-requirements" />
 

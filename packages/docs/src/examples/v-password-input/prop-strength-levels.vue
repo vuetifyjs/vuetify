@@ -1,8 +1,8 @@
 <template>
   <v-container max-width="500">
     <v-password-input
-      :strength="score"
       :strength-levels="levels"
+      :strength-meter="score"
       label="New password"
       variant="outlined"
     ></v-password-input>
@@ -12,8 +12,8 @@
 <script setup>
   const levels = [
     { text: 'Too short', color: 'error' },
-    { text: 'Okay', color: 'surface-variant' },
-    { text: 'Great' },
+    { text: 'Okay', color: 'warning' },
+    { text: 'Nice', color: 'success' },
   ]
 
   function score (value) {

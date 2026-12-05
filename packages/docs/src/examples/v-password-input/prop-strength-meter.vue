@@ -4,7 +4,7 @@
       v-model="password"
       hint="Use 12 or more characters"
       label="New password"
-      strength
+      strength-meter
     ></v-password-input>
 
     <div class="d-flex flex-wrap ga-2 mt-2">

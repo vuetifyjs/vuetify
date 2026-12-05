@@ -13,14 +13,14 @@ const charsets = [
   [/[^\p{Ll}\p{Lu}\d]/u, 33],
 ] as const
 
-// Naive charset entropy without dictionary checks, "Password1!" scores fair. Real estimates need a scorer like zxcvbn
+// charset entropy without a dictionary, "Password1!" still scores 0.43
 export function scorePassword (value: string): number {
   const chars = [...value]
   const unique = new Set(chars).size
-  const length = unique + (chars.length - unique) / 4
+  const effectiveLength = unique + (chars.length - unique) / 4
   const pool = charsets.reduce((sum, [pattern, size]) => pattern.test(value) ? sum + size : sum, 0)
 
-  return clamp(length * Math.log2(pool || 1) / 140, 0, 1)
+  return Math.min(1, effectiveLength * Math.log2(pool) / 140)
 }
 
 export function usePasswordStrength (options: {
@@ -28,7 +28,7 @@ export function usePasswordStrength (options: {
   scorer: MaybeRefOrGetter<PasswordScorer>
   levels: MaybeRefOrGetter<readonly PasswordStrengthLevel[]>
 }) {
-  // computed: external scorers (zxcvbn) are expensive and the score is read several times per render
+  // computed: dictionary scorers like zxcvbn-ts are expensive
   const score = computed(() => {
     const value = toValue(options.value)
     return value ? clamp(toValue(options.scorer)(value), 0, 1) : 0

@@ -8,14 +8,14 @@ import type { ValidateOn, ValidationResult } from '@/composables/validation.type
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 
 export interface PasswordStrengthLevel {
-  text: string
+  text?: string
   color?: string
 }
 
 export type PasswordScorer = (value: string) => number
 
 export type VPasswordInputSlots = VTextFieldSlots & {
-  strength: {
+  'strength-meter': {
     value: string | null | undefined
     score: number
     index: number
@@ -84,7 +84,7 @@ export interface VPasswordInputProps {
   rounded?: string | number | boolean
   rules?: readonly (string | boolean | PromiseLike<ValidationResult> | ((value: any) => ValidationResult) | ((value: any) => PromiseLike<ValidationResult>) | [string, any, (string | undefined)?])[]
   singleLine?: boolean
-  strength?: boolean | PasswordScorer
+  strengthMeter?: boolean | PasswordScorer
   strengthLevels?: readonly PasswordStrengthLevel[]
   style?: StyleValue
   suffix?: string

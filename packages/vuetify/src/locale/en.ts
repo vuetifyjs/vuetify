@@ -116,12 +116,6 @@ export default {
   },
   passwordInput: {
     toggle: 'Show password',
-    strength: {
-      weak: 'Weak',
-      fair: 'Fair',
-      good: 'Good',
-      strong: 'Strong',
-    },
   },
   pagination: {
     ariaLabel: {
