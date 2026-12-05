@@ -1,24 +1,20 @@
 <template>
-  <div>
+  <v-container max-width="400">
     <v-mask-input
       v-model="model"
       :mask="{
-        mask: 'LLL-NNN',
+        mask: 'HH:HH:HH:HH:HH:HH',
         tokens: {
-          'L': {
-            pattern: /[A-Z]/,
-            convert: v => v.toUpperCase()
+          H: {
+            pattern: /[0-9a-f]/i,
+            convert: v => v.toUpperCase(),
           },
-          'N': {
-            pattern: /[0-9]/,
-            convert: v => v
-          }
-        }
+        },
       }"
-      label="License Plate"
+      label="MAC Address"
       persistent-hint
     ></v-mask-input>
-  </div>
+  </v-container>
 </template>
 
 <script setup>
