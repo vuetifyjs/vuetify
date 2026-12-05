@@ -114,6 +114,9 @@ export default {
     second: '秒',
     notAllowed: '值不允許',
   },
+  passwordInput: {
+    toggle: '顯示密碼',
+  },
   pagination: {
     ariaLabel: {
       root: '分頁導航',

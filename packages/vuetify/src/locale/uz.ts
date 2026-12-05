@@ -114,6 +114,9 @@ export default {
     second: 'Soniya',
     notAllowed: 'Bu qiymatga ruxsat berilmagan',
   },
+  passwordInput: {
+    toggle: 'Parolni koʻrsatish',
+  },
   pagination: {
     ariaLabel: {
       root: 'Sahifalar navigatsiyasi',

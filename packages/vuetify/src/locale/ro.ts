@@ -114,6 +114,9 @@ export default {
     second: 'Secundă',
     notAllowed: 'Valoarea nu este permisă',
   },
+  passwordInput: {
+    toggle: 'Afișează parola',
+  },
   pagination: {
     ariaLabel: {
       root: 'Navigare prin pagini',

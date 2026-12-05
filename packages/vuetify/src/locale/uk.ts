@@ -114,6 +114,9 @@ export default {
     second: 'Секунда',
     notAllowed: 'Значення неприпустиме',
   },
+  passwordInput: {
+    toggle: 'Показати пароль',
+  },
   pagination: {
     ariaLabel: {
       root: 'Посторінкова навігація',

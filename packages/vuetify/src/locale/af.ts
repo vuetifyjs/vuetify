@@ -114,6 +114,9 @@ export default {
     second: 'Sekondes',
     notAllowed: 'Waarde word nie toegelaat nie',
   },
+  passwordInput: {
+    toggle: 'Wys wagwoord',
+  },
   pagination: {
     ariaLabel: {
       root: 'Paginasie-navigasie',

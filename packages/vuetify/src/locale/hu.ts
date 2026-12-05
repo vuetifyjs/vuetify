@@ -114,6 +114,9 @@ export default {
     second: 'Másodperc',
     notAllowed: 'Az érték nem engedélyezett',
   },
+  passwordInput: {
+    toggle: 'Jelszó megjelenítése',
+  },
   pagination: {
     ariaLabel: {
       root: 'Oldal navigáció',

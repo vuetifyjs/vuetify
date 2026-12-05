@@ -114,6 +114,9 @@ export default {
     second: 'שניות',
     notAllowed: 'הערך אינו מותר',
   },
+  passwordInput: {
+    toggle: 'הצג סיסמה',
+  },
   pagination: {
     ariaLabel: {
       root: 'ניווט עימוד',

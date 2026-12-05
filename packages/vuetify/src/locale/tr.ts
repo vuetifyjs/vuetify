@@ -114,6 +114,9 @@ export default {
     second: 'Saniye',
     notAllowed: 'Değere izin verilmiyor',
   },
+  passwordInput: {
+    toggle: 'Şifreyi göster',
+  },
   pagination: {
     ariaLabel: {
       root: 'Sayfalandırma Navigasyonu',

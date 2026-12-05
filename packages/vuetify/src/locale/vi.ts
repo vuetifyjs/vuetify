@@ -114,6 +114,9 @@ export default {
     second: 'Giây',
     notAllowed: 'Giá trị không được phép',
   },
+  passwordInput: {
+    toggle: 'Hiện mật khẩu',
+  },
   pagination: {
     ariaLabel: {
       root: 'Điều hướng phân trang',

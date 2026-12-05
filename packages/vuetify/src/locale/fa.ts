@@ -114,6 +114,9 @@ export default {
     second: 'ثانیه',
     notAllowed: 'مقدار مجاز نیست',
   },
+  passwordInput: {
+    toggle: 'نمایش رمز عبور',
+  },
   pagination: {
     ariaLabel: {
       root: 'پیمایش صفحات',
