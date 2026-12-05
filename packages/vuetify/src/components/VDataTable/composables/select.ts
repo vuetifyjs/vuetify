@@ -3,7 +3,7 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, inject, provide, shallowRef, toRef, toValue } from 'vue'
-import { deepEqual, isObject, isPrimitive, propsFactory, wrapInArray } from '@/util'
+import { deepEqual, isNullOrUndefined, isObject, isPrimitive, propsFactory, wrapInArray } from '@/util'
 
 // Types
 import type { InjectionKey, MaybeRefOrGetter, PropType, Ref } from 'vue'
@@ -167,7 +167,9 @@ export function provideSelection (
   function toggleSelect (item: SelectableItem, index?: number, event?: MouseEvent) {
     const items = []
     const pageItems = toValue(currentPage)
-    index = index ?? pageItems.findIndex(i => i.value === item.value)
+    if (isNullOrUndefined(index) || pageItems[index]?.value !== item.value) {
+      index = pageItems.findIndex(i => i.value === item.value)
+    }
 
     if (props.selectStrategy !== 'single' && event?.shiftKey && lastSelectedIndex.value !== null) {
       const [start, end] = [lastSelectedIndex.value, index].sort((a, b) => a - b)
