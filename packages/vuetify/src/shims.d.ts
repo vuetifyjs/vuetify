@@ -1,7 +1,7 @@
 /* eslint-disable local/sort-imports */
 
 import 'vue/jsx'
-import type { UnwrapNestedRefs, VNodeChild } from 'vue'
+import type { UnwrapNestedRefs as ShimUnwrapNestedRefs, VNodeChild as ShimVNodeChild } from 'vue'
 
 // These already exist in scope in the final bundle
 // @skip-build
@@ -26,10 +26,10 @@ declare global {
 declare module 'vue' {
   interface Vuetify {
     defaults: DefaultsInstance
-    display: UnwrapNestedRefs<DisplayInstance>
-    theme: UnwrapNestedRefs<ThemeInstance>
+    display: ShimUnwrapNestedRefs<DisplayInstance>
+    theme: ShimUnwrapNestedRefs<ThemeInstance>
     icons: IconOptions
-    locale: UnwrapNestedRefs<LocaleInstance & RtlInstance>
+    locale: ShimUnwrapNestedRefs<LocaleInstance & RtlInstance>
     date: DateInstance
   }
 
@@ -37,10 +37,10 @@ declare module 'vue' {
     $vuetify: Vuetify
   }
   export interface HTMLAttributes {
-    $children?: VNodeChild
+    $children?: ShimVNodeChild
   }
   export interface SVGAttributes {
-    $children?: VNodeChild
+    $children?: ShimVNodeChild
   }
   export interface GlobalComponents {
     // @generate-components

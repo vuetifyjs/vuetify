@@ -97,12 +97,12 @@ const options = [
   createTypesConfig('entry-bundler.d.ts', 'dist/vuetify.d.ts', async code => {
     code.replaceAll(/type index_d\$1_V(\w+) = V(\w+);/gm, 'declare const index_d$$1_V$1: typeof V$2;')
     code.append('\n\n')
-    code.append((await getShims()).replace(', VNodeChild } from \'vue\'', ' } from \'vue\''))
+    code.append(await getShims())
   }),
   createTypesConfig('labs/entry-bundler.d.ts', 'dist/vuetify-labs.d.ts', async code => {
     code.replaceAll(/type allComponents_d_V(\w+) = V(\w+);/gm, 'declare const allComponents_d_V$1: typeof V$2;')
     code.append('\n\n')
-    code.append((await getShims()).replace(', VNodeChild } from \'vue\'', ' } from \'vue\''))
+    code.append(await getShims())
   }),
   createTypesConfig('framework.d.ts', 'lib/framework.d.ts', async code => {
     code.append('\n\n')
