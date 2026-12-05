@@ -19,8 +19,9 @@ export function scorePassword (value: string): number {
   const unique = new Set(chars).size
   const effectiveLength = unique + (chars.length - unique) / 4
   const pool = charsets.reduce((sum, [pattern, size]) => pattern.test(value) ? sum + size : sum, 0)
+  const bits = effectiveLength * Math.log2(pool)
 
-  return Math.min(1, effectiveLength * Math.log2(pool) / 140)
+  return Math.min(1, bits / 140)
 }
 
 export function usePasswordStrength (options: {

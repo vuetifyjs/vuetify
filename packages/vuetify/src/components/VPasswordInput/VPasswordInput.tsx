@@ -120,7 +120,6 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
           aria-label={ t('$vuetify.passwordInput.toggle') }
           aria-pressed={ !masked.value }
           aria-controls={ id.value }
-          data-state={ masked.value ? 'hidden' : 'visible' }
           onClick={ () => masked.value = !masked.value }
         />
       )
@@ -166,7 +165,6 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
             props.class,
           ]}
           style={ props.style }
-          data-state={ masked.value ? 'hidden' : 'visible' }
           type={ masked.value ? 'password' : 'text' }
           hideDetails={ hasMeter && props.hideDetails === true ? 'auto' : props.hideDetails }
           autocomplete={ props.autocomplete ?? (hasMeter ? 'new-password' : 'current-password') }

@@ -90,9 +90,3 @@ Use the **strength-meter** slot to replace the meter. It receives the `score` fr
 This example lists the requirements in a menu while the field is focused and not empty. An empty field leaves room for the password manager's suggestions. The same checks drive **rules**.
 
 <ExamplesExample file="v-password-input/misc-requirements" />
-
-#### Caps Lock and Num Lock
-
-Use the **messages** prop to warn about Caps Lock or Num Lock.
-
-<ExamplesExample file="v-password-input/misc-lock-keys" />
