@@ -413,7 +413,7 @@ export function createSegmentMask (items: readonly (string | MaskSegment)[], slo
   return {
     template,
     format,
-    unformat: format,
+    unformat: format, // only for segmented mask to avoid 112 being same ambiguous result for 1/12 and 11/2
     isDelimiter,
     isComplete,
     hint,
