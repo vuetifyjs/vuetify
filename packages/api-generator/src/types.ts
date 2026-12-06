@@ -374,6 +374,11 @@ const plainRefs = [
   'SelectItemKey',
 ]
 
+function needsParens (item: Definition) {
+  return ['function', 'constructor'].includes(item.type) ||
+    (item.type === 'ref' && item.formatted.includes('=>'))
+}
+
 function formatDefinition (definition: Definition) {
   let formatted = ''
 
@@ -383,14 +388,14 @@ function formatDefinition (definition: Definition) {
       break
     case 'anyOf': {
       const formattedItems = definition.items.map(item => (
-        ['function', 'constructor'].includes(item.type) ? `(${item.formatted})` : item.formatted
+        needsParens(item) ? `(${item.formatted})` : item.formatted
       )).filter(item => item !== 'null' && item !== 'undefined')
       formatted = `${formattedItems.join(' | ')}`
       break
     }
     case 'array': {
       const formattedItems = definition.items.map(item => (
-        ['function', 'constructor', 'allOf', 'anyOf'].includes(item.type) ? `(${item.formatted})` : item.formatted)
+        needsParens(item) || ['allOf', 'anyOf'].includes(item.type) ? `(${item.formatted})` : item.formatted)
       ).filter(item => item !== 'null' && item !== 'undefined')
       if (definition.length) {
         formatted = `[${formattedItems.join(', ')}]`
