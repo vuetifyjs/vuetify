@@ -117,6 +117,12 @@ Replace main controls to adapt behavior and/or visual appearance beyond CSS styl
 
 <ExamplesExample file="v-date-picker/slots-controls" />
 
+#### Day
+
+Use the `day` slot to style days by their state, such as availability. It only changes the look: **allowed-dates** still decides which days can be selected.
+
+<ExamplesExample file="v-date-picker/slots-day" />
+
 ### Internationalization
 
 Vuetify components can localize date formats by utilizing the [i18n](/features/internationalization) feature. This determines the appropriate locale for date display. When the default date adapter is in use, localization is managed automatically.
