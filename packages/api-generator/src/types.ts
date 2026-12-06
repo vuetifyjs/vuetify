@@ -87,7 +87,7 @@ export async function generateDirectiveDataFromTypes (): Promise<DirectiveData[]
         pathName: `v-${kebabName}-directive`,
         value: await prettifyType(name, (data as ObjectDefinition).properties.value),
         argument: (data as ObjectDefinition).properties.arg,
-        modifiers: ((data as ObjectDefinition).properties.modifiers as ObjectDefinition).properties,
+        modifiers: ((data as ObjectDefinition).properties.modifiers as ObjectDefinition | undefined)?.properties,
       }
     })
   )
@@ -248,7 +248,7 @@ export type DirectiveData = BaseData & {
   exposed?: never
   value: Definition
   argument: Definition
-  modifiers: Record<string, Definition>
+  modifiers?: Record<string, Definition>
 }
 export type ComposableData = BaseData & {
   sass?: never

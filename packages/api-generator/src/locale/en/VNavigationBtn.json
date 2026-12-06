@@ -14,5 +14,8 @@
   "slots": {
     "badge": "Custom badge content. Requires **badge** to be set.",
     "icon": "Replaces the icon. Receives `isActive`."
+  },
+  "exposed": {
+    "group": "Group item state when used inside [VBottomNavigation](/api/v-bottom-navigation/) or [VBtnToggle](/api/v-btn-toggle/)."
   }
 }

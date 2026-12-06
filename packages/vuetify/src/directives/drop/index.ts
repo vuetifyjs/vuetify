@@ -12,7 +12,7 @@ export interface DropDirectiveOptions<T = unknown> {
   onDrop: (payload: DropPayload<T>, position: DropPosition) => void
 }
 
-export interface DropDirectiveBinding extends Omit<DirectiveBinding, 'value'> {
+export interface DropDirectiveBinding extends Omit<DirectiveBinding, 'modifiers' | 'value'> {
   value?: DropDirectiveOptions | DropDirectiveOptions['onDrop'] | false | null
 }
 
