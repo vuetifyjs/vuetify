@@ -54,8 +54,10 @@ describe('VStepper', () => {
     const title = screen.getByText('Step 1').closest('button')!
 
     expect(getComputedStyle(title).cursor).toBe('default')
+    expect(title).toHaveAttribute('tabindex', '-1')
+    expect(title).toHaveAttribute('aria-disabled', 'true')
 
-    await userEvent.click(screen.getByText('Step 2'))
+    await userEvent.click(screen.getByText('Step 2'), { force: true })
 
     expect(model.value).toBe(1)
   })
