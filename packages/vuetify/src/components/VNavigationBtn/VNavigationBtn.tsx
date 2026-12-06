@@ -217,8 +217,6 @@ export const VNavigationBtn = genericComponent<VNavigationBtnSlots>()({
         </Tag>
       )
     })
-
-    return { group }
   },
 })
 

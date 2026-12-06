@@ -1,7 +1,6 @@
 // Types
 import type { StyleValue } from 'vue'
 import type { RouteLocationAsPathGeneric, RouteLocationAsRelativeGeneric } from 'vue-router'
-import type { GroupItemProvide } from '@/composables/group.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 import type { JSXComponent } from '@/util/shared.types'
@@ -57,8 +56,7 @@ export declare const VNavigationBtn: VuetifyComponent<
   VNavigationBtnProps,
   VNavigationBtnDefaultKeys,
   VNavigationBtnEmits,
-  VNavigationBtnSlots,
-  { group: GroupItemProvide | null }
+  VNavigationBtnSlots
 >
 export type VNavigationBtn = InstanceType<typeof VNavigationBtn>
 
