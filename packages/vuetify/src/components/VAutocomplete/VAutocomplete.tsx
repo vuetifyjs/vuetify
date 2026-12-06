@@ -208,7 +208,7 @@ export const VAutocomplete = genericComponent<new <
     ))
     const { menu, closeOnSelect } = useSelectionMenu(props, { vMenuRef, menuDisabled, isFocused })
 
-    const { menuId, ariaExpanded, ariaControls } = useMenuActivator(props, menu)
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
 
     const {
       listEvents,
@@ -629,6 +629,7 @@ export const VAutocomplete = genericComponent<new <
                   onAfterEnter={ onAfterEnter }
                   onAfterLeave={ onAfterLeave }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
                   contentClass={['v-autocomplete__content', elevationClasses.value, props.menuProps?.contentClass]}
                 >
                   <VSheet

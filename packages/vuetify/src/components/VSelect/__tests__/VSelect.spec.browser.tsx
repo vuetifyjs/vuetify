@@ -1025,13 +1025,20 @@ describe('VSelect', () => {
     ))
 
     const inputField = getByRole('combobox', { expanded: false })
+    const field = inputField.closest('.v-field')!
+    expect(screen.getAllByRole('combobox')).toHaveLength(1)
     expect(inputField).toHaveAttribute('aria-expanded', 'false')
     expect(inputField.getAttribute('aria-controls')).toMatch(/^menu-v-\d+/)
+    expect(field).not.toHaveAttribute('aria-owns')
 
     await userEvent.click(inputField, { force: true })
     await commands.waitStable('.v-list')
 
     expect(inputField).toHaveAttribute('aria-expanded', 'true')
+    expect(field).toHaveAttribute('aria-owns', inputField.getAttribute('aria-controls'))
+    for (const attribute of ['role', 'aria-expanded', 'aria-haspopup', 'aria-controls']) {
+      expect(field).not.toHaveAttribute(attribute)
+    }
 
     await commands.waitStable('.v-list')
     await userEvent.click(screen.getAllByRole('option')[0])
