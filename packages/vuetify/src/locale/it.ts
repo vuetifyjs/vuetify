@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} selezionato/i',
     header: 'Inserisci mese',
     range: {
-      title: 'Inserisci mesi',
+      title: 'Seleziona mesi',
+      header: 'Inserisci mesi',
     },
     ariaLabel: {
       previousYear: 'Anno precedente',

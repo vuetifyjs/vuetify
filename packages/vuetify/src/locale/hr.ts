@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} odabrano',
     header: 'Unesite mjesec',
     range: {
-      title: 'Unesite mjesece',
+      title: 'Odaberite mjesece',
+      header: 'Unesite mjesece',
     },
     ariaLabel: {
       previousYear: 'Prethodna godina',

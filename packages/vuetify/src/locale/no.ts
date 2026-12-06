@@ -44,6 +44,7 @@ export default {
     header: 'Velg måned',
     range: {
       title: 'Velg måneder',
+      header: 'Velg måneder',
     },
     ariaLabel: {
       previousYear: 'Forrige år',

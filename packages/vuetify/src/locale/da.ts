@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} valgt',
     header: 'Indtast måned',
     range: {
-      title: 'Indtast måneder',
+      title: 'Vælg måneder',
+      header: 'Indtast måneder',
     },
     ariaLabel: {
       previousYear: 'Forrige år',

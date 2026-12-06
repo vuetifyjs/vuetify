@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} seçildi',
     header: 'Ay girin',
     range: {
-      title: 'Ayları girin',
+      title: 'Ayları seçin',
+      header: 'Ayları girin',
     },
     ariaLabel: {
       previousYear: 'Önceki yıl',

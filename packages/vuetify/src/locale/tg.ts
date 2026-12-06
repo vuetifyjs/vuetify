@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} интихоб шуд',
     header: 'Моҳро ворид кунед',
     range: {
-      title: 'Моҳҳоро ворид кунед',
+      title: 'Моҳҳоро интихоб кунед',
+      header: 'Моҳҳоро ворид кунед',
     },
     ariaLabel: {
       previousYear: 'Соли гузашта',

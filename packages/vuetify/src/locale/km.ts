@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} ត្រូវបានជ្រើសរើស',
     header: 'បញ្ចូលខែ',
     range: {
-      title: 'បញ្ចូលខែ',
+      title: 'ជ្រើសរើសខែ',
+      header: 'បញ្ចូលខែ',
     },
     ariaLabel: {
       previousYear: 'ឆ្នាំមុន',

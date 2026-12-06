@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} 選択済',
     header: '月を入力',
     range: {
-      title: '月を入力',
+      title: '月を選択',
+      header: '月を入力',
     },
     ariaLabel: {
       previousYear: '前の年',

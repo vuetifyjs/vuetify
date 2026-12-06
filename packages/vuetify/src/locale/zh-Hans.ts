@@ -43,7 +43,8 @@ export default {
     itemsSelected: '已选择 {0} 项',
     header: '输入月份',
     range: {
-      title: '输入月份',
+      title: '选择月份',
+      header: '输入月份',
     },
     ariaLabel: {
       previousYear: '上一年',

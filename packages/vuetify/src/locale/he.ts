@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} נבחר',
     header: 'הזן חודש',
     range: {
-      title: 'הזן חודשים',
+      title: 'בחר חודשים',
+      header: 'הזן חודשים',
     },
     ariaLabel: {
       previousYear: 'השנה הקודמת',

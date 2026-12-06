@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} selectate',
     header: 'Introduceți luna',
     range: {
-      title: 'Introduceți lunile',
+      title: 'Selectați lunile',
+      header: 'Introduceți lunile',
     },
     ariaLabel: {
       previousYear: 'Anul precedent',

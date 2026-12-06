@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} انتخاب‌شده',
     header: 'ماه را وارد کنید',
     range: {
-      title: 'ماه‌ها را وارد کنید',
+      title: 'انتخاب ماه‌ها',
+      header: 'ماه‌ها را وارد کنید',
     },
     ariaLabel: {
       previousYear: 'سال قبل',

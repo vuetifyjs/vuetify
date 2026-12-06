@@ -139,11 +139,16 @@ export const VMonthPicker = genericComponent<new <
       setTimeout(() => { viewMode.value = 'months' }, 100)
     }
 
+    const title = toRef(() => props.multiple === 'range' && props.title === '$vuetify.monthPicker.title'
+      ? '$vuetify.monthPicker.range.title'
+      : props.title
+    )
+
     const headerText = computed(() => {
       const values = model.value
       if (values.length === 0) {
         return props.multiple === 'range'
-          ? t('$vuetify.monthPicker.range.title')
+          ? t('$vuetify.monthPicker.range.header')
           : t('$vuetify.monthPicker.header')
       }
       if (props.multiple === 'range' && values.length === 2) {
@@ -285,7 +290,7 @@ export const VMonthPicker = genericComponent<new <
             props.class,
           ]}
           color={ headerColor.value }
-          title={ t(props.title) }
+          title={ t(title.value) }
           style={[
             {
               '--v-month-picker-months-columns': props.monthsColumns,

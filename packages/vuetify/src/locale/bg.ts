@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} избрани',
     header: 'Въвеждане на месец',
     range: {
-      title: 'Въвеждане на месеци',
+      title: 'Изберете месеци',
+      header: 'Въвеждане на месеци',
     },
     ariaLabel: {
       previousYear: 'Предишна година',

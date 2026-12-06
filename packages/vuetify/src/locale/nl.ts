@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} geselecteerd',
     header: 'Voer maand in',
     range: {
-      title: 'Voer maanden in',
+      title: 'Selecteer maanden',
+      header: 'Voer maanden in',
     },
     ariaLabel: {
       previousYear: 'Vorig jaar',

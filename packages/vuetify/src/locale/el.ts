@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} επιλεγμένα',
     header: 'Εισαγάγετε μήνα',
     range: {
-      title: 'Εισαγάγετε μήνες',
+      title: 'Επιλέξτε μήνες',
+      header: 'Εισαγάγετε μήνες',
     },
     ariaLabel: {
       previousYear: 'Προηγούμενο έτος',

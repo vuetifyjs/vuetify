@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} parinkta',
     header: 'Įveskite mėnesį',
     range: {
-      title: 'Įveskite mėnesius',
+      title: 'Pasirinkite mėnesius',
+      header: 'Įveskite mėnesius',
     },
     ariaLabel: {
       previousYear: 'Praėję metai',

@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} valittu',
     header: 'Syötä kuukausi',
     range: {
-      title: 'Syötä kuukaudet',
+      title: 'Valitse kuukaudet',
+      header: 'Syötä kuukaudet',
     },
     ariaLabel: {
       previousYear: 'Edellinen vuosi',
