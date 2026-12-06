@@ -312,7 +312,9 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
       )
     })
 
-    return {}
+    return {
+      sortedItems: computed(() => sortedItems.value.map(item => item.raw)),
+    }
   },
 })
 

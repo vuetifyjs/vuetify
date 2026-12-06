@@ -202,7 +202,9 @@ export const VDataIterator = genericComponent<new <T> (
       </props.tag>
     ))
 
-    return {}
+    return {
+      sortedItems: computed(() => sortedItems.value.map(item => item.raw)),
+    }
   },
 })
 

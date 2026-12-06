@@ -1,6 +1,6 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
-import type { Component, DeepReadonly, StyleValue, TransitionProps } from 'vue'
+import type { Component, ComputedRef, DeepReadonly, StyleValue, TransitionProps } from 'vue'
 import type { GroupKeyFunction } from '@/components/VDataTable/composables/group.types'
 import type { MultiSortProps, SortItem } from '@/components/VDataTable/composables/sort.types'
 import type { CellProps, DataTableCompareFunction, DataTableHeader, DataTableItem, RowProps } from '@/components/VDataTable/dataTable.types'
@@ -189,7 +189,7 @@ export declare const VDataTableVirtual: VuetifyComponent<
     },
     slots: VDataTableVirtualSlots<ItemType<T>>,
   ) => GenericProps<typeof props, typeof slots>,
-  { calculateVisibleItems: () => void, scrollToIndex: (index: number, position?: ScrollToPosition) => void }
+  { calculateVisibleItems: () => void, scrollToIndex: (index: number, position?: ScrollToPosition) => void, sortedItems: ComputedRef<any[]> }
 >
 export type VDataTableVirtual = InstanceType<typeof VDataTableVirtual>
 

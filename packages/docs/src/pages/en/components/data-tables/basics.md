@@ -262,6 +262,12 @@ The following are a collection of examples that demonstrate more advanced and re
 
 <ExamplesExample file="v-data-table/misc-crud" />
 
+### Row navigation
+
+To step through rows in the order the table shows them, read `sortedItems` from a template ref. It provides data in the order that user sees on the screen including applied filters.
+
+<ExamplesExample file="v-data-table/misc-row-navigation" />
+
 ### Expandable rows
 
 The **show-expand** prop will render an expand icon on each row. You can customize this with the `item.data-table-expand` slot. The position of this slot can be changed by adding a column with `key: 'data-table-expand'` to the headers array.

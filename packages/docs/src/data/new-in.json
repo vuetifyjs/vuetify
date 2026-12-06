@@ -261,6 +261,9 @@
     },
     "examples": {
       "prop-grouping": "4.1.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDataTable": {
@@ -291,11 +294,15 @@
       "group-summary": "3.10.0"
     },
     "examples": {
+      "misc-row-navigation": "4.4.0",
       "prop-grouping": "4.1.0",
       "prop-initial-sort-order": "4.4.0",
       "prop-sort-icon": "3.12.0",
       "slot-expanded": "4.1.0",
       "slot-group-summary": "3.10.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDataTableServer": {
@@ -348,6 +355,9 @@
       "caption": "4.1.0",
       "expanded": "4.1.0",
       "group-summary": "3.10.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDialog": {

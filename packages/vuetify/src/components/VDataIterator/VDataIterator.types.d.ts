@@ -1,6 +1,6 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
-import type { Component, StyleValue, TransitionProps } from 'vue'
+import type { Component, ComputedRef, StyleValue, TransitionProps } from 'vue'
 import type { DataIteratorItem } from '@/components/VDataIterator/composables/items.types'
 import type { ExpandActions } from '@/components/VDataTable/composables/expand.types'
 import type { Group, GroupActions, GroupKeyFunction, GroupSummary } from '@/components/VDataTable/composables/group.types'
@@ -133,7 +133,8 @@ export declare const VDataIterator: VuetifyComponent<
       items?: readonly T[]
     },
     slots: VDataIteratorSlots<T>,
-  ) => GenericProps<typeof props, typeof slots>
+  ) => GenericProps<typeof props, typeof slots>,
+  { sortedItems: ComputedRef<any[]> }
 >
 export type VDataIterator = InstanceType<typeof VDataIterator>
 

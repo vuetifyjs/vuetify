@@ -1,6 +1,6 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
-import type { Component, DeepReadonly, StyleValue, TransitionProps } from 'vue'
+import type { Component, ComputedRef, DeepReadonly, StyleValue, TransitionProps } from 'vue'
 import type { ExpandActions } from '@/components/VDataTable/composables/expand.types'
 import type { Group, GroupActions, GroupKeyFunction, GroupSummary } from '@/components/VDataTable/composables/group.types'
 import type { SelectionActions } from '@/components/VDataTable/composables/select.types'
@@ -235,7 +235,8 @@ export declare const VDataTable: VuetifyComponent<
       'onUpdate:modelValue'?: (value: V) => void
     },
     slots: VDataTableSlots<ItemType<T>>,
-  ) => GenericProps<typeof props, typeof slots>
+  ) => GenericProps<typeof props, typeof slots>,
+  { sortedItems: ComputedRef<any[]> }
 >
 export type VDataTable = InstanceType<typeof VDataTable>
 
