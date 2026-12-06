@@ -145,8 +145,17 @@ export const VDatePicker = genericComponent<new <
     })
 
     const isReversing = shallowRef(false)
+    const isRange = toRef(() => props.multiple === 'range')
+    const title = toRef(() => isRange.value && props.title === '$vuetify.datePicker.title'
+      ? '$vuetify.datePicker.range.title'
+      : props.title
+    )
+    const emptyHeader = toRef(() => isRange.value && props.header === '$vuetify.datePicker.header'
+      ? '$vuetify.datePicker.range.header'
+      : props.header
+    )
     const header = computed(() => {
-      if (props.multiple === 'range' && model.value.length === 2) {
+      if (isRange.value && model.value.length === 2) {
         const [startDate, endDate] = model.value
         const daysBetween = daysDiff(adapter, startDate, endDate) + 1
 
@@ -159,7 +168,7 @@ export const VDatePicker = genericComponent<new <
 
       const formattedDate = (model.value[0] && adapter.isValid(model.value[0]))
         ? adapter.format(adapter.date(model.value[0]), props.headerDateFormat)
-        : t(props.header)
+        : t(emptyHeader.value)
 
       return props.landscape && formattedDate.split(' ').length === 3
         ? formattedDate.replace(' ', '\n')
@@ -404,7 +413,7 @@ export const VDatePicker = genericComponent<new <
           v-slots={{
             title: () => slots.title?.() ?? (
               <div class="v-date-picker__title">
-                { t(props.title) }
+                { t(title.value) }
               </div>
             ),
             header: () => slots.header ? (
