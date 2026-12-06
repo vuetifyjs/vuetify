@@ -1,4 +1,5 @@
 ---
+emphasized: true
 meta:
   nav: Mask inputs
   title: Mask input component
@@ -110,6 +111,12 @@ Bind `mask` to the selected country. The example clears the number on change, be
 Pass a function to choose the mask from what is typed. It receives the value without separators. Here the field switches from the 11-digit CPF to the 14-digit CNPJ format.
 
 <ExamplesExample file="v-mask-input/misc-mask-function" />
+
+#### Date and time
+
+Combine segments with pickers in `append-inner` to edit a date and time in a fixed format. Picking a date in an empty field opens the time picker next. A pasted time like `2:30 PM` is converted to the field's format before it reaches the mask.
+
+<ExamplesExample file="v-mask-input/misc-date-time" />
 
 #### Custom tokens
 
