@@ -32,11 +32,9 @@ The following is a list of all planned components for the year 2026.
 
 ### New form components and features
 
-| Name                                     | Entering Labs | Production Release |
-|------------------------------------------|---------------|--------------------|
-| [v-mask-input](/components/mask-inputs/) | v3.9.0        | v4.4.0 (beta.1)    |
-| v-date-time-input                        | n/a           | v4.4.0 (beta.1)    |
-| v-password-input                         | n/a           | v4.4.0 (beta.1)    |
+| Name              | Entering Labs | Production Release |
+|-------------------|---------------|--------------------|
+| v-date-time-input | n/a           | v4.4.0             |
 
 <!--
 ### Other components and features
@@ -44,7 +42,7 @@ The following is a list of all planned components for the year 2026.
 | Name           | Entering Labs | Production Release |
 |----------------|---------------|--------------------|
 | something cool | n/a           | Q1 2027            |
-
+-->
 
 ## Released
 
@@ -57,9 +55,14 @@ The following are the already released **minor** and **major** version updates. 
 <!-- - **Notes:** [v4.4 Release](/getting-started/release-notes/?version=v4.4.0) -->
 - **Overview:**
   - new [v-drag](/directives/drag/) and [v-drop](/directives/drop/) directives
+  - new [v-password-input](/components/password-inputs/) and [v-swipe](/components/swipe/) components
+  - VMaskInput - gaps, typing hints, segments and dynamic masks
   - VVirtualScroll - `overscan` prop
+  - VList - `segmented` prop
+  - VHotkey - `label` and `separator` props
   - TypeScript types overhaul and improved component augmentation/wrapping
-  - Introduced 15 new components and directives to the main framework from Labs:
+  - Introduced 16 new components and directives to the main framework from Labs:
+    - [v-mask-input](/components/mask-inputs/)
     - [v-audio](/components/audio-players/)
     - [v-video](/components/videos/)
     - [v-time-input](/components/time-inputs/)
