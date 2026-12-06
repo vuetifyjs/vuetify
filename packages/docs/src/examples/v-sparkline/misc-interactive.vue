@@ -86,7 +86,7 @@
     const currentWeekday = adapter.toJsDate(today).getDay()
     let week = null
 
-    for (const d of data.downloads.slice(0, (-currentWeekday))) {
+    for (const d of data.downloads.slice(0, -(currentWeekday || 7))) {
       const parsed = adapter.parseISO(d.day)
       const isMonday = adapter.isSameDay(parsed, adapter.startOfWeek(parsed, 1))
       if (!week || isMonday) {
