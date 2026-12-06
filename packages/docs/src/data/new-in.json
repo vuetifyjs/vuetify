@@ -56,7 +56,8 @@
       "badge": "4.0.0"
     },
     "examples": {
-      "prop-badge": "4.0.0"
+      "prop-badge": "4.0.0",
+      "prop-color-gradient": "4.4.0"
     }
   },
   "VBadge": {
