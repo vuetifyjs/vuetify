@@ -4,6 +4,9 @@
  * @returns {string}
  */
 export function codeTransform (code, { keepEmptyExports = false } = {}) {
+  // an export-less file stops being a module, e.g. labs/components.d.ts with no labs components
+  if (!/^(?:import|export)\b(?!\s*\{\s*\};?$)/m.test(code)) keepEmptyExports = true
+
   return code
     // ignore missing vue-router
     .replaceAll(/import([^;])*?from 'vue-router'/gm, '// @ts-ignore\n$&')
