@@ -110,41 +110,33 @@ export const makeRouterProps = propsFactory({
   exact: Boolean,
 }, 'router')
 
-let inTransition = false
 export function useBackButton (router: Router | undefined, cb: () => NavigationGuardReturn) {
-  let popped = false
+  let poppedPath: string | undefined
   let disposed = false
-  let removeBefore: (() => void) | undefined
-  let removeAfter: (() => void) | undefined
+  const removers: (() => void)[] = []
 
   if (IN_BROWSER && router?.beforeEach) {
     nextTick(() => {
       if (disposed) return
 
-      window.addEventListener('popstate', onPopstate)
-      removeBefore = router.beforeEach(() => {
-        if (!inTransition) {
-          inTransition = true
-          return new Promise<NavigationGuardReturn>(resolve => {
-            setTimeout(() => resolve(popped ? cb() : undefined))
-          })
-        }
-        return popped ? cb() : undefined
-      })
-      removeAfter = router?.afterEach(() => {
-        inTransition = false
-      })
+      // fires synchronously on a real Back, before any guard, and not on the router's own URL restore
+      removers.push(
+        router.options.history.listen(to => {
+          poppedPath = router.resolve(to).fullPath
+        }),
+        router.beforeEach(to => {
+          if (!poppedPath) return
+          if (to.fullPath === poppedPath) return cb()
+          // aborting a redirected Back leaves the URL out of sync, so close without blocking
+          if (to.redirectedFrom?.fullPath === poppedPath) cb()
+        }),
+        router.afterEach(() => { poppedPath = undefined }),
+        router.onError(() => { poppedPath = undefined }),
+      )
     })
     onScopeDispose(() => {
       disposed = true
-      window.removeEventListener('popstate', onPopstate)
-      removeBefore?.()
-      removeAfter?.()
+      removers.forEach(remove => remove())
     })
-  }
-
-  function onPopstate () {
-    popped = true
-    setTimeout(() => (popped = false))
   }
 }

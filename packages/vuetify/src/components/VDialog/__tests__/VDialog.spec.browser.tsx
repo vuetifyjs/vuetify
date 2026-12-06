@@ -377,6 +377,54 @@ describe('VDialog', () => {
           expect(router.currentRoute.value.path).toBe('/page1')
         }
       })
+
+      it('should close on back when an earlier guard resolves in a later task', async () => {
+        router = createRouter({
+          history: createWebHistory(),
+          routes: [{ path: '/:pathMatch(.*)*', component: { setup: () => () => h('h1', 'page') } }],
+        })
+        router.beforeEach(() => new Promise(resolve => setTimeout(resolve, 10)))
+        const model = ref(false)
+        render(() => (
+          <VDialog v-model={ model.value } data-testid="dialog">Content</VDialog>
+        ), { global: { plugins: [router] } })
+        await router.isReady()
+        await router.push('/page1')
+        await router.push('/page2')
+
+        model.value = true
+        await expect(screen.findByTestId('dialog')).resolves.toBeVisible()
+        await wait()
+
+        window.history.back()
+        await expect.poll(() => model.value).toBeFalsy()
+        await wait(50)
+        expect(router.currentRoute.value.path).toBe('/page2')
+      })
+
+      it('should close and let the navigation through when an earlier guard redirects the back', async () => {
+        router = createRouter({
+          history: createWebHistory(),
+          routes: [{ path: '/:pathMatch(.*)*', component: { setup: () => () => h('h1', 'page') } }],
+        })
+        router.beforeEach((to, from) => from.path === '/page2' && to.path === '/page1' ? '/login' : undefined)
+        const model = ref(false)
+        render(() => (
+          <VDialog v-model={ model.value } data-testid="dialog">Content</VDialog>
+        ), { global: { plugins: [router] } })
+        await router.isReady()
+        await router.push('/page1')
+        await router.push('/page2')
+
+        model.value = true
+        await expect(screen.findByTestId('dialog')).resolves.toBeVisible()
+        await wait()
+
+        window.history.back()
+        await expect.poll(() => router.currentRoute.value.path).toBe('/login')
+        expect(model.value).toBe(false)
+        expect(window.location.pathname).toBe('/login')
+      })
     })
   })
 })
