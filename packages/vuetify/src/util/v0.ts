@@ -25,6 +25,7 @@ export {
   createBreakpoints,
   createLocale as createV0Locale,
   createRtl as createV0Rtl,
+  createVirtual,
   KeyboardAdapter,
   PointerAdapter,
   useDragDrop,
