@@ -42,6 +42,7 @@ export const VDateRangePickerMonths = genericComponent()({
       months,
       virtualRef,
       monthRef,
+      monthHeight,
       activeIndex,
       isActiveRendered,
       onBoundaryNavigate,
@@ -140,7 +141,7 @@ export const VDateRangePickerMonths = genericComponent()({
           class="v-date-range-picker__months"
           items={ months.value }
           itemKey="index"
-          itemHeight={ 320 }
+          itemHeight={ monthHeight.value }
           overscan={ 2 }
           onScrollPassive={ onScroll }
           onWheelPassive={ onInteraction }

@@ -28,6 +28,7 @@ export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly un
   let scrollTop = 0
   let frame = -1
   let scrollFrame = -1
+  const metrics = shallowRef<{ base: number, row: number }>()
 
   function monthIndex (date: unknown) {
     return adapter.getYear(date) * 12 + adapter.getMonth(date)
@@ -42,18 +43,45 @@ export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly un
     ? monthIndex(maxDate.value)
     : Math.max((adapter.getYear(adapter.date()) + 52) * 12 + 11, ...selection.value.map(monthIndex))
   )
+  const firstWeekday = computed(() => adapter.toJsDate(adapter.startOfWeek(adapter.date(), props.firstDayOfWeek)).getDay())
   const months = computed(() => createRange(Math.max(0, lastIndex.value - firstIndex.value + 1), firstIndex.value).map(index => {
     const year = Math.floor(index / 12)
     const month = index % 12
     const date = adapter.setMonth(adapter.setYear(adapter.startOfYear(adapter.date()), year), month)
+    const offset = (adapter.toJsDate(date).getDay() - firstWeekday.value + 7) % 7
+    const weeks = Math.ceil((offset + adapter.getDate(adapter.endOfMonth(date))) / 7)
 
-    return { index, year, month, date }
+    return { index, year, month, date, weeks }
   }))
 
   const focusedDate = shallowRef<string>()
   const activeDate = toRef(() => focusedDate.value ?? adapter.toISO(clampDate(selection.value[0] ?? adapter.date())))
   const activeIndex = toRef(() => monthIndex(adapter.date(activeDate.value)))
   const isActiveRendered = toRef(() => monthRefs.has(activeIndex.value))
+
+  const monthHeight = toRef(() => {
+    if (!metrics.value) return Number.MAX_SAFE_INTEGER
+    const { base, row } = metrics.value
+    return (item: { weeks: number }) => base + item.weeks * row
+  })
+
+  function measure () {
+    if (metrics.value) return
+
+    const [index, month] = monthRefs.entries().next().value ?? []
+    if (!month) return
+
+    const el = month.$el as HTMLElement
+    const row = el.querySelector<HTMLElement>('.v-date-picker-month__day')?.offsetHeight
+    const title = el.closest('.v-date-range-picker__month')?.firstElementChild as HTMLElement | null
+
+    if (!row || !title) return
+
+    metrics.value = {
+      base: title.offsetHeight + el.offsetHeight - months.value[index! - firstIndex.value].weeks * row,
+      row,
+    }
+  }
 
   function onFocusin (e: FocusEvent) {
     const iso = (e.target as HTMLElement).dataset?.vDate
@@ -101,6 +129,7 @@ export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly un
     }
 
     monthRefs.set(index, month)
+    measure()
     if (pendingFocus && monthIndex(adapter.date(pendingFocus)) === index) {
       const iso = pendingFocus
       nextTick(() => focusDate(iso))
@@ -162,8 +191,13 @@ export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly un
   }
 
   // Remeasuring virtual rows can move the selected month while a dialog is opening.
-  useResizeObserver(() => virtualRef.value?.$el.firstElementChild, alignSelection, { box: 'border-box' })
+  useResizeObserver(() => virtualRef.value?.$el.firstElementChild, () => {
+    measure()
+    alignSelection()
+  }, { box: 'border-box' })
+
   onMounted(alignSelection)
+
   onScopeDispose(() => {
     if (frame >= 0) cancelAnimationFrame(frame)
     if (scrollFrame >= 0) cancelAnimationFrame(scrollFrame)
@@ -195,6 +229,7 @@ export function useDateRangeMonths (props: CalendarProps, model: Ref<readonly un
     months,
     virtualRef,
     monthRef,
+    monthHeight,
     activeIndex,
     isActiveRendered,
     onBoundaryNavigate,

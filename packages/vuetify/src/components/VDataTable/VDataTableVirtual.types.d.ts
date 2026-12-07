@@ -77,7 +77,7 @@ export interface VDataTableVirtualProps {
   hover?: boolean
   ignoreAccents?: IgnoreAccents
   initialSortOrder?: 'asc' | 'desc'
-  itemHeight?: string | number
+  itemHeight?: string | number | ((item: any, index: number) => number)
   itemKey?: SelectItemKey
   items?: any[]
   itemSelectable?: SelectItemKey

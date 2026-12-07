@@ -12,7 +12,7 @@ export interface VVirtualScrollSlot<T> {
 export interface VVirtualScrollProps {
   class?: any
   height?: string | number
-  itemHeight?: string | number
+  itemHeight?: string | number | ((item: any, index: number) => number)
   itemKey?: SelectItemKey
   items?: readonly unknown[]
   maxHeight?: string | number
