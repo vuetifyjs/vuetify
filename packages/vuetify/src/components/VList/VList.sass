@@ -27,11 +27,77 @@
       .v-list-group__items > .v-list-group
         margin-top: $list-item-nav-margin-top
 
+    &--segmented
+      background: transparent
+      padding-block: $list-segmented-padding-block
+
+      .v-list-item:not(:first-child),
+      .v-list-group:not(:first-child) > .v-list-item,
+      .v-list-group__items > .v-list-item,
+      .v-list-group__items > .v-list-group
+        margin-top: $list-segmented-gap
+
+      > :not(.v-list-item, .v-list-group) + .v-list-item,
+      > :not(.v-list-item, .v-list-group) + .v-list-group > .v-list-item
+        margin-top: 0
+
+      .v-list-item
+        --v-list-segmented-top-radius: #{$list-segmented-item-border-radius}
+        --v-list-segmented-bottom-radius: #{$list-segmented-item-border-radius}
+
+        border-radius: var(--v-list-segmented-top-radius) var(--v-list-segmented-top-radius) var(--v-list-segmented-bottom-radius) var(--v-list-segmented-bottom-radius)
+        transition: $list-segmented-transition
+
+        &::after
+          border-radius: inherit
+
+        &--variant-text
+          background: $list-segmented-item-background
+
+        &--nav
+          padding-inline: list.nth($list-item-padding, 2)
+
+      > .v-list-item:first-child,
+      > .v-list-group:first-child > .v-list-item,
+      > :not(.v-list-item, .v-list-group) + .v-list-item,
+      > :not(.v-list-item, .v-list-group) + .v-list-group > .v-list-item
+        --v-list-segmented-top-radius: #{$list-segmented-border-radius}
+
+      > .v-list-item:is(:last-child, :has(+ :not(.v-list-item, .v-list-group)))
+        --v-list-segmented-bottom-radius: #{$list-segmented-border-radius}
+
+      .v-list-group
+        --v-list-segmented-group-end-radius: #{$list-segmented-item-border-radius}
+
+      > .v-list-group:is(:last-child, :has(+ :not(.v-list-item, .v-list-group)))
+        --v-list-segmented-group-end-radius: #{$list-segmented-border-radius}
+
+      .v-list-group__items > .v-list-group:last-child
+        --v-list-segmented-group-end-radius: inherit
+
+      .v-list-group:not(.v-list-group--open) > .v-list-item,
+      .v-list-group--open > .v-list-group__items > .v-list-item:last-child
+        --v-list-segmented-bottom-radius: var(--v-list-segmented-group-end-radius)
+
+      .v-list-item--link:hover
+        border-radius: $list-segmented-item-hover-border-radius
+
+      .v-list-item:is(:focus-visible, .v-list-item--link:active, .v-list-item--active)
+        border-radius: $list-segmented-item-active-border-radius
+
+    &--nav#{&}--segmented
+      --indent-padding: 0px
+
     &--rounded
       @include tools.rounded($list-rounded-border-radius)
 
     &--subheader
       padding-top: $list-subheader-padding-top
+
+  @media (forced-colors: active)
+    .v-list--segmented .v-list-item
+      outline: thin solid
+      outline-offset: -1px
 
   .v-list-img
     border-radius: inherit

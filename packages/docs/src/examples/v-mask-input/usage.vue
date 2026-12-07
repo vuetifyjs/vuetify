@@ -29,7 +29,7 @@
       clearable: clear.value || undefined,
       counter: counter.value || undefined,
       disabled: disabled.value || undefined,
-      mask: 'credit-card',
+      mask: '#### #### #### ####',
       label: 'Mask input',
       variant: model.value === 'default' ? undefined : model.value,
     }

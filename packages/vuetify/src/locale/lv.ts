@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} izvēlēts',
     header: 'Ievadiet mēnesi',
     range: {
-      title: 'Ievadiet mēnešus',
+      title: 'Izvēlieties mēnešus',
+      header: 'Ievadiet mēnešus',
     },
     ariaLabel: {
       previousYear: 'Iepriekšējais gads',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minūtes',
     second: 'Sekundes',
     notAllowed: 'Vērtība nav atļauta',
+  },
+  passwordInput: {
+    toggle: 'Rādīt paroli',
   },
   pagination: {
     ariaLabel: {

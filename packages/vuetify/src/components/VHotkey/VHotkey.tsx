@@ -51,33 +51,15 @@ import { genericComponent, isString, mergeDeep, propsFactory, useRender } from '
 
 // Types
 import type { PropType } from 'vue'
+import type { DisplayMode, HotkeyVariant, KeyConfig, KeyMapConfig, PlatformKeyConfig } from './VHotkey.types'
 import type { KeyCombination } from '@/composables/hotkey/hotkey-parsing'
 import type { IconValue } from '@/composables/icons'
-
-// Display mode types for different visual representations
-type DisplayMode = 'icon' | 'symbol' | 'text'
-
-// Extended variant type that includes our custom 'contained' variant
-type HotkeyVariant = 'elevated' | 'flat' | 'tonal' | 'outlined' | 'text' | 'plain' | 'contained'
 
 // Key display tuple: [mode, content] where content is string or IconValue
 type KeyDisplay = [Exclude<DisplayMode, 'icon'>, string] | [Extract<DisplayMode, 'icon'>, IconValue]
 
 // Key tuple: [mode, content, keycode] where content is string or IconValue
 type Key = [Exclude<DisplayMode, 'icon'>, string, string] | [Extract<DisplayMode, 'icon'>, IconValue, string]
-
-type KeyConfig = {
-  symbol?: string
-  icon?: string
-  text: string
-}
-
-type PlatformKeyConfig = {
-  mac?: KeyConfig
-  default: KeyConfig
-}
-
-type KeyMapConfig = Record<string, PlatformKeyConfig>
 
 function processKey (config: PlatformKeyConfig, requestedMode: DisplayMode, isMac: boolean): KeyDisplay {
   const keyCfg = (isMac && config.mac) ? config.mac : config.default
@@ -176,6 +158,8 @@ export const makeVHotkeyProps = propsFactory({
     default: 'auto',
   },
   inline: Boolean,
+  label: String,
+  separator: String,
   disabled: Boolean,
   prefix: String,
   suffix: String,
@@ -313,8 +297,8 @@ export const VHotkey = genericComponent()({
         return readableParts.join(' ')
       })
 
-      const shortcutText = readableShortcuts.join(', ')
-      return t('$vuetify.hotkey.shortcut', shortcutText)
+      const shortcutText = t('$vuetify.hotkey.shortcut', readableShortcuts.join(', '))
+      return props.label ? `${props.label}, ${shortcutText}` : shortcutText
     })
 
     function translateKey (key: string) {
@@ -363,13 +347,15 @@ export const VHotkey = genericComponent()({
     }
 
     function renderDivider (key: Delineator, keyIndex: number) {
+      if (key === AND_DELINEATOR && props.separator === '') return null
+
       return (
         <span
           key={ keyIndex }
           class="v-hotkey__divider"
           aria-hidden="true"
         >
-          { key === AND_DELINEATOR ? '+'
+          { key === AND_DELINEATOR ? (props.separator ?? '+')
           : key === OR_DELINEATOR ? t('$vuetify.hotkey.or')
           : t('$vuetify.hotkey.then')}
         </span>
@@ -435,6 +421,10 @@ export const VHotkey = genericComponent()({
             >
               { content }
             </VKbd>
+          )}
+
+          { props.label && (
+            <span key="label" class="v-hotkey__label" aria-hidden="true">{ props.label }</span>
           )}
         </div>
       )

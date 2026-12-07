@@ -6,7 +6,7 @@ meta:
   description: Display an SVG map with selection, tooltips, panning, and zooming.
   keywords: vuetify map component, vue svg map, interactive regions
 features:
-  github: /labs/VMap/
+  github: /components/VMap/
   label: 'C: VMap'
   report: true
 ---
@@ -19,23 +19,9 @@ The `v-map` component turns an SVG file into an interactive map with selectable 
 
 ::: warning
 
-This feature requires [v4.3.2](/getting-started/release-notes/?version=v4.3.2)
+This feature was introduced in [v4.3.2](/getting-started/release-notes/?version=v4.3.2). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VMap` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VMap } from 'vuetify/labs/VMap'
-
-export default createVuetify({
-  components: {
-    VMap,
-  },
-})
-```
 
 ## Usage
 
@@ -127,6 +113,14 @@ The `tooltip` slot receives the `region` with its **regions** fields. `Escape` h
 The `map` slot renders inside the SVG, in the map's own coordinates. Interactive content there needs its own labels and keyboard handling, and should stop pointer events so it does not select the region underneath or start a drag.
 
 <ExamplesExample file="v-map/slot-map" />
+
+### Dots and markers
+
+Use **variant** `dots` to draw the map as a grid of dots, and **dot-columns** to set its density. Regions cannot be hovered, selected, or focused in this variant.
+
+Use **markers** for points that open a popup on click, with the `marker-popup` slot for custom content. Markers use the coordinates of the SVG viewBox. With dots, a marker over land moves onto the dot of its grid cell, while one at sea stays where it is.
+
+<ExamplesExample file="v-map/prop-markers" />
 
 Placing points by latitude and longitude requires the projection the SVG was made with.
 

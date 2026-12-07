@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} محدد',
     header: 'أدخل الشهر',
     range: {
-      title: 'أدخل الأشهر',
+      title: 'اختر الأشهر',
+      header: 'أدخل الأشهر',
     },
     ariaLabel: {
       previousYear: 'السنة السابقة',
@@ -113,6 +114,9 @@ export default {
     minute: 'دقائق',
     second: 'ثواني',
     notAllowed: 'القيمة غير مسموح بها',
+  },
+  passwordInput: {
+    toggle: 'إظهار كلمة المرور',
   },
   pagination: {
     ariaLabel: {

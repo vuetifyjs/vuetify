@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} parinkta',
     header: 'Įveskite mėnesį',
     range: {
-      title: 'Įveskite mėnesius',
+      title: 'Pasirinkite mėnesius',
+      header: 'Įveskite mėnesius',
     },
     ariaLabel: {
       previousYear: 'Praėję metai',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minutės',
     second: 'Sekundės',
     notAllowed: 'Reikšmė neleidžiama',
+  },
+  passwordInput: {
+    toggle: 'Rodyti slaptažodį',
   },
   pagination: {
     ariaLabel: {

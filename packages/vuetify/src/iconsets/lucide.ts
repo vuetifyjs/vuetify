@@ -75,6 +75,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-lucide:volume',
   volumeOff: 'i-lucide:volume-x',
   search: 'i-lucide:search',
+  eye: 'i-lucide:eye',
+  eyeOff: 'i-lucide:eye-off',
 }
 
 const lucide: IconSet = {

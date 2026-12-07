@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} هەڵبژێردراوە',
     header: 'مانگ بنووسە',
     range: {
-      title: 'مانگەکان بنووسە',
+      title: 'مانگەکان هەڵبژێرە',
+      header: 'مانگەکان بنووسە',
     },
     ariaLabel: {
       previousYear: 'ساڵی پێشوو',
@@ -113,6 +114,9 @@ export default {
     minute: 'خولەک',
     second: 'چرکە',
     notAllowed: 'بەهاکە ڕێگەپێدراو نییە',
+  },
+  passwordInput: {
+    toggle: 'پیشاندانی وشەی نهێنی',
   },
   pagination: {
     ariaLabel: {

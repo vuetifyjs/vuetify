@@ -56,7 +56,8 @@
       "badge": "4.0.0"
     },
     "examples": {
-      "prop-badge": "4.0.0"
+      "prop-badge": "4.0.0",
+      "prop-color-gradient": "4.4.0"
     }
   },
   "VBadge": {
@@ -71,6 +72,11 @@
   "VBanner": {
     "props": {
       "bgColor": "3.4.0"
+    }
+  },
+  "VBottomNavigation": {
+    "examples": {
+      "misc-navigation-buttons": "4.3.3"
     }
   },
   "VBottomSheet": {
@@ -256,6 +262,9 @@
     },
     "examples": {
       "prop-grouping": "4.1.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDataTable": {
@@ -286,10 +295,15 @@
       "group-summary": "3.10.0"
     },
     "examples": {
+      "misc-row-navigation": "4.4.0",
       "prop-grouping": "4.1.0",
+      "prop-initial-sort-order": "4.4.0",
       "prop-sort-icon": "3.12.0",
       "slot-expanded": "4.1.0",
       "slot-group-summary": "3.10.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDataTableServer": {
@@ -320,6 +334,7 @@
   },
   "VDataTableVirtual": {
     "props": {
+      "overscan": "4.4.0",
       "ignoreAccents": "4.2.0",
       "collapseIcon": "3.10.0",
       "expandIcon": "3.10.0",
@@ -341,12 +356,16 @@
       "caption": "4.1.0",
       "expanded": "4.1.0",
       "group-summary": "3.10.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDialog": {
     "props": {
       "captureFocus": "3.11.0",
       "contextMenu": "4.3.0",
+      "noFlip": "4.4.0",
       "retainFocus": "3.11.0",
       "stickToTarget": "3.10.0",
       "viewportMargin": "3.11.0"
@@ -396,10 +415,17 @@
       "loading": "4.1.0"
     },
     "slots": {
-      "loader": "4.1.0"
+      "loader": "4.1.0",
+      "subtitle": "4.4.0"
     },
     "examples": {
       "prop-loading": "4.1.0"
+    }
+  },
+  "VHotkey": {
+    "props": {
+      "label": "4.4.0",
+      "separator": "4.4.0"
     }
   },
   "VIcon": {
@@ -436,10 +462,14 @@
     "props": {
       "indent": "3.11.0",
       "itemsRegistration": "3.11.0",
-      "prependGap": "3.11.0"
+      "prependGap": "3.11.0",
+      "segmented": "4.4.0"
     },
     "exposed": {
       "activeDescendant": "4.3.0"
+    },
+    "examples": {
+      "prop-segmented": "4.4.0"
     }
   },
   "VListItem": {
@@ -453,6 +483,7 @@
     "props": {
       "captureFocus": "3.11.0",
       "contextMenu": "4.3.0",
+      "noFlip": "4.4.0",
       "openOnArrow": "4.2.0",
       "retainFocus": "3.11.0",
       "stickToTarget": "3.10.0",
@@ -474,6 +505,9 @@
     },
     "events": {
       "update:expanded": "4.3.0"
+    },
+    "examples": {
+      "misc-navigation-rail": "4.3.3"
     }
   },
   "VNumberInput": {
@@ -507,6 +541,7 @@
     "props": {
       "captureFocus": "3.11.0",
       "contextMenu": "4.3.0",
+      "noFlip": "4.4.0",
       "retainFocus": "3.11.0",
       "stickToTarget": "3.10.0",
       "viewportMargin": "3.11.0"
@@ -735,7 +770,8 @@
   },
   "VSpeedDial": {
     "props": {
-      "contextMenu": "4.3.0"
+      "contextMenu": "4.3.0",
+      "noFlip": "4.4.0"
     }
   },
   "VSparkline": {
@@ -841,6 +877,11 @@
       "prop-scrollable": "4.3.0"
     }
   },
+  "VTimePickerClock": {
+    "props": {
+      "viewMode": "4.4.0"
+    }
+  },
   "VTreeview": {
     "props": {
       "ignoreAccents": "4.2.0",
@@ -887,6 +928,7 @@
     "props": {
       "eager": "3.2.0",
       "interactive": "3.8.0",
+      "noFlip": "4.4.0",
       "stickToTarget": "3.10.0",
       "viewportMargin": "3.11.0",
       "persistent": "3.11.3"
@@ -897,7 +939,11 @@
   },
   "VVirtualScroll": {
     "props": {
-      "itemKey": "3.8.0"
+      "itemKey": "3.8.0",
+      "overscan": "4.4.0"
+    },
+    "examples": {
+      "prop-overscan": "4.4.0"
     }
   },
   "VWindow": {

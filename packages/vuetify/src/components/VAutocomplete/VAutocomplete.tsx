@@ -57,22 +57,13 @@ import {
 
 // Types
 import type { PropType, Ref } from 'vue'
+import type { Value } from './VAutocomplete.types'
 import type { VFieldSlots } from '@/components/VField/VField'
 import type { VInputSlots } from '@/components/VInput/VInput'
 import type { FilteredOrder } from '@/composables/filter'
 import type { ListItem } from '@/composables/list-items'
 import type { GenericProps, SelectItemKey } from '@/util'
-
-type Primitive = string | number | boolean | symbol
-
-type Val <T, ReturnObject extends boolean> = [T] extends [Primitive]
-  ? T
-  : (ReturnObject extends true ? T : any)
-
-type Value <T, ReturnObject extends boolean, Multiple extends boolean> =
-  Multiple extends true
-    ? readonly Val<T, ReturnObject>[]
-    : Val<T, ReturnObject> | null
+import type { ItemType } from '@/util/shared.types'
 
 export const makeVAutocompleteProps = propsFactory({
   autoSelectFirst: {
@@ -92,10 +83,8 @@ export const makeVAutocompleteProps = propsFactory({
   ...omit(makeVTextFieldProps({
     modelValue: null,
     role: 'combobox',
-  }), ['validationValue', 'dirty']),
+  }), ['validationValue', 'dirty', 'hideSpinButtons']),
 }, 'VAutocomplete')
-
-type ItemType<T> = T extends readonly (infer U)[] ? U : never
 
 export const VAutocomplete = genericComponent<new <
   T extends readonly any[],
@@ -449,7 +438,7 @@ export const VAutocomplete = genericComponent<new <
 
     /** @param set - null means toggle */
     function select (item: ListItem | undefined, set: boolean | null = true) {
-      if (!item || item.props.disabled) return
+      if (form.isDisabled.value || !item || item.props.disabled) return
 
       const comparator = props.valueComparator || deepEqual
 
@@ -658,6 +647,7 @@ export const VAutocomplete = genericComponent<new <
                         key="autocomplete-list"
                         ref={ listRef }
                         class="v-list--navigable"
+                        segmented={ false }
                         filterable
                         selected={ selectedValues.value }
                         selectStrategy={ props.multiple ? 'independent' : 'single-independent' }

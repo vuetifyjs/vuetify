@@ -24,7 +24,7 @@ import type { VSliderSlots } from '../VSlider/VSlider'
 
 export const makeVRangeSliderProps = propsFactory({
   ...makeFocusProps(),
-  ...makeVInputProps(),
+  ...omit(makeVInputProps(), ['hideSpinButtons']),
   ...makeSliderProps(),
 
   strict: Boolean,

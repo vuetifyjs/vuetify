@@ -18,31 +18,15 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 import { makeSizeProps } from '@/composables/size'
 
 // Utilities
-import { shallowRef, toRef, useId } from 'vue'
-import { filterInputAttrs, genericComponent, isString, omit, propsFactory, SUPPORTS_MATCH_MEDIA, useRender } from '@/util'
+import { nextTick, shallowRef, toRef, useId } from 'vue'
+import { deepEqual, filterInputAttrs, genericComponent, isString, omit, propsFactory, SUPPORTS_MATCH_MEDIA, useRender } from '@/util'
 
 // Types
-import type { ComputedRef, PropType, Ref } from 'vue'
-import type { VInputSlots } from '@/components/VInput/VInput'
-import type { VSelectionControlSlots } from '@/components/VSelectionControl/VSelectionControl'
-import type { IconValue } from '@/composables/icons'
-import type { LoaderSlotProps } from '@/composables/loader'
+import type { PropType } from 'vue'
+import type { VSwitchSlot, VSwitchSlots } from './VSwitch.types'
 import type { GenericProps } from '@/util'
 
-export type VSwitchSlot = {
-  model: Ref<boolean>
-  isValid: ComputedRef<boolean | null>
-}
-
-export type VSwitchSlots =
-  & VInputSlots
-  & VSelectionControlSlots
-  & {
-    loader: LoaderSlotProps
-    thumb: { icon: IconValue | undefined } & VSwitchSlot
-    'track-false': VSwitchSlot
-    'track-true': VSwitchSlot
-  }
+export type { VSwitchSlot, VSwitchSlots }
 
 export const makeVSwitchProps = propsFactory({
   inset: {
@@ -56,8 +40,8 @@ export const makeVSwitchProps = propsFactory({
     default: false,
   },
 
-  ...omit(makeVInputProps(), ['glow']),
-  ...makeVSelectionControlProps(),
+  ...omit(makeVInputProps(), ['glow', 'hideSpinButtons']),
+  ...omit(makeVSelectionControlProps(), ['theme']),
   ...makeSizeProps(),
 }, 'VSwitch')
 
@@ -116,10 +100,12 @@ export const VSwitch = genericComponent<new <T>(
       return isPredefinedSize.value ? iconSizes[props.size as string] : Math.round(16 * Number(props.size) / 32)
     })
 
-    function onChange () {
-      if (indeterminate.value) {
-        indeterminate.value = false
-      }
+    function onChange (value: any) {
+      nextTick(() => {
+        if (indeterminate.value && deepEqual(model.value, value)) {
+          indeterminate.value = false
+        }
+      })
     }
     function onTrackClick (e: Event) {
       e.stopPropagation()

@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} выбрано',
     header: 'Ввод месяца',
     range: {
-      title: 'Ввод месяцев',
+      title: 'Выбрать месяцы',
+      header: 'Ввод месяцев',
     },
     ariaLabel: {
       previousYear: 'Предыдущий год',
@@ -113,6 +114,9 @@ export default {
     minute: 'Минуты',
     second: 'Секунды',
     notAllowed: 'Значение не разрешено',
+  },
+  passwordInput: {
+    toggle: 'Показать пароль',
   },
   pagination: {
     ariaLabel: {

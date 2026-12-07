@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} mục đã chọn',
     header: 'Nhập tháng',
     range: {
-      title: 'Nhập tháng',
+      title: 'Chọn tháng',
+      header: 'Nhập tháng',
     },
     ariaLabel: {
       previousYear: 'Năm trước',
@@ -113,6 +114,9 @@ export default {
     minute: 'Phút',
     second: 'Giây',
     notAllowed: 'Giá trị không được phép',
+  },
+  passwordInput: {
+    toggle: 'Hiện mật khẩu',
   },
   pagination: {
     ariaLabel: {

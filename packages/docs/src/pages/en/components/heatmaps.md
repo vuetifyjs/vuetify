@@ -5,7 +5,7 @@ meta:
   description: The heatmap component visualizes tabular data as a grid of colored cells.
   keywords: vuetify heatmap component, vue heatmap component, calendar heatmap, grid, chart
 features:
-  github: /labs/VHeatmap/
+  github: /components/VHeatmap/
   label: 'C: VHeatmap'
   report: true
 ---
@@ -18,23 +18,9 @@ The `v-heatmap` component visualizes tabular data as a grid of colored cells, wi
 
 ::: warning
 
-This feature requires [v4.1.0](/getting-started/release-notes/?version=v4.1.0)
+This feature was introduced in [v4.1.0](/getting-started/release-notes/?version=v4.1.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VHeatmap` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VHeatmap } from 'vuetify/labs/VHeatmap'
-
-export default createVuetify({
-  components: {
-    VHeatmap,
-  },
-})
-```
 
 ## Usage
 

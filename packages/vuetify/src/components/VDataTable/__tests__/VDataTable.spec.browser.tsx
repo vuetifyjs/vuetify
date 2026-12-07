@@ -4,7 +4,7 @@ import { VDataTableRow } from '../VDataTableRow'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 
 // Utilities
-import { render, screen, showcase, userEvent } from '@test'
+import { page, render, screen, showcase, userEvent } from '@test'
 import { nextTick, ref } from 'vue'
 
 const DESSERT_HEADERS = [
@@ -406,6 +406,28 @@ describe('VDataTable', () => {
 
       expectedFat = DESSERT_ITEMS.map(d => d.fat).toSorted((a, b) => b - a)
       expect(actualFat).toEqual(expectedFat)
+    })
+
+    it('should prefer header initialSortOrder over the table prop', async () => {
+      render(() => (
+        <VDataTable
+          items={ DESSERT_ITEMS }
+          headers={[
+            { title: 'Calories', key: 'calories', initialSortOrder: 'desc' },
+            { title: 'Fat', key: 'fat' },
+          ]}
+          initialSortOrder="asc"
+        />
+      ))
+
+      const calories = screen.getByRole('columnheader', { name: 'Calories' })
+      const fat = screen.getByRole('columnheader', { name: 'Fat' })
+
+      await userEvent.click(page.getByRole('columnheader', { name: 'Calories' }))
+      expect(calories).toHaveAttribute('aria-sort', 'descending')
+
+      await userEvent.click(page.getByRole('columnheader', { name: 'Fat' }))
+      expect(fat).toHaveAttribute('aria-sort', 'ascending')
     })
 
     it('should sort by groupBy and sortBy', async () => {

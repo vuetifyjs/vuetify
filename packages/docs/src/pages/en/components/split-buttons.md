@@ -10,7 +10,7 @@ related:
   - /components/button-groups/
   - /components/menus/
 features:
-  github: /labs/VSplitBtn/
+  github: /components/VSplitBtn/
   label: 'C: VSplitBtn'
   report: true
 ---
@@ -23,23 +23,9 @@ The `v-split-btn` component pairs a primary action with a trailing button that o
 
 ::: warning
 
-This feature requires [v4.3.0](/getting-started/release-notes/?version=v4.3.0)
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VSplitBtn` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VSplitBtn } from 'vuetify/labs/VSplitBtn'
-
-export default createVuetify({
-  components: {
-    VSplitBtn,
-  },
-})
-```
 
 ## Usage
 

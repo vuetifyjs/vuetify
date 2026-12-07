@@ -6,7 +6,7 @@ meta:
   description: The audio player component wraps the native audio element with a seek bar and a transport row you compose from built-in and custom actions.
   keywords: audio, player, waveform, vuetify audio component, vue audio component
 features:
-  github: /labs/VAudio/
+  github: /components/VAudio/
   label: 'C: VAudio'
   report: true
 ---
@@ -19,23 +19,9 @@ The `v-audio` component is a player for self-hosted audio: a seek bar, a time di
 
 ::: warning
 
-This feature requires [v4.3.0](/getting-started/release-notes/?version=v4.3.0)
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VAudio` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VAudio } from 'vuetify/labs/VAudio'
-
-export default createVuetify({
-  components: {
-    VAudio,
-  },
-})
-```
 
 ## Usage
 
@@ -119,7 +105,7 @@ With **live**, the waveform skips decoding and draws bars from the audio as it p
 
 #### Custom actions
 
-Each custom action name in **actions** becomes an `action.<name>` slot that receives the player state and methods: `playing`, `progress`, `currentTime`, `duration`, `play`, `pause`, `seek`, `setPlaybackRate` and more. `seek({ to })` and `seek({ by })` take seconds, or a string such as `'50%'` relative to the duration. The **play** slot also receives `props` for the built-in button, so `v-bind="props"` keeps the icon and label in sync. To only restyle the built-in button, pass **play-props** instead. Buttons rendered in slots follow `VAudioControls` defaults, and **gap** sets the spacing between actions and around the seek bar.
+Each custom action name in **actions** becomes an `action.<name>` slot that receives the player state and methods. `seek({ to })` and `seek({ by })` take seconds, or a string such as `'50%'` relative to the duration. The **play** slot also receives `props` for the built-in button, so `v-bind="props"` keeps the icon and label in sync. To only restyle the built-in button, pass **play-props** instead. Buttons rendered in slots follow `VAudioControls` defaults.
 
 <ExamplesExample file="v-audio/slot-actions" />
 
@@ -156,6 +142,18 @@ Nested defaults restyle every button in the controls at once, while slots rebuil
 `v-audio-waveform` does not need a media element. Given **peaks**, **max** in seconds and a model it renders and seeks by itself, which is useful for upload previews or for showing progress over audio played elsewhere.
 
 <ExamplesExample file="v-audio/misc-waveform" />
+
+### Chapters
+
+**chapters** splits the seek bar into named sections. To jump to a chapter from your own list, call the exposed `seek()` method with the start in seconds.
+
+<ExamplesExample file="v-audio/misc-chapters" />
+
+### Persistent player
+
+To keep audio playing while users browse, render one `v-audio` outside the content that changes and drive it from shared state. The track rows here are plain cards that set the current track and **playing**. They don't need a `v-audio` of their own.
+
+<ExamplesExample file="v-audio/misc-persistent-player" />
 
 ## Accessibility
 

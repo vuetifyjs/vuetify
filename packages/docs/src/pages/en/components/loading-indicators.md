@@ -9,7 +9,7 @@ related:
   - /components/progress/
   - /components/progress-circular/
 features:
-  github: /labs/VLoadingIndicator/
+  github: /components/VLoadingIndicator/
   label: 'C: VLoadingIndicator'
   report: true
 ---
@@ -22,23 +22,9 @@ The `v-loading-indicator` component shows an indeterminate wait with a shape tha
 
 ::: warning
 
-This feature requires [v4.3.0](/getting-started/release-notes/?version=v4.3.0)
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VLoadingIndicator` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VLoadingIndicator } from 'vuetify/labs/VLoadingIndicator'
-
-export default createVuetify({
-  components: {
-    VLoadingIndicator,
-  },
-})
-```
 
 ## Usage
 

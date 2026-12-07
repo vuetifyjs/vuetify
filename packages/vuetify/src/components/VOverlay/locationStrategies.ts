@@ -29,37 +29,18 @@ import { Box, getElementBox, getOverflow, getTargetBox } from '@/util/box'
 
 // Types
 import type { PropType, Ref } from 'vue'
-import type { Anchor } from '@/util'
+import type {
+  LocationStrategyData,
+  LocationStrategyFunction,
+  LocationStrategyProps as StrategyProps,
+} from '@/components/VOverlay/locationStrategies.types'
+import type { Anchor } from '@/util/anchor.types'
 
-export interface LocationStrategyData {
-  contentEl: Ref<HTMLElement | undefined>
-  target: Ref<HTMLElement | [x: number, y: number] | undefined>
-  isActive: Ref<boolean>
-  isRtl: Ref<boolean>
-}
-
-export type LocationStrategyFunction = (
-  data: LocationStrategyData,
-  props: StrategyProps,
-  contentStyles: Ref<Record<string, string>>
-) => undefined | { updateLocation: (e?: Event) => void }
+export type { LocationStrategyData, LocationStrategyFunction, StrategyProps }
 
 const locationStrategies = {
   static: staticLocationStrategy, // specific viewport position, usually centered
   connected: connectedLocationStrategy, // connected to a certain element
-}
-
-export interface StrategyProps {
-  locationStrategy: keyof typeof locationStrategies | LocationStrategyFunction
-  location?: Anchor
-  origin: Anchor | 'auto' | 'overlap'
-  offset?: number | string | number[]
-  stickToTarget?: boolean
-  viewportMargin?: number | string
-  maxHeight?: number | string
-  maxWidth?: number | string
-  minHeight?: number | string
-  minWidth?: number | string
 }
 
 export const makeLocationStrategyProps = propsFactory({
@@ -79,6 +60,7 @@ export const makeLocationStrategyProps = propsFactory({
     type: [Number, String],
     default: 12,
   },
+  noFlip: Boolean,
 }, 'VOverlay-location-strategies')
 
 export function useLocationStrategies (
@@ -202,7 +184,8 @@ function getIntrinsicSize (el: HTMLElement, isRtl: boolean) {
 
   const computed = getComputedStyle(el)
   function offset (side: 'left' | 'right' | 'top') {
-    return el.style[side] ? parseFloat(computed[side]) || 0 : 0
+    const positioned = el.style[side] || (side === 'top' && el.style.bottom)
+    return positioned ? parseFloat(computed[side]) || 0 : 0
   }
 
   if (isRtl) {
@@ -219,6 +202,14 @@ function getIntrinsicSize (el: HTMLElement, isRtl: boolean) {
   // })
 
   return contentBox
+}
+
+function getBottomOffset (el: HTMLElement, top: number, maxHeight: number) {
+  // client rects are skewed by transforms and zoom, used values are not
+  const computed = getComputedStyle(el)
+  const height = el.offsetHeight
+  const containerHeight = (parseFloat(computed.top) || 0) + (parseFloat(computed.bottom) || 0) + height
+  return containerHeight - top - Math.min(height, maxHeight)
 }
 
 function connectedLocationStrategy (data: LocationStrategyData, props: StrategyProps, contentStyles: Ref<Record<string, string>>) {
@@ -359,7 +350,8 @@ function connectedLocationStrategy (data: LocationStrategyData, props: StrategyP
 
     if (!scrollParents.length) {
       scrollParents.push(document.documentElement)
-      if (!(data.contentEl.value.style.top && data.contentEl.value.style[data.isRtl.value ? 'right' : 'left'])) {
+      const { style } = data.contentEl.value
+      if (!((style.top || style.bottom) && style[data.isRtl.value ? 'right' : 'left'])) {
         contentBox.x -= parseFloat(document.documentElement.style.getPropertyValue('--v-body-scroll-x') || 0)
         contentBox.y -= parseFloat(document.documentElement.style.getPropertyValue('--v-body-scroll-y') || 0)
       }
@@ -453,7 +445,7 @@ function connectedLocationStrategy (data: LocationStrategyData, props: StrategyP
       contentBox.y += _y
 
       // flip
-      {
+      if (!props.noFlip) {
         const axis = getAxis(placement.anchor)
         const hasOverflowX = overflows.x.before || overflows.x.after
         const hasOverflowY = overflows.y.before || overflows.y.after
@@ -522,17 +514,21 @@ function connectedLocationStrategy (data: LocationStrategyData, props: StrategyP
     const transformOrigin = props.origin !== 'auto' && props.origin !== 'overlap'
       ? parseAnchor(props.origin, data.isRtl.value)
       : placement.origin
+    const resolvedMaxHeight = pixelCeil(clamp(available.y, minHeight === Infinity ? 0 : minHeight, maxHeight))
+    const fromBottom = placement.origin.side === 'bottom' || placement.origin.align === 'bottom'
 
     Object.assign(contentStyles.value, {
       '--v-overlay-anchor-origin': `${placement.anchor.side} ${placement.anchor.align}`,
+      '--v-overlay-content-justify': fromBottom ? 'flex-end' : 'flex-start',
       transformOrigin: `${transformOrigin.side} ${transformOrigin.align}`,
       // transform: `translate(${pixelRound(x)}px, ${pixelRound(y)}px)`,
-      top: convertToUnit(pixelRound(y)),
+      top: fromBottom ? undefined : convertToUnit(pixelRound(y)),
+      bottom: fromBottom ? convertToUnit(pixelRound(getBottomOffset(data.contentEl.value, y, resolvedMaxHeight))) : undefined,
       left: data.isRtl.value ? undefined : convertToUnit(pixelRound(x)),
       right: data.isRtl.value ? convertToUnit(pixelRound(-x)) : undefined,
       minWidth: convertToUnit(axis === 'y' ? Math.min(minWidth, targetBox.width) : minWidth),
       maxWidth: convertToUnit(pixelCeil(clamp(available.x, minWidth === Infinity ? 0 : minWidth, maxWidth))),
-      maxHeight: convertToUnit(pixelCeil(clamp(available.y, minHeight === Infinity ? 0 : minHeight, maxHeight))),
+      maxHeight: convertToUnit(resolvedMaxHeight),
     })
 
     return {
@@ -552,11 +548,18 @@ function connectedLocationStrategy (data: LocationStrategyData, props: StrategyP
       props.minHeight,
       props.maxWidth,
       props.maxHeight,
+      props.noFlip,
     ],
     () => updateLocation(),
   )
 
   nextTick(() => {
+    // viewport-sized containers toggle with the scrollbar and would loop
+    const container = data.contentEl.value?.offsetParent
+    if (container && container.closest('.v-overlay-container')?.parentElement !== document.body) {
+      observer.observe(container)
+    }
+
     const result = updateLocation()
 
     // TODO: overflowing content should only require a single updateLocation call

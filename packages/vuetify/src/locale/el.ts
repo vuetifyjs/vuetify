@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} επιλεγμένα',
     header: 'Εισαγάγετε μήνα',
     range: {
-      title: 'Εισαγάγετε μήνες',
+      title: 'Επιλέξτε μήνες',
+      header: 'Εισαγάγετε μήνες',
     },
     ariaLabel: {
       previousYear: 'Προηγούμενο έτος',
@@ -113,6 +114,9 @@ export default {
     minute: 'Λεπτά',
     second: 'Δευτερόλεπτα',
     notAllowed: 'Η τιμή δεν επιτρέπεται',
+  },
+  passwordInput: {
+    toggle: 'Εμφάνιση κωδικού πρόσβασης',
   },
   pagination: {
     ariaLabel: {

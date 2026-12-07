@@ -1,0 +1,146 @@
+@use '../../styles/tools'
+@use '../VList/variables' as list
+@use '../../directives/drag/variables' as drag
+@use './variables' as *
+
+@include tools.layer('components')
+  .v-swipe
+    position: relative
+
+  .v-swipe--rounded
+    border-radius: $swipe-border-radius
+
+  .v-swipe--dismissed
+    overflow-y: clip
+    transition-delay: $swipe-collapse-delay
+    transition-duration: $swipe-collapse-duration
+    transition-property: height, margin
+    transition-timing-function: $swipe-transition-timing-function
+
+    @media (prefers-reduced-motion: reduce)
+      transition-delay: 0s
+      transition-duration: 0s
+
+  .v-swipe__start,
+  .v-swipe__end,
+  .v-swipe__content
+    transition-duration: $swipe-transition-duration
+    transition-property: translate, clip-path
+    transition-timing-function: $swipe-transition-timing-function
+
+    .v-swipe--dragging > &
+      transition-duration: 0s
+
+    @media (prefers-reduced-motion: reduce)
+      transition-duration: 0s
+
+  .v-swipe__start,
+  .v-swipe__end
+    border-radius: inherit
+    display: flex
+    inset: 0
+    overflow: clip
+    position: absolute
+
+  .v-swipe__end
+    justify-content: flex-end
+
+  .v-swipe__action
+    --v-swipe-action-origin: #{$swipe-action-fill-origin}
+
+    align-items: center
+    background: $swipe-action-background
+    color: $swipe-action-color
+    display: flex
+    padding-inline: $swipe-action-padding-inline
+    position: relative
+    width: 100%
+
+    .v-swipe__start > &
+      @include tools.rtl
+        --v-swipe-action-origin: calc(100% - #{$swipe-action-fill-origin})
+
+    .v-swipe__end > &
+      --v-swipe-action-origin: calc(100% - #{$swipe-action-fill-origin})
+
+      justify-content: flex-end
+
+      @include tools.rtl
+        --v-swipe-action-origin: #{$swipe-action-fill-origin}
+
+  .v-swipe__action-fill
+    align-items: inherit
+    clip-path: circle(0 at var(--v-swipe-action-origin) 50%)
+    display: flex
+    inset: 0
+    justify-content: inherit
+    opacity: 0
+    padding-inline: inherit
+    position: absolute
+    transition-delay: 0s, $swipe-action-fade-duration
+    transition-duration: $swipe-action-fade-duration, 0s
+    transition-property: opacity, clip-path
+    transition-timing-function: $swipe-transition-timing-function
+
+    .v-swipe__action--armed > &
+      clip-path: circle(150% at var(--v-swipe-action-origin) 50%)
+      opacity: 1
+      transition-delay: 0s
+      transition-duration: 0s, $swipe-action-fill-duration
+
+    @media (prefers-reduced-motion: reduce)
+      transition-delay: 0s
+      transition-duration: 0s
+
+    @media (forced-colors: active)
+      background: Highlight !important
+      color: HighlightText !important
+      forced-color-adjust: none
+
+  .v-swipe__content
+    position: relative
+
+    &[data-v-drag-handle]
+      touch-action: pan-y
+
+  .v-list--segmented
+    > .v-swipe
+      --v-swipe-overlap: #{list.$list-segmented-item-active-border-radius}
+      --v-swipe-top-radius: #{list.$list-segmented-item-border-radius}
+      --v-swipe-bottom-radius: #{list.$list-segmented-item-border-radius}
+
+      border-radius: var(--v-swipe-top-radius) var(--v-swipe-top-radius) var(--v-swipe-bottom-radius) var(--v-swipe-bottom-radius)
+
+      &:not(:first-child)
+        margin-top: list.$list-segmented-gap
+
+      > .v-swipe__content > .v-list-item
+        --v-list-segmented-top-radius: var(--v-swipe-top-radius)
+        --v-list-segmented-bottom-radius: var(--v-swipe-bottom-radius)
+
+    > .v-swipe:first-child,
+    > :not(.v-swipe, .v-list-item, .v-list-group) + .v-swipe
+      --v-swipe-top-radius: #{list.$list-segmented-border-radius}
+
+    > .v-swipe:is(:last-child, :has(+ :not(.v-swipe, .v-list-item, .v-list-group)))
+      --v-swipe-bottom-radius: #{list.$list-segmented-border-radius}
+
+    > .v-swipe--dismissed:not(:first-child)
+      margin-top: 0
+
+    > .v-swipe--dismissed:first-child:has(+ .v-swipe, + .v-list-item, + .v-list-group)
+      margin-bottom: -(list.$list-segmented-gap)
+
+    > .v-swipe--dragging
+      --v-swipe-top-radius: #{list.$list-segmented-item-active-border-radius}
+      --v-swipe-bottom-radius: #{list.$list-segmented-item-active-border-radius}
+
+@include tools.layer('overrides')
+  .v-swipe__content[data-v-dragging]
+    box-shadow: none
+
+    > *
+      @include tools.elevation(drag.$drag-elevation)
+
+  .v-list:not(.v-list--segmented) > .v-swipe > .v-swipe__content > *
+    box-shadow: none

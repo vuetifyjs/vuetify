@@ -19,6 +19,15 @@ $list-indent-size: 16px !default;
 $list-nav-padding: 8px !default;
 $list-nav-subheader-font-size: .75rem !default;
 
+$list-segmented-border-radius: 16px !default;
+$list-segmented-gap: 2px !default;
+$list-segmented-item-active-border-radius: 16px !default;
+$list-segmented-item-background: rgb(var(--v-theme-surface)) !default;
+$list-segmented-item-border-radius: 4px !default;
+$list-segmented-item-hover-border-radius: 12px !default;
+$list-segmented-padding-block: 0 !default;
+$list-segmented-transition: border-radius .2s settings.$standard-easing !default;
+
 // VListSubheader
 $list-subheader-color: tools.theme-color('on-surface', var(--v-medium-emphasis-opacity)) !default;
 $list-subheader-font-size: .875rem !default;

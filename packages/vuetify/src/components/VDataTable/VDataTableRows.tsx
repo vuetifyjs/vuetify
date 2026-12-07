@@ -20,19 +20,10 @@ import { genericComponent, getPrefixedEventHandlers, isFunction, pick, propsFact
 import type { Component, PropType, TransitionProps, VNode, VNodeArrayChildren } from 'vue'
 import type { Group, GroupSummary } from './composables/group'
 import type { CellProps, DataTableItem, DataTableLoading, GroupHeaderSlot, GroupSummarySlot, ItemSlot, RowProps } from './types'
-import type { VDataTableGroupHeaderRowSlots } from './VDataTableGroupHeaderRow'
-import type { VDataTableRowSlots } from './VDataTableRow'
+import type { VDataTableRowsSlots } from './VDataTableRows.types'
 import type { GenericProps } from '@/util'
 
-export type VDataTableRowsSlots<T> = VDataTableGroupHeaderRowSlots & VDataTableRowSlots<T> & {
-  item: ItemSlot<T> & { props: Record<string, any> }
-  loading: never
-  'group-header': GroupHeaderSlot
-  'group-summary': GroupSummarySlot
-  'no-data': never
-  'expanded-row': ItemSlot<T>
-  expanded: ItemSlot<T>
-}
+export type { VDataTableRowsSlots }
 
 // rows in the expanded-row slot belong to the item above, so striping skips them
 export function expansionNodes (nodes?: VNodeArrayChildren): VNode[] {

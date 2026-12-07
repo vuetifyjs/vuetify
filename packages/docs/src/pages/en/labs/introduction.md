@@ -26,15 +26,15 @@ Components available through Labs are considered **NOT** production ready and on
 
 ## Usage
 
-Using a Labs component is as simple as importing from `vuetify/labs`. The following example shows how to import and bootstrap `v-month-picker` in your component:
+Using a Labs component is as simple as importing from `vuetify/labs`. The following example shows how to import and bootstrap a hypothetical `v-example` component:
 
 ```html
 <template>
-  <v-month-picker />
+  <v-example />
 </template>
 
 <script setup>
-  import { VMonthPicker } from 'vuetify/labs/VMonthPicker'
+  import { VExample } from 'vuetify/labs/VExample'
 </script>
 ```
 
@@ -42,16 +42,16 @@ Alternatively you can make the component available globally by importing it in y
 
 ```js { resource="src/plugins/vuetify.js" }
 import { createVuetify } from 'vuetify'
-import { VMonthPicker } from 'vuetify/labs/VMonthPicker'
+import { VExample } from 'vuetify/labs/VExample'
 
 export default createVuetify({
   components: {
-    VMonthPicker,
+    VExample,
   },
 })
 ```
 
-When Vuetify instantiates it will register `VMonthPicker` as a usable component within templates.
+When Vuetify instantiates it will register `VExample` as a usable component within templates.
 
 If you wish to install all available Vuetify components use the following code snippet:
 
@@ -72,22 +72,7 @@ export default createVuetify({
 
 ## Available Components
 
-The following is a list of available and up-and-coming components for use with Labs:
-
-| Component                                            | Description                                                | Min Version                                                |
-|------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
-| [v-pie](/components/pie-charts/)                     | A component to display data as interactive pie/donut chart | [v3.9.3](/getting-started/release-notes/?version=v3.9.3)   |
-| [v-video](/components/videos/)                       | A customizable wrapper for native video element            | [v3.9.3](/getting-started/release-notes/?version=v3.9.3)   |
-| [v-command-palette](/components/command-palettes/)   | A searchable command palette component                     | [v3.12.0](/getting-started/release-notes/?version=v3.12.0) |
-| [v-date-range-picker](/components/date-range-pickers/) | A dual-month range picker component                      | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
-| [v-heatmap](/components/heatmaps/)                   | A component to display data as a colored grid              | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
-| [v-month-picker](/components/month-pickers/)         | A month and year picker component                          | [v4.1.0](/getting-started/release-notes/?version=v4.1.0)   |
-| [v-audio](/components/audio-players/)                | A player for self-hosted audio with a seekable waveform    | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
-| [v-loading-indicator](/components/loading-indicators/) | An indeterminate loader that morphs between shapes          | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
-| [v-split-btn](/components/split-buttons/)            | A primary action with a menu of related actions            | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
-| [v-time-input](/components/time-inputs/)             | A text field with guided typing and a time picker          | [v4.3.0](/getting-started/release-notes/?version=v4.3.0)   |
-| [v-checkbox-group](/components/checkbox-groups/)     | Checkboxes with a shared model, label, and validation      | [v4.3.1](/getting-started/release-notes/?version=v4.3.1)   |
-| [v-map](/components/maps/)                           | An interactive self-hosted SVG map                         | [v4.3.2](/getting-started/release-notes/?version=v4.3.2)   |
+No components are in Labs right now. See the [roadmap](/introduction/roadmap/) for what is coming next.
 
 ::: warning
 Lab component APIs are **NOT** finalized and can and will change. You should **EXPECT** for things to break during the course of development.

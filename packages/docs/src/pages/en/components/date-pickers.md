@@ -53,39 +53,13 @@ createVuetify({
 })
 ```
 
+::: info
+For Material Design 3 sizes and typography, see [Material Design 3 date pickers](/features/md3-date-pickers/).
+:::
+
 ### Props
 
 The `v-date-picker` component supports multiple props for configuring dates that can be selected, date formats, translations and more.
-
-#### Elevation
-
-The `v-date-picker` component supports elevation up to a maximum value of 5. For more information on elevations, visit the official [Material Design elevations](https://m3.material.io/styles/elevation) page.
-
-<ExamplesExample file="v-date-picker/prop-elevation" />
-
-#### Width
-
-You can specify the picker's width or make it full width.
-
-<ExamplesExample file="v-date-picker/prop-width" />
-
-#### Show sibling months
-
-By default days from previous and next months are not visible. They can be displayed using the **show-adjacent-months** prop.
-
-<ExamplesExample file="v-date-picker/prop-show-adjacent-months" />
-
-#### Wheel
-
-Use **wheel** to navigate months with horizontal scrolling or Shift + mouse wheel.
-
-<ExamplesExample file="v-date-picker/prop-wheel" />
-
-#### Colors
-
-Date picker colors can be set using the **color** props.
-
-<ExamplesExample file="v-date-picker/prop-colors" />
 
 #### Allowed dates
 
@@ -112,6 +86,12 @@ You can specify events using arrays, objects or functions. To change the default
 Replace main controls to adapt behavior and/or visual appearance beyond CSS styling.
 
 <ExamplesExample file="v-date-picker/slots-controls" />
+
+#### Day
+
+Use the `day` slot to style days by their state, such as availability. It only changes the look: **allowed-dates** still decides which days can be selected.
+
+<ExamplesExample file="v-date-picker/slots-day" />
 
 ### Internationalization
 

@@ -1,5 +1,4 @@
 ---
-emphasized: true
 meta:
   nav: Autocompletes
   title: Autocomplete component

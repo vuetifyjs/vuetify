@@ -39,6 +39,12 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/**/*.types.d.ts'],
+    rules: {
+      'max-len': 'off'
+    },
+  },
+  {
     files: ['**/*.spec.?(browser.){ts,tsx}'],
     plugins: { vitest: vitestPlugin },
     settings: { vitest: { typecheck: true } },
@@ -75,6 +81,6 @@ export default defineConfig([
     },
   },
   {
-    ignores: ['build/**', 'dev/components.d.ts', 'es5/**', 'lib/**', 'lib-temp/**', 'dist/**'],
+    ignores: ['build/**', 'dev/components.d.ts', 'test/types.check.ts', 'es5/**', 'lib/**', 'lib-temp/**', 'dist/**'],
   },
 ])
