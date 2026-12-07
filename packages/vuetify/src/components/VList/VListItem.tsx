@@ -30,7 +30,7 @@ import vRipple from '@/directives/ripple'
 
 // Utilities
 import { computed, nextTick, onBeforeMount, ref, toDisplayString, toRef, watch } from 'vue'
-import { convertToUnit, deprecate, EventProp, genericComponent, propsFactory, useRender } from '@/util'
+import { convertToUnit, deprecate, ensureValidVNode, EventProp, genericComponent, propsFactory, useRender, wrapInArray } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
@@ -245,7 +245,8 @@ export const VListItem = genericComponent<VListItemSlots>()({
     useRender(() => {
       const Tag = isLink.value ? 'a' : props.tag
       const hasTitle = (slots.title || props.title != null)
-      const hasSubtitle = (slots.subtitle || props.subtitle != null)
+      const subtitle = slots.subtitle?.({ subtitle: props.subtitle })
+      const hasSubtitle = subtitle != null ? !!ensureValidVNode(wrapInArray(subtitle)) : props.subtitle != null
       const hasAppendMedia = !!(props.appendAvatar || props.appendIcon)
       const hasAppend = !!(hasAppendMedia || slots.append)
       const hasPrependMedia = !!(props.prependAvatar || props.prependIcon)
@@ -359,7 +360,7 @@ export const VListItem = genericComponent<VListItemSlots>()({
 
             { hasSubtitle && (
               <VListItemSubtitle key="subtitle">
-                { slots.subtitle?.({ subtitle: props.subtitle }) ?? toDisplayString(props.subtitle) }
+                { subtitle ?? toDisplayString(props.subtitle) }
               </VListItemSubtitle>
             )}
 
