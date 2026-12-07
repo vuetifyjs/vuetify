@@ -413,14 +413,22 @@ function _useActivator (
     bindActivatorProps()
   })
 
+  let bound: { el: HTMLElement, props: Record<string, any> } | undefined
+
+  // Scope cleanups run with tracking enabled, inside whatever effect is
+  // unmounting this component, so don't read reactive state here
   onScopeDispose(() => {
-    unbindActivatorProps()
+    if (bound) unbindProps(bound.el, bound.props)
+    bound = undefined
+    activatorEl.value = undefined
   })
 
   function bindActivatorProps (el = getActivator(), _props = props.activatorProps) {
     if (!el) return
 
-    bindProps(el, mergeProps(activatorEvents.value, _props))
+    const merged = mergeProps(activatorEvents.value, _props)
+    bindProps(el, merged)
+    bound = { el, props: merged }
   }
 
   function unbindActivatorProps (el = getActivator(), _props = props.activatorProps) {

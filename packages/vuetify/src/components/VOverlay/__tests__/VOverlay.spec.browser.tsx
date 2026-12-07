@@ -7,7 +7,10 @@ import { VNavigationDrawer } from '@/components/VNavigationDrawer'
 
 // Utilities
 import { commands, isClickable, render, screen, userEvent, wait } from '@test'
-import { defineComponent, ref, Suspense } from 'vue'
+import { defineComponent, nextTick, onRenderTracked, ref, Suspense } from 'vue'
+
+// Types
+import type { DebuggerEvent } from 'vue'
 
 describe('VOverlay', () => {
   describe('CSS zoom', () => {
@@ -254,6 +257,38 @@ describe('VOverlay', () => {
 
     expect(screen.getByTestId('snackbar').style.zIndex).toBe('2410')
     expect(screen.getByTestId('tooltip').style.zIndex).toBe('2420')
+  })
+
+  it('should unbind activator without tracking reactive state in the unmounting render', async () => {
+    const show = ref(true)
+    const tracked: DebuggerEvent[] = []
+    const Parent = defineComponent({
+      setup () {
+        onRenderTracked(e => tracked.push(e))
+
+        return () => (
+          <div>
+            { show.value && (
+              <button data-testid="activator">
+                <VOverlay activator="parent">Content</VOverlay>
+              </button>
+            )}
+          </div>
+        )
+      },
+    })
+
+    render(Parent)
+    await wait()
+
+    const removeEventListener = vi.spyOn(screen.getByTestId('activator'), 'removeEventListener')
+    tracked.length = 0
+    show.value = false
+    await nextTick()
+
+    expect(removeEventListener).toHaveBeenCalledWith('click', expect.any(Function))
+    expect(tracked.map(e => e.key)).toEqual(['value'])
+    expect(tracked[0].target).toBe(show)
   })
 
   describe('scroll strategy', () => {
