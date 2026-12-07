@@ -50,10 +50,10 @@ export const VDateRangePickerMonths = genericComponent()({
       onFocusin,
       onFocus,
     } = useDateRangeMonths(props, model)
-    const daySlot = toRef(() => (
+    const daySlots = toRef(() => (
       props.events || defaults.value?.global || defaults.value?.VBtn || defaults.value?.VDatePickerMonth
         ? undefined
-        : renderDay
+        : { day: renderDay, $stable: true }
     ))
 
     function onUpdateModel (value: readonly unknown[]) {
@@ -156,6 +156,7 @@ export const VDateRangePickerMonths = genericComponent()({
                 <div class="v-date-range-picker__month-title">{ adapter.format(item.date, 'monthAndYear') }</div>
                 <VDatePickerMonth
                   { ...VDatePickerMonth.filterProps(props) }
+                  key={ daySlots.value ? 'plain' : 'btn' }
                   ref={ monthRef(item.index) }
                   modelValue={ model.value }
                   onUpdate:modelValue={ onUpdateModel }
@@ -173,7 +174,7 @@ export const VDateRangePickerMonths = genericComponent()({
                   previewValue={ preview.value }
                   onUpdate:previewValue={ onUpdatePreview }
                   onBoundaryNavigate={ onBoundaryNavigate }
-                  v-slots={{ day: daySlot.value }}
+                  v-slots={ daySlots.value }
                 />
               </div>
             ),
