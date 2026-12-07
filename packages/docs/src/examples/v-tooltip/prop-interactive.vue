@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex justify-center">
+  <div class="d-flex justify-center py-8">
     <v-tooltip interactive>
       <template v-slot:activator="{ props: activatorProps }">
         <v-icon-btn icon="mdi-information-outline" v-bind="activatorProps"></v-icon-btn>

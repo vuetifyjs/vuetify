@@ -4,8 +4,8 @@
       class="pa-5 mx-auto"
       color="#0a0a1a"
       height="190"
+      max-width="388"
       rounded="lg"
-      width="388"
     >
       <div class="d-flex align-start mb-2">
         <div>

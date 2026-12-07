@@ -1,5 +1,5 @@
 <template>
-  <v-timeline align="start">
+  <v-timeline :side="$vuetify.display.xs ? 'end' : undefined" align="start">
     <v-timeline-item
       v-for="(item, i) in items"
       :key="i"
