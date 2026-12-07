@@ -1,4 +1,5 @@
 // Components
+import { VBtn } from '@/components/VBtn'
 import { makeVDatePickerMonthProps, VDatePickerMonth } from '@/components/VDatePicker/VDatePickerMonth'
 import { VVirtualScroll } from '@/components/VVirtualScroll'
 
@@ -16,7 +17,6 @@ import { toRef } from 'vue'
 import { genericComponent, getActiveElement, noop, propsFactory, useRender } from '@/util'
 
 // Types
-import type { VBtn } from '@/components/VBtn'
 import type { VDatePickerMonthSlots } from '@/components/VDatePicker/VDatePickerMonth'
 
 export const VDateRangePickerMonths = genericComponent()({
@@ -51,7 +51,9 @@ export const VDateRangePickerMonths = genericComponent()({
       onFocus,
     } = useDateRangeMonths(props, model)
     const daySlots = toRef(() => (
-      props.events || defaults.value?.global || defaults.value?.VBtn || defaults.value?.VDatePickerMonth
+      props.events ||
+      Object.keys(defaults.value?.global ?? {}).some(key => key in VBtn.props) ||
+      defaults.value?.VBtn || defaults.value?.VDatePickerMonth
         ? undefined
         : { day: renderDay, $stable: true }
     ))
