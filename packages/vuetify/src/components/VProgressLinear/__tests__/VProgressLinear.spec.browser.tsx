@@ -60,6 +60,26 @@ describe('VProgressLinear', () => {
     expect(screen.getByCSS('.v-progress-linear__determinate').clientWidth).toBe(50)
   })
 
+  it('should apply opacity to the progress bar', async () => {
+    render(() => (
+      <>
+        <VProgressLinear class="determinate" modelValue="25" opacity="0.4" />
+        <VProgressLinear class="indeterminate" indeterminate opacity="0.4" />
+        <VProgressLinear class="wavy" modelValue="25" shape="wavy" opacity="0.4" style="width: 200px" />
+      </>
+    ))
+
+    expect(screen.getByCSS('.determinate .v-progress-linear__determinate')).toHaveStyle({ opacity: '0.4' })
+    const bars = screen.getAllByCSS('.indeterminate .v-progress-linear__indeterminate:is(.long, .short)')
+    expect(bars).toHaveLength(2)
+    for (const bar of bars) {
+      expect(bar).toHaveStyle({ opacity: '0.4' })
+    }
+
+    await expect.poll(() => screen.queryByCSS('.wavy .v-progress-linear__wave')).toBeTruthy()
+    expect(screen.getByCSS('.wavy .v-progress-linear__wave')).toHaveStyle({ opacity: '0.4' })
+  })
+
   it('should not measure the element on mount', async () => {
     const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect')
     render(() => <VProgressLinear active={ false } indeterminate />)
