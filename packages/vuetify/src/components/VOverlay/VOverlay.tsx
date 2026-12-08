@@ -132,6 +132,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
 
   props: {
     _disableGlobalStack: Boolean,
+    _openOnTouchHold: Boolean,
     _passive: Boolean,
     _submenu: Boolean,
 
@@ -179,7 +180,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       contentEvents,
       scrimEvents,
       openedByHover,
-    } = useActivator(props, { isActive, isTop: localTop, contentEl, isSubmenu: props._submenu })
+      openedByTouch,
+    } = useActivator(props, { isActive, isTop: localTop, contentEl, isSubmenu: props._submenu, openOnTouchHold: props._openOnTouchHold })
     const { teleportTarget } = useTeleport(() => {
       const target = props.attach || props.contained
       if (target) return target
@@ -489,6 +491,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       localTop,
       updateLocation,
       openedByHover,
+      openedByTouch,
     }
   },
 })

@@ -1,5 +1,5 @@
 // Types
-import type { Component, ComponentPublicInstance, ComputedRef, Ref, StyleValue, TransitionProps } from 'vue'
+import type { Component, ComponentPublicInstance, ComputedRef, Ref, ShallowRef, StyleValue, TransitionProps } from 'vue'
 import type { LocationStrategyFunction } from '@/components/VOverlay/locationStrategies.types'
 import type { ScrollStrategyFunction } from '@/components/VOverlay/scrollStrategies.types'
 import type { Anchor } from '@/util/anchor.types'
@@ -86,6 +86,7 @@ type VOverlayBaseDefaultKeys =
 
 export interface VOverlayProps extends Omit<VOverlayBaseProps, 'disableInitialFocus'> {
   _disableGlobalStack?: boolean
+  _openOnTouchHold?: boolean
   _passive?: boolean
   _submenu?: boolean
 }
@@ -93,6 +94,7 @@ export interface VOverlayProps extends Omit<VOverlayBaseProps, 'disableInitialFo
 type VOverlayDefaultKeys =
   | Exclude<VOverlayBaseDefaultKeys, 'disableInitialFocus'>
   | '_disableGlobalStack'
+  | '_openOnTouchHold'
   | '_passive'
   | '_submenu'
 
@@ -112,6 +114,7 @@ export type VOverlayExposed = {
   localTop: Readonly<Ref<boolean, boolean>>
   updateLocation: Ref<((e: Event) => void) | undefined, ((e: Event) => void) | undefined>
   openedByHover: Ref<boolean, boolean>
+  openedByTouch: ShallowRef<boolean, boolean>
 }
 
 export type VOverlayEmits = {
