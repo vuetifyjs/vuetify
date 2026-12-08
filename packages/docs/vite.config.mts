@@ -369,8 +369,7 @@ export default defineConfig(({ command, mode, isSsrBuild }) => {
       include: [
         'vue',
         'vue-router',
-        'vue-instantsearch/vue3/es/src/instantsearch.js',
-        'algoliasearch',
+        'algoliasearch/lite',
         'markdown-it-prism',
         'markdown-it-link-attributes',
         'markdown-it-attrs',
