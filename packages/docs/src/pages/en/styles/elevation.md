@@ -17,14 +17,14 @@ The elevation helpers control the relative depth between surfaces along the **z-
 
 <PageFeatures />
 
-| Class           | Level (dp) | Usage                                 |
-|-----------------|------------|---------------------------------------|
-| **elevation-0** | 0dp        | No shadow - flat surfaces             |
-| **elevation-1** | 1dp        | Cards, buttons (elevated)             |
-| **elevation-2** | 3dp        | Menus, rich tooltip, floating app bar |
-| **elevation-3** | 6dp        | Dialogs, snackbars, FABs              |
-| **elevation-4** | 8dp        | Dragged elements                      |
-| **elevation-5** | 12dp       |                                       |
+| Class         | Level (dp) | Usage                                 |
+|---------------|------------|---------------------------------------|
+| `elevation-0` | 0dp        | No shadow - flat surfaces             |
+| `elevation-1` | 1dp        | Cards, buttons (elevated)             |
+| `elevation-2` | 3dp        | Menus, rich tooltip, floating app bar |
+| `elevation-3` | 6dp        | Dialogs, snackbars, FABs              |
+| `elevation-4` | 8dp        | Dragged elements                      |
+| `elevation-5` | 12dp       |                                       |
 
 In MD3, elevation changes are commonly used to indicate interactive states. For example, a card at rest might use `elevation-1`, rising to `elevation-2` on hover and `elevation-3` when pressed or dragged.
 

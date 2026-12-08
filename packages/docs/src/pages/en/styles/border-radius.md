@@ -99,7 +99,9 @@ Use border utilities to quickly style the border-radius of any element.
 | **rounded-s-xl** | border-inline-start-radius: 24px; |
 | **rounded-s-pill** | border-inline-start-radius: 9999px; |
 | **rounded-s-circle** | border-inline-start-radius: 50%; |
-| **rounded-s-shaped** | border-inline-start-radius: 24px; border-inline-end-radius: 0; { style="max-height: 420px;" fixed-header } |
+| **rounded-s-shaped** | border-inline-start-radius: 24px; border-inline-end-radius: 0; |
+
+{ collapsible }
 
 <PromotedEntry />
 

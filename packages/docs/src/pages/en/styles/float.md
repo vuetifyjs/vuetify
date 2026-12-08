@@ -21,29 +21,11 @@ Applies a custom float across any breakpoint with responsive float utilities.
 | - | - |
 | **float-left** | float: left; |
 | **float-right** | float: right; |
-| **float-start** | float: start; |
-| **float-end** | float: end; |
+| **float-start** | float: left; (LTR)<br>float: right; (RTL) |
+| **float-end** | float: right; (LTR)<br>float: left; (RTL) |
 | **float-none** | float: none; |
-| **float-sm-left** |  float: left; |
-| **float-sm-right** |  float: right; |
-| **float-sm-start** |  float: start; |
-| **float-sm-end** |  float: end; |
-| **float-sm-none** |  float: none; |
-| **float-md-left** |  float: left; |
-| **float-md-right** |  float: right; |
-| **float-md-start** |  float: start; |
-| **float-md-end** |  float: end; |
-| **float-md-none** |  float: none; |
-| **float-lg-left** |  float: left; |
-| **float-lg-right** |  float: right; |
-| **float-lg-start** |  float: start; |
-| **float-lg-end** |  float: end; |
-| **float-lg-none** |  float: none; |
-| **float-xl-left** |  float: left; |
-| **float-xl-right** |  float: right; |
-| **float-xl-start** |  float: start; |
-| **float-xl-end** |  float: end; |
-| **float-xl-none** |  float: none; { style="max-height: 420px;" fixed-header } |
+
+All classes have responsive and print variants, such as `float-md-left` or `float-print-none`.
 
 <PromotedEntry />
 
