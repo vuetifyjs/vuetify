@@ -1,6 +1,6 @@
 <template>
   <section v-if="items?.length" :id="section" class="mb-4">
-    <AppHeadline :path="`api-headers.${section}`" />
+    <AppHeadline :path="`api-headers.${section}`" tag="h2" />
     <TableComponent :items="items" :name="name" />
   </section>
 </template>
