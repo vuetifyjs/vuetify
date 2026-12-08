@@ -67,7 +67,6 @@
     "rimraf": "catalog:",
     "rollup": "catalog:",
     "rollup-plugin-dts": "catalog:",
-    "rollup-plugin-sourcemaps": "catalog:",
     "sass": "catalog:",
     "sass-embedded": "catalog:",
     "semver": "catalog:",
