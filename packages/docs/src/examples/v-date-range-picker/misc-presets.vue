@@ -3,12 +3,14 @@
     <v-row justify="center">
       <v-card class="d-flex" elevation="2" rounded>
         <v-list
-          v-model:selected="preset"
           :items="presets"
+          :selected="selectedPreset"
           density="compact"
           width="180"
           mandatory
           nav
+          return-object
+          @update:selected="([preset]) => model = preset.range(adapter.date())"
         ></v-list>
 
         <v-divider vertical></v-divider>
@@ -19,7 +21,7 @@
 
     <v-row class="mt-4" justify="center">
       <v-chip
-        v-if="model?.length === 2"
+        v-if="model.length === 2"
         :text="`${formatDate(model[0])}  ~  ${formatDate(model[1])}`"
       ></v-chip>
     </v-row>
@@ -32,29 +34,27 @@
   const adapter = useDate()
   const formatDate = v => adapter.format(adapter.date(v), 'keyboardDate')
 
-  const today = adapter.date()
-
-  function daysAgo (count) {
-    return adapter.addDays(today, -count)
-  }
-
   const presets = [
-    { title: 'Last 7 days', value: 'last-7d' },
-    { title: 'Last 30 days', value: 'last-30d' },
-    { title: 'This month', value: 'this-month' },
-    { title: 'Last month', value: 'last-month' },
+    { title: 'Last 7 days', range: today => [adapter.addDays(today, -6), today] },
+    { title: 'Last 30 days', range: today => [adapter.addDays(today, -29), today] },
+    { title: 'This month', range: today => [adapter.startOfMonth(today), today] },
+    {
+      title: 'Last month',
+      range: today => {
+        const lastMonth = adapter.addMonths(today, -1)
+        return [adapter.startOfMonth(lastMonth), adapter.endOfMonth(lastMonth)]
+      },
+    },
   ]
 
-  const preset = ref(['last-7d'])
-  const model = ref([daysAgo(6), today])
+  const model = ref(presets[0].range(adapter.date()))
+  const selectedPreset = computed(() => {
+    if (model.value.length !== 2) return []
 
-  watch(preset, ([value]) => {
-    if (value === 'last-7d') model.value = [daysAgo(6), today]
-    else if (value === 'last-30d') model.value = [daysAgo(29), today]
-    else if (value === 'this-month') model.value = [adapter.startOfMonth(today), today]
-    else if (value === 'last-month') {
-      const lastMonth = adapter.addMonths(today, -1)
-      model.value = [adapter.startOfMonth(lastMonth), adapter.endOfMonth(lastMonth)]
-    }
+    const today = adapter.date()
+    const match = presets.find(({ range }) =>
+      range(today).every((date, i) => adapter.isSameDay(date, model.value[i]))
+    )
+    return match ? [match] : []
   })
 </script>

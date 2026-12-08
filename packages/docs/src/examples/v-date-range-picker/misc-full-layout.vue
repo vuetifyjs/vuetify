@@ -3,12 +3,14 @@
     <v-row justify="center">
       <v-card class="d-flex" elevation="2" rounded>
         <v-list
-          v-model:selected="preset"
           :items="presets"
+          :selected="selectedPreset"
           density="compact"
           width="180"
           mandatory
           nav
+          return-object
+          @update:selected="([preset]) => draft = preset.range(adapter.date())"
         ></v-list>
 
         <v-divider vertical></v-divider>
@@ -17,7 +19,7 @@
           <v-date-range-picker v-model="draft" independent-months>
             <template v-slot:footer>
               <v-text-field
-                :model-value="formatDate(draft?.[0])"
+                :model-value="formatDate(draft[0])"
                 density="compact"
                 style="max-width: 140px"
                 variant="outlined"
@@ -26,7 +28,7 @@
               ></v-text-field>
               <span class="text-medium-emphasis">»</span>
               <v-text-field
-                :model-value="formatDate(draft?.[1])"
+                :model-value="formatDate(draft[1])"
                 density="compact"
                 style="max-width: 140px"
                 variant="outlined"
@@ -34,12 +36,12 @@
                 readonly
               ></v-text-field>
               <v-spacer></v-spacer>
-              <v-btn text="Cancel" variant="text" @click="cancel"></v-btn>
+              <v-btn text="Cancel" variant="text" @click="draft = applied"></v-btn>
               <v-btn
                 :disabled="!hasRange"
                 color="primary"
                 text="Apply"
-                @click="apply"
+                @click="applied = draft"
               ></v-btn>
             </template>
           </v-date-range-picker>
@@ -47,7 +49,7 @@
       </v-card>
     </v-row>
 
-    <div v-if="applied" class="d-flex align-center justify-center mt-4">
+    <div class="d-flex align-center justify-center mt-4">
       <v-chip :text="`${formatDate(applied[0])} ~ ${formatDate(applied[1])}`"></v-chip>
       ← click <v-code class="mx-2">Apply</v-code> to sync
     </div>
@@ -60,47 +62,28 @@
   const adapter = useDate()
   const formatDate = v => (v ? adapter.format(adapter.date(v), 'keyboardDate') : '')
 
-  const today = adapter.date()
-
-  function daysAgo (count) {
-    return adapter.addDays(today, -count)
-  }
-
-  function monthsAgo (count) {
-    return adapter.addMonths(today, -count)
-  }
+  const last7Days = today => [adapter.addDays(today, -6), today]
 
   const presets = [
-    { title: 'Today', value: 'today' },
-    { title: 'Last 7 days', value: 'last-7d' },
-    { title: 'Last 30 days', value: 'last-30d' },
-    { title: 'Last 3 months', value: 'last-3m' },
-    { title: 'Last 12 months', value: 'last-12m' },
-    { title: 'Month to date', value: 'month-to-date' },
-    { title: 'Year to date', value: 'year-to-date' },
+    { title: 'Today', range: today => [today, today] },
+    { title: 'Last 7 days', range: last7Days },
+    { title: 'Last 30 days', range: today => [adapter.addDays(today, -29), today] },
+    { title: 'Last 3 months', range: today => [adapter.addMonths(today, -3), today] },
+    { title: 'Last 12 months', range: today => [adapter.addMonths(today, -12), today] },
+    { title: 'Month to date', range: today => [adapter.startOfMonth(today), today] },
+    { title: 'Year to date', range: today => [adapter.startOfYear(today), today] },
   ]
 
-  const preset = ref(['last-30d'])
-  const draft = ref([daysAgo(6), today])
-  const applied = ref([daysAgo(6), today])
+  const applied = ref(last7Days(adapter.date()))
+  const draft = ref(applied.value)
+  const hasRange = computed(() => draft.value.length === 2)
+  const selectedPreset = computed(() => {
+    if (!hasRange.value) return []
 
-  const hasRange = computed(() => draft.value?.length === 2)
-
-  watch(preset, ([value]) => {
-    if (value === 'today') draft.value = [today, today]
-    else if (value === 'last-7d') draft.value = [daysAgo(6), today]
-    else if (value === 'last-30d') draft.value = [daysAgo(29), today]
-    else if (value === 'last-3m') draft.value = [monthsAgo(3), today]
-    else if (value === 'last-12m') draft.value = [monthsAgo(12), today]
-    else if (value === 'month-to-date') draft.value = [adapter.startOfMonth(today), today]
-    else if (value === 'year-to-date') draft.value = [adapter.startOfYear(today), today]
+    const today = adapter.date()
+    const match = presets.find(({ range }) =>
+      range(today).every((date, i) => adapter.isSameDay(date, draft.value[i]))
+    )
+    return match ? [match] : []
   })
-
-  function apply () {
-    applied.value = [...draft.value]
-  }
-
-  function cancel () {
-    draft.value = applied.value ? [...applied.value] : []
-  }
 </script>
