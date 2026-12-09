@@ -57,16 +57,15 @@
 </template>
 
 <script setup>
+  import { computed, ref } from 'vue'
   import { useDate } from 'vuetify'
 
   const adapter = useDate()
   const formatDate = v => (v ? adapter.format(adapter.date(v), 'keyboardDate') : '')
 
-  const last7Days = today => [adapter.addDays(today, -6), today]
-
   const presets = [
     { title: 'Today', range: today => [today, today] },
-    { title: 'Last 7 days', range: last7Days },
+    { title: 'Last 7 days', range: today => [adapter.addDays(today, -6), today] },
     { title: 'Last 30 days', range: today => [adapter.addDays(today, -29), today] },
     { title: 'Last 3 months', range: today => [adapter.addMonths(today, -3), today] },
     { title: 'Last 12 months', range: today => [adapter.addMonths(today, -12), today] },
@@ -74,7 +73,7 @@
     { title: 'Year to date', range: today => [adapter.startOfYear(today), today] },
   ]
 
-  const applied = ref(last7Days(adapter.date()))
+  const applied = ref(presets[1].range(adapter.date()))
   const draft = ref(applied.value)
   const hasRange = computed(() => draft.value.length === 2)
   const selectedPreset = computed(() => {
