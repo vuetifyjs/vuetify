@@ -17,6 +17,7 @@ Grep `helpers.ts`, `dom.ts` and `v0.ts` first. Most requests already exist: `wra
 - DOM helpers — `dom.ts`
 - Environment flags — `globals.ts` (`IN_BROWSER`, `SUPPORTS_*`)
 - A new file needs `export *` in `util/index.ts`
+- Types used in published declarations — `<file>.types.d.ts` (`shared.types.d.ts`, `anchor.types.d.ts`), re-exported from the source file
 
 ## v0 first
 

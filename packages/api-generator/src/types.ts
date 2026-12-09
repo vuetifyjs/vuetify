@@ -1,10 +1,11 @@
-import type { Node, Type } from 'ts-morph'
-import { Project, ts } from 'ts-morph'
+import type { Symbol, Type } from 'ts-morph'
+import { Node, Project, ts } from 'ts-morph'
 import { prettifyType, stripLinks } from './utils.ts'
 import { kebabCase } from './helpers/text.ts'
 
 const project = new Project({
   tsConfigFilePath: './tsconfig.json',
+  skipAddingFilesFromTsConfig: true,
 })
 
 async function inspect (project: Project, node?: Node<ts.Node>) {
@@ -86,7 +87,7 @@ export async function generateDirectiveDataFromTypes (): Promise<DirectiveData[]
         pathName: `v-${kebabName}-directive`,
         value: await prettifyType(name, (data as ObjectDefinition).properties.value),
         argument: (data as ObjectDefinition).properties.arg,
-        modifiers: ((data as ObjectDefinition).properties.modifiers as ObjectDefinition).properties,
+        modifiers: ((data as ObjectDefinition).properties.modifiers as ObjectDefinition | undefined)?.properties,
       }
     })
   )
@@ -247,7 +248,7 @@ export type DirectiveData = BaseData & {
   exposed?: never
   value: Definition
   argument: Definition
-  modifiers: Record<string, Definition>
+  modifiers?: Record<string, Definition>
 }
 export type ComposableData = BaseData & {
   sass?: never
@@ -283,6 +284,8 @@ function getSource (declaration?: Node<ts.Node>) {
   const filePath = declaration?.getSourceFile().getFilePath()
     .replace(/.*\/node_modules\//, '')
     .replace(/.*\/packages\/vuetify\//, 'vuetify/')
+    // lib copies of handwritten types keep their line numbers
+    .replace(/^vuetify\/lib\/(.*\.types\.d\.ts)$/, 'vuetify/src/$1')
   const startLine = declaration?.getStartLineNumber()
   const endLine = declaration?.getEndLineNumber()
 
@@ -349,7 +352,12 @@ const allowedRefs = [
   'CalendarEventParsed',
   'CalendarEventVisual',
   'VVideoAction',
+  'VSkeletonLoaderType',
 ]
+
+function isLinkedRef (name?: string) {
+  return !!name && (allowedRefs.includes(name) || /^V[A-Z]\w*Props$/.test(name))
+}
 
 // Types that displayed without their generic arguments
 const plainRefs = [
@@ -366,6 +374,11 @@ const plainRefs = [
   'SelectItemKey',
 ]
 
+function needsParens (item: Definition) {
+  return ['function', 'constructor'].includes(item.type) ||
+    (item.type === 'ref' && item.formatted.includes('=>'))
+}
+
 function formatDefinition (definition: Definition) {
   let formatted = ''
 
@@ -375,14 +388,14 @@ function formatDefinition (definition: Definition) {
       break
     case 'anyOf': {
       const formattedItems = definition.items.map(item => (
-        ['function', 'constructor'].includes(item.type) ? `(${item.formatted})` : item.formatted
+        needsParens(item) ? `(${item.formatted})` : item.formatted
       )).filter(item => item !== 'null' && item !== 'undefined')
       formatted = `${formattedItems.join(' | ')}`
       break
     }
     case 'array': {
       const formattedItems = definition.items.map(item => (
-        ['function', 'constructor', 'allOf', 'anyOf'].includes(item.type) ? `(${item.formatted})` : item.formatted)
+        needsParens(item) || ['allOf', 'anyOf'].includes(item.type) ? `(${item.formatted})` : item.formatted)
       ).filter(item => item !== 'null' && item !== 'undefined')
       if (definition.length) {
         formatted = `[${formattedItems.join(', ')}]`
@@ -411,7 +424,7 @@ function formatDefinition (definition: Definition) {
       } else {
         formatted = definition.text
       }
-      if (allowedRefs.includes(definition.ref)) {
+      if (isLinkedRef(definition.ref)) {
         formatted = `<a href="https://github.com/vuetifyjs/vuetify/blob/master/packages/${definition.source}" target="_blank">${formatted}</a>`
       }
       break
@@ -451,7 +464,7 @@ function generateDefinition (node: Node<ts.Node>, recursed: string[], project: P
 
   if (
     count(recursed, type.getText()) > 1 ||
-    allowedRefs.includes(symbol?.getName() as string) ||
+    isLinkedRef(symbol?.getName()) ||
     isExternalDeclaration(declaration, definition.text)
   ) {
     definition = definition as RefDefinition
@@ -560,7 +573,7 @@ function generateDefinition (node: Node<ts.Node>, recursed: string[], project: P
 
     for (const property of type.getProperties()) {
       const propertyName = property.getEscapedName()
-      const propertyType = tc.getTypeOfSymbolAtLocation(property, node)
+      const propertyType = declaredAlias(property, tc.getTypeOfSymbolAtLocation(property, node))
 
       definition.properties[propertyName] = generateDefinition(node, getRecursiveTypes(recursed, propertyType), project, propertyType)
 
@@ -585,6 +598,33 @@ function generateDefinition (node: Node<ts.Node>, recursed: string[], project: P
   formatDefinition(definition)
 
   return definition
+}
+
+// Required<> in VuetifyComponent strips `undefined` from defaulted props and drops the alias with it
+function declaredAlias (property: Symbol, type: Type<ts.Type>): Type<ts.Type> {
+  if (type.getAliasSymbol() || !type.isUnion()) return type
+
+  const declaration = property.getDeclarations()[0]
+  if (!Node.isPropertySignature(declaration)) return type
+
+  const declared = declaration.getTypeNode()?.getType()
+  if (!declared?.getAliasSymbol() || !declared.isUnion()) return type
+
+  return sameMembers(declared, type)
+    ? declared
+    : type
+}
+
+function sameMembers (a: Type<ts.Type>, b: Type<ts.Type>) {
+  const defined = (type: Type<ts.Type>) => type.getUnionTypes()
+    .filter(member => !member.isUndefined())
+    .map(member => member.compilerType)
+
+  const members = new Set(defined(a))
+  const others = defined(b)
+
+  return others.length === members.size &&
+    others.every(member => members.has(member))
 }
 
 /** type.getUnionTypes() but without unwrapping named string unions */

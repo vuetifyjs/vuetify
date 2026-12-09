@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-row class="justify-space-between">
+    <v-row class="justify-center ga-6">
       <div>
         <div class="subheading mb-5 font-weight-medium">
           Defined by array

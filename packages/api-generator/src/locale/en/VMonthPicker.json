@@ -1,7 +1,7 @@
 {
   "description": "Used for selecting a single month, multiple months or a range of months.",
   "props": {
-    "allowedMonths": "Restricts which months can be selected. Accepts an array of month numbers (0-11) or a function that receives a month number and returns a boolean.",
+    "allowedMonths": "Restricts which months can be selected. Accepts an array of month numbers (0-11) that apply to every year, `YYYY-MM` strings for specific months, or a function that receives the month number and year.",
     "allowedYears": "Restricts which years can be selected in years view.",
     "headerColor": "Overrides the color used for the header and title areas. Falls back to `color` when not set.",
     "min": "Minimum selectable date in `YYYY-MM` format.",

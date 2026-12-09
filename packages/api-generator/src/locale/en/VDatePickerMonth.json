@@ -11,6 +11,7 @@
     "readonly": "Puts the picker in a readonly state.",
     "showAdjacentMonths": "Show adjacent months.",
     "showWeek": "Show the week number.",
+    "tabindex": "Overrides the tabindex of the day grid. By default, the grid is a tab stop until focus moves to one of its days.",
     "transition": "The transition used when changing months into the future",
     "reverseTransition": "The transition used when changing months into the past",
     "wheel": "Navigate between months with the mouse wheel or trackpad. Responds to horizontal scrolling or Shift + wheel.",

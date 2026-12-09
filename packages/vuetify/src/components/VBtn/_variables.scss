@@ -9,7 +9,7 @@ $button-colored-disabled: true !default;
 
 $button-background: rgb(var(--v-theme-surface)) !default;
 $button-color: tools.theme-color('on-surface', var(--v-high-emphasis-opacity)) !default;
-$button-pagination-active-overlay-opacity: var(--v-border-opacity) !default;
+$button-pagination-active-overlay-opacity: var(--v-activated-opacity) !default;
 $button-pagination-border-radius: settings.$border-radius-root !default;
 $button-pagination-padding-inline: 5px !default;
 $button-pagination-rounded-border-radius: map.get(settings.$rounded, 'circle') !default;
@@ -43,7 +43,7 @@ $button-max-width: 100% !default;
 $button-positions: absolute fixed !default;
 $button-text-letter-spacing: map.get(settings.$typography, 'label-large', 'letter-spacing') !default;
 $button-text-transform: none !default;
-$button-transition-property: box-shadow, transform, opacity, background, border-radius !default;
+$button-transition-property: box-shadow, transform, opacity, background, border-radius, color !default;
 $button-vertical-align: middle !default;
 $button-width-ratio: math.div(16, 9) !default;
 $button-slim-padding: 0 8px !default;

@@ -19,7 +19,7 @@
       </div>
     </v-sheet>
 
-    <div class="d-flex justify-center ga-3 mb-3">
+    <div class="d-flex flex-wrap justify-center ga-3 mb-3">
       <v-btn
         v-for="key in ['color', 'background', 'progress']"
         :key="key"
@@ -62,7 +62,7 @@
         <v-icon-btn icon="mdi-cog"></v-icon-btn>
         <v-divider opacity=".7" thickness="2" inset vertical></v-divider>
         <v-icon-btn icon="mdi-picture-in-picture-bottom-right"></v-icon-btn>
-        <v-icon-btn class="mr-2" icon="mdi-cast"></v-icon-btn>
+        <v-icon-btn class="d-none d-sm-flex mr-2" icon="mdi-cast"></v-icon-btn>
       </template>
     </v-video>
   </div>

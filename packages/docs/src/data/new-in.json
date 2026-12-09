@@ -56,7 +56,8 @@
       "badge": "4.0.0"
     },
     "examples": {
-      "prop-badge": "4.0.0"
+      "prop-badge": "4.0.0",
+      "prop-color-gradient": "4.4.0"
     }
   },
   "VBadge": {
@@ -261,6 +262,9 @@
     },
     "examples": {
       "prop-grouping": "4.1.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDataTable": {
@@ -291,10 +295,15 @@
       "group-summary": "3.10.0"
     },
     "examples": {
+      "misc-row-navigation": "4.4.0",
       "prop-grouping": "4.1.0",
+      "prop-initial-sort-order": "4.4.0",
       "prop-sort-icon": "3.12.0",
       "slot-expanded": "4.1.0",
       "slot-group-summary": "3.10.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDataTableServer": {
@@ -325,6 +334,7 @@
   },
   "VDataTableVirtual": {
     "props": {
+      "overscan": "4.4.0",
       "ignoreAccents": "4.2.0",
       "collapseIcon": "3.10.0",
       "expandIcon": "3.10.0",
@@ -346,6 +356,9 @@
       "caption": "4.1.0",
       "expanded": "4.1.0",
       "group-summary": "3.10.0"
+    },
+    "exposed": {
+      "sortedItems": "4.4.0"
     }
   },
   "VDialog": {
@@ -409,6 +422,12 @@
       "prop-loading": "4.1.0"
     }
   },
+  "VHotkey": {
+    "props": {
+      "label": "4.4.0",
+      "separator": "4.4.0"
+    }
+  },
   "VIcon": {
     "props": {
       "opacity": "3.8.0"
@@ -443,10 +462,14 @@
     "props": {
       "indent": "3.11.0",
       "itemsRegistration": "3.11.0",
-      "prependGap": "3.11.0"
+      "prependGap": "3.11.0",
+      "segmented": "4.4.0"
     },
     "exposed": {
       "activeDescendant": "4.3.0"
+    },
+    "examples": {
+      "prop-segmented": "4.4.0"
     }
   },
   "VListItem": {
@@ -916,7 +939,11 @@
   },
   "VVirtualScroll": {
     "props": {
-      "itemKey": "3.8.0"
+      "itemKey": "3.8.0",
+      "overscan": "4.4.0"
+    },
+    "examples": {
+      "prop-overscan": "4.4.0"
     }
   },
   "VWindow": {

@@ -38,6 +38,7 @@
       "aliasing",
       "application-layout",
       "blueprints",
+      "component-augmentation",
       {
         "title": "css-utilities",
         "subfolder": "features",
@@ -57,6 +58,8 @@
       "icon-fonts",
       "internationalization",
       "md3-button-sizes",
+      "md3-date-pickers",
+      "md3-time-pickers",
       "rules",
       "scrolling",
       "sass-variables",
@@ -124,6 +127,7 @@
       "bottom-sheets",
       "buttons",
       "icon-buttons",
+      "split-buttons",
       "cards",
       "chips",
       "dialogs",
@@ -140,8 +144,10 @@
       "app-bars",
       "bottom-navigation",
       "breadcrumbs",
+      "command-palettes",
       "floating-action-buttons",
       "footers",
+      "navigation-buttons",
       "navigation-drawers",
       "paginations",
       "speed-dials",
@@ -150,6 +156,7 @@
       { "divider": true },
       { "subheader": "form-inputs-and-controls" },
       "autocompletes",
+      "checkbox-groups",
       "checkboxes",
       "color-inputs",
       "combobox",
@@ -158,8 +165,10 @@
       "file-upload",
       "forms",
       "inputs",
+      "mask-inputs",
       "number-inputs",
       "otp-input",
+      "password-inputs",
       "radio-buttons",
       "range-sliders",
       "selects",
@@ -167,6 +176,7 @@
       "switches",
       "text-fields",
       "textareas",
+      "time-inputs",
       { "divider": true },
       { "subheader": "data-and-display" },
       "calendars",
@@ -188,12 +198,17 @@
         ]
       },
       "highlights",
+      "maps",
       "hotkeys",
-      "sparklines",
       "infinite-scroller",
       "tables",
       "treeview",
       "virtual-scroller",
+      { "divider": true },
+      { "subheader": "charts" },
+      "heatmaps",
+      "pie-charts",
+      "sparklines",
       { "divider": true },
       { "subheader": "grids" },
       "grids",
@@ -201,6 +216,7 @@
       { "subheader": "selection" },
       "button-groups",
       "carousels",
+      "infinite-carousels",
       "chip-groups",
       "item-groups",
       "slide-groups",
@@ -214,6 +230,7 @@
       "banners",
       "empty-states",
       "hover",
+      "loading-indicators",
       "progress",
       "progress-circular",
       "progress-linear",
@@ -231,9 +248,15 @@
       "images",
       "parallax",
       { "divider": true },
+      { "subheader": "media" },
+      "audio-players",
+      "videos",
+      { "divider": true },
       { "subheader": "pickers" },
       "color-pickers",
       "date-pickers",
+      "date-range-pickers",
+      "month-pickers",
       "time-pickers",
       { "divider": true },
       { "subheader": "providers" },
@@ -244,7 +267,8 @@
       { "subheader": "miscellaneous" },
       "lazy",
       "no-ssr",
-      "pull-to-refresh"
+      "pull-to-refresh",
+      "swipe"
     ]
   },
   {
@@ -261,6 +285,8 @@
     "activeIcon": "mdi-function",
     "items": [
       "click-outside",
+      "drag",
+      "drop",
       "intersect",
       "mutate",
       "resize",
@@ -276,67 +302,7 @@
     "inactiveIcon": "mdi-beaker-outline",
     "activeIcon": "mdi-beaker",
     "items": [
-      "introduction",
-      {
-        "title": "audio-players",
-        "subfolder": "components"
-      },
-      {
-        "title": "checkbox-groups",
-        "subfolder": "components"
-      },
-      {
-        "title": "command-palettes",
-        "subfolder": "components"
-      },
-      {
-        "title": "date-range-pickers",
-        "subfolder": "components"
-      },
-      {
-        "title": "heatmaps",
-        "subfolder": "components"
-      },
-      {
-        "title": "infinite-carousels",
-        "subfolder": "components"
-      },
-      {
-        "title": "loading-indicators",
-        "subfolder": "components"
-      },
-      {
-        "title": "mask-inputs",
-        "subfolder": "components"
-      },
-      {
-        "title": "maps",
-        "subfolder": "components"
-      },
-      {
-        "title": "month-pickers",
-        "subfolder": "components"
-      },
-      {
-        "title": "navigation-buttons",
-        "subfolder": "components"
-      },
-      {
-        "title": "pie-charts",
-        "subfolder": "components"
-      },
-      {
-        "title": "split-buttons",
-        "subfolder": "components"
-      },
-      {
-        "title": "time-inputs",
-        "subfolder": "components"
-      },
-      {
-        "title": "videos",
-        "subfolder": "components"
-      }
+      "introduction"
     ]
   },
   {

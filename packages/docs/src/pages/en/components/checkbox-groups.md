@@ -10,7 +10,7 @@ related:
   - /components/radio-buttons/
   - /components/forms/
 features:
-  github: /labs/VCheckboxGroup/
+  github: /components/VCheckboxGroup/
   label: 'C: VCheckboxGroup'
   report: true
 ---
@@ -23,24 +23,9 @@ The `v-checkbox-group` component manages the selected values of its child checkb
 
 ::: warning
 
-This feature requires [v4.3.1](/getting-started/release-notes/?version=v4.3.1)
+This feature was introduced in [v4.3.1](/getting-started/release-notes/?version=v4.3.1). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VCheckboxGroup` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { createVuetify } from 'vuetify'
-import { VCheckboxGroup } from 'vuetify/labs/VCheckboxGroup'
-
-export default createVuetify({
-  components: {
-    VCheckboxGroup,
-  },
-})
-```
 
 ## Usage
 

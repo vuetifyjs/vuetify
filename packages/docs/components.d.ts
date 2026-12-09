@@ -61,6 +61,7 @@ declare module 'vue' {
     AppListList: typeof import('./src/components/app/list/List.vue')['default']
     AppMarkup: typeof import('./src/components/app/Markup.vue')['default']
     AppMenuMenu: typeof import('./src/components/app/menu/Menu.vue')['default']
+    AppSearchPoweredBy: typeof import('./src/components/app/search/PoweredBy.vue')['default']
     AppSearchSearch: typeof import('./src/components/app/search/Search.vue')['default']
     AppSearchSearchDialog: typeof import('./src/components/app/search/SearchDialog.vue')['default']
     AppSearchSearchGroup: typeof import('./src/components/app/search/SearchGroup.vue')['default']

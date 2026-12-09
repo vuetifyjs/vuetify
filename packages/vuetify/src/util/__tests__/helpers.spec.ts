@@ -7,6 +7,7 @@ import {
   defer,
   destructComputed,
   extractNumber,
+  getDecimals,
   getNestedValue,
   getObjectValueByPath,
   getPropertyFromItem,
@@ -288,6 +289,14 @@ describe('helpers', () => {
 
       expect(mockCallback).not.toHaveBeenCalled()
     })
+  })
+
+  it('should count decimals, including exponent notation', () => {
+    expect(getDecimals(5)).toBe(0)
+    expect(getDecimals(1.25)).toBe(2)
+    expect(getDecimals(1e-7)).toBe(7)
+    expect(getDecimals(1.5e-7)).toBe(8)
+    expect(getDecimals(1.5e21)).toBe(0)
   })
 
   describe('extractNumber', () => {

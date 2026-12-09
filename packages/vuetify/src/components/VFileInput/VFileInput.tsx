@@ -36,17 +36,9 @@ import {
 
 // Types
 import type { PropType } from 'vue'
-import type { VFieldSlots } from '@/components/VField/VField'
-import type { VInputSlots } from '@/components/VInput/VInput'
+import type { VFileInputSlots } from './VFileInput.types'
 
-export type VFileInputSlots = VInputSlots & VFieldSlots & {
-  counter: never
-  selection: {
-    fileNames: string[]
-    totalBytes: number
-    totalBytesReadable: string
-  }
-}
+export type { VFileInputSlots }
 
 export const makeVFileInputProps = propsFactory({
   chips: Boolean,
@@ -81,7 +73,7 @@ export const makeVFileInputProps = propsFactory({
     default: 22,
   },
 
-  ...omit(makeVInputProps({ prependIcon: '$file' }), ['direction']),
+  ...omit(makeVInputProps({ prependIcon: '$file' }), ['direction', 'hideSpinButtons']),
 
   modelValue: {
     type: [Array, Object] as PropType<File[] | File | null>,

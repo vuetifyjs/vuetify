@@ -12,12 +12,14 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 import { useScopeId } from '@/composables/scopeId'
 
 // Utilities
-import { computed, mergeProps, ref, toRef, useId } from 'vue'
+import { computed, mergeProps, onScopeDispose, ref, toRef, useId, watch } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { OverlaySlots } from '@/components/VOverlay/VOverlay'
+
+const TOUCH_CLOSE_DELAY = 1500
 
 export const makeVTooltipProps = propsFactory({
   id: String,
@@ -93,6 +95,27 @@ export const VTooltip = genericComponent<OverlaySlots>()({
       return isActive.value ? 'scale-transition' : 'fade-transition'
     })
 
+    let touchCloseTimeout = -1
+    function clearTouchClose () {
+      window.clearTimeout(touchCloseTimeout)
+    }
+    function scheduleTouchClose () {
+      clearTouchClose()
+      touchCloseTimeout = window.setTimeout(() => isActive.value = false, TOUCH_CLOSE_DELAY)
+    }
+    watch(() => isActive.value && !!overlay.value?.openedByTouch, (val, _, onCleanup) => {
+      clearTouchClose()
+      if (!val) return
+
+      window.addEventListener('touchend', scheduleTouchClose, { passive: true })
+      window.addEventListener('touchcancel', scheduleTouchClose, { passive: true })
+      onCleanup(() => {
+        window.removeEventListener('touchend', scheduleTouchClose)
+        window.removeEventListener('touchcancel', scheduleTouchClose)
+      })
+    })
+    onScopeDispose(clearTouchClose)
+
     const activatorProps = computed(() =>
       mergeProps({
         'aria-describedby': id.value,
@@ -120,7 +143,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
             props.contentClass,
           ]}
           contentProps={ mergeProps(
-            { style: [colorStyles.value] },
+            { style: [colorStyles.value], onTouchstart: clearTouchClose },
             props.contentProps,
           )}
           v-model={ isActive.value }
@@ -131,6 +154,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           role="tooltip"
           activatorProps={ activatorProps.value }
           _disableGlobalStack
+          _openOnTouchHold
           onClick:outside={ e => emit('click:outside', e) }
           onAfterEnter={ () => emit('afterEnter') }
           onAfterLeave={ () => emit('afterLeave') }

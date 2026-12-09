@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} vybráno',
     header: 'Zadejte měsíc',
     range: {
-      title: 'Zadejte měsíce',
+      title: 'Vyberte měsíce',
+      header: 'Zadejte měsíce',
     },
     ariaLabel: {
       previousYear: 'Předchozí rok',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minuty',
     second: 'Sekundy',
     notAllowed: 'Hodnota není povolena',
+  },
+  passwordInput: {
+    toggle: 'Zobrazit heslo',
   },
   pagination: {
     ariaLabel: {

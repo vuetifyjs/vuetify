@@ -58,14 +58,16 @@ Previous and next page icons can be customized with the **prev-icon** and **next
 
 <ExamplesExample file="v-pagination/prop-icons" />
 
-#### Length
-
-Using the **length** prop you can set the length of `v-pagination`, if the number of page buttons exceeds the parent container, it will truncate the list.
-
-<ExamplesExample file="v-pagination/prop-length" />
-
 #### Total visible
 
-You can also manually set the maximum number of visible page buttons with the **total-visible** prop.
+By default, pagination shows as many page buttons as fit its container and recalculates when the container resizes. Set **total-visible** to show a fixed number of buttons instead. The container width no longer affects it, so make sure the buttons fit.
 
 <ExamplesExample file="v-pagination/prop-total-visible" />
+
+### Slots
+
+#### Previous and next
+
+Use the **prev** and **next** slots to render labeled buttons. Slot props carry the click handler, disabled state and an icon that flips in RTL.
+
+<ExamplesExample file="v-pagination/slot-prev-next" />

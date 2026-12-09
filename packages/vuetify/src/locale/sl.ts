@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} izbranih',
     header: 'Vnesite mesec',
     range: {
-      title: 'Vnesite mesece',
+      title: 'Izberite mesece',
+      header: 'Vnesite mesece',
     },
     ariaLabel: {
       previousYear: 'Prejšnje leto',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minute',
     second: 'Sekunde',
     notAllowed: 'Vrednost ni dovoljena',
+  },
+  passwordInput: {
+    toggle: 'Prikaži geslo',
   },
   pagination: {
     ariaLabel: {

@@ -14,12 +14,14 @@ import type {
   RouterLink as _RouterLink,
   useLink as _useLink,
   NavigationGuardReturn,
-  RouteLocation,
   RouteLocationNormalizedLoaded,
   RouteLocationRaw,
   Router,
 } from 'vue-router'
+import type { LinkProps, UseLink } from './router.types'
 import type { EventProp } from '@/util'
+
+export type { LinkProps }
 
 export function useRoute (): Ref<RouteLocationNormalizedLoaded | undefined> {
   const vm = getCurrentInstance('useRoute')
@@ -31,28 +33,12 @@ export function useRouter (): Router | undefined {
   return getCurrentInstance('useRouter')?.proxy?.$router
 }
 
-export interface LinkProps {
-  href: string | undefined
-  replace: boolean | undefined
-  to: RouteLocationRaw | undefined
-  exact: boolean | undefined
-  disabled: boolean | undefined
-}
-
 export interface LinkListeners {
   onClick?: EventProp | undefined
   onClickOnce?: EventProp | undefined
 }
 
-export interface UseLink extends Omit<Partial<ReturnType<typeof _useLink>>, 'href' | 'route' | 'navigate'> {
-  isLink: Readonly<Ref<boolean>>
-  isRouterLink: Readonly<Ref<boolean>>
-  isClickable: Readonly<Ref<boolean>>
-  href: Ref<string | undefined>
-  linkProps: Record<string, string | undefined>
-  route: Readonly<Ref<RouteLocation & { href: string } | undefined>>
-  navigate: Readonly<Ref<ReturnType<typeof _useLink>['navigate'] | undefined>>
-}
+export type { UseLink }
 
 export function useLink (props: LinkProps & LinkListeners, attrs: SetupContext['attrs']): UseLink {
   const RouterLink = resolveDynamicComponent('RouterLink') as typeof _RouterLink | string
@@ -124,41 +110,45 @@ export const makeRouterProps = propsFactory({
   exact: Boolean,
 }, 'router')
 
-let inTransition = false
+const backNavigations = new WeakMap<Router, { path?: string }>()
+
+function getBackNavigation (router: Router) {
+  const existing = backNavigations.get(router)
+  if (existing) return existing
+
+  const state: { path?: string } = {}
+  backNavigations.set(router, state)
+
+  router.options.history.listen(to => {
+    state.path = router.resolve(to).fullPath
+  })
+  router.afterEach(() => { state.path = undefined })
+  router.onError(() => { state.path = undefined })
+
+  return state
+}
+
 export function useBackButton (router: Router | undefined, cb: () => NavigationGuardReturn) {
-  let popped = false
   let disposed = false
-  let removeBefore: (() => void) | undefined
-  let removeAfter: (() => void) | undefined
+  const removers: (() => void)[] = []
 
   if (IN_BROWSER && router?.beforeEach) {
     nextTick(() => {
       if (disposed) return
 
-      window.addEventListener('popstate', onPopstate)
-      removeBefore = router.beforeEach(() => {
-        if (!inTransition) {
-          inTransition = true
-          return new Promise<NavigationGuardReturn>(resolve => {
-            setTimeout(() => resolve(popped ? cb() : undefined))
-          })
-        }
-        return popped ? cb() : undefined
-      })
-      removeAfter = router?.afterEach(() => {
-        inTransition = false
-      })
+      const back = getBackNavigation(router)
+      removers.push(
+        router.beforeEach(to => {
+          if (!back.path) return
+          if (to.fullPath === back.path) return cb()
+          // aborting a redirected Back leaves the URL out of sync, so close without blocking
+          if (to.redirectedFrom?.fullPath === back.path) cb()
+        }),
+      )
     })
     onScopeDispose(() => {
       disposed = true
-      window.removeEventListener('popstate', onPopstate)
-      removeBefore?.()
-      removeAfter?.()
+      removers.forEach(remove => remove())
     })
-  }
-
-  function onPopstate () {
-    popped = true
-    setTimeout(() => (popped = false))
   }
 }

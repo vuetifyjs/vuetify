@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} интихоб шуд',
     header: 'Моҳро ворид кунед',
     range: {
-      title: 'Моҳҳоро ворид кунед',
+      title: 'Моҳҳоро интихоб кунед',
+      header: 'Моҳҳоро ворид кунед',
     },
     ariaLabel: {
       previousYear: 'Соли гузашта',
@@ -113,6 +114,9 @@ export default {
     minute: 'Дақиқа',
     second: 'Сония',
     notAllowed: 'Ин қимат иҷозат дода нашудааст',
+  },
+  passwordInput: {
+    toggle: 'Нишон додани парол',
   },
   pagination: {
     ariaLabel: {

@@ -1,7 +1,7 @@
 <template>
   <v-container class="d-flex justify-center">
     <div>
-      <div class="d-flex ga-4">
+      <div class="d-flex flex-wrap justify-center ga-4">
         <v-btn
           :size="size"
           :text="`size: ${label}`"

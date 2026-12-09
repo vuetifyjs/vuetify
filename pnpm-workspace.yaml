@@ -7,7 +7,7 @@ catalog:
   # Vue ecosystem
   vue: '^3.5.25'
   vue-router: '^4.6.3'
-  vue-i18n: '^11.1.12'
+  vue-i18n: '^11.4.25'
   vue-tsc: '^3.2.6'
   '@vue/compiler-dom': '^3.5.25'
   '@vue/compiler-sfc': '^3.5.25'
@@ -19,9 +19,9 @@ catalog:
   '@vuetify/babel-plugin-jsx': '^1.7.0'
 
   # Build tools
-  vite: '^7.3.6'
+  vite: '^8.3.5'
   '@vitejs/plugin-vue': '^6.0.2'
-  '@vitejs/plugin-vue-jsx': '^5.1.2'
+  '@vitejs/plugin-vue-jsx': '^5.1.6'
   '@vitejs/plugin-basic-ssl': '^2.1.0'
   vitest: '^4.1.11'
   '@vitest/browser-playwright': '^4.1.11'
@@ -38,15 +38,11 @@ catalog:
   unplugin-auto-import: 19.3.0
   unplugin-vue-components: '^0.28.0'
   unplugin-fonts: 1.4.0
-  '@rollup/plugin-alias': '^5.1.1'
-  '@rollup/plugin-babel': '^6.1.0'
-  '@rollup/plugin-node-resolve': '^16.0.3'
-  '@rollup/plugin-typescript': '^12.3.0'
   rollup: '^4.53.3'
+  '@rspack/core': 2.2.9
+  babel-loader: '^10.1.1'
+  sass-loader: '^17.0.1'
   rollup-plugin-dts: '^6.4.1'
-  rollup-plugin-sass: '^1.15.3'
-  rollup-plugin-sourcemaps: '^0.6.3'
-  '@rollup/plugin-terser': '^0.4.4'
 
   # Babel ecosystem
   '@babel/cli': '^7.28.3'
@@ -62,7 +58,7 @@ catalog:
 
   # TypeScript tools
   typescript: '~6.0.2'
-  '@typescript/native-preview': 7.0.0-dev.20260323.1
+  typescript-7: npm:typescript@7.1.0-beta
   ts-node: '^10.9.2'
   ts-morph: '^25.0.1'
   '@types/node': 24.10.1
@@ -79,9 +75,6 @@ catalog:
   # CSS/Styling
   sass: 1.93.3
   sass-embedded: 1.93.3
-  postcss: '^8.5.3'
-  autoprefixer: '^10.4.22'
-  cssnano: '^7.1.2'
   csstype: '^3.2.3'
 
   # UI and icons
@@ -94,25 +87,23 @@ catalog:
   '@fortawesome/vue-fontawesome': '^3.0.8'
 
   # Utils and helpers
-  lodash-es: '^4.17.21'
+  lodash-es: '^4.18.1'
   upath: '^2.0.1'
   semver: '^7.7.3'
   rimraf: '^6.1.2'
   mkdirp: '^3.0.1'
   shelljs: '^0.10.0'
-  moment: '^2.30.1'
+  moment: '^2.31.0'
   date-fns: '^3.6.0'
   dayjs: '^1.11.19'
   luxon: '^3.7.2'
   dotenv: '^16.5.0'
-  cross-spawn: '^7.0.6'
+  cross-spawn: '^7.1.2'
   stringify-object: '^5.0.0'
   fast-glob: '^3.3.3'
   micromatch: '^4.0.8'
-  acorn-walk: '^8.3.4'
   prettier: '^3.6.2'
   deepmerge: '^4.3.1'
-  glob: '^11.1.0'
   magic-string: '^0.30.21'
 
   # ESLint ecosystem
@@ -136,8 +127,8 @@ catalog:
   '@vizzly-testing/vitest': '^0.1.1'
 
   # Documentation
-  markdownlint-cli: '^0.46.0'
-  markdown-it: '^14.1.1'
+  markdownlint-cli: '^0.49.1'
+  markdown-it: '^14.3.3'
   markdown-it-anchor: '^9.2.0'
   markdown-it-attrs: '^4.3.1'
   markdown-it-container: '^4.0.0'
@@ -156,7 +147,7 @@ catalog:
   '@lerna-lite/cli': '^4.9.3'
   '@lerna-lite/version': '^4.9.3'
   concurrently: '^9.2.1'
-  piscina: '^4.9.2'
+  piscina: '^4.9.4'
   conventional-changelog-cli: '^5.0.0'
   conventional-changelog-vuetify: '^2.0.2'
   '@vuetify/github-releaser': '^4.0.3'
@@ -173,17 +164,15 @@ catalog:
   '@sentry/vue': '^9.12.0'
   '@vuelidate/core': '^2.0.3'
   '@vuelidate/validators': '^2.0.4'
-  '@intlify/unplugin-vue-i18n': '^11.0.1'
-  '@intlify/devtools-types': '^11.1.12'
+  '@intlify/unplugin-vue-i18n': '^11.2.9'
+  '@intlify/devtools-types': '^11.4.25'
   swetrix: '^3.7.2'
-  vue-instantsearch: '^4.20.6'
-  algoliasearch: '^4.24.0'
-  algoliasearch-helper: '^3.26.1'
+  algoliasearch: '^5.65.1'
   '@yankeeinlondon/builder-api': '^1.4.1'
-  ajv: '^8.17.1'
+  ajv: '^8.20.0'
   async-es: '^3.2.6'
   '@emailjs/browser': '^4.4.1'
-  fflate: '^0.8.2'
+  fflate: '^0.8.3'
   isomorphic-fetch: '^3.0.0'
   '@vue/language-server': '^3.1.5'
   '@date-io/core': 3.2.0
@@ -230,6 +219,7 @@ overrides:
   vite-ssr>react-ssr-prepass: '-'
 
 patchedDependencies:
+  '@vitejs/plugin-vue@6.0.3': patches/@vitejs__plugin-vue@6.0.3.patch
   '@mdi/js@7.4.47': patches/@mdi__js@7.4.47.patch
   '@testing-library/vue': patches/@testing-library__vue.patch
   '@vitest/browser': patches/@vitest__browser.patch

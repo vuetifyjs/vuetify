@@ -75,6 +75,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-bx:volume-low',
   volumeOff: 'i-bx:volume-mute',
   search: 'i-bx:search',
+  eye: 'i-bx:show',
+  eyeOff: 'i-bx:hide',
 }
 
 const bx: IconSet = {

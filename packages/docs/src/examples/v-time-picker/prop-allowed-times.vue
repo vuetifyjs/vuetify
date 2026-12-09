@@ -1,23 +1,21 @@
 <template>
-  <v-container>
-    <v-row class="justify-space-around">
-      <v-time-picker
-        v-model="time"
-        :allowed-hours="allowedHours"
-        :allowed-minutes="allowedMinutes"
-        format="24hr"
-        max="22:15"
-        min="9:30"
-        scrollable
-      ></v-time-picker>
+  <div class="d-flex flex-wrap justify-center ga-8 py-4">
+    <v-time-picker
+      v-model="time"
+      :allowed-hours="allowedHours"
+      :allowed-minutes="allowedMinutes"
+      format="24hr"
+      max="22:15"
+      min="9:30"
+      scrollable
+    ></v-time-picker>
 
-      <v-time-picker
-        v-model="timeStep"
-        :allowed-minutes="allowedStep"
-        format="24hr"
-      ></v-time-picker>
-    </v-row>
-  </v-container>
+    <v-time-picker
+      v-model="timeStep"
+      :allowed-minutes="allowedStep"
+      format="24hr"
+    ></v-time-picker>
+  </div>
 </template>
 
 <script setup>

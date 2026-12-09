@@ -73,27 +73,13 @@
           </div>
         </template>
 
-        <ais-instant-search
+        <AppSearchSearchResults
           v-else
-          :search-client="searchClient"
+          ref="list"
+          :groups="groups"
           class="flex-grow-1"
-          index-name="vuetifyjs-v4"
-          @state-change="searchFunction"
-        >
-          <ais-configure
-            :facetFilters="[`lang:${locale}`]"
-            :hitsPerPage="50"
-            :query="searchString"
-          />
-
-          <ais-hits v-slot="{ items }">
-            <AppSearchSearchResults
-              ref="list"
-              :groups="transformItems(items)"
-              @click:result="selectResult"
-            />
-          </ais-hits>
-        </ais-instant-search>
+          @click:result="selectResult"
+        />
       </v-card-text>
 
       <v-divider class="mt-4" />
@@ -103,7 +89,7 @@
           Advanced search
         </AppLink>
         <v-spacer />
-        <AisPoweredBy class="pt-2" />
+        <AppSearchPoweredBy class="pt-2" />
       </div>
     </v-card>
   </v-dialog>
@@ -114,11 +100,9 @@
   import SearchResults from '@/components/app/drawer/SearchResults.vue'
 
   // Utilities
-  import { AisConfigure, AisHits, AisInstantSearch, AisPoweredBy } from 'vue-instantsearch/vue3/es/src/instantsearch.js'
-  import algoliasearch from 'algoliasearch'
+  import { liteClient as algoliasearch } from 'algoliasearch/lite'
 
   // Types
-  import type { AlgoliaSearchHelper } from 'algoliasearch-helper'
   import type { ShallowRef } from 'vue'
 
   const { t } = useI18n()
@@ -154,8 +138,60 @@
     localStorage.setItem('favorites', JSON.stringify(val))
   })
 
-  function searchFunction (helper: AlgoliaSearchHelper) {
-    if (helper.state.query) helper.search()
+  const highlightTags = { pre: '__highlight__', post: '__/highlight__' }
+  const groups = shallowRef<any[]>([])
+  let latestRequest = 0
+
+  watch(searchString, async query => {
+    const request = ++latestRequest
+
+    if (!query) {
+      groups.value = []
+      return
+    }
+
+    const { results } = await searchClient.search<any>({
+      requests: [{
+        indexName: 'vuetifyjs-v4',
+        query,
+        facetFilters: [`lang:${locale}`],
+        hitsPerPage: 50,
+        highlightPreTag: highlightTags.pre,
+        highlightPostTag: highlightTags.post,
+      }],
+    })
+
+    if (request !== latestRequest) return
+
+    const hits = 'hits' in results[0] ? results[0].hits : []
+    groups.value = transformItems(hits.map(escapeHighlights))
+  }, { immediate: true })
+
+  function escapeHtml (value: string) {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll(`'`, '&#39;')
+  }
+  function escapeHighlight (highlight: any): any {
+    if (Array.isArray(highlight)) return highlight.map(escapeHighlight)
+    if (typeof highlight?.value === 'string') {
+      return {
+        ...highlight,
+        value: escapeHtml(highlight.value)
+          .replaceAll(highlightTags.pre, '<mark>')
+          .replaceAll(highlightTags.post, '</mark>'),
+      }
+    }
+    if (highlight && typeof highlight === 'object') {
+      return Object.fromEntries(Object.entries(highlight).map(([key, value]) => [key, escapeHighlight(value)]))
+    }
+    return highlight
+  }
+  function escapeHighlights (hit: any) {
+    return { ...hit, _highlightResult: escapeHighlight(hit._highlightResult) }
   }
   function transformItems (items: any[]) {
     // const sorted = sortItems([...items], ['hierarchy.lvl0', 'hierarchy.lvl1'], [false, false], locale)

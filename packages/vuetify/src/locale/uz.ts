@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} ta tanlandi',
     header: 'Oyni kiriting',
     range: {
-      title: 'Oylarni kiriting',
+      title: 'Oylarni tanlang',
+      header: 'Oylarni kiriting',
     },
     ariaLabel: {
       previousYear: 'Oldingi yil',
@@ -113,6 +114,9 @@ export default {
     minute: 'Daqiqa',
     second: 'Soniya',
     notAllowed: 'Bu qiymatga ruxsat berilmagan',
+  },
+  passwordInput: {
+    toggle: 'Parolni koʻrsatish',
   },
   pagination: {
     ariaLabel: {

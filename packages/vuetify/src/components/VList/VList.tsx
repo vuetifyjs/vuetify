@@ -39,11 +39,11 @@ import {
 
 // Types
 import type { PropType } from 'vue'
-import type { VListChildrenSlots } from './VListChildren'
+import type { InternalListItem, VListChildrenSlots } from './VList.types'
 import type { ItemProps, ListItem } from '@/composables/list-items'
 import type { GenericProps, SelectItemKey } from '@/util'
 
-export interface InternalListItem<T = any> extends ListItem<T> {}
+export type { InternalListItem }
 
 const itemTypes = new Set(['item', 'divider', 'subheader'])
 
@@ -115,6 +115,7 @@ export const makeVListProps = propsFactory({
     default: 'focus',
   },
   navigationIndex: Number,
+  segmented: Boolean,
 
   'onClick:open': EventProp<[{ id: unknown, value: boolean, path: unknown[] }]>(),
   'onClick:select': EventProp<[{ id: unknown, value: boolean, path: unknown[] }]>(),
@@ -236,6 +237,7 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
         disabled: toRef(() => props.disabled),
         lines: toRef(() => props.lines),
         nav: toRef(() => props.nav),
+        rounded: toRef(() => props.segmented || undefined),
         slim: toRef(() => props.slim),
         variant: toRef(() => props.variant),
         tabindex: toRef(() => props.navigationStrategy === 'track' ? -1 : undefined),
@@ -370,6 +372,7 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
             {
               'v-list--disabled': props.disabled,
               'v-list--nav': props.nav,
+              'v-list--segmented': props.segmented,
               'v-list--slim': props.slim,
             },
             themeClasses.value,
