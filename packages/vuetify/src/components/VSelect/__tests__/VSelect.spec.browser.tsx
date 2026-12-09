@@ -1730,6 +1730,23 @@ describe('VSelect', () => {
     await expect.poll(() => select).not.toHaveClass('v-select--active-menu')
   })
 
+  it('should stay focused after selecting an item inside a dialog', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VSelect items={ items } label="Age" />
+      </VDialog>
+    ))
+
+    const select = screen.getByCSS('.v-select')
+    await userEvent.click(select)
+    await commands.waitStable('.v-list')
+    await userEvent.click(screen.getAllByRole('option')[2])
+
+    await expect.poll(() => screen.queryByRole('listbox')).toBeNull()
+    await expect.poll(() => select.querySelector('input[type="text"]')).toHaveFocus()
+    await expect.poll(() => select).toHaveClass('v-input--focused')
+  })
+
   describe('item:added / item:removed', () => {
     it('should emit when selecting and deselecting multiple items', async () => {
       const added = vi.fn()
