@@ -304,8 +304,14 @@ export const VOverlay = genericComponent<OverlaySlots>()({
           contentEl.value._clickOutside.lastMousedownWasOutside = false
         }
       } else {
-        if (contentEl.value && (!props.openOnHover || props._submenu)) contentEl.value.inert = true
         returnFocusToActivator()
+        if (
+          contentEl.value &&
+          (!props.openOnHover || props._submenu) &&
+          !contentEl.value.contains(getActiveElement())
+        ) {
+          contentEl.value.inert = true
+        }
       }
     }, { flush: 'post' })
 
