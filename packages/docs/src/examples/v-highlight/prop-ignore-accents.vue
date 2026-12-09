@@ -41,6 +41,8 @@
 </template>
 
 <script setup>
+  import { computed, shallowRef } from 'vue'
+
   const query = shallowRef('zurich')
   const ignoreAccents = shallowRef('target')
 
