@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Zrušiť',
   },
+  navigationDrawer: {
+    resize: 'Zmeniť veľkosť navigačného panela',
+  },
+  splitter: {
+    label: 'Zmeniť veľkosť panelov',
+    value: 'Počiatočný panel {0} %, koncový panel {1} %',
+  },
+  sortable: {
+    handle: 'Preradiť {0}',
+    roleDescription: 'zoraditeľné',
+    grabbed: '{0} uchopené, pozícia {1} z {2}. Šípkami presuniete, medzerníkom pustíte, Escape zruší.',
+    moved: '{0}, pozícia {1} z {2}',
+    dropped: '{0} pustené',
+    cancelled: 'Presun zrušený, {0} vrátené',
+    rejected: '{0} sem nemožno pustiť',
+  },
   dataIterator: {
     noResultsText: 'Neboli nájdené žiadne záznamy',
     loadingText: 'Načítavam položky...',

@@ -13,6 +13,7 @@ import type { Density } from '@/composables/density.types'
 import type { DisplayBreakpoint } from '@/composables/display.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMatchArrayMultiple, FilterMode } from '@/composables/filter.types'
 import type { IconValue } from '@/composables/icons.types'
+import type { SortableDropIndicator, SortableMove } from '@/composables/sortable/sortable.types'
 import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { ItemType, JSXComponent, SelectItemKey, ValueComparator } from '@/util/shared.types'
 
@@ -60,6 +61,8 @@ export type VDataTableSlots<T> = VDataTableRowsSlots<T> & VDataTableHeadersSlots
 }
 
 export interface VDataTableProps {
+  beforeMove?: (move: SortableMove<any>, items: any[]) => boolean | Promise<boolean>
+  canDrop?: (move: SortableMove<any>) => boolean
   cellProps?: CellProps<any>
   class?: any
   collapseIcon?: IconValue
@@ -69,6 +72,8 @@ export interface VDataTableProps {
   customKeySort?: Record<string, DataTableCompareFunction>
   density?: Density
   disableSort?: boolean
+  dropIndicator?: SortableDropIndicator
+  dropIndicatorSize?: number | string
   expanded?: readonly string[]
   expandIcon?: IconValue
   expandOnClick?: boolean
@@ -82,6 +87,7 @@ export interface VDataTableProps {
   fixedHeader?: boolean
   getMatches?: ((item: DataTableItem<any>) => Record<string, FilterMatchArrayMultiple | undefined> | undefined)
   gridlines?: boolean | Gridlines
+  group?: string
   groupBy?: readonly SortItem[]
   groupCollapseIcon?: IconValue
   groupExpandIcon?: IconValue
@@ -122,6 +128,7 @@ export interface VDataTableProps {
   pageText?: string
   prevIcon?: IconValue
   prevPageLabel?: string
+  reorderRows?: boolean | 'handle'
   returnObject?: boolean
   rowProps?: RowProps<any>
   search?: string
@@ -148,6 +155,7 @@ type VDataTableDefaultKeys =
   | 'collapseIcon'
   | 'density'
   | 'disableSort'
+  | 'dropIndicator'
   | 'expanded'
   | 'expandIcon'
   | 'expandOnClick'
@@ -208,6 +216,8 @@ type VDataTableDefaultKeys =
   | 'tag'
 
 export type VDataTableEmits = {
+  move: (move: SortableMove) => true
+  'update:items': (value: any[]) => true
   'update:modelValue': (value: any[]) => true
   'update:page': (value: number) => true
   'update:itemsPerPage': (value: number) => true
@@ -233,6 +243,8 @@ export declare const VDataTable: VuetifyComponent<
       headers?: DeepReadonly<DataTableHeader<ItemType<T>>[]>
       modelValue?: V
       'onUpdate:modelValue'?: (value: V) => void
+      'onUpdate:items'?: (value: T) => void
+      onMove?: (move: SortableMove<ItemType<T>>) => void
     },
     slots: VDataTableSlots<ItemType<T>>,
   ) => GenericProps<typeof props, typeof slots>,

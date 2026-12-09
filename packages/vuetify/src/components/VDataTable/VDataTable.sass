@@ -3,6 +3,7 @@
 @use '../../components/VTable/variables' as *
 @use './variables' as *
 @use '../VTable/variables' as VTable
+@use '../../composables/sortable/variables' as sortable
 
 @include tools.layer('components')
   .v-data-table
@@ -131,6 +132,9 @@
     .v-data-table__tr:not([data-expanded]):has(+ .v-data-table__tr--expanded:last-child)
       > td
         border-bottom-color: transparent
+
+    .v-data-table__tr > td.v-sortable-placeholder
+      border-bottom: sortable.$sortable-placeholder-border-width dashed currentColor
 
   .v-data-table--loading
     &:not(.v-table--fixed-header) > .v-table__wrapper > table > thead,

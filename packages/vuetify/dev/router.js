@@ -1,5 +1,11 @@
 import { h } from 'vue'
 
+const pages = Object.entries(import.meta.glob('./pages/**/*.vue')).map(([file, component]) => ({
+  path: file.slice('./pages'.length, -'.vue'.length).replace(/\/index$/, '') || '/',
+  component,
+  meta: { page: true },
+}))
+
 const home = {
   setup: () => () => h('div', 'hello'),
 }
@@ -17,6 +23,7 @@ const nested2 = {
 }
 
 export const routes = [
+  ...pages,
   {
     path: '/',
     name: 'home',

@@ -8,12 +8,13 @@ import { useExpanded } from './composables/expand'
 import { useGroupBy } from './composables/group'
 import { useHeaders } from './composables/headers'
 import { useSelection } from './composables/select'
+import { VDataTableSortableSymbol } from './composables/sortable'
 import { makeDisplayProps, useDisplay } from '@/composables/display'
 import { useLocale } from '@/composables/locale'
 import { MaybeTransition } from '@/composables/transition'
 
 // Utilities
-import { Fragment, mergeProps } from 'vue'
+import { Fragment, inject, mergeProps } from 'vue'
 import { genericComponent, getPrefixedEventHandlers, isFunction, pick, propsFactory, useRender } from '@/util'
 
 // Types
@@ -68,6 +69,7 @@ export const VDataTableRows = genericComponent<new <T>(
 
   setup (props, { attrs, slots }) {
     const { columns } = useHeaders()
+    const sortable = inject(VDataTableSortableSymbol, null)
     const { expandOnClick, toggleExpand, isExpanded } = useExpanded()
     const { isSelected, toggleSelect } = useSelection()
     const { toggleGroup, isGroupOpen } = useGroupBy()
@@ -103,120 +105,127 @@ export const VDataTableRows = genericComponent<new <T>(
         )
       }
 
-      return (
-        <>
-          { props.items.map((item, index) => {
-            if (item.type === 'group') {
-              const slotProps = {
-                index,
-                item,
-                columns: columns.value,
-                isExpanded,
-                toggleExpand,
-                isSelected,
-                toggleSelect,
-                toggleGroup,
-                isGroupOpen,
-              } satisfies GroupHeaderSlot
+      const rows = props.items.map((item, index) => {
+        if (item.type === 'group') {
+          const slotProps = {
+            index,
+            item,
+            columns: columns.value,
+            isExpanded,
+            toggleExpand,
+            isSelected,
+            toggleSelect,
+            toggleGroup,
+            isGroupOpen,
+          } satisfies GroupHeaderSlot
 
-              return slots['group-header'] ? slots['group-header'](slotProps) : (
-                <VDataTableGroupHeaderRow
-                  key={ `group-header_${item.id}` }
-                  item={ item }
-                  { ...getPrefixedEventHandlers(attrs, ':groupHeader', () => slotProps) }
-                  { ...groupHeaderRowProps }
-                  v-slots={ slots }
-                />
+          return slots['group-header'] ? slots['group-header'](slotProps) : (
+            <VDataTableGroupHeaderRow
+              key={ `group-header_${item.id}` }
+              item={ item }
+              { ...getPrefixedEventHandlers(attrs, ':groupHeader', () => slotProps) }
+              { ...groupHeaderRowProps }
+              v-slots={ slots }
+            />
+          )
+        }
+
+        if (item.type === 'group-summary') {
+          const slotProps = {
+            index,
+            item,
+            columns: columns.value,
+            toggleGroup,
+          } satisfies GroupSummarySlot
+
+          return slots['group-summary']?.(slotProps) ?? ''
+        }
+
+        const slotProps = {
+          index: item.virtualIndex ?? index,
+          item: item.raw,
+          internalItem: item,
+          columns: columns.value,
+          isExpanded,
+          toggleExpand,
+          isSelected,
+          toggleSelect,
+        } satisfies ItemSlot<any>
+
+        const itemSlotProps = {
+          ...slotProps,
+          props: mergeProps(
+            {
+              key: `item_${item.key ?? item.index}`,
+              onClick: expandOnClick.value ? () => {
+                toggleExpand(item)
+              } : undefined,
+              index,
+              item,
+              color: props.color,
+              cellProps: props.cellProps,
+              collapseIcon: props.collapseIcon,
+              expandIcon: props.expandIcon,
+              density: props.density,
+              mobile: mobile.value,
+              getMatches: props.getMatches,
+            },
+            getPrefixedEventHandlers(attrs, ':row', () => slotProps),
+            isFunction(props.rowProps)
+              ? props.rowProps({
+                item: slotProps.item,
+                index: slotProps.index,
+                internalItem: slotProps.internalItem,
+                isExpanded: slotProps.isExpanded,
+                isSelected: slotProps.isSelected,
+              })
+              : props.rowProps,
+          ),
+        }
+
+        return (
+          <Fragment key={ itemSlotProps.props.key as string }>
+            { slots.item ? slots.item(itemSlotProps) : (
+              <VDataTableRow
+                { ...itemSlotProps.props }
+                v-slots={ slots }
+              />
+            )}
+
+            { slots['expanded-row']
+              ? isExpanded(item) && slots['expanded-row'](slotProps)
+              : slots.expanded && (
+                <tr class="v-data-table__tr--expanded">
+                  <td colspan={ columns.value.length }>
+                    { props.expandTransition
+                      ? (
+                        <MaybeTransition transition={ props.expandTransition }>
+                          { isExpanded(item)
+                            ? <div>{ slots.expanded(slotProps) }</div>
+                            : null }
+                        </MaybeTransition>
+                      )
+                      // bypass <Transition> to avoid flash when expand-strategy=single
+                      : isExpanded(item) && <div>{ slots.expanded(slotProps) }</div>
+                    }
+                  </td>
+                </tr>
               )
             }
+          </Fragment>
+        )
+      })
 
-            if (item.type === 'group-summary') {
-              const slotProps = {
-                index,
-                item,
-                columns: columns.value,
-                toggleGroup,
-              } satisfies GroupSummarySlot
+      const at = sortable?.placeholderIndex(props.items.map(item => item.type === 'item' ? item.raw : undefined)) ?? -1
+      if (at >= 0) {
+        rows.splice(at, 0, (
+          <tr key="sortable-placeholder" class="v-data-table__tr">
+            <td colspan={ columns.value.length } { ...sortable!.placeholderProps() } />
+          </tr>
+        ))
+      }
 
-              return slots['group-summary']?.(slotProps) ?? ''
-            }
-
-            const slotProps = {
-              index: item.virtualIndex ?? index,
-              item: item.raw,
-              internalItem: item,
-              columns: columns.value,
-              isExpanded,
-              toggleExpand,
-              isSelected,
-              toggleSelect,
-            } satisfies ItemSlot<any>
-
-            const itemSlotProps = {
-              ...slotProps,
-              props: mergeProps(
-                {
-                  key: `item_${item.key ?? item.index}`,
-                  onClick: expandOnClick.value ? () => {
-                    toggleExpand(item)
-                  } : undefined,
-                  index,
-                  item,
-                  color: props.color,
-                  cellProps: props.cellProps,
-                  collapseIcon: props.collapseIcon,
-                  expandIcon: props.expandIcon,
-                  density: props.density,
-                  mobile: mobile.value,
-                  getMatches: props.getMatches,
-                },
-                getPrefixedEventHandlers(attrs, ':row', () => slotProps),
-                isFunction(props.rowProps)
-                  ? props.rowProps({
-                    item: slotProps.item,
-                    index: slotProps.index,
-                    internalItem: slotProps.internalItem,
-                    isExpanded: slotProps.isExpanded,
-                    isSelected: slotProps.isSelected,
-                  })
-                  : props.rowProps,
-              ),
-            }
-
-            return (
-              <Fragment key={ itemSlotProps.props.key as string }>
-                { slots.item ? slots.item(itemSlotProps) : (
-                  <VDataTableRow
-                    { ...itemSlotProps.props }
-                    v-slots={ slots }
-                  />
-                )}
-
-                { slots['expanded-row']
-                  ? isExpanded(item) && slots['expanded-row'](slotProps)
-                  : slots.expanded && (
-                    <tr class="v-data-table__tr--expanded">
-                      <td colspan={ columns.value.length }>
-                        { props.expandTransition
-                          ? (
-                            <MaybeTransition transition={ props.expandTransition }>
-                              { isExpanded(item)
-                                ? <div>{ slots.expanded(slotProps) }</div>
-                                : null }
-                            </MaybeTransition>
-                          )
-                          // bypass <Transition> to avoid flash when expand-strategy=single
-                          : isExpanded(item) && <div>{ slots.expanded(slotProps) }</div>
-                        }
-                      </td>
-                    </tr>
-                  )
-                }
-              </Fragment>
-            )
-          })}
-        </>
-      )
+      return <>{ rows }</>
     })
 
     return {}

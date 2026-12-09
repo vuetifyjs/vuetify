@@ -159,7 +159,7 @@
     "lint:fix": "node build/generate-types-check.js && concurrently -n \"tsc,eslint\" \"node ../../node_modules/typescript-7/bin/tsc -p tsconfig.checks.json --noEmit --pretty\" \"node ../../scripts/eslint.js --fix src --concurrency 3\""
   },
   "dependencies": {
-    "@vuetify/v0": "^1.2.3"
+    "@vuetify/v0": "^1.4.0"
   },
   "devDependencies": {
     "@date-io/core": "catalog:",
@@ -204,6 +204,7 @@
     "playwright": "catalog:",
     "roboto-fontface": "catalog:",
     "sass-loader": "catalog:",
+    "sortablejs": "1.14.0",
     "timezone-mock": "catalog:",
     "ts-node": "catalog:",
     "typescript-7": "catalog:",
@@ -215,7 +216,8 @@
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-i18n": "catalog:",
-    "vue-router": "catalog:"
+    "vue-router": "catalog:",
+    "vuedraggable": "4.1.0"
   },
   "peerDependencies": {
     "typescript": ">=5.4",

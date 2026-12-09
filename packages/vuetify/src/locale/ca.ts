@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Cancel·lar',
   },
+  navigationDrawer: {
+    resize: 'Redimensiona el calaix de navegació',
+  },
+  splitter: {
+    label: 'Redimensiona els panells',
+    value: 'Panell inicial {0}%, panell final {1}%',
+  },
+  sortable: {
+    handle: 'Reordena {0}',
+    roleDescription: 'ordenable',
+    grabbed: '{0} agafat, posició {1} de {2}. Utilitzeu les fletxes per moure, Espai per deixar anar i Escape per cancel·lar.',
+    moved: '{0}, posició {1} de {2}',
+    dropped: '{0} deixat anar',
+    cancelled: 'Moviment cancel·lat, {0} retornat',
+    rejected: '{0} no es pot deixar anar aquí',
+  },
   dataIterator: {
     noResultsText: 'Sense dades per mostrar',
     loadingText: 'Carregant...',

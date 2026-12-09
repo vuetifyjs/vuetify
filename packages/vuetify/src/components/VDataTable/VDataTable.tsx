@@ -24,18 +24,21 @@ import {
 } from './composables/paginate'
 import { makeDataTableSelectProps, provideSelection } from './composables/select'
 import { createSort, makeDataTableSortProps, provideSort, useSortedItems } from './composables/sort'
+import { makeDataTableSortableProps, useDataTableSortable } from './composables/sortable'
 import { provideDefaults } from '@/composables/defaults'
 import { makeFilterProps, useFilter } from '@/composables/filter'
 import { LoaderSlot } from '@/composables/loader'
+import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, toRef, toRefs, toValue } from 'vue'
+import { computed, ref, toRef, toRefs, toValue } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { DeepReadonly } from 'vue'
 import type { CellProps, DataTableHeader, RowProps } from './types'
 import type { VDataTableSlotProps, VDataTableSlots } from './VDataTable.types'
+import type { SortableMove } from '@/composables/sortable'
 import type { GenericProps, SelectItemKey } from '@/util'
 import type { ItemType } from '@/util/shared.types'
 
@@ -63,6 +66,7 @@ export const makeDataTableProps = propsFactory({
 export const makeVDataTableProps = propsFactory({
   ...makeDataTablePaginateProps(),
   ...makeDataTableProps(),
+  ...makeDataTableSortableProps(),
   ...makeFilterProps(),
   ...makeVDataTableFooterProps(),
 }, 'VDataTable')
@@ -77,6 +81,8 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
     headers?: DeepReadonly<DataTableHeader<ItemType<T>>[]>
     modelValue?: V
     'onUpdate:modelValue'?: (value: V) => void
+    'onUpdate:items'?: (value: T) => void
+    onMove?: (move: SortableMove<ItemType<T>>) => void
   },
   slots: VDataTableSlots<ItemType<T>>,
 ) => GenericProps<typeof props, typeof slots>>()({
@@ -94,9 +100,11 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
     'update:expanded': (value: any) => true,
     'update:opened': (value: string[]) => true,
     'update:currentItems': (value: any) => true,
+    'update:items': (value: any[]) => true,
+    move: (move: SortableMove) => true,
   },
 
-  setup (props, { attrs, slots }) {
+  setup (props, { attrs, slots, emit }) {
     const { groupBy, opened, openAll, groupKey } = createGroupBy(props)
     const { initialSortOrder, sortBy, multiSort, mustSort } = createSort(props)
     const { page, itemsPerPage } = createPagination(props)
@@ -114,7 +122,20 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
       showExpand: toRef(() => props.showExpand),
     })
 
-    const { items } = useDataTableItems(props, columns)
+    const itemsModel = useProxiedModel(props, 'items')
+    const tbodyRef = ref<HTMLElement>()
+    const sortable = useDataTableSortable(props, {
+      items: () => props.reorderRows ? itemsModel.value : props.items,
+      update: (items, change) => {
+        itemsModel.value = items
+        emit('move', change)
+      },
+      el: () => tbodyRef.value,
+      columns,
+      selected: selectedItems,
+      disabled: () => !!sortBy.value.length || !!groupBy.value.length,
+    })
+    const { items } = useDataTableItems(props, columns, () => sortable.displayItems.value as any[])
 
     const search = toRef(() => props.search)
     const { filteredItems, getMatches } = useFilter(props, items, search, {
@@ -176,6 +197,10 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
       someSelected,
       allSelected,
     } = provideSelection(props, { allItems: items, filteredItems, currentPage: paginatedItemsWithoutGroups })
+
+    function selectedItems () {
+      return items.value.filter(item => isSelected(item)).map(item => item.raw)
+    }
 
     const { isExpanded, toggleExpand } = provideExpanded(props)
 
@@ -263,12 +288,13 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
                 )}
                 { slots.thead?.(slotProps.value) }
                 { !props.hideDefaultBody && (
-                  <tbody>
+                  <tbody ref={ tbodyRef } { ...sortable.containerProps.value }>
                     { slots['body.prepend']?.(slotProps.value) }
                     { slots.body ? slots.body(slotProps.value) : (
                       <VDataTableRows
                         { ...attrs }
                         { ...dataTableRowsProps }
+                        rowProps={ sortable.rowProps }
                         items={ paginatedItems.value }
                         getMatches={ getMatches }
                         v-slots={ slots }

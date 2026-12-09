@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Bekor qilish',
   },
+  navigationDrawer: {
+    resize: 'Navigatsiya panelining oʻlchamini oʻzgartirish',
+  },
+  splitter: {
+    label: 'Panellar oʻlchamini oʻzgartirish',
+    value: 'Boshlangʻich panel {0}%, oxirgi panel {1}%',
+  },
+  sortable: {
+    handle: '{0} tartibini oʻzgartirish',
+    roleDescription: 'saralanadigan',
+    grabbed: '{0} olindi, oʻrin {1} / {2}. Strelkalar bilan koʻchiring, Boʻsh joy bilan qoʻying, Escape bilan bekor qiling.',
+    moved: '{0}, oʻrin {1} / {2}',
+    dropped: '{0} qoʻyildi',
+    cancelled: 'Koʻchirish bekor qilindi, {0} qaytarildi',
+    rejected: '{0} bu yerga qoʻyib boʻlmaydi',
+  },
   dataIterator: {
     noResultsText: 'Mos yozuvlar topilmadi',
     loadingText: 'Elementlar yuklanmoqda...',

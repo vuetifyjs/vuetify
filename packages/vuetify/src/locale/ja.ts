@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'キャンセル',
   },
+  navigationDrawer: {
+    resize: 'ナビゲーションドロワーのサイズを変更',
+  },
+  splitter: {
+    label: 'ペインのサイズを変更',
+    value: '先頭ペイン {0}%、末尾ペイン {1}%',
+  },
+  sortable: {
+    handle: '{0} を並べ替え',
+    roleDescription: '並べ替え可能',
+    grabbed: '{0} をつかみました。位置 {1}/{2}。矢印キーで移動、Space で配置、Escape でキャンセルします。',
+    moved: '{0}、位置 {1}/{2}',
+    dropped: '{0} を配置しました',
+    cancelled: '移動をキャンセルしました。{0} を元に戻しました',
+    rejected: '{0} はここに配置できません',
+  },
   dataIterator: {
     noResultsText: '検索結果が見つかりません。',
     loadingText: '項目をロード中です...',

@@ -1,0 +1,8 @@
+// VSplitter
+$splitter-handle-size: 16px !default;
+$splitter-handle-bar-thickness: 4px !default;
+$splitter-handle-bar-length: 48px !default;
+$splitter-handle-bar-active-thickness: 8px !default;
+$splitter-handle-bar-color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)) !default;
+$splitter-handle-bar-active-color: rgb(var(--v-theme-on-surface)) !default;
+$splitter-handle-transition: .15s cubic-bezier(.2, 0, 0, 1) !default;

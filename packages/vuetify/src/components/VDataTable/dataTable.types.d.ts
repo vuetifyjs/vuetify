@@ -3,6 +3,7 @@ import type { ExpandActions } from '@/components/VDataTable/composables/expand.t
 import type { Group, GroupableItem, GroupActions, GroupSummary } from '@/components/VDataTable/composables/group.types'
 import type { SelectableItem, SelectionActions } from '@/components/VDataTable/composables/select.types'
 import type { FilterFunction, InternalItem } from '@/composables/filter.types'
+import type { SortableItemSlot } from '@/composables/sortable/sortable.types'
 import type { SelectItemKey } from '@/util/shared.types'
 
 export type GroupHeaderSlot = {
@@ -100,6 +101,7 @@ export type DataTableLoadingSide = 'start' | 'end' | 'both'
 export type ItemKeySlot<T> = ItemSlotBase<T> & {
   value: any
   column: InternalDataTableHeader
+  sortable?: SortableItemSlot
 }
 
 export type ItemSlot<T> = ItemSlotBase<T> & {

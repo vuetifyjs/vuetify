@@ -7,6 +7,22 @@ export default {
     ok: 'ตกลง',
     cancel: 'ยกเลิก',
   },
+  navigationDrawer: {
+    resize: 'ปรับขนาดลิ้นชักการนำทาง',
+  },
+  splitter: {
+    label: 'ปรับขนาดแผง',
+    value: 'แผงเริ่มต้น {0}% แผงสุดท้าย {1}%',
+  },
+  sortable: {
+    handle: 'จัดลำดับ {0} ใหม่',
+    roleDescription: 'จัดเรียงได้',
+    grabbed: 'หยิบ {0} แล้ว ตำแหน่ง {1} จาก {2} ใช้ปุ่มลูกศรเพื่อย้าย Space เพื่อวาง และ Escape เพื่อยกเลิก',
+    moved: '{0} ตำแหน่ง {1} จาก {2}',
+    dropped: 'วาง {0} แล้ว',
+    cancelled: 'ยกเลิกการย้ายแล้ว {0} กลับที่เดิม',
+    rejected: 'ไม่สามารถวาง {0} ที่นี่ได้',
+  },
   dataIterator: {
     noResultsText: 'ไม่พบข้อมูลที่ค้นหา',
     loadingText: 'กำลังโหลดข้อมูล...',

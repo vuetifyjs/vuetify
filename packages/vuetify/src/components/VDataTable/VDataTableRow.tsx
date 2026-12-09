@@ -9,13 +9,14 @@ import { useExpanded } from './composables/expand'
 import { useHeaders } from './composables/headers'
 import { useSelection } from './composables/select'
 import { useSort } from './composables/sort'
+import { VDataTableSortableSymbol } from './composables/sortable'
 import { makeDensityProps } from '@/composables/density'
 import { makeDisplayProps, useDisplay } from '@/composables/display'
 import { IconValue } from '@/composables/icons'
 import { useLocale } from '@/composables/locale'
 
 // Utilities
-import { toDisplayString, withModifiers } from 'vue'
+import { inject, toDisplayString, withModifiers } from 'vue'
 import { EventProp, genericComponent, getObjectValueByPath, isFunction, propsFactory, useRender } from '@/util'
 
 // Types
@@ -67,6 +68,7 @@ export const VDataTableRow = genericComponent<new <T>(
   props: makeVDataTableRowProps(),
 
   setup (props, { slots }) {
+    const sortable = inject(VDataTableSortableSymbol, null)
     const { t } = useLocale()
     const { displayClasses, mobile } = useDisplay(props, 'v-data-table__tr')
     const { isSelected, toggleSelect, someSelected, allSelected, selectAll } = useSelection()
@@ -103,6 +105,7 @@ export const VDataTableRow = genericComponent<new <T>(
             toggleSelect,
             isExpanded,
             toggleExpand,
+            sortable: sortable?.slot(item.raw),
           } satisfies ItemKeySlot<any>
 
           const columnSlotProps: VDataTableHeaderCellColumnSlotProps = {

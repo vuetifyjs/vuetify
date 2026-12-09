@@ -5,7 +5,7 @@ import './VList.sass'
 import { VListChildren } from './VListChildren'
 
 // Composables
-import { createList } from './list'
+import { createList, VListSortableSymbol } from './list'
 import { makeBorderProps, useBorder } from '@/composables/border'
 import { useBackgroundColor } from '@/composables/color'
 import { makeComponentProps } from '@/composables/component'
@@ -18,12 +18,13 @@ import { makeItemsProps } from '@/composables/list-items'
 import { makeNestedProps, useNested } from '@/composables/nested/nested'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { makeRoundedProps, useRounded } from '@/composables/rounded'
+import { fieldAccess, makeSortableProps, useSortable } from '@/composables/sortable'
 import { makeTagProps } from '@/composables/tag'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
 import { makeVariantProps } from '@/composables/variant'
 
 // Utilities
-import { computed, ref, shallowRef, toRef, useId, watch } from 'vue'
+import { computed, provide, ref, shallowRef, toRef, useId, watch } from 'vue'
 import {
   convertToUnit,
   EventProp,
@@ -41,6 +42,7 @@ import {
 import type { PropType } from 'vue'
 import type { InternalListItem, VListChildrenSlots } from './VList.types'
 import type { ItemProps, ListItem } from '@/composables/list-items'
+import type { SortableMove } from '@/composables/sortable'
 import type { GenericProps, SelectItemKey } from '@/util'
 
 export type { InternalListItem }
@@ -86,8 +88,8 @@ function transformItems (props: ItemProps, items: (string | object)[]) {
   return array
 }
 
-export function useListItems (props: ItemProps) {
-  const items = computed(() => transformItems(props, props.items))
+export function useListItems (props: ItemProps, source: () => readonly any[] = () => props.items) {
+  const items = computed(() => transformItems(props, source() as any[]))
 
   return { items }
 }
@@ -131,6 +133,7 @@ export const makeVListProps = propsFactory({
   ...makeElevationProps(),
   ...makeItemsProps(),
   ...makeRoundedProps(),
+  ...makeSortableProps(),
   ...makeTagProps(),
   ...makeThemeProps(),
   ...makeVariantProps({ variant: 'text' } as const),
@@ -151,6 +154,8 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
     'onUpdate:selected'?: (value: S) => void
     'onUpdate:activated'?: (value: A) => void
     'onUpdate:opened'?: (value: O) => void
+    'onUpdate:items'?: (value: T) => void
+    onMove?: (move: SortableMove<ItemType<T>>) => void
     'onClick:open'?: (value: { id: unknown, value: boolean, path: unknown[] }) => void
     'onClick:select'?: (value: { id: unknown, value: boolean, path: unknown[] }) => void
   },
@@ -165,13 +170,44 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
     'update:activated': (value: unknown) => true,
     'update:opened': (value: unknown) => true,
     'update:navigationIndex': (value: number) => true,
+    'update:items': (value: any[]) => true,
+    move: (move: SortableMove) => true,
     'click:open': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
     'click:activate': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
     'click:select': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
   },
 
   setup (props, { attrs, slots, emit }) {
-    const { items } = useListItems(props)
+    const itemsModel = useProxiedModel(props, 'items')
+    const contentRef = ref<HTMLElement>()
+    const nestedRoot = shallowRef<ReturnType<typeof useNested>>()
+
+    function keyOf (item: unknown) {
+      return isPrimitive(item) ? item : getPropertyFromItem(item, props.itemValue, item)
+    }
+
+    const sortable = useSortable(props, {
+      items: () => (props.sortable ? itemsModel.value : props.items) ?? [],
+      access: fieldAccess(keyOf, props.itemChildren),
+      title: item => String((isPrimitive(item) ? item : getPropertyFromItem(item, props.itemTitle)) ?? ''),
+      update: (items, change) => {
+        itemsModel.value = items
+        emit('move', change)
+      },
+      el: () => contentRef.value,
+      isOpen: key => !!nestedRoot.value?.opened.value.has(key),
+      open: key => nestedRoot.value?.open(key, true),
+      selections: () => {
+        const toKey = (value: unknown) => props.returnObject ? keyOf(value) : value
+        return [
+          new Set([...nestedRoot.value?.activated.value ?? []].map(toKey)),
+          new Set(nestedRoot.value?.selectedValues.value.map(toKey)),
+        ]
+      },
+    })
+    provide(VListSortableSymbol, { ...sortable, keyOf })
+
+    const { items } = useListItems(props, () => sortable.displayItems.value)
     const { themeClasses } = provideTheme(props)
     const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.bgColor)
     const { borderClasses } = useBorder(props)
@@ -180,12 +216,14 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
     const { elevationClasses } = useElevation(props)
     const { roundedClasses, roundedStyles } = useRounded(props)
 
-    const { children, open, parents, select, getPath } = useNested(props, {
+    const nested = useNested(props, {
       items,
       returnObject: toRef(() => props.returnObject),
       scrollToActive: toRef(() => props.navigationStrategy === 'track'),
       valueComparator: toRef(() => props.valueComparator),
     })
+    nestedRoot.value = nested
+    const { children, open, parents, select, getPath } = nested
 
     const lineClasses = toRef(() => props.lines ? `v-list--${props.lines}-line` : undefined)
     const activeColor = toRef(() => props.activeColor)
@@ -245,7 +283,6 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
     })
 
     const isFocused = shallowRef(false)
-    const contentRef = ref<HTMLElement>()
 
     function onFocusin (e: FocusEvent) {
       isFocused.value = true
@@ -367,8 +404,10 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
       return (
         <props.tag
           ref={ contentRef }
+          { ...sortable.containerProps.value }
           class={[
             'v-list',
+            sortable.containerProps.value.class,
             {
               'v-list--disabled': props.disabled,
               'v-list--nav': props.nav,

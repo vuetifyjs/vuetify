@@ -1,0 +1,16 @@
+@use '../../styles/tools'
+
+@include tools.layer('components')
+  .v-sort-group
+    &--vertical
+      display: flex
+      flex-direction: column
+
+    &--horizontal
+      display: flex
+      flex-wrap: nowrap
+
+    &--grid
+      display: grid
+      grid-template-columns: repeat(auto-fill, minmax(var(--v-sort-group-min-width, 160px), 1fr))
+      gap: var(--v-sort-group-gap, 8px)

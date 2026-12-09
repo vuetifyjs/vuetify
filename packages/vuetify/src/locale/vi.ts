@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Hủy',
   },
+  navigationDrawer: {
+    resize: 'Đổi kích thước ngăn điều hướng',
+  },
+  splitter: {
+    label: 'Đổi kích thước các ngăn',
+    value: 'Ngăn đầu {0}%, ngăn cuối {1}%',
+  },
+  sortable: {
+    handle: 'Sắp xếp lại {0}',
+    roleDescription: 'có thể sắp xếp',
+    grabbed: 'Đã nhấc {0}, vị trí {1} trên {2}. Dùng phím mũi tên để di chuyển, Space để thả, Escape để hủy.',
+    moved: '{0}, vị trí {1} trên {2}',
+    dropped: 'Đã thả {0}',
+    cancelled: 'Đã hủy di chuyển, {0} trở về chỗ cũ',
+    rejected: 'Không thể thả {0} ở đây',
+  },
   dataIterator: {
     noResultsText: 'Không tìm thấy kết quả nào',
     loadingText: 'Đang tải...',

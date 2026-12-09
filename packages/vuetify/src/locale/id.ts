@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Batal',
   },
+  navigationDrawer: {
+    resize: 'Ubah ukuran laci navigasi',
+  },
+  splitter: {
+    label: 'Ubah ukuran panel',
+    value: 'Panel awal {0}%, panel akhir {1}%',
+  },
+  sortable: {
+    handle: 'Urutkan ulang {0}',
+    roleDescription: 'dapat diurutkan',
+    grabbed: '{0} diambil, posisi {1} dari {2}. Gunakan tombol panah untuk memindahkan, Spasi untuk melepas, Escape untuk membatalkan.',
+    moved: '{0}, posisi {1} dari {2}',
+    dropped: '{0} dilepas',
+    cancelled: 'Pemindahan dibatalkan, {0} dikembalikan',
+    rejected: '{0} tidak dapat dilepas di sini',
+  },
   dataIterator: {
     noResultsText: 'Tidak ditemukan catatan yang cocok',
     loadingText: 'Memuat data...',

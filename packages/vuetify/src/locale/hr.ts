@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Odustani',
   },
+  navigationDrawer: {
+    resize: 'Promijeni veličinu navigacijske ladice',
+  },
+  splitter: {
+    label: 'Promijeni veličinu okna',
+    value: 'Početno okno {0} %, završno okno {1} %',
+  },
+  sortable: {
+    handle: 'Preuredi {0}',
+    roleDescription: 'razvrstivo',
+    grabbed: '{0} uhvaćeno, položaj {1} od {2}. Strelicama pomičite, razmaknicom ispustite, a tipkom Escape odustanite.',
+    moved: '{0}, položaj {1} od {2}',
+    dropped: '{0} ispušteno',
+    cancelled: 'Premještanje otkazano, {0} vraćeno',
+    rejected: '{0} ne može se ispustiti ovdje',
+  },
   dataIterator: {
     noResultsText: 'Nisu pronađene odgovarajuće stavke',
     loadingText: 'Učitavanje...',

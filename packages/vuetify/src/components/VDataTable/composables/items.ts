@@ -65,8 +65,12 @@ export function transformItems (
   return items.map((item, index) => transformItem(props, item, index, columns))
 }
 
-export function useDataTableItems (props: DataTableItemProps, columns: Ref<InternalDataTableHeader[]>) {
-  const items = computed(() => transformItems(props, props.items, columns.value))
+export function useDataTableItems (
+  props: DataTableItemProps,
+  columns: Ref<InternalDataTableHeader[]>,
+  source: () => DataTableItemProps['items'] = () => props.items,
+) {
+  const items = computed(() => transformItems(props, source(), columns.value))
 
   return { items }
 }

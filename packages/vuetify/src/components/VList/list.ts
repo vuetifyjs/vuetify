@@ -3,6 +3,7 @@ import { computed, inject, provide, shallowRef, useId } from 'vue'
 
 // Types
 import type { InjectionKey, MaybeRefOrGetter, Ref } from 'vue'
+import type { useSortable } from '@/composables/sortable'
 
 // Depth
 export const DepthKey: InjectionKey<Ref<number>> = Symbol.for('vuetify:depth')
@@ -70,3 +71,8 @@ export function createList (options: InjectedListOptions = { filterable: false }
 export function useList () {
   return inject(ListKey, null)
 }
+
+// Sortable
+export const VListSortableSymbol: InjectionKey<
+  ReturnType<typeof useSortable> & { keyOf: (item: unknown) => unknown }
+> = Symbol.for('vuetify:list-sortable')

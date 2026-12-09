@@ -1,0 +1,77 @@
+@use '../../styles/tools'
+@use './variables' as *
+
+@include tools.layer('components')
+  .v-splitter
+    --v-splitter-handle-size: #{$splitter-handle-size}
+    display: flex
+    min-width: 0
+    min-height: 0
+
+    &--vertical
+      flex-direction: column
+
+  .v-splitter__pane
+    min-width: 0
+    min-height: 0
+    overflow: auto
+
+    &--start
+      flex: 0 0 auto
+
+    &--end
+      flex: 1 1 0
+
+  .v-splitter__handle
+    flex: 0 0 var(--v-splitter-handle-size)
+    display: flex
+    align-items: center
+    justify-content: center
+    cursor: col-resize
+    touch-action: none
+    outline: none
+
+    .v-splitter--vertical > &
+      cursor: row-resize
+
+    .v-splitter--disabled > &
+      cursor: default
+      opacity: var(--v-disabled-opacity)
+
+  .v-splitter__handle-bar
+    width: $splitter-handle-bar-thickness
+    height: $splitter-handle-bar-length
+    border-radius: 9999px
+    background: $splitter-handle-bar-color
+    transition-property: width, height, background-color
+    transition-duration: $splitter-handle-transition
+
+    .v-splitter--vertical > .v-splitter__handle > &
+      width: $splitter-handle-bar-length
+      height: $splitter-handle-bar-thickness
+
+    .v-splitter__handle:hover > &,
+    .v-splitter__handle:focus-visible > &,
+    .v-splitter--dragging > .v-splitter__handle > &
+      background: $splitter-handle-bar-active-color
+
+    .v-splitter--dragging:not(.v-splitter--vertical) > .v-splitter__handle > &,
+    .v-splitter:not(.v-splitter--vertical) > .v-splitter__handle:focus-visible > &
+      width: $splitter-handle-bar-active-thickness
+
+    .v-splitter--dragging.v-splitter--vertical > .v-splitter__handle > &,
+    .v-splitter--vertical > .v-splitter__handle:focus-visible > &
+      height: $splitter-handle-bar-active-thickness
+
+    @media (prefers-reduced-motion: reduce)
+      transition: none
+
+  .v-splitter--dragging
+    user-select: none
+
+@media (forced-colors: active)
+  .v-splitter__handle-bar
+    background: ButtonText
+
+  .v-splitter__handle:focus-visible
+    outline: 2px solid

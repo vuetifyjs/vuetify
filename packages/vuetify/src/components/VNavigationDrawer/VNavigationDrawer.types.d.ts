@@ -31,6 +31,8 @@ export interface VNavigationDrawerProps {
   hoverElevation?: string | number
   image?: string
   location?: 'top' | 'left' | 'right' | 'bottom' | 'start' | 'end'
+  maxWidth?: number | string
+  minWidth?: number | string
   mobile?: boolean | null
   mobileBreakpoint?: number | DisplayBreakpoint
   modal?: boolean
@@ -42,6 +44,7 @@ export interface VNavigationDrawerProps {
   persistent?: boolean
   rail?: boolean | null
   railWidth?: string | number
+  resizable?: boolean
   retainFocus?: boolean
   rounded?: string | number | boolean
   scrim?: string | boolean
@@ -72,6 +75,7 @@ type VNavigationDrawerDefaultKeys =
   | 'persistent'
   | 'rail'
   | 'railWidth'
+  | 'resizable'
   | 'retainFocus'
   | 'rounded'
   | 'scrim'
@@ -87,6 +91,7 @@ export type VNavigationDrawerEmits = {
   'update:modelValue': (val: boolean) => true
   'update:rail': (val: boolean) => true
   'update:expanded': (val: boolean) => true
+  'update:width': (val: number | string) => true
 }
 
 export declare const VNavigationDrawer: VuetifyComponent<

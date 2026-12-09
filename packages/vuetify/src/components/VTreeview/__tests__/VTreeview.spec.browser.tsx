@@ -1226,3 +1226,60 @@ describe('VTreeview with loading', () => {
     expect(screen.getByText(/file2.txt/)).toBeVisible()
   })
 })
+
+describe.each(['render', 'props'] as const)('VTreeview moving items between parents with %s registration', itemsRegistration => {
+  function tree () {
+    return [
+      {
+        id: 1,
+        title: 'Root',
+        children: [
+          { id: 2, title: 'Core', children: [{ id: 201, title: 'John' }, { id: 202, title: 'Kael' }] },
+          { id: 3, title: 'Admins', children: [{ id: 301, title: 'Mike' }, { id: 302, title: 'Hunt' }] },
+        ],
+      },
+    ]
+  }
+
+  function move (items: ReturnType<typeof tree>, id: number, to: number) {
+    const next = structuredClone(items)
+    const groups = next[0].children
+    const from = groups.find(g => g.children.some(c => c.id === id))!
+    const item = from.children.find(c => c.id === id)!
+    from.children = from.children.filter(c => c.id !== id)
+    groups.find(g => g.id === to)!.children.push(item)
+    return next
+  }
+
+  it.each([
+    ['to a later parent', 201, 3],
+    ['to an earlier parent', 301, 2],
+  ] as const)('keeps state when a leaf moves %s', async (_, id, to) => {
+    const items = shallowRef(tree())
+    const opened = ref([1, 2, 3])
+    const selected = ref<number[]>([id])
+
+    render(() => (
+      <VTreeview
+        v-model:opened={ opened.value }
+        v-model:selected={ selected.value }
+        items={ items.value }
+        itemValue="id"
+        selectable
+        selectStrategy="classic"
+        itemsRegistration={ itemsRegistration }
+      />
+    ))
+
+    items.value = move(items.value, id, to)
+    await waitIdle()
+
+    expect(opened.value).toStrictEqual([1, 2, 3])
+    expect(selected.value).toStrictEqual([id])
+
+    const target = screen.getByText(to === 2 ? 'Core' : 'Admins').closest('.v-list-item')!
+    await userEvent.click(target.querySelector('.v-selection-control input')!)
+    const siblings = move(items.value, id, to)[0].children.find(g => g.id === to)!.children.map(c => c.id)
+    expect(selected.value.toSorted()).toStrictEqual(siblings.toSorted())
+  })
+})

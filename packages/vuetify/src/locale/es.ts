@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Cancelar',
   },
+  navigationDrawer: {
+    resize: 'Cambiar el tamaño del panel de navegación',
+  },
+  splitter: {
+    label: 'Cambiar el tamaño de los paneles',
+    value: 'Panel inicial {0} %, panel final {1} %',
+  },
+  sortable: {
+    handle: 'Reordenar {0}',
+    roleDescription: 'ordenable',
+    grabbed: '{0} agarrado, posición {1} de {2}. Usa las flechas para mover, Espacio para soltar y Escape para cancelar.',
+    moved: '{0}, posición {1} de {2}',
+    dropped: '{0} soltado',
+    cancelled: 'Movimiento cancelado, {0} devuelto',
+    rejected: '{0} no se puede soltar aquí',
+  },
   dataIterator: {
     noResultsText: 'Ningún elemento coincide con la búsqueda',
     loadingText: 'Cargando...',

@@ -7,6 +7,22 @@ export default {
     ok: 'U redu',
     cancel: 'Otkaži',
   },
+  navigationDrawer: {
+    resize: 'Promeni veličinu navigacione fioke',
+  },
+  splitter: {
+    label: 'Promeni veličinu okna',
+    value: 'Početno okno {0}%, završno okno {1}%',
+  },
+  sortable: {
+    handle: 'Preuredi {0}',
+    roleDescription: 'sortirljivo',
+    grabbed: '{0} uzeto, pozicija {1} od {2}. Strelicama pomerajte, razmakom spustite, a tasterom Escape otkažite.',
+    moved: '{0}, pozicija {1} od {2}',
+    dropped: '{0} spušteno',
+    cancelled: 'Premeštanje otkazano, {0} vraćeno',
+    rejected: '{0} ne može da se spusti ovde',
+  },
   dataIterator: {
     noResultsText: 'Nijedan zapis nije pronađen',
     loadingText: 'Učitavanje stavki...',

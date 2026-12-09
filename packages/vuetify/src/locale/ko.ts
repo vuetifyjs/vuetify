@@ -7,6 +7,22 @@ export default {
     ok: '확인',
     cancel: '취소',
   },
+  navigationDrawer: {
+    resize: '탐색 서랍 크기 조정',
+  },
+  splitter: {
+    label: '창 크기 조정',
+    value: '시작 창 {0}%, 끝 창 {1}%',
+  },
+  sortable: {
+    handle: '{0} 순서 변경',
+    roleDescription: '정렬 가능',
+    grabbed: '{0}을(를) 잡았습니다. 위치 {1}/{2}. 화살표 키로 이동하고 Space로 놓고 Escape로 취소하세요.',
+    moved: '{0}, 위치 {1}/{2}',
+    dropped: '{0}을(를) 놓았습니다',
+    cancelled: '이동이 취소되어 {0}이(가) 제자리로 돌아갔습니다',
+    rejected: '{0}을(를) 여기에 놓을 수 없습니다',
+  },
   dataIterator: {
     noResultsText: '일치하는 항목이 없습니다.',
     loadingText: '불러오는 중...',

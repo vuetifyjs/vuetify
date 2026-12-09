@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Cancel',
   },
+  navigationDrawer: {
+    resize: 'Resize navigation drawer',
+  },
+  splitter: {
+    label: 'Resize panes',
+    value: 'Start pane {0}%, end pane {1}%',
+  },
+  sortable: {
+    handle: 'Reorder {0}',
+    roleDescription: 'sortable',
+    grabbed: '{0} grabbed, position {1} of {2}. Use the arrow keys to move, Space to drop, Escape to cancel.',
+    moved: '{0}, position {1} of {2}',
+    dropped: '{0} dropped',
+    cancelled: 'Move cancelled, {0} returned',
+    rejected: '{0} cannot be dropped here',
+  },
   dataIterator: {
     noResultsText: 'No matching records found',
     loadingText: 'Loading items...',

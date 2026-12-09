@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Abbrechen',
   },
+  navigationDrawer: {
+    resize: 'Navigationsleiste in der Größe ändern',
+  },
+  splitter: {
+    label: 'Bereichsgröße ändern',
+    value: 'Startbereich {0} %, Endbereich {1} %',
+  },
+  sortable: {
+    handle: '{0} neu anordnen',
+    roleDescription: 'sortierbar',
+    grabbed: '{0} aufgenommen, Position {1} von {2}. Mit den Pfeiltasten verschieben, mit Leertaste ablegen, mit Escape abbrechen.',
+    moved: '{0}, Position {1} von {2}',
+    dropped: '{0} abgelegt',
+    cancelled: 'Verschieben abgebrochen, {0} zurückgesetzt',
+    rejected: '{0} kann hier nicht abgelegt werden',
+  },
   dataIterator: {
     noResultsText: 'Keine Elemente gefunden',
     loadingText: 'Lade Elemente...',

@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Annulla',
   },
+  navigationDrawer: {
+    resize: 'Ridimensiona il pannello di navigazione',
+  },
+  splitter: {
+    label: 'Ridimensiona i riquadri',
+    value: 'Riquadro iniziale {0}%, riquadro finale {1}%',
+  },
+  sortable: {
+    handle: 'Riordina {0}',
+    roleDescription: 'ordinabile',
+    grabbed: '{0} afferrato, posizione {1} di {2}. Usa le frecce per spostare, Spazio per rilasciare, Esc per annullare.',
+    moved: '{0}, posizione {1} di {2}',
+    dropped: '{0} rilasciato',
+    cancelled: 'Spostamento annullato, {0} ripristinato',
+    rejected: '{0} non può essere rilasciato qui',
+  },
   dataIterator: {
     noResultsText: 'Nessun risultato trovato',
     loadingText: 'Caricamento in corso...',

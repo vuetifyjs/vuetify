@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Anulează',
   },
+  navigationDrawer: {
+    resize: 'Redimensionează sertarul de navigare',
+  },
+  splitter: {
+    label: 'Redimensionează panourile',
+    value: 'Panoul de început {0}%, panoul de sfârșit {1}%',
+  },
+  sortable: {
+    handle: 'Reordonează {0}',
+    roleDescription: 'sortabil',
+    grabbed: '{0} preluat, poziția {1} din {2}. Folosiți săgețile pentru a muta, Spațiu pentru a plasa și Escape pentru a anula.',
+    moved: '{0}, poziția {1} din {2}',
+    dropped: '{0} plasat',
+    cancelled: 'Mutare anulată, {0} readus',
+    rejected: '{0} nu poate fi plasat aici',
+  },
   dataIterator: {
     noResultsText: 'Nu s-au găsit înregistrări corespunzătoare',
     loadingText: 'Se încarcă articolele...',

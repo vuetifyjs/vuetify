@@ -500,24 +500,40 @@ export const useNestedItem = (id: MaybeRefOrGetter<unknown>, isDisabled: MaybeRe
     isGroupActivator: parent.isGroupActivator,
   }
 
-  onBeforeMount(() => {
-    if (parent.isGroupActivator || parent.root.itemsRegistration.value === 'props') return
+  const skipRegistration = () => parent.isGroupActivator || parent.root.itemsRegistration.value === 'props'
+  let registered: { id: unknown } | null = null
+  let isUnmounted = false
+
+  // The tick can land after unmount or another id change, so read state then
+  function register () {
     nextTick(() => {
-      parent.root.register(computedId.value, parent.id.value, toValue(isDisabled), isGroup)
+      if (isUnmounted || registered) return
+      registered = { id: computedId.value }
+      parent.root.register(registered.id, parent.id.value, toValue(isDisabled), isGroup)
     })
+  }
+
+  function unregister () {
+    if (!registered) return
+    parent.root.unregister(registered.id)
+    registered = null
+  }
+
+  onBeforeMount(() => {
+    if (skipRegistration()) return
+    register()
   })
 
   onBeforeUnmount(() => {
-    if (parent.isGroupActivator || parent.root.itemsRegistration.value === 'props') return
-    parent.root.unregister(computedId.value)
+    isUnmounted = true
+    if (skipRegistration()) return
+    unregister()
   })
 
-  watch(computedId, (val, oldVal) => {
-    if (parent.isGroupActivator || parent.root.itemsRegistration.value === 'props') return
-    parent.root.unregister(oldVal)
-    nextTick(() => {
-      parent.root.register(val, parent.id.value, toValue(isDisabled), isGroup)
-    })
+  watch(computedId, () => {
+    if (skipRegistration()) return
+    unregister()
+    register()
   })
 
   watch(() => toValue(isDisabled), val => {

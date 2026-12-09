@@ -7,6 +7,22 @@ export default {
     ok: 'موافق',
     cancel: 'إلغاء',
   },
+  navigationDrawer: {
+    resize: 'تغيير حجم درج التنقل',
+  },
+  splitter: {
+    label: 'تغيير حجم الأجزاء',
+    value: 'الجزء الأول {0}%، الجزء الأخير {1}%',
+  },
+  sortable: {
+    handle: 'إعادة ترتيب {0}',
+    roleDescription: 'قابل للترتيب',
+    grabbed: 'تم التقاط {0}، الموضع {1} من {2}. استخدم مفاتيح الأسهم للتحريك، والمسافة للإفلات، وEscape للإلغاء.',
+    moved: '{0}، الموضع {1} من {2}',
+    dropped: 'تم إفلات {0}',
+    cancelled: 'أُلغي النقل، أُعيد {0}',
+    rejected: 'لا يمكن إفلات {0} هنا',
+  },
   dataIterator: {
     noResultsText: 'لم يتم إيجاد نتائج',
     loadingText: 'يتم جلب العناصر...',

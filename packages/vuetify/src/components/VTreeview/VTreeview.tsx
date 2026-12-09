@@ -9,16 +9,18 @@ import { useLocale } from '@/composables'
 import { provideDefaults } from '@/composables/defaults'
 import { makeFilterProps, useFilter } from '@/composables/filter'
 import { useProxiedModel } from '@/composables/proxiedModel'
+import { fieldAccess, useSortable } from '@/composables/sortable'
 
 // Utilities
 import { computed, provide, ref, toRaw, toRef } from 'vue'
-import { genericComponent, isBoolean, omit, propsFactory, useRender } from '@/util'
+import { genericComponent, getPropertyFromItem, isBoolean, isPrimitive, omit, propsFactory, useRender, wrapInArray } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
-import { VTreeviewSymbol } from './shared'
+import { VTreeviewSortableSymbol, VTreeviewSymbol } from './shared'
 import type { VTreeviewChildrenSlots } from './VTreeviewChildren'
 import type { ListItem } from '@/composables/list-items'
+import type { SortableMove } from '@/composables/sortable'
 import type { GenericProps, IndentLinesVariant } from '@/util'
 
 function flatten (items: ListItem[], flat: ListItem[] = []) {
@@ -53,6 +55,7 @@ export const makeVTreeviewProps = propsFactory({
     collapseIcon: '$treeviewCollapse',
     expandIcon: '$treeviewExpand',
     slim: true,
+    dropPosition: 'any' as const,
   }), ['nav', 'openStrategy', 'segmented']),
 
   modelValue: Array,
@@ -69,6 +72,8 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
     'onUpdate:activated'?: (value: A) => void
     'onUpdate:selected'?: (value: S) => void
     'onUpdate:modelValue'?: (value: M) => void
+    'onUpdate:items'?: (value: T[]) => void
+    onMove?: (move: SortableMove<T>) => void
   },
   slots: VTreeviewChildrenSlots<T> & {
     'no-data': never
@@ -83,13 +88,51 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
     'update:activated': (val: unknown) => true,
     'update:selected': (val: unknown) => true,
     'update:modelValue': (val: unknown) => true,
+    'update:items': (val: unknown[]) => true,
+    move: (move: SortableMove) => true,
     'click:open': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
     'click:select': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
   },
 
   setup (props, { slots, emit }) {
     const { t } = useLocale()
-    const { items } = useListItems(props)
+    const itemsModel = useProxiedModel(props, 'items')
+    const vListRef = ref<VList>()
+
+    function keyOf (item: unknown) {
+      return isPrimitive(item) ? item : getPropertyFromItem(item, props.itemValue, item)
+    }
+
+    function toKey (value: unknown) {
+      return props.returnObject ? keyOf(value) : value
+    }
+
+    // Assigned once the opened/selected state exists, which itself derives from the sorted items
+    const tree = {
+      opened: (): unknown[] => [],
+      open: (raw: unknown) => {},
+      activated: (): unknown[] => [],
+      selected: (): unknown[] => [],
+      findRaw: (key: unknown): unknown => key,
+    }
+
+    const sortable = useSortable(props, {
+      items: () => (props.sortable ? itemsModel.value : props.items) ?? [],
+      access: fieldAccess(keyOf, props.itemChildren),
+      title: item => String((isPrimitive(item) ? item : getPropertyFromItem(item, props.itemTitle)) ?? ''),
+      update: (items, change) => {
+        itemsModel.value = items
+        emit('move', change)
+      },
+      el: () => vListRef.value?.$el,
+      isOpen: key => tree.opened().some(value => toKey(value) === key),
+      open: key => tree.open(props.returnObject ? tree.findRaw(key) : key),
+      selections: () => [new Set(tree.activated().map(toKey)), new Set(tree.selected().map(toKey))],
+      disabled: () => !!props.search,
+    })
+    provide(VTreeviewSortableSymbol, { ...sortable, keyOf })
+
+    const { items } = useListItems(props, () => sortable.displayItems.value)
     const activeColor = toRef(() => props.activeColor)
     const baseColor = toRef(() => props.baseColor)
     const color = toRef(() => props.color)
@@ -104,12 +147,20 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
       },
     })
 
-    const vListRef = ref<VList>()
-
     const flatItems = computed(() => flatten(items.value))
     const search = toRef(() => props.search)
     const { filteredItems } = useFilter(props, flatItems, search)
     const opened = useOpened(props, items, filteredItems, () => vListRef.value?.getPath)
+
+    Object.assign(tree, {
+      opened: () => opened.value,
+      open: (raw: unknown) => {
+        if (raw != null) opened.value = [...opened.value, raw]
+      },
+      activated: () => wrapInArray(activated.value),
+      selected: () => (selected.value as unknown[] | undefined) ?? [],
+      findRaw: (key: unknown) => flatItems.value.find(item => keyOf(item.raw) === key)?.raw,
+    })
 
     const visibleIds = computed(() => {
       if (!search.value) return null
@@ -168,8 +219,12 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
           ref={ vListRef }
           { ...listProps }
           segmented={ false }
+          items={ sortable.displayItems.value as any[] }
+          sortable={ false }
+          { ...sortable.containerProps.value }
           class={[
             'v-treeview',
+            sortable.containerProps.value.class,
             {
               'v-treeview--fluid': props.fluid,
             },

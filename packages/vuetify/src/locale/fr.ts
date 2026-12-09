@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Annuler',
   },
+  navigationDrawer: {
+    resize: 'Redimensionner le tiroir de navigation',
+  },
+  splitter: {
+    label: 'Redimensionner les panneaux',
+    value: 'Panneau de début {0} %, panneau de fin {1} %',
+  },
+  sortable: {
+    handle: 'Réorganiser {0}',
+    roleDescription: 'triable',
+    grabbed: '{0} saisi, position {1} sur {2}. Utilisez les flèches pour déplacer, Espace pour déposer, Échap pour annuler.',
+    moved: '{0}, position {1} sur {2}',
+    dropped: '{0} déposé',
+    cancelled: 'Déplacement annulé, {0} remis en place',
+    rejected: '{0} ne peut pas être déposé ici',
+  },
   dataIterator: {
     noResultsText: 'Aucun enregistrement correspondant trouvé',
     loadingText: `Chargement de l'élément...`,

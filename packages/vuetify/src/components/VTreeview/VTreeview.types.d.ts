@@ -6,6 +6,7 @@ import type { Density } from '@/composables/density.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ActiveStrategyProp, ItemsRegistrationType, SelectStrategyProp } from '@/composables/nested/nested.types'
+import type { SortableDropIndicator, SortableDropPosition, SortableMove } from '@/composables/sortable/sortable.types'
 import type { Variant } from '@/composables/variant.types'
 import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { IndentLinesVariant } from '@/util/indentLines.types'
@@ -18,8 +19,10 @@ export interface VTreeviewProps {
   activeColor?: string
   activeStrategy?: ActiveStrategyProp
   baseColor?: string
+  beforeMove?: (move: SortableMove<any>, items: any[]) => boolean | Promise<boolean>
   bgColor?: string
   border?: string | number | boolean
+  canDrop?: (move: SortableMove<any>) => boolean
   class?: any
   collapseIcon?: IconValue
   color?: string
@@ -27,6 +30,9 @@ export interface VTreeviewProps {
   customKeyFilter?: FilterKeyFunctions
   density?: Density
   disabled?: boolean
+  dropIndicator?: SortableDropIndicator
+  dropIndicatorSize?: number | string
+  dropPosition?: SortableDropPosition
   elevation?: string | number
   expandIcon?: IconValue
   falseIcon?: IconValue
@@ -34,6 +40,7 @@ export interface VTreeviewProps {
   filterKeys?: FilterKeys
   filterMode?: FilterMode
   fluid?: boolean
+  group?: string
   height?: string | number
   hideActions?: boolean
   hideNoData?: boolean
@@ -55,6 +62,7 @@ export interface VTreeviewProps {
   loadChildren?: ((item: unknown) => Promise<void>)
   loadingIcon?: string
   mandatory?: boolean
+  maxDepth?: number | string
   maxHeight?: string | number
   maxWidth?: string | number
   minHeight?: string | number
@@ -80,6 +88,7 @@ export interface VTreeviewProps {
   selectStrategy?: SelectStrategyProp
   separateRoots?: boolean
   slim?: boolean
+  sortable?: boolean | 'handle'
   style?: StyleValue
   tag?: string | JSXComponent
   theme?: string
@@ -95,6 +104,8 @@ type VTreeviewDefaultKeys =
   | 'collapseIcon'
   | 'density'
   | 'disabled'
+  | 'dropIndicator'
+  | 'dropPosition'
   | 'expandIcon'
   | 'filterable'
   | 'filterKeys'
@@ -130,6 +141,8 @@ type VTreeviewDefaultKeys =
   | 'variant'
 
 export type VTreeviewEmits = {
+  move: (move: SortableMove) => true
+  'update:items': (value: any[]) => true
   'update:opened': (val: unknown) => true
   'update:activated': (val: unknown) => true
   'update:selected': (val: unknown) => true
@@ -153,6 +166,8 @@ export declare const VTreeview: VuetifyComponent<
       'onUpdate:activated'?: (value: A) => void
       'onUpdate:selected'?: (value: S) => void
       'onUpdate:modelValue'?: (value: M) => void
+      'onUpdate:items'?: (value: T[]) => void
+      onMove?: (move: SortableMove<T>) => void
     },
     slots: VTreeviewChildrenSlots<T> & {
       'no-data': never

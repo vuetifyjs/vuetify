@@ -23,6 +23,10 @@
     @media (prefers-reduced-motion: reduce)
       transition: none
 
+    &--resizing
+      transition: none
+      user-select: none
+
     &--rounded
       @include tools.rounded($navigation-drawer-rounded-border-radius)
 
@@ -95,3 +99,44 @@
   .v-navigation-drawer__append
     flex: none
     overflow: hidden
+
+  .v-navigation-drawer__resize-handle
+    position: absolute
+    top: 0
+    bottom: 0
+    width: $navigation-drawer-resize-handle-width
+    z-index: 1
+    cursor: col-resize
+    touch-action: none
+    outline: none
+
+    &::after
+      content: ''
+      position: absolute
+      top: 0
+      bottom: 0
+      left: 50%
+      width: 2px
+      translate: -50% 0
+      background: rgb(var(--v-theme-primary))
+      opacity: 0
+      transition: opacity .15s
+
+    &:hover::after,
+    &:focus-visible::after,
+    .v-navigation-drawer--resizing > &::after
+      opacity: 1
+
+    @media (prefers-reduced-motion: reduce)
+      &::after
+        transition: none
+
+    .v-navigation-drawer--left > &
+      right: calc(#{$navigation-drawer-resize-handle-width} / -2)
+
+    .v-navigation-drawer--right > &
+      left: calc(#{$navigation-drawer-resize-handle-width} / -2)
+
+@media (forced-colors: active)
+  .v-navigation-drawer__resize-handle::after
+    background: Highlight

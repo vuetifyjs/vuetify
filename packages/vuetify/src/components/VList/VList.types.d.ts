@@ -5,6 +5,7 @@ import type { Density } from '@/composables/density.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ListItem } from '@/composables/list-items.types'
 import type { ActiveStrategyProp, ItemsRegistrationType, OpenStrategyProp, SelectStrategyProp } from '@/composables/nested/nested.types'
+import type { SortableDropIndicator, SortableDropPosition, SortableItemSlot, SortableMove } from '@/composables/sortable/sortable.types'
 import type { Variant } from '@/composables/variant.types'
 import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { ClassValue, JSXComponent, SelectItemKey, ValueComparator } from '@/util/shared.types'
@@ -18,16 +19,22 @@ export interface VListProps {
   activeColor?: string
   activeStrategy?: ActiveStrategyProp
   baseColor?: string
+  beforeMove?: (move: SortableMove<any>, items: any[]) => boolean | Promise<boolean>
   bgColor?: string
   border?: string | number | boolean
+  canDrop?: (move: SortableMove<any>) => boolean
   class?: ClassValue
   collapseIcon?: IconValue
   color?: string
   density?: Density
   disabled?: boolean
+  dropIndicator?: SortableDropIndicator
+  dropIndicatorSize?: number | string
+  dropPosition?: SortableDropPosition
   elevation?: string | number
   expandIcon?: IconValue
   filterable?: boolean
+  group?: string
   height?: string | number
   hoverElevation?: string | number
   indent?: string | number
@@ -40,6 +47,7 @@ export interface VListProps {
   itemValue?: SelectItemKey
   lines?: false | 'one' | 'two' | 'three'
   mandatory?: boolean
+  maxDepth?: number | string
   maxHeight?: string | number
   maxWidth?: string | number
   minHeight?: string | number
@@ -60,6 +68,7 @@ export interface VListProps {
   selected?: any
   selectStrategy?: SelectStrategyProp
   slim?: boolean
+  sortable?: boolean | 'handle'
   style?: StyleValue
   tag?: string | JSXComponent
   theme?: string
@@ -73,6 +82,8 @@ type VListDefaultKeys =
   | 'activatable'
   | 'density'
   | 'disabled'
+  | 'dropIndicator'
+  | 'dropPosition'
   | 'filterable'
   | 'itemChildren'
   | 'itemProps'
@@ -100,7 +111,7 @@ type VListDefaultKeys =
 export interface InternalListItem<T = any> extends ListItem<T> {}
 
 export type VListChildrenSlots<T> = {
-  [K in keyof Omit<VListItemSlots, 'default'>]: VListItemSlots[K] & { item: T }
+  [K in keyof Omit<VListItemSlots, 'default'>]: VListItemSlots[K] & { item: T, sortable: SortableItemSlot }
 } & {
   default: never
   item: { props: InternalListItem['props'] & { index: number } }
@@ -123,6 +134,8 @@ export type VListExposed = {
 }
 
 export type VListEmits = {
+  move: (move: SortableMove) => true
+  'update:items': (value: any[]) => true
   'update:selected': (value: unknown) => true
   'update:activated': (value: unknown) => true
   'update:opened': (value: unknown) => true
@@ -149,6 +162,8 @@ export declare const VList: VuetifyComponent<
       'onUpdate:selected'?: (value: S) => void
       'onUpdate:activated'?: (value: A) => void
       'onUpdate:opened'?: (value: O) => void
+      'onUpdate:items'?: (value: T) => void
+      onMove?: (move: SortableMove<ItemType<T>>) => void
       'onClick:open'?: (value: ListClickEvent) => void
       'onClick:select'?: (value: ListClickEvent) => void
     },

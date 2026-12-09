@@ -7,6 +7,22 @@ export default {
     ok: '确定',
     cancel: '取消',
   },
+  navigationDrawer: {
+    resize: '调整导航抽屉大小',
+  },
+  splitter: {
+    label: '调整窗格大小',
+    value: '起始窗格 {0}%，结束窗格 {1}%',
+  },
+  sortable: {
+    handle: '重新排序 {0}',
+    roleDescription: '可排序',
+    grabbed: '已拿起 {0}，位置 {1}/{2}。使用方向键移动，按空格键放下，按 Escape 取消。',
+    moved: '{0}，位置 {1}/{2}',
+    dropped: '已放下 {0}',
+    cancelled: '已取消移动，{0} 已复原',
+    rejected: '无法将 {0} 放在此处',
+  },
   dataIterator: {
     noResultsText: '没有符合条件的结果',
     loadingText: '加载中……',

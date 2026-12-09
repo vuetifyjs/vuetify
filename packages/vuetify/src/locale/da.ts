@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Annuller',
   },
+  navigationDrawer: {
+    resize: 'Tilpas størrelsen på navigationsskuffen',
+  },
+  splitter: {
+    label: 'Tilpas størrelsen på panelerne',
+    value: 'Startpanel {0} %, slutpanel {1} %',
+  },
+  sortable: {
+    handle: 'Omarranger {0}',
+    roleDescription: 'sorterbar',
+    grabbed: '{0} grebet, position {1} af {2}. Brug piletasterne til at flytte, Mellemrum til at slippe og Escape til at annullere.',
+    moved: '{0}, position {1} af {2}',
+    dropped: '{0} sluppet',
+    cancelled: 'Flytning annulleret, {0} sat tilbage',
+    rejected: '{0} kan ikke slippes her',
+  },
   dataIterator: {
     noResultsText: 'Ingen matchende data fundet',
     loadingText: 'Indhenter data...',

@@ -7,6 +7,22 @@ export default {
     ok: 'אישור',
     cancel: 'ביטול',
   },
+  navigationDrawer: {
+    resize: 'שינוי גודל מגירת הניווט',
+  },
+  splitter: {
+    label: 'שינוי גודל החלוניות',
+    value: 'חלונית התחלה {0}%, חלונית סיום {1}%',
+  },
+  sortable: {
+    handle: 'שינוי סדר {0}',
+    roleDescription: 'ניתן למיון',
+    grabbed: '{0} נתפס, מיקום {1} מתוך {2}. השתמשו בחצים להזזה, ברווח לשחרור וב-Escape לביטול.',
+    moved: '{0}, מיקום {1} מתוך {2}',
+    dropped: '{0} שוחרר',
+    cancelled: 'ההזזה בוטלה, {0} הוחזר',
+    rejected: 'לא ניתן לשחרר את {0} כאן',
+  },
   dataIterator: {
     noResultsText: 'לא נמצאו תוצאות מתאימות',
     loadingText: 'טוען פריט...',

@@ -3,6 +3,7 @@ import type { StyleValue } from 'vue'
 import type { Density } from '@/composables/density.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ActiveStrategyProp, ItemsRegistrationType, OpenStrategyProp, SelectStrategyProp } from '@/composables/nested/nested.types'
+import type { SortableDropIndicator, SortableDropPosition, SortableMove } from '@/composables/sortable/sortable.types'
 import type { Variant } from '@/composables/variant.types'
 import type { VuetifyComponent } from '@/util/defineComponent.types'
 import type { JSXComponent, SelectItemKey, ValueComparator } from '@/util/shared.types'
@@ -25,18 +26,24 @@ export interface VFileUploadListProps {
   activeColor?: string
   activeStrategy?: ActiveStrategyProp
   baseColor?: string
+  beforeMove?: (move: SortableMove<any>, items: any[]) => boolean | Promise<boolean>
   bgColor?: string
   border?: string | number | boolean
+  canDrop?: (move: SortableMove<any>) => boolean
   class?: any
   clearable?: boolean
   collapseIcon?: IconValue
   color?: string
   density?: Density
   disabled?: boolean
+  dropIndicator?: SortableDropIndicator
+  dropIndicatorSize?: number | string
+  dropPosition?: SortableDropPosition
   elevation?: string | number
   expandIcon?: IconValue
   files?: File[]
   filterable?: boolean
+  group?: string
   height?: string | number
   hoverElevation?: string | number
   indent?: string | number
@@ -49,6 +56,7 @@ export interface VFileUploadListProps {
   itemValue?: SelectItemKey
   lines?: false | 'one' | 'two' | 'three'
   mandatory?: boolean
+  maxDepth?: number | string
   maxHeight?: string | number
   maxWidth?: string | number
   minHeight?: string | number
@@ -69,6 +77,7 @@ export interface VFileUploadListProps {
   selectStrategy?: SelectStrategyProp
   showSize?: boolean
   slim?: boolean
+  sortable?: boolean | 'handle'
   style?: StyleValue
   tag?: string | JSXComponent
   theme?: string
@@ -84,6 +93,8 @@ type VFileUploadListDefaultKeys =
   | 'clearable'
   | 'density'
   | 'disabled'
+  | 'dropIndicator'
+  | 'dropPosition'
   | 'elevation'
   | 'filterable'
   | 'itemChildren'

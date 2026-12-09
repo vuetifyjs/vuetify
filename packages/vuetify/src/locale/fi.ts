@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Peruuta',
   },
+  navigationDrawer: {
+    resize: 'Muuta navigointilaatikon kokoa',
+  },
+  splitter: {
+    label: 'Muuta paneelien kokoa',
+    value: 'Alkupaneeli {0} %, loppupaneeli {1} %',
+  },
+  sortable: {
+    handle: 'Järjestä {0} uudelleen',
+    roleDescription: 'järjestettävä',
+    grabbed: '{0} poimittu, sijainti {1}/{2}. Siirrä nuolinäppäimillä, pudota välilyönnillä ja peruuta Escapella.',
+    moved: '{0}, sijainti {1}/{2}',
+    dropped: '{0} pudotettu',
+    cancelled: 'Siirto peruttu, {0} palautettu',
+    rejected: 'Kohdetta {0} ei voi pudottaa tähän',
+  },
   dataIterator: {
     noResultsText: 'Ei osumia',
     loadingText: 'Ladataan kohteita...',

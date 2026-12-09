@@ -6,6 +6,7 @@ import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VImg } from '@/components/VImg'
 
 // Composables
+import { useDrawerResize } from './resize'
 import { useSticky } from './sticky'
 import { useTouch } from './touch'
 import { useRtl } from '@/composables'
@@ -78,6 +79,9 @@ export const makeVNavigationDrawerProps = propsFactory({
     validator: (value: any) => locations.includes(value),
   },
   sticky: Boolean,
+  resizable: Boolean,
+  minWidth: [Number, String],
+  maxWidth: [Number, String],
 
   ...makeBorderProps(),
   ...makeComponentProps(),
@@ -100,6 +104,7 @@ export const VNavigationDrawer = genericComponent<VNavigationDrawerSlots>()({
     'update:modelValue': (val: boolean) => true,
     'update:rail': (val: boolean) => true,
     'update:expanded': (val: boolean) => true,
+    'update:width': (val: number | string) => true,
   },
 
   setup (props, { attrs, emit, slots }) {
@@ -130,11 +135,21 @@ export const VNavigationDrawer = genericComponent<VNavigationDrawerSlots>()({
     const isVertical = computed(() => location.value === 'top' || location.value === 'bottom')
     const layoutSpan = computed(() => (isVertical.value ? layoutRect.value?.height : layoutRect.value?.width) ?? 0)
 
-    const width = computed(() => props.rail && !isExpanded.value ? props.railWidth : props.width)
+    const widthModel = useProxiedModel(props, 'width')
+    const width = computed(() => props.rail && !isExpanded.value ? props.railWidth : widthModel.value)
     const widthPx = computed(() => resolveSize(width.value, layoutSpan.value))
 
     const isPersistent = toRef(() => props.persistent)
     const isTemporary = computed(() => !props.permanent && (mobile.value || props.temporary))
+    const canResize = computed(() => props.resizable && !isTemporary.value && !isVertical.value && !props.rail && !props.expandOnHover)
+    const { isResizing, handleProps: resizeHandleProps } = useDrawerResize({
+      enabled: canResize,
+      width: widthModel,
+      widthPx,
+      min: () => resolveSize(props.minWidth ?? props.railWidth, layoutSpan.value),
+      max: () => resolveSize(props.maxWidth ?? '50%', layoutSpan.value),
+      direction: () => location.value === 'right' ? -1 : 1,
+    })
     const isSticky = computed(() =>
       props.sticky &&
       !isTemporary.value &&
@@ -244,6 +259,7 @@ export const VNavigationDrawer = genericComponent<VNavigationDrawerSlots>()({
                 'v-navigation-drawer--persistent': isPersistent.value,
                 'v-navigation-drawer--active': isActive.value,
                 'v-navigation-drawer--sticky': isSticky.value,
+                'v-navigation-drawer--resizing': isResizing.value,
               },
               themeClasses.value,
               backgroundColorClasses.value,
@@ -308,6 +324,8 @@ export const VNavigationDrawer = genericComponent<VNavigationDrawerSlots>()({
                 { slots.append?.() }
               </div>
             )}
+
+            { canResize.value && <div { ...resizeHandleProps() } /> }
           </props.tag>
 
           <Transition name="fade-transition" appear>

@@ -7,6 +7,22 @@ export default {
     ok: 'تایید',
     cancel: 'لغو',
   },
+  navigationDrawer: {
+    resize: 'تغییر اندازه کشوی ناوبری',
+  },
+  splitter: {
+    label: 'تغییر اندازه پنل‌ها',
+    value: 'پنل آغازین {0}٪، پنل پایانی {1}٪',
+  },
+  sortable: {
+    handle: 'جابه‌جایی ترتیب {0}',
+    roleDescription: 'قابل مرتب‌سازی',
+    grabbed: '{0} برداشته شد، جایگاه {1} از {2}. با کلیدهای جهت‌نما جابه‌جا کنید، با فاصله رها کنید و با Escape لغو کنید.',
+    moved: '{0}، جایگاه {1} از {2}',
+    dropped: '{0} رها شد',
+    cancelled: 'جابه‌جایی لغو شد، {0} برگشت',
+    rejected: '{0} را نمی‌توان اینجا رها کرد',
+  },
   dataIterator: {
     noResultsText: 'نتیجه‌ای یافت نشد',
     loadingText: 'در حال بارگذاری...',

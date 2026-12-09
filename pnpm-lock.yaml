@@ -898,8 +898,8 @@ importers:
   packages/vuetify:
     dependencies:
       '@vuetify/v0':
-        specifier: ^1.2.3
-        version: 1.2.3(vue-i18n@11.4.25(vue@3.5.25(typescript@6.0.2)))(vue@3.5.25(typescript@6.0.2))
+        specifier: ^1.4.0
+        version: 1.4.0(@vue/devtools-api@7.7.9)(vue-i18n@11.4.25(vue@3.5.25(typescript@6.0.2)))(vue@3.5.25(typescript@6.0.2))
     devDependencies:
       '@date-io/core':
         specifier: 'catalog:'
@@ -1027,6 +1027,9 @@ importers:
       sass-loader:
         specifier: 'catalog:'
         version: 17.0.1(@rspack/core@2.2.9)(sass-embedded@1.93.3)(sass@1.93.3)
+      sortablejs:
+        specifier: 1.14.0
+        version: 1.14.0
       timezone-mock:
         specifier: 'catalog:'
         version: 1.3.6
@@ -1063,6 +1066,9 @@ importers:
       vue-router:
         specifier: 'catalog:'
         version: 4.6.3(vue@3.5.25(typescript@6.0.2))
+      vuedraggable:
+        specifier: 4.1.0
+        version: 4.1.0(vue@3.5.25(typescript@6.0.2))
 
 packages:
 
@@ -3980,8 +3986,8 @@ packages:
     resolution: {integrity: sha512-EHJDH+O7eov7yJ3WPR52qELyHq8beQ/GmletheroKRvp4SxTL9IgOEeXqBfw4bOyd49VNH5coyoqvIIlnhavUQ==}
     engines: {node: '>=18'}
 
-  '@vuetify/v0@1.2.3':
-    resolution: {integrity: sha512-8qpYa88KxKrvi4jQcz+Zg4WH04un48Lt7Tj0Qq+LqvbUvHi+H177vWqBn9tQWgpxBVs1RXrTz5zw0Cy6txJHlw==}
+  '@vuetify/v0@1.4.0':
+    resolution: {integrity: sha512-Kwk1RAYkCY7r+30iFi+UtSRLkI75qF1uhmPPA33fcHHbafkXUWb+FV3RkASSAVb8ZusLkk2vY3ZqWPy0iaYADg==}
     peerDependencies:
       '@adobe/leonardo-contrast-colors': '>=1.0.0'
       '@ant-design/colors': '>=7.0.0'
@@ -3989,6 +3995,7 @@ packages:
       '@floating-ui/dom': '>=1.8.0'
       '@js-temporal/polyfill': '>=0.5.0'
       '@material/material-color-utilities': '>=0.3.0'
+      '@vue/devtools-api': '>=7.0.0'
       launchdarkly-js-client-sdk: ^3.0.0
       posthog-js: ^1.0.0
       vue: '>=3.5.0 || >=3.6.0-0'
@@ -4005,6 +4012,8 @@ packages:
       '@js-temporal/polyfill':
         optional: true
       '@material/material-color-utilities':
+        optional: true
+      '@vue/devtools-api':
         optional: true
       launchdarkly-js-client-sdk:
         optional: true
@@ -7355,6 +7364,9 @@ packages:
     resolution: {integrity: sha512-ueSlHJMwpIw42CJ4B11Uxzh/S0p0AlOyiNktlv2KOu5e1JpUE6DlC4AAUjXqesHdBRv/g0wC9Q4vwq0NP2pA9w==}
     engines: {node: '>=20'}
 
+  sortablejs@1.14.0:
+    resolution: {integrity: sha512-pBXvQCs5/33fdN1/39pPL0NZF20LeRbLQ5jtnheIPN9JQAaufGjKdWduZn4U7wCtVuzKhmRkI0DFYHYRbB2H1w==}
+
   source-map-js@1.2.2:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
@@ -8204,6 +8216,11 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  vuedraggable@4.1.0:
+    resolution: {integrity: sha512-FU5HCWBmsf20GpP3eudURW3WdWTKIbEIQxh9/8GE806hydR9qZqRRxRE3RjqX7PkuLuMQG/A7n3cfj9rCEchww==}
+    peerDependencies:
+      vue: ^3.0.1
 
   w3c-xmlserializer@5.0.0:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
@@ -11593,10 +11610,11 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@vuetify/v0@1.2.3(vue-i18n@11.4.25(vue@3.5.25(typescript@6.0.2)))(vue@3.5.25(typescript@6.0.2))':
+  '@vuetify/v0@1.4.0(@vue/devtools-api@7.7.9)(vue-i18n@11.4.25(vue@3.5.25(typescript@6.0.2)))(vue@3.5.25(typescript@6.0.2))':
     dependencies:
       vue: 3.5.25(typescript@6.0.2)
     optionalDependencies:
+      '@vue/devtools-api': 7.7.9
       vue-i18n: 11.4.25(vue@3.5.25(typescript@6.0.2))
 
   '@vueuse/head@1.3.1(vue@3.5.25(typescript@6.0.2))':
@@ -15207,6 +15225,8 @@ snapshots:
     dependencies:
       is-plain-obj: 4.1.0
 
+  sortablejs@1.14.0: {}
+
   source-map-js@1.2.2: {}
 
   source-map-support@0.5.21:
@@ -16100,6 +16120,11 @@ snapshots:
       '@vue/shared': 3.5.25
     optionalDependencies:
       typescript: 6.0.2
+
+  vuedraggable@4.1.0(vue@3.5.25(typescript@6.0.2)):
+    dependencies:
+      sortablejs: 1.14.0
+      vue: 3.5.25(typescript@6.0.2)
 
   w3c-xmlserializer@5.0.0:
     dependencies:

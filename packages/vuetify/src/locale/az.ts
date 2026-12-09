@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'İmtina',
   },
+  navigationDrawer: {
+    resize: 'Naviqasiya panelinin ölçüsünü dəyiş',
+  },
+  splitter: {
+    label: 'Panellərin ölçüsünü dəyiş',
+    value: 'Başlanğıc panel {0}%, son panel {1}%',
+  },
+  sortable: {
+    handle: '{0} yerini dəyiş',
+    roleDescription: 'sıralana bilən',
+    grabbed: '{0} götürüldü, mövqe {1} / {2}. Oxlarla köçürün, Boşluqla buraxın, Escape ilə ləğv edin.',
+    moved: '{0}, mövqe {1} / {2}',
+    dropped: '{0} buraxıldı',
+    cancelled: 'Köçürmə ləğv edildi, {0} geri qaytarıldı',
+    rejected: '{0} bura buraxıla bilməz',
+  },
   dataIterator: {
     noResultsText: 'Uyğun məlumat tapılmadı',
     loadingText: 'Yüklənir... Zəhmət olmasa, gözləyin.',

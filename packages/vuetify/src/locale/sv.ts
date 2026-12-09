@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Avbryt',
   },
+  navigationDrawer: {
+    resize: 'Ändra storlek på navigeringslådan',
+  },
+  splitter: {
+    label: 'Ändra storlek på panelerna',
+    value: 'Startpanel {0} %, slutpanel {1} %',
+  },
+  sortable: {
+    handle: 'Ordna om {0}',
+    roleDescription: 'sorterbar',
+    grabbed: '{0} upplockad, position {1} av {2}. Flytta med piltangenterna, släpp med blanksteg och avbryt med Escape.',
+    moved: '{0}, position {1} av {2}',
+    dropped: '{0} släppt',
+    cancelled: 'Flytten avbröts, {0} återställd',
+    rejected: '{0} kan inte släppas här',
+  },
   dataIterator: {
     noResultsText: 'Hittade inga poster',
     loadingText: 'Laddar data...',

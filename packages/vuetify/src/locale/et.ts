@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Tühista',
   },
+  navigationDrawer: {
+    resize: 'Muuda navigatsioonisahtli suurust',
+  },
+  splitter: {
+    label: 'Muuda paanide suurust',
+    value: 'Algpaan {0}%, lõpppaan {1}%',
+  },
+  sortable: {
+    handle: 'Järjesta ümber {0}',
+    roleDescription: 'sorteeritav',
+    grabbed: '{0} haaratud, asukoht {1}/{2}. Liigutamiseks kasuta nooleklahve, lahtilaskmiseks tühikut ja tühistamiseks Escape-klahvi.',
+    moved: '{0}, asukoht {1}/{2}',
+    dropped: '{0} lahti lastud',
+    cancelled: 'Liigutamine tühistatud, {0} tagastatud',
+    rejected: '{0} ei saa siia lahti lasta',
+  },
   dataIterator: {
     noResultsText: 'Vastavaid kirjeid ei leitud',
     loadingText: 'Andmeid laaditakse...',

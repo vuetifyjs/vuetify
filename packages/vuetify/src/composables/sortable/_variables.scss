@@ -1,0 +1,17 @@
+@use '../../styles/settings';
+
+// Sortable
+$sortable-indicator-thickness: 2px !default;
+$sortable-indicator-color: rgb(var(--v-theme-primary)) !default;
+$sortable-indicator-rejected-color: rgb(var(--v-theme-error)) !default;
+$sortable-indicator-box-opacity: .12 !default;
+$sortable-indicator-idle-opacity: .6 !default;
+$sortable-placeholder-border-width: 2px !default;
+$sortable-dragging-opacity: .4 !default;
+$sortable-pending-opacity: .6 !default;
+$sortable-preview-opacity: .92 !default;
+$sortable-preview-elevation: 8 !default;
+$sortable-preview-z-index: 2600 !default;
+$sortable-preview-scale: 1.03 !default;
+$sortable-animation-duration: 200ms !default;
+$sortable-animation-easing: settings.$standard-easing !default;

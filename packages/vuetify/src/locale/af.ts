@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Kanselleer',
   },
+  navigationDrawer: {
+    resize: 'Verander grootte van navigasielaai',
+  },
+  splitter: {
+    label: 'Verander grootte van panele',
+    value: 'Beginpaneel {0}%, eindpaneel {1}%',
+  },
+  sortable: {
+    handle: 'Herrangskik {0}',
+    roleDescription: 'sorteerbaar',
+    grabbed: '{0} opgetel, posisie {1} van {2}. Gebruik die pyltjiesleutels om te skuif, Spasie om te los, Escape om te kanselleer.',
+    moved: '{0}, posisie {1} van {2}',
+    dropped: '{0} gelos',
+    cancelled: 'Skuif gekanselleer, {0} teruggeplaas',
+    rejected: '{0} kan nie hier gelos word nie',
+  },
   dataIterator: {
     noResultsText: 'Geen ooreenstemmende resultate is gevind nie',
     loadingText: 'Laai item...',

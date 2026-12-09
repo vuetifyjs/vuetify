@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Mégsem',
   },
+  navigationDrawer: {
+    resize: 'Navigációs fiók átméretezése',
+  },
+  splitter: {
+    label: 'Panelek átméretezése',
+    value: 'Kezdő panel {0}%, záró panel {1}%',
+  },
+  sortable: {
+    handle: '{0} átrendezése',
+    roleDescription: 'rendezhető',
+    grabbed: '{0} megfogva, {1}. pozíció / {2}. A nyilakkal mozgathatja, szóközzel elengedheti, Escape-pel megszakíthatja.',
+    moved: '{0}, {1}. pozíció / {2}',
+    dropped: '{0} elengedve',
+    cancelled: 'Áthelyezés megszakítva, {0} visszakerült',
+    rejected: '{0} nem helyezhető ide',
+  },
   dataIterator: {
     noResultsText: 'Nincs egyező találat',
     loadingText: 'Betöltés...',

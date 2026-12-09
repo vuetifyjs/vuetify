@@ -7,6 +7,22 @@ export default {
     ok: 'V redu',
     cancel: 'Prekliči',
   },
+  navigationDrawer: {
+    resize: 'Spremeni velikost navigacijskega predala',
+  },
+  splitter: {
+    label: 'Spremeni velikost podoken',
+    value: 'Začetno podokno {0} %, končno podokno {1} %',
+  },
+  sortable: {
+    handle: 'Prerazvrsti {0}',
+    roleDescription: 'razvrstljivo',
+    grabbed: '{0} prijeto, položaj {1} od {2}. S puščicami premikajte, s preslednico spustite, z Escape prekličite.',
+    moved: '{0}, položaj {1} od {2}',
+    dropped: '{0} spuščeno',
+    cancelled: 'Premik preklican, {0} vrnjeno',
+    rejected: '{0} ni mogoče spustiti sem',
+  },
   dataIterator: {
     noResultsText: 'Ni iskanega zapisa',
     loadingText: 'Nalaganje ...',

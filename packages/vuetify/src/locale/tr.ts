@@ -7,6 +7,22 @@ export default {
     ok: 'Tamam',
     cancel: 'İptal',
   },
+  navigationDrawer: {
+    resize: 'Gezinme çekmecesini yeniden boyutlandır',
+  },
+  splitter: {
+    label: 'Bölmeleri yeniden boyutlandır',
+    value: 'Başlangıç bölmesi %{0}, bitiş bölmesi %{1}',
+  },
+  sortable: {
+    handle: '{0} öğesini yeniden sırala',
+    roleDescription: 'sıralanabilir',
+    grabbed: '{0} tutuldu, konum {1}/{2}. Taşımak için ok tuşlarını, bırakmak için Boşluk tuşunu, iptal etmek için Escape tuşunu kullanın.',
+    moved: '{0}, konum {1}/{2}',
+    dropped: '{0} bırakıldı',
+    cancelled: 'Taşıma iptal edildi, {0} geri alındı',
+    rejected: '{0} buraya bırakılamaz',
+  },
   dataIterator: {
     noResultsText: 'Eşleşen veri bulunamadı',
     loadingText: 'Yükleniyor... Lütfen bekleyin.',

@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Anuluj',
   },
+  navigationDrawer: {
+    resize: 'Zmień rozmiar szuflady nawigacji',
+  },
+  splitter: {
+    label: 'Zmień rozmiar paneli',
+    value: 'Panel początkowy {0}%, panel końcowy {1}%',
+  },
+  sortable: {
+    handle: 'Zmień kolejność: {0}',
+    roleDescription: 'sortowalny',
+    grabbed: 'Chwycono {0}, pozycja {1} z {2}. Użyj strzałek, aby przesunąć, spacji, aby upuścić, i Escape, aby anulować.',
+    moved: '{0}, pozycja {1} z {2}',
+    dropped: 'Upuszczono {0}',
+    cancelled: 'Przenoszenie anulowane, przywrócono {0}',
+    rejected: 'Nie można tu upuścić: {0}',
+  },
   dataIterator: {
     noResultsText: 'Nie znaleziono danych odpowiadających wyszukiwaniu',
     loadingText: 'Wczytywanie danych...',

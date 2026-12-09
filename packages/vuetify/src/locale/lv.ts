@@ -7,6 +7,22 @@ export default {
     ok: 'Labi',
     cancel: 'Atcelt',
   },
+  navigationDrawer: {
+    resize: 'Mainīt navigācijas atvilktnes izmēru',
+  },
+  splitter: {
+    label: 'Mainīt rūšu izmēru',
+    value: 'Sākuma rūts {0}%, beigu rūts {1}%',
+  },
+  sortable: {
+    handle: 'Pārkārtot {0}',
+    roleDescription: 'kārtojams',
+    grabbed: '{0} paņemts, pozīcija {1} no {2}. Ar bultiņām pārvietojiet, ar atstarpi nometiet, ar Escape atceliet.',
+    moved: '{0}, pozīcija {1} no {2}',
+    dropped: '{0} nomests',
+    cancelled: 'Pārvietošana atcelta, {0} atgriezts',
+    rejected: '{0} nevar nomest šeit',
+  },
   dataIterator: {
     noResultsText: 'Nekas netika atrasts',
     loadingText: 'Ielādē...',

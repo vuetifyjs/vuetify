@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Avbryt',
   },
+  navigationDrawer: {
+    resize: 'Endre størrelse på navigasjonsskuffen',
+  },
+  splitter: {
+    label: 'Endre størrelse på panelene',
+    value: 'Startpanel {0} %, sluttpanel {1} %',
+  },
+  sortable: {
+    handle: 'Omorganiser {0}',
+    roleDescription: 'sorterbar',
+    grabbed: '{0} plukket opp, posisjon {1} av {2}. Bruk piltastene for å flytte, Mellomrom for å slippe og Escape for å avbryte.',
+    moved: '{0}, posisjon {1} av {2}',
+    dropped: '{0} sluppet',
+    cancelled: 'Flytting avbrutt, {0} satt tilbake',
+    rejected: '{0} kan ikke slippes her',
+  },
   dataIterator: {
     noResultsText: 'Fant ingen matchende elementer.',
     loadingText: 'Laster...',

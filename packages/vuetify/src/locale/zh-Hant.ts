@@ -7,6 +7,22 @@ export default {
     ok: '確定',
     cancel: '取消',
   },
+  navigationDrawer: {
+    resize: '調整導覽抽屜大小',
+  },
+  splitter: {
+    label: '調整窗格大小',
+    value: '起始窗格 {0}%，結束窗格 {1}%',
+  },
+  sortable: {
+    handle: '重新排序 {0}',
+    roleDescription: '可排序',
+    grabbed: '已拿起 {0}，位置 {1}/{2}。使用方向鍵移動，按空白鍵放下，按 Escape 取消。',
+    moved: '{0}，位置 {1}/{2}',
+    dropped: '已放下 {0}',
+    cancelled: '已取消移動，{0} 已復原',
+    rejected: '無法將 {0} 放在此處',
+  },
   dataIterator: {
     noResultsText: '沒有符合條件的結果',
     loadingText: '讀取中...',

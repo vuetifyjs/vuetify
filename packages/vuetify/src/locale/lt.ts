@@ -7,6 +7,22 @@ export default {
     ok: 'Gerai',
     cancel: 'Atšaukti',
   },
+  navigationDrawer: {
+    resize: 'Keisti naršymo stalčiaus dydį',
+  },
+  splitter: {
+    label: 'Keisti skydelių dydį',
+    value: 'Pradinis skydelis {0} %, galinis skydelis {1} %',
+  },
+  sortable: {
+    handle: 'Pertvarkyti {0}',
+    roleDescription: 'rikiuojamas',
+    grabbed: '{0} paimtas, padėtis {1} iš {2}. Rodyklėmis perkelkite, tarpu paleiskite, Escape atšaukite.',
+    moved: '{0}, padėtis {1} iš {2}',
+    dropped: '{0} paleistas',
+    cancelled: 'Perkėlimas atšauktas, {0} grąžintas',
+    rejected: '{0} negalima paleisti čia',
+  },
   dataIterator: {
     noResultsText: 'Nerasta atitinkančių įrašų',
     loadingText: 'Kraunama...',

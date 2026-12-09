@@ -7,6 +7,22 @@ export default {
     ok: 'OK',
     cancel: 'Annuleren',
   },
+  navigationDrawer: {
+    resize: 'Grootte van navigatielade wijzigen',
+  },
+  splitter: {
+    label: 'Grootte van panelen wijzigen',
+    value: 'Beginpaneel {0}%, eindpaneel {1}%',
+  },
+  sortable: {
+    handle: '{0} herschikken',
+    roleDescription: 'sorteerbaar',
+    grabbed: '{0} opgepakt, positie {1} van {2}. Verplaats met de pijltjestoetsen, Spatie laat los, Escape annuleert.',
+    moved: '{0}, positie {1} van {2}',
+    dropped: '{0} losgelaten',
+    cancelled: 'Verplaatsen geannuleerd, {0} teruggezet',
+    rejected: '{0} kan hier niet worden losgelaten',
+  },
   dataIterator: {
     noResultsText: 'Geen overeenkomende resultaten gevonden',
     loadingText: 'Bezig met laden...',
