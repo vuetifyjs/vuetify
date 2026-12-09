@@ -32,9 +32,18 @@ The following is a list of all planned components for the year 2026.
 
 ### New form components and features
 
-| Name              | Entering Labs | Production Release |
-|-------------------|---------------|--------------------|
-| v-date-time-input | n/a           | v4.4.0             |
+::: info
+Vuetify is made for apps people rely on every day. In v5.0, planned for 2027, it will fit any design system, with all components built on [@vuetify/v0](https://0.vuetifyjs.com/) and Material Design as one option you can pick, swap or bring your own. Every component will keep its proven behavior, and styling them to match your brand will be the fun part. Your app will be leaner, load faster, look consistent and let every user reach their goals with ease.
+
+Where we focus our efforts for v5.0 is still open. Tell us what you would improve, or comment on backlog items you want prioritized, on [Discord](https://discord.gg/vuetify) or in [GitHub Discussions](https://github.com/vuetifyjs/vuetify/discussions). If your company relies on Vuetify, [sponsoring the project](/introduction/sponsors-and-backers/) keeps this work sustainable.
+:::
+
+<!--
+| Name         | Entering Labs | Production Release |
+|--------------|---------------|--------------------|
+| v-app-search | TBD           | TBD                |
+| v-splitter   | TBD           | TBD                |
+| v-kanban     | TBD           | TBD                |
 
 <!--
 ### Other components and features
@@ -50,12 +59,14 @@ The following are the already released **minor** and **major** version updates. 
 
 ### v4.4 (Arbiter)
 
-<!-- - **Released:** December 2026 -->
+- **Released:** December 2026
 - **Target Release:** Q4 2026
-<!-- - **Notes:** [v4.4 Release](/getting-started/release-notes/?version=v4.4.0) -->
+- **Notes:** [v4.4 Release](/getting-started/release-notes/?version=v4.4.0)
 - **Overview:**
   - new [v-drag](/directives/drag/) and [v-drop](/directives/drop/) directives
   - new [v-password-input](/components/password-inputs/) and [v-swipe](/components/swipe/) components
+  - color props accept functions, gradients and `url()`
+  - VDatePicker/VTimePicker - opt-in MD3 sizes and typography
   - VMaskInput - gaps, typing hints, segments and dynamic masks
   - VVirtualScroll - `overscan` prop
   - VList - `segmented` prop
