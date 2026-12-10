@@ -160,6 +160,26 @@ describe('VAppBar', () => {
       await expect.element(screen.getByCSS('.v-app-bar')).not.toBeInViewport()
     })
 
+    it('applies scrolled-color once scrolled', async () => {
+      render(() => (
+        <VLayout>
+          <VAppBar color="surface" scrolledColor="primary" scrollThreshold={ 100 } />
+          <VMain style="min-height: 200vh;" />
+        </VLayout>
+      ))
+
+      await expect.element(screen.getByCSS('.v-app-bar')).toHaveClass('bg-surface')
+
+      await scroll({ top: 100 })
+      await expect.element(screen.getByCSS('.v-app-bar')).toHaveClass('bg-surface')
+
+      await scroll({ top: 101 })
+      await expect.element(screen.getByCSS('.v-app-bar')).toHaveClass('bg-primary')
+
+      await scroll({ top: 0 })
+      await expect.element(screen.getByCSS('.v-app-bar')).toHaveClass('bg-surface')
+    })
+
     it('collapses', async () => {
       render(() => (
         <VLayout>

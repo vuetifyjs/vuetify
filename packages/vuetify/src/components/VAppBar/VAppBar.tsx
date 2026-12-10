@@ -31,6 +31,7 @@ export const makeVAppBarProps = propsFactory({
     default: 'top',
     validator: (value: any) => ['top', 'bottom'].includes(value),
   },
+  scrolledColor: String,
 
   ...omit(makeVToolbarProps(), ['location']),
   ...makeLayoutItemProps(),
@@ -75,6 +76,7 @@ export const VAppBar = genericComponent<VToolbarSlots>()({
         behavior.collapse ||
         behavior.elevate ||
         behavior.fadeImage ||
+        !!props.scrolledColor ||
         // behavior.shrink ||
         !isActive.value
       )
@@ -191,6 +193,7 @@ export const VAppBar = genericComponent<VToolbarSlots>()({
             props.style,
           ]}
           { ...toolbarProps }
+          color={ props.scrolledColor && currentScroll.value > scrollThreshold.value ? props.scrolledColor : props.color }
           collapse={ isCollapsed.value }
           flat={ isFlat.value }
           v-slots={ slots }
