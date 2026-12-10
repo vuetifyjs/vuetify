@@ -1,7 +1,7 @@
 <template>
-  <v-container>
-    <v-row justify="center">
-      <v-card class="d-flex" elevation="2" rounded>
+  <v-container fluid>
+    <div class="d-flex overflow-x-auto pb-2">
+      <v-card class="d-flex flex-shrink-0 mx-auto" elevation="2" rounded>
         <v-list
           :items="presets"
           :selected="selectedPreset"
@@ -17,7 +17,7 @@
 
         <v-date-range-picker v-model="model"></v-date-range-picker>
       </v-card>
-    </v-row>
+    </div>
 
     <v-row class="mt-4" justify="center">
       <v-chip

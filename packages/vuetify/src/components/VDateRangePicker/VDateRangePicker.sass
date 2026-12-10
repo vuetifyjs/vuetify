@@ -7,6 +7,13 @@
       display: inline-grid
       width: auto
 
+    &.v-picker:not(.v-date-range-picker--scrollable)
+      grid-template-columns: auto
+      min-inline-size: min-content
+
+    > .v-picker__body
+      justify-content: start
+
     .v-picker__body
       align-items: stretch
       flex-wrap: nowrap
@@ -22,6 +29,7 @@
 
     &__panel
       display: flex
+      flex: none
       flex-direction: column
 
     &__divider
