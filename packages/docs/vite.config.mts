@@ -286,6 +286,16 @@ export default defineConfig(({ command, mode, isSsrBuild }) => {
 
       {
         name: 'vuetify:example-blocks',
+        enforce: 'pre',
+        resolveId (id) {
+          if (
+            id.endsWith('lang.json') && (
+              id.includes('vue&type=example-meta') ||
+              id.includes('vue&type=playground-resources') ||
+              id.includes('vue&type=playground-setup')
+            )
+          ) return `${id}&vuetify-block`
+        },
         transform (code, id) {
           const type = id.includes('vue&type=playground-resources') ? 'playgroundResources'
             : id.includes('vue&type=playground-setup') ? 'playgroundSetup'
