@@ -28,6 +28,7 @@ export interface VAppBarProps {
   scrollBehavior?: (string & {}) | 'hide' | 'fully-hide' | 'inverted' | 'collapse' | 'elevate' | 'fade-image'
   scrollTarget?: string
   scrollThreshold?: string | number
+  scrolledColor?: string
   style?: StyleValue
   tag?: string | JSXComponent
   theme?: string
