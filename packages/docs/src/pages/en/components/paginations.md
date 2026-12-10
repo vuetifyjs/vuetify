@@ -64,6 +64,12 @@ By default, pagination shows as many page buttons as fit its container and recal
 
 <ExamplesExample file="v-pagination/prop-total-visible" />
 
+#### Links
+
+Use **to** to render buttons as router links that can be bookmarked, opened in a new tab and crawled. It receives a page number and returns a router location. Clicks navigate instead of updating the model, so read the current page from the route. Keyboard arrows still emit `update:modelValue`. In apps without a router, use **href** to render plain links.
+
+<ExamplesExample file="v-pagination/prop-to" />
+
 ### Slots
 
 #### Previous and next

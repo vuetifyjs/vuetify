@@ -547,6 +547,12 @@
       "viewportMargin": "3.11.0"
     }
   },
+  "VPagination": {
+    "props": {
+      "href": "4.5.0",
+      "to": "4.5.0"
+    }
+  },
   "VPicker": {
     "props": {
       "hideTitle": "3.10.0"

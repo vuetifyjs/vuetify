@@ -4,7 +4,8 @@ import { VLocaleProvider } from '@/components/VLocaleProvider'
 
 // Utilities
 import { page, render, screen, showcase, userEvent, waitIdle } from '@test'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const stories = {
   RTL: (
@@ -198,6 +199,47 @@ describe('VPagination', () => {
     await userEvent.keyboard('{ArrowRight}{ArrowRight}')
 
     expect(screen.getAllByCSS('.v-pagination__item').at(2)).toHaveClass('v-pagination__item--is-active')
+  })
+
+  it('should render links with to prop', async () => {
+    const router = createRouter({
+      history: createWebHistory(),
+      routes: [{ path: '/', component: { render: () => null } }],
+    })
+    await router.push('/?page=1')
+    const page = computed(() => Number(router.currentRoute.value.query.page))
+
+    render(() => (
+      <VPagination
+        length="3"
+        modelValue={ page.value }
+        to={ p => ({ query: { page: p } }) }
+      />
+    ), {
+      global: { plugins: [router] },
+    })
+
+    const items = screen.getAllByCSS('.v-pagination__item .v-btn')
+    expect(items.map(item => item.getAttribute('href'))).toEqual(['/?page=1', '/?page=2', '/?page=3'])
+    expect(screen.getByCSS('.v-pagination__prev .v-btn')).not.toHaveAttribute('href')
+
+    await userEvent.click(items[1])
+    await expect.poll(() => router.currentRoute.value.fullPath).toBe('/?page=2')
+
+    expect(screen.getAllByCSS('.v-btn--active')).toHaveLength(1)
+    expect(screen.getAllByCSS('.v-pagination__item .v-btn')[1]).toHaveClass('v-btn--active')
+    expect(screen.getByCSS('.v-pagination__next .v-btn')).toHaveAttribute('href', '/?page=3')
+  })
+
+  it('should render plain links with href prop', () => {
+    render(() => (
+      <VPagination length="3" modelValue={ 2 } href={ p => `?page=${p}` } />
+    ))
+
+    const items = screen.getAllByCSS('.v-pagination__item .v-btn')
+    expect(items.map(item => item.getAttribute('href'))).toEqual(['?page=1', '?page=2', '?page=3'])
+    expect(screen.getAllByCSS('.v-btn--active')).toEqual([items[1]])
+    expect(screen.getByCSS('.v-pagination__prev .v-btn')).toHaveAttribute('href', '?page=1')
   })
 
   it('should render offset pages when using start prop', () => {
