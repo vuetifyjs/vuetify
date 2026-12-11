@@ -177,14 +177,14 @@ export const VSelect = genericComponent<VSelectGeneric>()({
     ))
     const { menu, closeOnSelect } = useSelectionMenu(props, { vMenuRef, menuDisabled, isFocused })
 
-    const { menuId, ariaExpanded, ariaControls } = useMenuActivator(props, menu)
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
 
     const computedMenuProps = computed(() => {
       return {
         ...props.menuProps,
         activatorProps: {
-          ...(props.menuProps?.activatorProps || {}),
-          'aria-haspopup': 'listbox', // Set aria-haspopup to 'listbox'
+          ...fieldActivatorProps.value,
+          ...props.menuProps?.activatorProps,
         },
       }
     })

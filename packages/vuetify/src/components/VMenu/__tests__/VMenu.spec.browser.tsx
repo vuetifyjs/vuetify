@@ -57,6 +57,21 @@ describe('VMenu', () => {
     })
   })
 
+  it('should keep the activator name when open', async () => {
+    render(() => (
+      <VMenu>
+        {{
+          activator: ({ props }: any) => <VBtn { ...props }>Actions</VBtn>,
+          default: () => <VList items={['Edit', 'Delete']} />,
+        }}
+      </VMenu>
+    ))
+
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
+    await expect.poll(() => screen.queryByText('Edit')).toBeVisible()
+    expect(screen.getByRole('button', { expanded: true })).toHaveAccessibleName('Actions')
+  })
+
   it('should return focus to the activator on Escape', async () => {
     render(() => (
       <VTextField data-testid="field" placeholder="Click or focus">
@@ -908,7 +923,7 @@ describe('VMenu', () => {
 
       await userEvent.click(screen.getByTestId('opener'))
       await expect.poll(() => screen.queryByTestId('menu-content')).toBeVisible()
-      await userEvent.click(screen.getByCSS('[role="combobox"] input'))
+      await userEvent.click(screen.getByCSS('input[role="combobox"]'))
       await expect.poll(() => screen.queryByText('California')).toBeVisible()
 
       await userEvent.click(screen.getByTestId('outside'))

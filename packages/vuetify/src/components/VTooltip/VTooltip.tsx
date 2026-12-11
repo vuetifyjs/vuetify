@@ -136,14 +136,13 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           style={[
             props.style,
           ]}
-          id={ id.value }
           { ...overlayProps }
           contentClass={[
             colorClasses.value,
             props.contentClass,
           ]}
           contentProps={ mergeProps(
-            { style: [colorStyles.value], onTouchstart: clearTouchClose },
+            { style: [colorStyles.value], id: id.value, role: 'tooltip', onTouchstart: clearTouchClose },
             props.contentProps,
           )}
           v-model={ isActive.value }
@@ -151,7 +150,6 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           absolute
           location={ location.value }
           origin={ origin.value }
-          role="tooltip"
           activatorProps={ activatorProps.value }
           _disableGlobalStack
           _openOnTouchHold

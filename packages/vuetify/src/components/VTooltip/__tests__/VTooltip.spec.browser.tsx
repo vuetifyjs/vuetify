@@ -18,6 +18,25 @@ function dispatchTouch (type: string, target: Element) {
 }
 
 describe('VTooltip', () => {
+  it('should describe the activator with the tooltip text after closing', async () => {
+    render(() => (
+      <VBtn data-testid="activator">
+        Save
+        <VTooltip activator="parent" openDelay={ 0 } closeDelay={ 0 } text="Saves the draft" />
+      </VBtn>
+    ))
+
+    const activator = screen.getByTestId('activator')
+    await userEvent.hover(activator)
+    await expect.poll(() => screen.queryByRole('tooltip')).toHaveTextContent('Saves the draft')
+    await userEvent.unhover(activator)
+    await expect.poll(() => screen.queryByRole('tooltip')).toBeNull()
+
+    const description = document.getElementById(activator.getAttribute('aria-describedby')!)
+    expect(description).toHaveAttribute('role', 'tooltip')
+    expect(description).toHaveTextContent('Saves the draft')
+  })
+
   it('should not focus the activator after closing on mouseleave', async () => {
     render(() => (
       <VList>
