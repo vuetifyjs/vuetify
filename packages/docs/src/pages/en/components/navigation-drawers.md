@@ -124,3 +124,9 @@ In this example we define two navigation-drawers, one using **rail** and one wit
 A **rail** drawer with [v-navigation-btn](/components/navigation-buttons/) destinations works as a Material Design 3 navigation rail. It can expand into a drawer, or stay collapsed next to a second drawer with the section pages.
 
 <ExamplesExample file="v-navigation-drawer/misc-navigation-rail" />
+
+#### Rail with list groups
+
+A **rail** drawer with **expand-on-hover** keeps its `v-list-group` items open after it collapses. To close them, pass an empty array to the list's **v-model:opened** while the drawer is collapsed. The example also uses the **expanded** prop to expand the drawer on keyboard focus, so that its groups can be used without a mouse.
+
+<ExamplesExample file="v-navigation-drawer/misc-rail-list-groups" />
