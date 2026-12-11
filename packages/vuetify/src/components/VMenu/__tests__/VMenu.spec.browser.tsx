@@ -1143,6 +1143,49 @@ describe('VMenu', () => {
       expect(screen.queryByTestId('dialog-content')).toBeVisible()
       expect(screen.queryByTestId('menu-content')).toBeVisible()
     })
+
+    it('should keep an open-on-hover submenu open when closing a child dialog', async () => {
+      const dialog = ref(false)
+      render(() => (
+        <VBtn data-testid="opener">
+          Open
+          <VMenu activator="parent">
+            <VList data-testid="root-menu">
+              <VListItem data-testid="menu-item-1">
+                Menu item 1
+                <VMenu activator="parent" openOnHover submenu>
+                  <VList data-testid="submenu-content">
+                    <VListItem data-testid="sub-item-1">
+                      Sub item 1
+                      <VDialog v-model={ dialog.value } activator="parent" width="300">
+                        <VCard data-testid="dialog-card">
+                          <VBtn data-testid="close-dialog" onClick={ () => (dialog.value = false) }>Close</VBtn>
+                        </VCard>
+                      </VDialog>
+                    </VListItem>
+                  </VList>
+                </VMenu>
+              </VListItem>
+            </VList>
+          </VMenu>
+        </VBtn>
+      ))
+
+      await userEvent.click(screen.getByTestId('opener'))
+      await expect.poll(() => screen.queryByTestId('menu-item-1')).toBeVisible()
+      await userEvent.hover(screen.getByTestId('menu-item-1'))
+      await expect.poll(() => screen.queryByTestId('submenu-content')).toBeVisible()
+
+      await userEvent.click(screen.getByTestId('sub-item-1'))
+      await expect.poll(() => screen.queryByTestId('dialog-card')).toBeVisible()
+
+      await userEvent.click(screen.getByTestId('close-dialog'))
+      await expect.poll(() => screen.queryByTestId('dialog-card')).toBeNull()
+      await wait(400)
+
+      expect(screen.queryByTestId('root-menu')).toBeVisible()
+      expect(screen.queryByTestId('submenu-content')).toBeVisible()
+    })
   })
 
   describe('one submenu open per level', () => {
