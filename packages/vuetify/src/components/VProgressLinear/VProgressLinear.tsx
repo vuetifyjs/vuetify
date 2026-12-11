@@ -131,6 +131,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
       isObject(props.transition) ? props.transition.duration : undefined, 'ms'
     ))
     const bgOpacity = toRef(() => isNullOrUndefined(props.bgOpacity) ? undefined : parseFloat(props.bgOpacity))
+    const opacity = toRef(() => isNullOrUndefined(props.opacity) ? undefined : parseFloat(props.opacity))
     const isWavy = toRef(() => props.shape === 'wavy')
     // undefined keeps split without the stop until the next major
     const hasStopIndicator = toRef(() => !props.indeterminate && (
@@ -229,6 +230,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
         return (
           <path
             class={['v-progress-linear__wave', bar]}
+            style={{ opacity: opacity.value }}
             d={ wave }
             pathLength={ 100 + offset }
           />
@@ -272,7 +274,11 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                   cy={ center }
                 />
               )}
-              <path ref={ waveEl } class="v-progress-linear__wave" />
+              <path
+                ref={ waveEl }
+                class="v-progress-linear__wave"
+                style={{ opacity: opacity.value }}
+              />
             </>
           )}
         </svg>
@@ -381,7 +387,10 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                   ]}
                   style={[
                     barColorStyles.value,
-                    { width: convertToUnit(barWidth.value, '%') },
+                    {
+                      opacity: opacity.value,
+                      width: convertToUnit(barWidth.value, '%'),
+                    },
                     splitStyles.value?.bar,
                   ]}
                 />
@@ -402,7 +411,10 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                         bar,
                         barColorClasses.value,
                       ]}
-                      style={ barColorStyles.value }
+                      style={[
+                        barColorStyles.value,
+                        { opacity: opacity.value },
+                      ]}
                     />
                   ))}
                 </div>
