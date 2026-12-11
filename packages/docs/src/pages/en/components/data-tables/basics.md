@@ -190,6 +190,28 @@ The **group-by** prop makes it possible to group rows by one or more attributes.
 
 <ExamplesExample file="v-data-table/prop-grouping" />
 
+### Row events
+
+Listen for `click:row` to respond when a row is clicked. The handler receives the native event and an object containing the row's `item`, `internalItem`, and `index`, along with the other row slot properties.
+
+```vue
+<template>
+  <v-data-table
+    :headers="headers"
+    :items="items"
+    @click:row="handleRowClick"
+  />
+</template>
+
+<script setup>
+function handleRowClick (event, { item }) {
+  console.log('Clicked row:', item)
+}
+</script>
+```
+
+Clicks on selection and expansion controls do not emit `click:row`.
+
 ### Slots
 
 #### Header slot
