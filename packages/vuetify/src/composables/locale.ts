@@ -75,6 +75,7 @@ function genDefaults () {
     en: false,
     es: false,
     et: false,
+    eu: false,
     fa: true,
     fi: false,
     fr: false,
