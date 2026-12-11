@@ -19,7 +19,7 @@ The `v-infinite-carousel` component scrolls a strip of content in a seamless loo
 
 ::: warning
 
-This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VInfiniteCarousel` (labs).
+This feature was introduced in [v4.3.0](/getting-started/release-notes/?version=v4.3.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.7** may require import from `vuetify/labs/VInfiniteCarousel` (labs).
 
 :::
 

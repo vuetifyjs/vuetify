@@ -19,7 +19,7 @@ The `v-map` component turns an SVG file into an interactive map with selectable 
 
 ::: warning
 
-This feature was introduced in [v4.3.2](/getting-started/release-notes/?version=v4.3.2). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VMap` (labs).
+This feature was introduced in [v4.3.2](/getting-started/release-notes/?version=v4.3.2). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.7** may require import from `vuetify/labs/VMap` (labs).
 
 :::
 
