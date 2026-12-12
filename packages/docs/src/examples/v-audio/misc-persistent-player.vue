@@ -68,7 +68,7 @@
                 @mouseenter="hovered = track"
                 @mouseleave="hovered = null"
               >
-                <div class="d-flex justify-center text-medium-emphasis" style="width: 32px">
+                <div class="d-flex justify-center flex-shrink-0 text-medium-emphasis" style="width: 32px">
                   <v-audio-waveform
                     v-if="track === current && playing"
                     :max="1"
@@ -95,7 +95,7 @@
                   <div class="text-body-small text-medium-emphasis text-truncate">{{ track.artist }}</div>
                 </div>
 
-                <div class="text-body-small text-medium-emphasis">{{ format(track.duration) }}</div>
+                <div class="flex-shrink-0 text-body-small text-medium-emphasis">{{ format(track.duration) }}</div>
               </v-card>
             </v-slide-y-transition>
           </div>

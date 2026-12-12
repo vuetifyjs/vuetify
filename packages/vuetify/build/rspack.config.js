@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import path from 'upath'
+import path from 'node:path'
 import { rspack } from '@rspack/core'
 import { banner, root } from './constants.js'
 
@@ -64,7 +64,7 @@ function config ({ name, entry, library, css }) {
   return {
     name,
     mode: 'production',
-    context: root,
+    context: path.resolve(root),
     target: ['web', 'browserslist'],
     entry,
     devtool: false,

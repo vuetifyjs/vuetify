@@ -110,8 +110,25 @@ export const makeRouterProps = propsFactory({
   exact: Boolean,
 }, 'router')
 
+const backNavigations = new WeakMap<Router, { path?: string }>()
+
+function getBackNavigation (router: Router) {
+  const existing = backNavigations.get(router)
+  if (existing) return existing
+
+  const state: { path?: string } = {}
+  backNavigations.set(router, state)
+
+  router.options.history.listen(to => {
+    state.path = router.resolve(to).fullPath
+  })
+  router.afterEach(() => { state.path = undefined })
+  router.onError(() => { state.path = undefined })
+
+  return state
+}
+
 export function useBackButton (router: Router | undefined, cb: () => NavigationGuardReturn) {
-  let poppedPath: string | undefined
   let disposed = false
   const removers: (() => void)[] = []
 
@@ -119,19 +136,14 @@ export function useBackButton (router: Router | undefined, cb: () => NavigationG
     nextTick(() => {
       if (disposed) return
 
-      // fires synchronously on a real Back, before any guard, and not on the router's own URL restore
+      const back = getBackNavigation(router)
       removers.push(
-        router.options.history.listen(to => {
-          poppedPath = router.resolve(to).fullPath
-        }),
         router.beforeEach(to => {
-          if (!poppedPath) return
-          if (to.fullPath === poppedPath) return cb()
+          if (!back.path) return
+          if (to.fullPath === back.path) return cb()
           // aborting a redirected Back leaves the URL out of sync, so close without blocking
-          if (to.redirectedFrom?.fullPath === poppedPath) cb()
+          if (to.redirectedFrom?.fullPath === back.path) cb()
         }),
-        router.afterEach(() => { poppedPath = undefined }),
-        router.onError(() => { poppedPath = undefined }),
       )
     })
     onScopeDispose(() => {

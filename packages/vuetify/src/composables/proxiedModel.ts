@@ -11,6 +11,12 @@ import type { EventProp } from '@/util'
 
 type InnerVal<T> = T extends any[] ? Readonly<T> : T
 
+const ExternalValueSymbol = Symbol('vuetify:external-value')
+
+function getExternalValue (this: { [ExternalValueSymbol]: () => unknown }) {
+  return this[ExternalValueSymbol]()
+}
+
 // Composables
 export function useProxiedModel<
   Props extends object & { [key in Prop as `onUpdate:${Prop}`]: EventProp | undefined },
@@ -66,8 +72,9 @@ export function useProxiedModel<
     },
   }) as any as Ref<InnerVal<Inner>> & { readonly externalValue: Props[Prop] }
 
-  Object.defineProperty(model, 'externalValue', {
-    get: () => isControlled.value ? props[prop] : internal.value,
+  Object.defineProperties(model, {
+    [ExternalValueSymbol]: { value: () => isControlled.value ? props[prop] : internal.value },
+    externalValue: { get: getExternalValue },
   })
 
   return model

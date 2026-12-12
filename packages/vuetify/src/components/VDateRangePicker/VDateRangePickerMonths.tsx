@@ -1,4 +1,5 @@
 // Components
+import { VBtn } from '@/components/VBtn'
 import { makeVDatePickerMonthProps, VDatePickerMonth } from '@/components/VDatePicker/VDatePickerMonth'
 import { VVirtualScroll } from '@/components/VVirtualScroll'
 
@@ -16,7 +17,6 @@ import { toRef } from 'vue'
 import { genericComponent, getActiveElement, noop, propsFactory, useRender } from '@/util'
 
 // Types
-import type { VBtn } from '@/components/VBtn'
 import type { VDatePickerMonthSlots } from '@/components/VDatePicker/VDatePickerMonth'
 
 export const VDateRangePickerMonths = genericComponent()({
@@ -42,6 +42,7 @@ export const VDateRangePickerMonths = genericComponent()({
       months,
       virtualRef,
       monthRef,
+      monthHeight,
       activeIndex,
       isActiveRendered,
       onBoundaryNavigate,
@@ -50,10 +51,12 @@ export const VDateRangePickerMonths = genericComponent()({
       onFocusin,
       onFocus,
     } = useDateRangeMonths(props, model)
-    const daySlot = toRef(() => (
-      props.events || defaults.value?.global || defaults.value?.VBtn || defaults.value?.VDatePickerMonth
+    const daySlots = toRef(() => (
+      props.events ||
+      Object.keys(defaults.value?.global ?? {}).some(key => key in VBtn.props) ||
+      defaults.value?.VBtn || defaults.value?.VDatePickerMonth
         ? undefined
-        : renderDay
+        : { day: renderDay, $stable: true }
     ))
 
     function onUpdateModel (value: readonly unknown[]) {
@@ -138,7 +141,7 @@ export const VDateRangePickerMonths = genericComponent()({
           class="v-date-range-picker__months"
           items={ months.value }
           itemKey="index"
-          itemHeight={ 320 }
+          itemHeight={ monthHeight.value }
           overscan={ 2 }
           onScrollPassive={ onScroll }
           onWheelPassive={ onInteraction }
@@ -156,6 +159,7 @@ export const VDateRangePickerMonths = genericComponent()({
                 <div class="v-date-range-picker__month-title">{ adapter.format(item.date, 'monthAndYear') }</div>
                 <VDatePickerMonth
                   { ...VDatePickerMonth.filterProps(props) }
+                  key={ daySlots.value ? 'plain' : 'btn' }
                   ref={ monthRef(item.index) }
                   modelValue={ model.value }
                   onUpdate:modelValue={ onUpdateModel }
@@ -173,7 +177,7 @@ export const VDateRangePickerMonths = genericComponent()({
                   previewValue={ preview.value }
                   onUpdate:previewValue={ onUpdatePreview }
                   onBoundaryNavigate={ onBoundaryNavigate }
-                  v-slots={{ day: daySlot.value }}
+                  v-slots={ daySlots.value }
                 />
               </div>
             ),

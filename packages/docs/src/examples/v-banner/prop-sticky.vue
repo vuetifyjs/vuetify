@@ -2,7 +2,7 @@
   <v-card
     class="overflow-auto mx-auto"
     max-height="300"
-    width="448"
+    max-width="448"
   >
     <v-toolbar color="primary">
       <v-toolbar-title>My Document</v-toolbar-title>

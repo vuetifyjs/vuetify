@@ -31,7 +31,9 @@ Configure how content overflows when it becomes out of container bounds.
 | **overflow-y** | overflow-y: auto; |
 | **overflow-y-auto** | overflow-y: auto; |
 | **overflow-y-hidden** | overflow-y: hidden; |
-| **overflow-y-scroll** | overflow-y: scroll; { style="max-height: 420px;" fixed-header } |
+| **overflow-y-scroll** | overflow-y: scroll; |
+
+{ collapsible }
 | **overflow-y-visible** | overflow-y: visible; |
 
 <PromotedEntry />

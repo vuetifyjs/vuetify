@@ -5,7 +5,9 @@ import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 
 // Utilities
 import { page, render, screen, showcase, userEvent } from '@test'
-import { nextTick, ref } from 'vue'
+import { cdp } from 'vitest/browser'
+import { createApp, nextTick, ref, shallowRef } from 'vue'
+import { createVuetify } from '@/framework'
 
 const DESSERT_HEADERS = [
   { title: 'Dessert (100g serving)', key: 'name' },
@@ -376,6 +378,26 @@ describe('VDataTable', () => {
       .map(cell => getComputedStyle(cell).paddingLeft)
 
     expect(padding.every(value => value !== '0px')).toBe(true)
+  })
+
+  it('should release a detached cell after replacing the table', async () => {
+    const key = shallowRef(1)
+    const app = createApp({
+      setup: () => () => <VDataTable key={ key.value } items={ DESSERT_ITEMS } />,
+    })
+    const container = document.createElement('div')
+    app.use(createVuetify())
+    app.mount(container)
+
+    const cell = new WeakRef(container.querySelector('td')!)
+    key.value++
+    await nextTick()
+    app.unmount()
+
+    await expect.poll(async () => {
+      await cdp().send('HeapProfiler.collectGarbage')
+      return !!cell.deref()
+    }, { timeout: 7000 }).toBe(false)
   })
 
   describe('sort', () => {

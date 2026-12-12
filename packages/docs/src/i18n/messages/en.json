@@ -441,6 +441,8 @@
       "reload": "Reload"
     }
   },
+  "show-less": "Show less",
+  "show-more": "Show more",
   "slash-search": "Use / for Search hotkey",
   "slash-search-message": "This option sets the bound search key to '/' from Cmd/Ctrl+K.",
   "small": "Small",

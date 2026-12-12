@@ -58,12 +58,6 @@ Clicking on a current rating value can reset the rating by using **clearable** p
 
 <ExamplesExample file="v-rating/prop-clearable" />
 
-#### Readonly
-
-For ratings that are not meant to be changed you can use **readonly** prop.
-
-<ExamplesExample file="v-rating/prop-readonly" />
-
 #### Hover effect
 
 When using the **hover** prop, the rating icons will become a solid color and slightly increase its scale when the mouse is hovered over them.

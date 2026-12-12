@@ -1,11 +1,12 @@
 <template>
   <v-container>
     <v-row justify="center">
-      <v-col cols="auto">
+      <v-col cols="12" sm="auto">
         <h5 class="mb-2">Multiple selection</h5>
 
         <v-month-picker
           v-model="selection1"
+          max-width="100%"
           multiple
         ></v-month-picker>
 
@@ -14,11 +15,12 @@
         </div>
       </v-col>
 
-      <v-col cols="auto">
+      <v-col cols="12" sm="auto">
         <h5 class="mb-2">Range selection</h5>
 
         <v-month-picker
           v-model="selection2"
+          max-width="100%"
           multiple="range"
         ></v-month-picker>
 

@@ -353,6 +353,7 @@ export {
   mdiNumeric8Box,
   mdiNumeric9,
   mdiNumeric9Box,
+  mdiNumeric10Box,
   mdiOpenInNew,
   mdiPackage,
   mdiPackageVariant,

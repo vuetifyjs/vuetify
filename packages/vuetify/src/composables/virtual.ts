@@ -4,7 +4,7 @@ import { useElementSize } from '@/composables/resizeObserver'
 
 // Utilities
 import { computed, nextTick, onScopeDispose, ref, shallowRef, toRaw, watch } from 'vue'
-import { clamp, debounce, getPropertyFromItem, IN_BROWSER, isNullOrUndefined, isUndefined, propsFactory } from '@/util'
+import { clamp, debounce, getPropertyFromItem, IN_BROWSER, isFunction, isNullOrUndefined, isUndefined, propsFactory } from '@/util'
 
 // Types
 import type { PropType, Ref } from 'vue'
@@ -20,7 +20,7 @@ const DOWN = 1
 const BUFFER_PX = 100
 
 type VirtualProps = {
-  itemHeight: number | string | null | undefined
+  itemHeight: number | string | ((item: any, index: number) => number) | null | undefined
   itemKey: SelectItemKey
   height: number | string | undefined
   overscan: number | string | null
@@ -28,7 +28,7 @@ type VirtualProps = {
 
 export const makeVirtualProps = propsFactory({
   itemHeight: {
-    type: [Number, String],
+    type: [Number, String, Function] as PropType<number | string | ((item: any, index: number) => number)>,
     default: null,
   },
   itemKey: {
@@ -47,7 +47,9 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   const display = useDisplay()
 
   const itemHeight = shallowRef(0)
-  watch(() => parseFloat(props.itemHeight || 0), value => {
+  watch(() => isFunction(props.itemHeight)
+    ? (items.value.length ? props.itemHeight(items.value[0], 0) : 0)
+    : parseFloat(props.itemHeight || 0), value => {
     itemHeight.value = value
   }, { immediate: true })
 
@@ -96,20 +98,34 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   let targetScrollPosition: ScrollToPosition = 'start'
   let targetScrollHeight = 0
   let anchorShift = 0
+  let lastScrollTop = 0
+  let scrollVelocity = 0
+  let lastScrollTime = 0
 
   function getSize (index: number) {
-    return sizes[index] || itemHeight.value
+    return sizes[index] || (isFunction(props.itemHeight) ? props.itemHeight(items.value[index], index) : itemHeight.value)
   }
 
   const updateOffsets = debounce(() => {
     const start = performance.now()
+    const anchor = !~targetScrollIndex && lastScrollTop > markerOffset ? calculateIndex(lastScrollTop - markerOffset) : 0
+    const anchorOffset = offsets[anchor]
     offsets[0] = 0
     const length = items.value.length
     for (let i = 1; i <= length; i++) {
       offsets[i] = (offsets[i - 1] || 0) + getSize(i - 1)
     }
     updateTime.value = Math.max(updateTime.value, performance.now() - start)
-    calculateVisibleItems()
+
+    // A new size estimate moves every unmeasured item above the viewport
+    const shift = isUndefined(anchorOffset) ? 0 : offsets[anchor]! - anchorOffset
+    if (anchor && shift && containerRef.value) {
+      containerRef.value.scrollTop += shift
+      lastScrollTop = containerRef.value.scrollTop
+      _calculateVisibleItems()
+    } else {
+      calculateVisibleItems()
+    }
   }, updateTime)
 
   const unwatch = watch(hasInitialRender, v => {
@@ -132,6 +148,10 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     })
   })
 
+  watch(() => props.itemHeight, () => {
+    if (isFunction(props.itemHeight)) updateOffsets.immediate()
+  })
+
   onScopeDispose(() => {
     updateOffsets.clear()
   })
@@ -151,6 +171,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   function handleItemResize (index: number, height: number) {
     const prevHeight = sizes[index]
     const prevItemHeight = itemHeight.value
+    const prevSize = getSize(index)
 
     if (height > 0) {
       if (prevHeight) {
@@ -161,8 +182,8 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
       itemHeight.value = estimateItemHeight()
     }
 
-    if (prevHeight !== height || prevItemHeight !== itemHeight.value) {
-      sizes[index] = height
+    sizes[index] = height
+    if (prevSize !== getSize(index) || (!isFunction(props.itemHeight) && prevItemHeight !== itemHeight.value)) {
       updateOffsets()
     }
   }
@@ -180,10 +201,6 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   function calculateIndex (scrollTop: number) {
     return binaryClosest(offsets, scrollTop)
   }
-
-  let lastScrollTop = 0
-  let scrollVelocity = 0
-  let lastScrollTime = 0
 
   watch(viewportHeight, (val, oldVal) => {
     calculateVisibleItems()
