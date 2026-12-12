@@ -102,11 +102,10 @@ export async function scrollTo (
   }
 
   targetLocation += options.offset
-  targetLocation = clampTarget(container, targetLocation, !!rtl, !!horizontal)
 
   const startLocation = container[property] ?? 0
 
-  if (targetLocation === startLocation) return Promise.resolve(targetLocation)
+  if (clampTarget(container, targetLocation, !!rtl, !!horizontal) === startLocation) return Promise.resolve(startLocation)
 
   const startTime = performance.now()
 

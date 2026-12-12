@@ -100,4 +100,21 @@ describe('goto', () => {
     expect(container.scrollLeft).toBe(800)
     expect('target is not reachable').not.toHaveBeenTipped()
   })
+
+  it('reaches the original target when the scroll range grows mid-animation', async () => {
+    render(() => (
+      <div id="container" style="width: 200px; overflow: auto;">
+        <div id="content" style="width: 1000px; height: 10px;" />
+      </div>
+    ))
+
+    const container = screen.getByCSS('#container')
+    const content = screen.getByCSS('#content')
+
+    const scrolling = scrollTo(1200, { container, duration: 100 }, true)
+    requestAnimationFrame(() => { content.style.width = '2000px' })
+
+    await expect(scrolling).resolves.toBe(1200)
+    expect(container.scrollLeft).toBe(1200)
+  })
 })
