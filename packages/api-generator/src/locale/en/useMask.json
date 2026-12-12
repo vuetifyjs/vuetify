@@ -1,10 +1,13 @@
 {
   "description": "Applies, removes and validates input masks.",
   "exposed": {
+    "erase": "Clear the slots in a range of a masked string, keeping the other characters in place. Returns the new value and caret.",
+    "insert": "Type text into a masked string at the caret or over a selection. Returns the new value and caret.",
     "isComplete": "Check if a string is complete for the mask.",
     "isDelimiter": "Check if the character at the given index of a masked string comes from the mask rather than from user input.",
     "isValid": "Check if a string is valid for the mask.",
     "mask": "Apply mask to a string.",
+    "template": "The mask as shown in the input, with an underscore for every slot.",
     "unmask": "Remove mask from a string."
   }
 }

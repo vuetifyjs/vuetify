@@ -44,6 +44,7 @@ export default {
     header: 'Välj månad',
     range: {
       title: 'Välj månader',
+      header: 'Välj månader',
     },
     ariaLabel: {
       previousYear: 'Föregående år',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minuter',
     second: 'Sekunder',
     notAllowed: 'Värdet är inte tillåtet',
+  },
+  passwordInput: {
+    toggle: 'Visa lösenord',
   },
   pagination: {
     ariaLabel: {

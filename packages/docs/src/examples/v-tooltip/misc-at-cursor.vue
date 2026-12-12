@@ -4,6 +4,7 @@
       <template v-slot:activator="{ props: activatorProps }">
         <v-card
           v-bind="activatorProps"
+          :ripple="false"
           height="300"
           image="https://picsum.photos/600/300"
           width="600"

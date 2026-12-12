@@ -1,10 +1,10 @@
 <template>
-  <div class="text-center d-flex align-center justify-space-around">
+  <div class="text-center d-flex flex-wrap align-center justify-center ga-8 py-8">
     <v-tooltip color="#cc0" location="bottom">
       <template v-slot:activator="{ props }">
         <v-btn color="#cc0" v-bind="props" text="Custom Hex"></v-btn>
       </template>
-      <span>Custom Hex</span>
+      <span>Custom Tooltip</span>
     </v-tooltip>
 
     <v-btn color="success" text="success (from theme)">
@@ -15,7 +15,7 @@
     </v-btn>
 
     <v-btn color="warning">
-      warning (variable + opacity)
+      warning
       <v-tooltip activator="parent" color="rgba(var(--v-theme-warning), .5)" location="bottom">
         <span>Warning (variable + opacity)</span>
       </v-tooltip>
@@ -23,7 +23,7 @@
 
     <v-btn
       color="error"
-      text="Error (directive)"
+      text="Error"
       v-tooltip:bottom="{ text: 'Error (directive)', color: 'error' }"
     ></v-btn>
   </div>

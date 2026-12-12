@@ -4,10 +4,10 @@
     "actions": "Which built-in and custom actions to render, in order. Accepts an array or a space/comma separated string. Built-ins: `play`, `progress` (when omitted, the seek bar gets its own row above the actions), `time`, `elapsed`, `remaining`, `volume`, and `-` (a spacer). Any other name renders the `action.<name>` slot, which can also replace a built-in. `prepend` and `append` slots render at the edges unless listed.",
     "color": "General color applied to icons and the seek bar.",
     "duration": "Duration of the audio, in seconds.",
-    "gap": "Space between actions. Pass `[actions, progress]` to set the gap between actions and the gap around the seek bar separately.",
+    "gap": "Space between actions. Pass `[actions, progress]` to add extra space around the seek bar.",
     "hideThumb": "Hides the seek bar thumb.",
     "hideTime": "Hides the elapsed and total time under the stacked seek bar.",
-    "muted": "Locks the volume control in the muted state.",
+    "muted": "Mutes playback without changing **volume**. Use with `v-model:muted`.",
     "playbackRate": "Playback rate. Slots receive it with `setPlaybackRate` to build a rate control.",
     "playing": "Playing state. Switches the play button to the pause icon.",
     "progressProps": "Props passed to the default VMediaProgressBar, e.g. `height` or `thumb-size`.",
@@ -23,6 +23,7 @@
   "events": {
     "update:playing": "Emitted when the playing state changes.",
     "update:progress": "Emitted when the playback position changes.",
+    "update:muted": "Emitted when the muted state changes.",
     "update:volume": "Emitted when the volume value changes.",
     "update:playbackRate": "Emitted when the playback rate changes.",
     "drag:start": "Emitted with the current position when the user starts dragging the progress bar.",
@@ -42,6 +43,6 @@
     "[`action.${string}`]": "Renders the action of the same name listed in **actions**. Receives the player state and methods."
   },
   "exposed": {
-    "toggleMuted": "Switches between 0 and the last non-zero volume. Does nothing while **muted**."
+    "toggleMuted": "Mutes, or unmutes and restores the last non-zero volume when the volume is 0."
   }
 }

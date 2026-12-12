@@ -5,8 +5,8 @@
     :name="name"
     :options="options"
   >
-    <div class="d-flex justify-center">
-      <v-date-range-picker v-model="value" v-bind="props"></v-date-range-picker>
+    <div class="d-flex overflow-x-auto">
+      <v-date-range-picker v-model="value" class="flex-shrink-0 mx-auto" v-bind="props"></v-date-range-picker>
     </div>
 
     <template v-slot:configuration>

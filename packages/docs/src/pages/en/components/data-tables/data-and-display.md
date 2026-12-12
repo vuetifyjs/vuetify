@@ -55,6 +55,12 @@ Additionally, you may apply customize the filtering on a per column basis by set
 
 Pagination is used to split up large amounts of data into smaller chunks.
 
+### Footer props
+
+To customize the default footer, use its props directly on `v-data-table`.
+
+<ExamplesExample file="v-data-table/prop-footer-props" />
+
 ### External pagination
 
 Pagination can be controlled externally by using the individual props, or by using the **options** prop. Remember to use **v-model**, so you fully control the state.
@@ -121,6 +127,12 @@ The **key** corresponds to a column defined in the **headers** array, and **orde
 Unless you are using the **multi-sort** prop seen below, this array will almost always just have a single object in it.
 
 <ExamplesExample file="v-data-table/prop-sort-by" />
+
+### Initial sort order
+
+Use **initial-sort-order** to pick the direction of the first click on an unsorted column. Set **initialSortOrder** on a header to change it for that column only. Neither sorts the table on load, use **sort-by** for that.
+
+<ExamplesExample file="v-data-table/prop-initial-sort-order" />
 
 ### Multi sort
 

@@ -20,27 +20,10 @@ import { genericComponent, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
+import type { StepperItem, StepperItemSlot, ValidationRule, VStepperItemSlots } from './VStepperItem.types'
 import type { RippleDirectiveBinding } from '@/directives/ripple'
 
-export type StepperItem = string | Record<string, any>
-
-export type StepperItemSlot<T = any> = {
-  canEdit: boolean
-  hasError: boolean
-  hasCompleted: boolean
-  title?: string | number
-  subtitle?: string | number
-  step: T
-}
-
-export type VStepperItemSlots<T = any> = {
-  default: StepperItemSlot<T>
-  icon: StepperItemSlot<T>
-  title: StepperItemSlot<T>
-  subtitle: StepperItemSlot<T>
-}
-
-export type ValidationRule = () => string | boolean
+export type { StepperItem, StepperItemSlot, VStepperItemSlots, ValidationRule }
 
 export const makeStepperItemProps = propsFactory({
   color: String,
@@ -137,18 +120,21 @@ export const VStepperItem = genericComponent<VStepperItemSlots>()({
             {
               'v-stepper-item--complete': hasCompleted.value,
               'v-stepper-item--disabled': props.disabled,
+              'v-stepper-item--editable': canEdit.value,
               'v-stepper-item--error': hasError.value,
             },
             group?.selectedClass.value,
           ]}
-          disabled={ !props.editable }
+          disabled={ props.disabled }
+          tabindex={ isClickable.value ? undefined : -1 }
+          aria-disabled={ isClickable.value ? undefined : true }
           type="button"
           v-ripple={[
             props.editable && props.ripple,
             null,
             null,
           ]}
-          onClick={ onClick }
+          onClick={ isClickable.value ? onClick : undefined }
         >
           { isClickable.value && genOverlays(true, 'v-stepper-item') }
 

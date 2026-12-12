@@ -48,6 +48,7 @@
   const searchString = shallowRef('')
 
   watch(shouldLoad, () => {
+    preconnectSearchHost()
     loading.value = true
     model.value = true
   })
@@ -83,5 +84,12 @@
   }
   function onMount () {
     loading.value = false
+  }
+  function preconnectSearchHost () {
+    const link = document.createElement('link')
+    link.rel = 'preconnect'
+    link.href = 'https://NHT6C0IV19-dsn.algolia.net'
+    link.crossOrigin = 'anonymous'
+    document.head.append(link)
   }
 </script>

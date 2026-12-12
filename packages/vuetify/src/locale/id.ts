@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} dipilih',
     header: 'Masukkan bulan',
     range: {
-      title: 'Masukkan bulan',
+      title: 'Pilih bulan',
+      header: 'Masukkan bulan',
     },
     ariaLabel: {
       previousYear: 'Tahun sebelumnya',
@@ -113,6 +114,9 @@ export default {
     minute: 'Menit',
     second: 'Detik',
     notAllowed: 'Nilai tidak diizinkan',
+  },
+  passwordInput: {
+    toggle: 'Tampilkan kata sandi',
   },
   pagination: {
     ariaLabel: {

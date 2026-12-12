@@ -9,12 +9,9 @@ import { easingPatterns, useTransition } from '@/util/easing'
 
 // Types
 import type { Boundary, Point } from './util/line'
+import type { VTrendlineSlots } from './VTrendline.types'
 
-export type VTrendlineSlots = {
-  default: void
-  label: { index: number, value: string }
-  tooltip: { index: number, value: number }
-}
+export type { VTrendlineSlots }
 
 export const makeVTrendlineProps = propsFactory({
   fill: Boolean,

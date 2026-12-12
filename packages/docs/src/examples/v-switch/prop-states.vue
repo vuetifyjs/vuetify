@@ -82,6 +82,8 @@
 </template>
 
 <script setup>
+  import { computed, ref } from 'vue'
+
   const variant = ref('default')
   const icons = ref(false)
 

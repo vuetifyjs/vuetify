@@ -75,6 +75,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-carbon:volume-down',
   volumeOff: 'i-carbon:volume-mute',
   search: 'i-carbon:search',
+  eye: 'i-carbon:view',
+  eyeOff: 'i-carbon:view-off',
 }
 
 const carbon: IconSet = {

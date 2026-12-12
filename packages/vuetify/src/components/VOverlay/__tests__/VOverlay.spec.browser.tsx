@@ -7,7 +7,7 @@ import { VNavigationDrawer } from '@/components/VNavigationDrawer'
 
 // Utilities
 import { commands, isClickable, render, screen, userEvent, wait } from '@test'
-import { defineComponent, ref, Suspense } from 'vue'
+import { defineComponent, nextTick, ref, Suspense } from 'vue'
 
 describe('VOverlay', () => {
   describe('CSS zoom', () => {
@@ -64,6 +64,62 @@ describe('VOverlay', () => {
 
       expect(content.right).toBeLessThanOrEqual(window.innerWidth)
     })
+  })
+
+  it.each(['fixed', 'static'])('should keep content above a %s activator attached while it resizes', async position => {
+    const height = ref(100)
+    render(() => (
+      <div style={ position === 'static' ? 'padding-top: 400px' : undefined }>
+        <VOverlay locationStrategy="connected" location="top" transition={ false }>
+          {{
+            activator: ({ props }) => (
+              <button
+                { ...props }
+                data-testid="activator"
+                style={ position === 'fixed' ? 'position: fixed; left: 100px; bottom: 32px' : undefined }
+              >
+                Open
+              </button>
+            ),
+            default: () => <div style={{ width: '160px', height: `${height.value}px` }} />,
+          }}
+        </VOverlay>
+      </div>
+    ))
+
+    await userEvent.click(screen.getByTestId('activator'))
+    await commands.waitStable('.v-overlay__content')
+    const activator = screen.getByTestId('activator').getBoundingClientRect()
+
+    height.value = 200
+    await nextTick()
+    const content = screen.getByCSS('.v-overlay__content').getBoundingClientRect()
+
+    expect(content.height).toBe(200)
+    expect(Math.abs(content.bottom - activator.top)).toBeLessThan(2)
+  })
+
+  it('should keep contained content above the activator attached when the container grows', async () => {
+    const rows = ref(1)
+    render(() => (
+      <section style="position: relative; padding-top: 300px">
+        <VOverlay locationStrategy="connected" location="top" transition={ false } contained>
+          {{
+            activator: ({ props }) => <button { ...props } data-testid="activator">Open</button>,
+            default: () => <div style="width: 160px; height: 100px" />,
+          }}
+        </VOverlay>
+        { Array.from({ length: rows.value }, () => <div style="height: 60px" />) }
+      </section>
+    ))
+
+    await userEvent.click(screen.getByTestId('activator'))
+    await commands.waitStable('.v-overlay__content')
+    const gap = () => screen.getByCSS('.v-overlay__content').getBoundingClientRect().bottom -
+      screen.getByTestId('activator').getBoundingClientRect().top
+
+    rows.value = 4
+    await expect.poll(gap).toBeCloseTo(0, 0)
   })
 
   it('without activator', async () => {
@@ -198,6 +254,62 @@ describe('VOverlay', () => {
 
     await expect.poll(() => screen.queryAllByTestId('first-content')).toHaveLength(0)
     await expect(isClickable(screen.getByTestId('first-activator'))).resolves.toBe(true)
+  })
+
+  it('should respect zIndex of nested overlays above the stack', async () => {
+    render(() => (
+      <VOverlay modelValue zIndex={ 900 } data-testid="first">
+        <VOverlay modelValue data-testid="second">
+          <VOverlay modelValue zIndex={ 100 } data-testid="third">
+            <div data-testid="content">Content</div>
+          </VOverlay>
+        </VOverlay>
+      </VOverlay>
+    ))
+
+    await expect.poll(() => screen.queryAllByTestId('content')).toHaveLength(1)
+
+    expect(screen.getByTestId('first').style.zIndex).toBe('900')
+    expect(screen.getByTestId('second').style.zIndex).toBe('2000')
+    expect(screen.getByTestId('third').style.zIndex).toBe('2010')
+  })
+
+  it('should not raise zIndex above passive overlays', async () => {
+    const menu = ref(false)
+    render(() => (
+      <>
+        <VOverlay modelValue _passive data-testid="snackbar" />
+        <VOverlay v-model={ menu.value } zIndex={ 900 } data-testid="menu" />
+      </>
+    ))
+
+    await expect.poll(() => screen.queryAllByTestId('snackbar')).toHaveLength(1)
+    menu.value = true
+    await expect.poll(() => screen.queryAllByTestId('menu')).toHaveLength(1)
+
+    expect(screen.getByTestId('snackbar').style.zIndex).toBe('2000')
+    expect(screen.getByTestId('menu').style.zIndex).toBe('900')
+  })
+
+  it('should stack overlays above their passive parent', async () => {
+    const dialog = ref(true)
+    const tooltip = ref(false)
+    render(() => (
+      <>
+        <VOverlay v-model={ dialog.value } zIndex={ 2400 } data-testid="dialog" />
+        <VOverlay modelValue _passive data-testid="snackbar">
+          <VOverlay v-model={ tooltip.value } data-testid="tooltip" />
+        </VOverlay>
+      </>
+    ))
+
+    await expect.poll(() => screen.queryAllByTestId('snackbar')).toHaveLength(1)
+    dialog.value = false
+    tooltip.value = true
+    await expect.poll(() => screen.queryAllByTestId('tooltip')).toHaveLength(1)
+
+    expect(screen.getByTestId('snackbar').style.zIndex).toBe('2410')
+    expect(screen.getByTestId('tooltip').style.zIndex).toBe('2420')
   })
 
   describe('scroll strategy', () => {

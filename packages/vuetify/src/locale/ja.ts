@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} 選択済',
     header: '月を入力',
     range: {
-      title: '月を入力',
+      title: '月を選択',
+      header: '月を入力',
     },
     ariaLabel: {
       previousYear: '前の年',
@@ -113,6 +114,9 @@ export default {
     minute: '分',
     second: '秒',
     notAllowed: '値は許可されていません',
+  },
+  passwordInput: {
+    toggle: 'パスワードを表示',
   },
   pagination: {
     ariaLabel: {

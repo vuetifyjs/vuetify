@@ -11,6 +11,12 @@ import type { EventProp } from '@/util'
 
 type InnerVal<T> = T extends any[] ? Readonly<T> : T
 
+const ExternalValueSymbol = Symbol('vuetify:external-value')
+
+function getExternalValue (this: { [ExternalValueSymbol]: () => unknown }) {
+  return this[ExternalValueSymbol]()
+}
+
 // Composables
 export function useProxiedModel<
   Props extends object & { [key in Prop as `onUpdate:${Prop}`]: EventProp | undefined },
@@ -27,18 +33,21 @@ export function useProxiedModel<
   const internal = ref(!isUndefined(props[prop]) ? props[prop] : defaultValue) as Ref<Props[Prop]>
   const kebabProp = toKebabCase(prop)
   const checkKebab = kebabProp !== prop
+  function hasProp (key: string) {
+    return Object.hasOwn(vm.vnode.props ?? {}, key)
+  }
 
   const isControlled = checkKebab
     ? computed(() => {
       void props[prop]
-      return !!(
-        (vm.vnode.props?.hasOwnProperty(prop) || vm.vnode.props?.hasOwnProperty(kebabProp)) &&
-        (vm.vnode.props?.hasOwnProperty(`onUpdate:${prop}`) || vm.vnode.props?.hasOwnProperty(`onUpdate:${kebabProp}`))
+      return (
+        (hasProp(prop) || hasProp(kebabProp)) &&
+        (hasProp(`onUpdate:${prop}`) || hasProp(`onUpdate:${kebabProp}`))
       )
     })
     : computed(() => {
       void props[prop]
-      return !!(vm.vnode.props?.hasOwnProperty(prop) && vm.vnode.props?.hasOwnProperty(`onUpdate:${prop}`))
+      return hasProp(prop) && hasProp(`onUpdate:${prop}`)
     })
 
   useToggleScope(() => !isControlled.value, () => {
@@ -63,8 +72,9 @@ export function useProxiedModel<
     },
   }) as any as Ref<InnerVal<Inner>> & { readonly externalValue: Props[Prop] }
 
-  Object.defineProperty(model, 'externalValue', {
-    get: () => isControlled.value ? props[prop] : internal.value,
+  Object.defineProperties(model, {
+    [ExternalValueSymbol]: { value: () => isControlled.value ? props[prop] : internal.value },
+    externalValue: { get: getExternalValue },
   })
 
   return model

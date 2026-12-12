@@ -10,7 +10,7 @@ related:
   - /components/bottom-navigation/
   - /components/buttons/
 features:
-  github: /labs/VNavigationBtn/
+  github: /components/VNavigationBtn/
   label: 'C: VNavigationBtn'
   report: true
   spec: https://m3.material.io/components/navigation-rail
@@ -24,23 +24,9 @@ The `v-navigation-btn` component is a single destination with an icon, a label a
 
 ::: warning
 
-This feature requires [v4.3.3](/getting-started/release-notes/?version=v4.3.3)
+This feature was introduced in [v4.3.3](/getting-started/release-notes/?version=v4.3.3). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.7** may require import from `vuetify/labs/VNavigationBtn` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VNavigationBtn } from 'vuetify/labs/VNavigationBtn'
-
-export default createVuetify({
-  components: {
-    VNavigationBtn,
-  },
-})
-```
 
 ## Usage
 
@@ -81,6 +67,6 @@ Always set **text**, even with `labels="selected"` or `labels="none"`. A hidden 
 
 #### Badge
 
-To mark individual items that require user attention, you can use a dedicated `badge` prop.
+**badge** marks a destination that needs the user's attention.
 
 <ExamplesExample file="v-navigation-btn/prop-badge" />

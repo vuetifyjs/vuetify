@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} valitud',
     header: 'Sisesta kuu',
     range: {
-      title: 'Sisesta kuud',
+      title: 'Valige kuud',
+      header: 'Sisesta kuud',
     },
     ariaLabel: {
       previousYear: 'Eelmine aasta',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minut',
     second: 'Sekund',
     notAllowed: 'Väärtus ei ole lubatud',
+  },
+  passwordInput: {
+    toggle: 'Näita parooli',
   },
   pagination: {
     ariaLabel: {

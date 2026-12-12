@@ -1,22 +1,21 @@
 <template>
-  <v-container>
-    <v-row justify="center">
-      <v-heatmap
-        :cell-size="[50, 20]"
-        :columns="columns"
-        :gap="5"
-        :items="items"
-        :rows="rows"
-        :thresholds="thresholds"
-        rounded="2"
-      >
-        <template v-slot:row-header="{ row }">
-          <v-spacer></v-spacer>
-          {{ row }}
-        </template>
-      </v-heatmap>
-    </v-row>
-  </v-container>
+  <div class="overflow-x-auto py-4">
+    <v-heatmap
+      :cell-size="[50, 20]"
+      :columns="columns"
+      :gap="5"
+      :items="items"
+      :rows="rows"
+      :thresholds="thresholds"
+      class="mx-auto"
+      rounded="2"
+    >
+      <template v-slot:row-header="{ row }">
+        <v-spacer></v-spacer>
+        {{ row }}
+      </template>
+    </v-heatmap>
+  </div>
 </template>
 
 <script setup>

@@ -1,11 +1,12 @@
 ---
+emphasized: true
 meta:
   nav: Pie charts
   title: Pie chart component
   description: The pie/donut chart component is versatile and fully customizable.
   keywords: vuetify pie component, vue pie component, chart, pie, donut
 features:
-  github: /labs/VPie/
+  github: /components/VPie/
   label: 'C: VPie'
   report: true
 ---
@@ -16,19 +17,11 @@ The `v-pie` component is design to display either pie or a donut chart with inte
 
 <PageFeatures />
 
-## Installation
+::: warning
 
-Labs components require manual import and registration with the Vuetify instance.
+This feature was introduced in [v3.9.3](/getting-started/release-notes/?version=v3.9.3). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.7** may require import from `vuetify/labs/VPie` (labs).
 
-```js { resource="src/plugins/vuetify.js" }
-import { VPie } from 'vuetify/labs/VPie'
-
-export default createVuetify({
-  components: {
-    VPie,
-  },
-})
-```
+:::
 
 ## Usage
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex justify-space-around">
+  <div class="d-flex flex-wrap justify-space-around">
     <v-timeline truncate-line="start">
       <v-timeline-item>
         <template v-slot:opposite>

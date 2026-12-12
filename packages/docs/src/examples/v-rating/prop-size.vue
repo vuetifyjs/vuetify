@@ -20,11 +20,13 @@
     ></v-rating>
 
     <v-rating
+      class="flex-wrap justify-center"
       model-value="3"
       size="x-large"
     ></v-rating>
 
     <v-rating
+      class="flex-wrap justify-center"
       model-value="3"
       size="72"
     ></v-rating>

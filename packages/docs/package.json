@@ -4,7 +4,7 @@
   "description": "A Vue.js project",
   "private": true,
   "author": "John Leider <john@vuetifyjs.com>",
-  "version": "4.3.3",
+  "version": "4.4.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vuetifyjs/vuetify.git",
@@ -39,7 +39,6 @@
     "vee-validate": "catalog:",
     "vue": "catalog:",
     "vue-i18n": "catalog:",
-    "vue-instantsearch": "catalog:",
     "vue-router": "catalog:",
     "vuetify": "workspace:*"
   },
@@ -61,7 +60,6 @@
     "@vuetify/api-generator": "workspace:*",
     "@yankeeinlondon/builder-api": "catalog:",
     "ajv": "catalog:",
-    "algoliasearch-helper": "catalog:",
     "async-es": "catalog:",
     "date-fns": "catalog:",
     "eslint": "catalog:",
@@ -80,6 +78,7 @@
     "unplugin-auto-import": "catalog:",
     "unplugin-fonts": "catalog:",
     "unplugin-vue-components": "catalog:",
+    "vite": "catalog:",
     "vite-plugin-md": "catalog:",
     "vite-plugin-pages": "catalog:",
     "vite-plugin-pwa": "catalog:",

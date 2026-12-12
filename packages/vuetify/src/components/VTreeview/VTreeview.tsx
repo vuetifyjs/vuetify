@@ -53,7 +53,7 @@ export const makeVTreeviewProps = propsFactory({
     collapseIcon: '$treeviewCollapse',
     expandIcon: '$treeviewExpand',
     slim: true,
-  }), ['nav', 'openStrategy']),
+  }), ['nav', 'openStrategy', 'segmented']),
 
   modelValue: Array,
 }, 'VTreeview')
@@ -167,6 +167,7 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
         <VList
           ref={ vListRef }
           { ...listProps }
+          segmented={ false }
           class={[
             'v-treeview',
             {

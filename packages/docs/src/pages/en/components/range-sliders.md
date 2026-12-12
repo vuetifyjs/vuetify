@@ -1,5 +1,4 @@
 ---
-emphasized: true
 meta:
   nav: Range sliders
   title: Range Slider component
