@@ -78,6 +78,32 @@ describe('VMenu', () => {
     expect(document.activeElement).toBe(input)
   })
 
+  it('should return focus to an activator inside a dialog after clicking an item', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VCard>
+          <VBtn data-testid="btn">
+            Open
+            <VMenu activator="parent">
+              <VList>
+                <VListItem data-testid="item" link>Item</VListItem>
+              </VList>
+            </VMenu>
+          </VBtn>
+        </VCard>
+      </VDialog>
+    ))
+
+    const btn = screen.getByTestId('btn')
+    await userEvent.click(btn)
+    await expect.poll(() => screen.queryByTestId('item')).toBeVisible()
+
+    await userEvent.click(screen.getByTestId('item'))
+    await expect.poll(() => screen.queryByTestId('item')).toBeNull()
+
+    expect(document.activeElement).toBe(btn)
+  })
+
   it('should close when Tab exits the content with no next focusable element', async () => {
     const model = ref(false)
     render(() => (

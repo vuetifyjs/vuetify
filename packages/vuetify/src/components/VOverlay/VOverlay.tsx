@@ -269,7 +269,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       const el = activatorEl.value
       if (!el || !el.isConnected) return
       // Skip submenus; the outermost close in the cascade will restore focus.
-      if (el.closest('.v-overlay__content')) return
+      if (el.closest('.v-menu > .v-overlay__content')) return
 
       if (contentEl.value?._clickOutside?.lastMousedownWasOutside) return
 
@@ -304,8 +304,14 @@ export const VOverlay = genericComponent<OverlaySlots>()({
           contentEl.value._clickOutside.lastMousedownWasOutside = false
         }
       } else {
-        if (contentEl.value && (!props.openOnHover || props._submenu)) contentEl.value.inert = true
         returnFocusToActivator()
+        if (
+          contentEl.value &&
+          (!props.openOnHover || props._submenu) &&
+          !contentEl.value.contains(getActiveElement())
+        ) {
+          contentEl.value.inert = true
+        }
       }
     }, { flush: 'post' })
 
