@@ -1,5 +1,14 @@
 [
   {
+    "title": "November 2026 Update",
+    "image": "https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/november-hero.png",
+    "shortDescription": "v4.4.0 moves every labs component into the core, adds drag and drop, and makes type-checking up to 3x faster. A few components changed their API on the way out of labs, so check the list before you update.",
+    "date": "December 13, 2026",
+    "author": "Jacek Czarniecki",
+    "avatar": "https://cdn.vuetifyjs.com/docs/images/team/j-sek.png",
+    "to": "/blog/november-2026-update"
+  },
+  {
     "title": "Announcing Vuetify0 v1.4",
     "shortDescription": "Vuetify0 v1.4 is out. It adds TimePicker and createCalendar, and useDate now works without an adapter and handles non-Gregorian calendars.",
     "date": "November 20, 2026",
