@@ -1,0 +1,11 @@
+{
+  "description": "A floating toolbar that can collapse into the content of its default slot.",
+  "props": {
+    "collapsed": "Hides the **prepend** and **append** slots and removes the toolbar's background and elevation.",
+    "direction": "Arranges the toolbar content in a row or a column."
+  },
+  "slots": {
+    "append": "Content after the default slot. Hidden while **collapsed**.",
+    "prepend": "Content before the default slot. Hidden while **collapsed**."
+  }
+}

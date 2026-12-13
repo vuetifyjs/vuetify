@@ -96,6 +96,7 @@
   "components/file-inputs": ["VFileInput"],
   "components/file-upload": ["VFileUpload"],
   "components/floating-action-buttons": ["VFab"],
+  "components/floating-toolbars": ["VFloatingToolbar"],
   "components/footers": ["VFooter"],
   "components/forms": ["VForm"],
   "components/grids": ["VCol", "VContainer", "VRow", "VSpacer"],

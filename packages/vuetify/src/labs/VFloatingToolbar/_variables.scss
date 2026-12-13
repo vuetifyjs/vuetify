@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use '../../styles/settings';
+@use '../../styles/tools';
+
+// VFloatingToolbar
+$floating-toolbar-background: rgb(var(--v-theme-surface-light)) !default;
+$floating-toolbar-color: tools.theme-color('on-surface-light', var(--v-high-emphasis-opacity)) !default;
+$floating-toolbar-border-color: settings.$border-color-root !default;
+$floating-toolbar-border-radius: map.get(settings.$rounded, 'pill') !default;
+$floating-toolbar-border-style: settings.$border-style-root !default;
+$floating-toolbar-border-thin-width: thin !default;
+$floating-toolbar-border-width: 0 !default;
+$floating-toolbar-elevation: 3 !default;
+$floating-toolbar-gap: 4px !default;
+$floating-toolbar-offset: 16px !default;
+$floating-toolbar-padding: 8px !default;
+$floating-toolbar-transition: 350ms settings.$decelerated-easing !default;
+$floating-toolbar-vertical-offset: 24px !default;
+
+// Lists
+$floating-toolbar-border: (
+  $floating-toolbar-border-color,
+  $floating-toolbar-border-style,
+  $floating-toolbar-border-width,
+  $floating-toolbar-border-thin-width
+) !default;
+
+$floating-toolbar-theme: (
+  $floating-toolbar-background,
+  $floating-toolbar-color
+) !default;
