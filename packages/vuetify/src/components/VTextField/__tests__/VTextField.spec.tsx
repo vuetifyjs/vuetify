@@ -226,4 +226,15 @@ describe('VTextField', () => {
     await wrapper.setProps({ counter: false })
     expect(wrapper.find('.v-counter').exists()).toBe(true)
   })
+
+  it('does not reference a missing label element', () => {
+    const wrapper = mountFunction(
+      <VTextField aria-label="Items per page" />
+    )
+
+    const input = wrapper.find('input')
+    expect(wrapper.find('.v-field-label').exists()).toBe(false)
+    expect(input.attributes('aria-labelledby')).toBeUndefined()
+    expect(input.attributes('aria-label')).toBe('Items per page')
+  })
 })
