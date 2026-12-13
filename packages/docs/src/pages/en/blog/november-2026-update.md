@@ -154,13 +154,13 @@ Labs is where new components settle before they get the semver promise. v4.4.0 e
 
 [VMap](/components/maps/) is the youngest of them, added in v4.3.2. It renders the SVG markup your app provides and makes every shape with an `id` a region: selectable, colored from your data and labelled in a tooltip, with panning and zooming. The `dots` variant draws the same map as a grid of dots, and `markers` pin points that open a popup on click. It's meant for dashboards and region pickers, not as a replacement for GIS libraries: it has no tiles and no geographic coordinates.
 
-<!-- MEDIA: screenshot, VMap in the dots variant with a few markers, one popup open -->
+<video src="https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/vmap.webm" aria-label="VMap in the dots variant with markers and an open popup" width="100%" autoplay loop muted playsinline controls></video>
 
 VMaskInput got the most work before its promotion ([#23466](https://github.com/vuetifyjs/vuetify/pull/23466)). Besides the gaps described in [Before you update](#before-you-update), it shows the rest of the format greyed out after the caret while you type. Masks can also be built from segments of varying length with a range, so an IP address can be typed as `192.168.1.1` and each part stays within 0–255. When the format depends on the input, such as a card number that switches to the American Express layout, `mask` accepts a function.
 
 VVideo replaced its `header` slot with `overlay`, which covers the whole video. Its children are centered by default, and `align-self-*` and `ms-auto` move them to any edge or corner.
 
-<!-- MEDIA: screenshot, VVideo with overlay items in the corners: title top-start, link top-end, chapter navigation at the bottom -->
+![VVideo with a title in the top-start corner, a link in the top-end corner and chapter navigation at the bottom](https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/vvideo-overlay.png "VVideo overlay"){ width=100% }
 
 ### Drag, swipe and passwords { #drag-swipe-passwords }
 
@@ -168,7 +168,7 @@ Drag and drop was requested over six years ago ([#12716](https://github.com/vuet
 
 [VSwipe](/components/swipe/) is built on `v-drag`. Wrap a list item or a card, and users can swipe it away or reveal the actions behind it. `trigger-delay` makes them hold past the threshold for a moment before the action fires, which guards against accidental swipes ([#23458](https://github.com/vuetifyjs/vuetify/pull/23458)).
 
-<!-- MEDIA: video, VSwipe list: one item swiped away to dismiss, another swiped to reveal actions -->
+<video src="https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/vswipe.webm" aria-label="List items swiped away to dismiss and swiped to reveal actions" width="100%" autoplay loop muted playsinline controls></video>
 
 [VPasswordInput](/components/password-inputs/) is a text field with a show/hide toggle and an optional strength meter ([#23455](https://github.com/vuetifyjs/vuetify/pull/23455)).
 
@@ -176,15 +176,15 @@ Drag and drop was requested over six years ago ([#12716](https://github.com/vuet
 
 Color props accept more than theme names and hex values. Gradients and `url()` images go to the background, and `oklch()`, `light-dark()`, `color-mix()`, `contrast-color()` and `color(display-p3 …)` work as colors ([#23348](https://github.com/vuetifyjs/vuetify/pull/23348)).
 
-<!-- MEDIA: screenshot, buttons and cards with a linear-gradient, an oklch() color and a light-dark() color -->
+![Buttons and cards colored with a linear-gradient, an oklch() color and a light-dark() color](https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/color-gradients.png "CSS colors"){ width=100% }
 
 VDatePicker and VTimePicker can switch to [Material Design 3](/features/md3-date-pickers/) sizes and typography through SASS variables. [VDateRangePicker](/components/date-range-pickers/) gets a `scrollable` month view: a single column of months, as in the MD3 mobile layout ([#23361](https://github.com/vuetifyjs/vuetify/pull/23361), thanks [ardaalkan](https://github.com/ardaalkan)). The VTimePicker clock can be operated from the keyboard ([#22604](https://github.com/vuetifyjs/vuetify/pull/22604), thanks [ikushum](https://github.com/ikushum)).
 
-<!-- MEDIA (optional): screenshot, VDatePicker and VTimePicker side by side with MD3 sizes and typography -->
+<video src="https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/md3-pickers.webm" aria-label="VDatePicker and VTimePicker with MD3 sizes and typography" width="100%" autoplay loop muted playsinline controls></video>
 
 Smaller additions include a `draggable` VSlideGroup that scrolls when dragged with a mouse ([9172249](https://github.com/vuetifyjs/vuetify/commit/9172249a6c02ae8b3c51c995d4110515b9c41bea)), a per-column initial sort order in VDataTable ([#23380](https://github.com/vuetifyjs/vuetify/pull/23380), thanks [ardaalkan](https://github.com/ardaalkan)), a `no-flip` prop that keeps menus and tooltips on their side instead of flipping to the opposite one ([#22642](https://github.com/vuetifyjs/vuetify/pull/22642), thanks [mattgilbertnet](https://github.com/mattgilbertnet)) and a `segmented` VList.
 
-<!-- MEDIA: screenshot, segmented VList: items as separate rounded surfaces with small gaps, outer corners rounded more -->
+<video src="https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/segmented-list.webm" aria-label="Segmented VList with items as separate rounded surfaces" width="100%" autoplay loop muted playsinline controls></video>
 
 **Details:**
 
