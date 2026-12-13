@@ -36,6 +36,26 @@ describe('VSlider', () => {
     expect(model.value).toBeDefined()
   })
 
+  it.each([
+    [0, 0.3, 0.1, 4],
+    [0, 0.7, 0.1, 8],
+    [0, 1.7, 0.1, 18],
+  ])('should render a tick at max for min %s, max %s and step %s', async (min, max, step, count) => {
+    render(() => <VSlider min={ min } max={ max } step={ step } showTicks="always" />)
+
+    const ticks = screen.getAllByCSS('.v-slider-track__tick')
+    expect(ticks).toHaveLength(count)
+    expect(ticks.at(-1)).toHaveClass('v-slider-track__tick--last')
+  })
+
+  it('should not render a tick past max when max is not on a step', async () => {
+    render(() => <VSlider min={ 0 } max={ 1 } step={ 0.3 } showTicks="always" />)
+
+    const ticks = screen.getAllByCSS('.v-slider-track__tick')
+    expect(ticks).toHaveLength(4)
+    expect(ticks.at(-1)).not.toHaveClass('v-slider-track__tick--last')
+  })
+
   it.each(['default', 'pill'] as const)('should fill track from the end when reversed (%s)', async variant => {
     render(() => <VSlider variant={ variant } modelValue={ 30 } reverse />)
 

@@ -351,13 +351,15 @@ export const useSlider = ({
     if (!showTicks.value) return []
 
     if (!props.ticks) {
-      return numTicks.value !== Infinity ? createRange(numTicks.value + 1).map(t => {
-        const value = min.value + (t * step.value)
-        return {
+      if (numTicks.value === Infinity) return []
+
+      return createRange(Math.floor(numTicks.value) + 2)
+        .map(t => parseFloat((min.value + t * step.value).toFixed(decimals.value)))
+        .filter(value => value <= max.value)
+        .map(value => ({
           value,
           position: position(value),
-        }
-      }) : []
+        }))
     }
     if (Array.isArray(props.ticks)) return props.ticks.map(t => ({ value: t, position: position(t), label: t.toString() }))
     return Object.keys(props.ticks).map(key => ({
