@@ -197,18 +197,18 @@ Smaller additions include a `draggable` VSlideGroup that scrolls when dragged wi
 
 These fixes shipped in v4.3.x patches and are part of v4.4.0 too:
 
-| Fix | Version | Link |
-|-----|---------|------|
-| Forms with many fields mount as fast as in v4.2.x, because idle field loaders no longer force a layout | v4.3.4 | [#23394](https://github.com/vuetifyjs/vuetify/pull/23394), thanks [lazerg](https://github.com/lazerg) |
-| Menus taller than the window settle at fractional display scaling, such as 125% on Windows, instead of looping on ResizeObserver errors | v4.3.4 | [5f5faf5](https://github.com/vuetifyjs/vuetify/commit/5f5faf5bb90cf43583cbb5126c54306536aee259) |
-| Disabled fields, and fields in a disabled or readonly form, don't take a value picked from a menu kept open by the app | v4.3.3 | [#23375](https://github.com/vuetifyjs/vuetify/pull/23375), thanks [Xapollon430](https://github.com/Xapollon430) |
-| VDialog with `close-on-back` closes on Back from the first page of a visit | v4.3.4 | [#23334](https://github.com/vuetifyjs/vuetify/pull/23334), thanks [veardk](https://github.com/veardk) |
-| Clicking outside a menu closes it while an overlay inside it is open | v4.3.4 | [#23400](https://github.com/vuetifyjs/vuetify/pull/23400), thanks [KrushnXGIT](https://github.com/KrushnXGIT) |
-| An overlay opened from another overlay respects its `z-index` | v4.3.5 | [#23414](https://github.com/vuetifyjs/vuetify/pull/23414) |
-| Date differences are correct across daylight saving time, including the day count in the VDatePicker range header | v4.3.3 | [3d23fbd](https://github.com/vuetifyjs/vuetify/commit/3d23fbdd81ca88845b9f8137ccd12277911cd327), [#23358](https://github.com/vuetifyjs/vuetify/pull/23358), thanks [b84330808](https://github.com/b84330808) |
-| Escape in a VSnackbar reaches the dialog below it | v4.3.4 | [#23396](https://github.com/vuetifyjs/vuetify/pull/23396), thanks [lazerg](https://github.com/lazerg) |
-| Select menus attached to a navigation drawer scroll | v4.3.6 | [4cf555e](https://github.com/vuetifyjs/vuetify/commit/4cf555e007782e945842fa46cb69bd9a4058dcab) |
-| Focus that escapes a dialog's focus trap is pulled back | v3.13.8 | [#23368](https://github.com/vuetifyjs/vuetify/pull/23368), thanks [educbraga](https://github.com/educbraga) |
+| Version | Fix | Link |
+|---------|-----|------|
+| v4.3.4 | Forms with many fields mount as fast as in v4.2.x, because idle field loaders no longer force a layout | [#23394](https://github.com/vuetifyjs/vuetify/pull/23394), thanks [lazerg](https://github.com/lazerg) |
+| v4.3.4 | Menus taller than the window settle at fractional display scaling, such as 125% on Windows, instead of looping on ResizeObserver errors | [5f5faf5](https://github.com/vuetifyjs/vuetify/commit/5f5faf5bb90cf43583cbb5126c54306536aee259) |
+| v4.3.3 | Disabled fields, and fields in a disabled or readonly form, don't take a value picked from a menu kept open by the app | [#23375](https://github.com/vuetifyjs/vuetify/pull/23375), thanks [Xapollon430](https://github.com/Xapollon430) |
+| v4.3.4 | VDialog with `close-on-back` closes on Back from the first page of a visit | [#23334](https://github.com/vuetifyjs/vuetify/pull/23334), thanks [veardk](https://github.com/veardk) |
+| v4.3.4 | Clicking outside a menu closes it while an overlay inside it is open | [#23400](https://github.com/vuetifyjs/vuetify/pull/23400), thanks [KrushnXGIT](https://github.com/KrushnXGIT) |
+| v4.3.5 | An overlay opened from another overlay respects its `z-index` | [#23414](https://github.com/vuetifyjs/vuetify/pull/23414) |
+| v4.3.3 | Date differences are correct across daylight saving time, including the day count in the VDatePicker range header | [3d23fbd](https://github.com/vuetifyjs/vuetify/commit/3d23fbdd81ca88845b9f8137ccd12277911cd327), [#23358](https://github.com/vuetifyjs/vuetify/pull/23358), thanks [b84330808](https://github.com/b84330808) |
+| v4.3.4 | Escape in a VSnackbar reaches the dialog below it | [#23396](https://github.com/vuetifyjs/vuetify/pull/23396), thanks [lazerg](https://github.com/lazerg) |
+| v4.3.6 | Select menus attached to a navigation drawer scroll | [4cf555e](https://github.com/vuetifyjs/vuetify/commit/4cf555e007782e945842fa46cb69bd9a4058dcab) |
+| v3.13.8 | Focus that escapes a dialog's focus trap is pulled back | [#23368](https://github.com/vuetifyjs/vuetify/pull/23368), thanks [educbraga](https://github.com/educbraga) |
 
 The patches also include a11y fixes for reduced motion in VMessages and for forced-colors mode in VBtnGroup and VProgressCircular.
 
