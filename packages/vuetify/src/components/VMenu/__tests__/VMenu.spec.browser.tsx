@@ -569,6 +569,84 @@ describe('VMenu', () => {
     await expect.poll(() => screen.queryByTestId('menu-content')).toBeNull()
   })
 
+  describe('enter transition', () => {
+    beforeEach(() => commands.setReduceMotionDisabled())
+
+    afterEach(() => commands.setReduceMotionEnabled())
+
+    it('should stay open when hovering the content', async () => {
+      let entered = false
+      render(() => (
+        <VMenu openOnHover openDelay={ 100 } closeDelay={ 50 } onAfterEnter={ () => entered = true }>
+          {{
+            activator: ({ props }: any) => <VBtn data-testid="activator" { ...props }>Menu</VBtn>,
+            default: () => (
+              <VList>
+                <VListItem data-testid="item" title="Item" />
+              </VList>
+            ),
+          }}
+        </VMenu>
+      ))
+
+      await userEvent.hover(screen.getByTestId('activator'))
+      await expect.poll(() => screen.queryByTestId('item')).toBeTruthy()
+      await userEvent.hover(screen.getByTestId('item'), { force: true })
+      await expect.poll(() => entered).toBe(true)
+      await wait(100)
+
+      expect(screen.getByTestId('item')).toBeVisible()
+    })
+
+    it('should not let a double-click on the activator reach the content', async () => {
+      const clicked: string[] = []
+      render(() => (
+        <VMenu location="center">
+          {{
+            activator: ({ props }: any) => <VBtn data-testid="activator" { ...props }>Menu</VBtn>,
+            default: () => (
+              <VList>
+                {['1', '2', '3'].map(value => <VListItem title={ value } onClick={ () => clicked.push(value) } />)}
+              </VList>
+            ),
+          }}
+        </VMenu>
+      ))
+
+      const activator = screen.getByTestId('activator')
+      await userEvent.click(activator)
+      await wait(50)
+      await userEvent.click(activator, { force: true })
+      await expect.poll(() => document.querySelector('.v-overlay--active')).toBeNull()
+
+      expect(clicked).toEqual([])
+    })
+
+    it('should accept pointer events after reopening during the leave transition', async () => {
+      const model = ref(false)
+      let entered = 0
+      render(() => (
+        <>
+          <VBtn id="activator">Menu</VBtn>
+          <VMenu v-model={ model.value } activator="#activator" onAfterEnter={ () => entered++ }>
+            <VList>
+              <VListItem data-testid="item" title="Item" />
+            </VList>
+          </VMenu>
+        </>
+      ))
+
+      model.value = true
+      await expect.poll(() => entered).toBe(1)
+      model.value = false
+      await wait(30)
+      model.value = true
+      await expect.poll(() => entered).toBe(2)
+
+      expect(getComputedStyle(screen.getByTestId('item')).pointerEvents).toBe('auto')
+    })
+  })
+
   describe('window inside a menu above the activator', () => {
     beforeEach(() => commands.setReduceMotionDisabled())
 
