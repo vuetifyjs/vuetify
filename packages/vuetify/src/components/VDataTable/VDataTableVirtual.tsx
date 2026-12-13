@@ -2,7 +2,7 @@
 import { makeDataTableProps } from './VDataTable'
 import { VDataTableHeaders } from './VDataTableHeaders'
 import { VDataTableRow } from './VDataTableRow'
-import { expansionNodes, VDataTableRows } from './VDataTableRows'
+import { expansionNodes, getStripeClass, VDataTableRows } from './VDataTableRows'
 import { VTable } from '@/components/VTable'
 import { VVirtualScrollItem } from '@/components/VVirtualScroll/VVirtualScrollItem'
 
@@ -139,11 +139,17 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
       itemKey: getRowKey as SelectItemKey,
     }, flatItems)
 
+    const rowIndexes = computed(() => {
+      let rowIndex = 0
+      return flatItems.value.map(item => item.type === 'item' ? rowIndex++ : -1)
+    })
+
     const displayItems = computed(() =>
       computedItems.value
         .map(item => ({
           ...item.raw,
           virtualIndex: item.index,
+          rowIndex: rowIndexes.value[item.index],
         }))
     )
 
@@ -305,8 +311,9 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
                             const { props: rowProps, ...itemSlot } = itemSlotProps
                             const index = itemSlotProps.internalItem.virtualIndex ?? itemSlotProps.internalItem.index
                             const itemExpanded = isExpanded(itemSlotProps.internalItem)
+                            const stripe = getStripeClass(itemSlotProps.internalItem.rowIndex!)
                             const expandedRows = itemExpanded && slots['expanded-row']
-                              ? expansionNodes(slots['expanded-row'](itemSlot))
+                              ? expansionNodes(slots['expanded-row'](itemSlot), stripe)
                               : []
 
                             // rows that stay never resize, so a shrunk slot reports nothing
@@ -351,7 +358,7 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
                                       onUpdate:height={ height => setExpandedHeight(index, 0, height) }
                                     >
                                       { ({ itemRef }) => (
-                                        <tr class="v-data-table__tr--expanded" ref={ itemRef }>
+                                        <tr class={['v-data-table__tr--expanded', stripe]} ref={ itemRef }>
                                           <td colspan={ columns.value.length }>
                                             { props.expandTransition
                                               ? (

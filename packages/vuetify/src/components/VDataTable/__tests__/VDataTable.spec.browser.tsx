@@ -372,7 +372,7 @@ describe('VDataTable', () => {
     const striped = screen.getAllByCSS('tbody > tr')
       .map(row => getComputedStyle(row).backgroundImage !== 'none')
 
-    expect(striped).toEqual([true, false, false, false, true, false])
+    expect(striped).toEqual([true, true, true, false, true, false])
 
     const padding = screen.getAllByCSS('tbody > tr:nth-child(-n+3) > td:first-child')
       .map(cell => getComputedStyle(cell).paddingLeft)
