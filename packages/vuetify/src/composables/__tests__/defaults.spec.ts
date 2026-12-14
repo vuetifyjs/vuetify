@@ -7,7 +7,7 @@ import { useDefaults } from '@/composables/defaults'
 
 // Utilities
 import { mount } from '@vue/test-utils'
-import { defineComponent, h } from 'vue'
+import { computed, defineComponent, h, nextTick, shallowRef, watch } from 'vue'
 import { createVuetify } from '@/framework'
 
 describe('defaults', () => {
@@ -56,6 +56,47 @@ describe('defaults', () => {
     expect(wrapper.attributes('style')).toContain('color: red;')
     expect(wrapper.attributes('style')).toContain('background: blue;')
     expect(wrapper.attributes('style')).toContain('caret-color: blue;')
+  })
+
+  it('updates computed values when adding or removing overrides that match Vue prop defaults', async () => {
+    const vuetify = createVuetify({
+      defaults: { Probe: { disabled: true }, global: { startAngle: 90 } },
+    })
+    const angles: number[] = []
+    const Probe = defineComponent({
+      name: 'Probe',
+      props: { disabled: Boolean, startAngle: { type: Number, default: 0 } },
+      setup (props) {
+        const defaults = useDefaults(props)
+        const disabled = computed(() => defaults.disabled)
+        const angle = computed(() => defaults.startAngle)
+        watch(angle, value => angles.push(value))
+        return () => h('button', { disabled: disabled.value }, angle.value)
+      },
+    })
+
+    const overrides = shallowRef<{ disabled?: boolean, 'start-angle'?: number }>({ 'start-angle': 0 })
+    const wrapper = mount(() => h(Probe, overrides.value), {
+      global: { plugins: [vuetify] },
+    })
+    const button = wrapper.get('button')
+    expect(button.element.disabled).toBe(true)
+    expect(button.text()).toBe('0')
+
+    overrides.value = { disabled: false }
+    await nextTick()
+    expect(button.element.disabled).toBe(false)
+    expect(button.text()).toBe('90')
+
+    overrides.value = { 'start-angle': 45 }
+    await nextTick()
+    expect(button.element.disabled).toBe(true)
+    expect(button.text()).toBe('45')
+
+    overrides.value = {}
+    await nextTick()
+    expect(button.text()).toBe('90')
+    expect(angles).toEqual([90, 45, 90])
   })
 
   it.each([false, true])('keeps nested root defaults under a provideDefaults ancestor (ancestor: %s)', hasAncestor => {

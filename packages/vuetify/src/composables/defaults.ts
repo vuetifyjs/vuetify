@@ -1,5 +1,5 @@
 // Utilities
-import { computed, inject, provide, ref, shallowRef, toRef, unref, watchEffect } from 'vue'
+import { computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRef, unref, watchEffect } from 'vue'
 import { isString } from '@/util'
 import { getCurrentInstance } from '@/util/getCurrentInstance'
 import { mergeDeep, toKebabCase } from '@/util/helpers'
@@ -104,7 +104,7 @@ export function injectNestedDefaults<T = Record<string, unknown>> (name: string)
 }
 
 function propIsDefined (vnode: VNode, prop: string) {
-  return vnode.props && (typeof vnode.props[prop] !== 'undefined' ||
+  return !!vnode.props && (typeof vnode.props[prop] !== 'undefined' ||
     typeof vnode.props[toKebabCase(prop)] !== 'undefined')
 }
 
@@ -121,13 +121,38 @@ export function internalUseDefaults (
   }
 
   const componentDefaults = computed(() => defaults.value?.[props._as ?? name])
+  const defaultKeys = computed(() => {
+    const component = componentDefaults.value
+    const global = defaults.value?.global
+    if (!component && !global) return undefined
+    return new Set([...Object.keys(component ?? {}), ...Object.keys(global ?? {})])
+  })
+  const overrides: Record<string, Ref<boolean>> = Object.create(null)
+
+  // Vue can resolve an omitted prop and an explicit override to the same value.
+  onBeforeUpdate(() => {
+    for (const prop in overrides) {
+      overrides[prop].value = propIsDefined(vm.vnode, prop)
+    }
+  })
+
   const _props = new Proxy(props, {
     get (target, prop: string) {
       const propValue = Reflect.get(target, prop)
       if (prop === 'class' || prop === 'style') {
         return [componentDefaults.value?.[prop], propValue].filter(v => v != null)
       }
-      if (propIsDefined(vm.vnode, prop)) return propValue
+
+      if (!defaultKeys.value?.has(prop)) return propValue
+
+      const defined = propIsDefined(vm.vnode, prop)
+      if (propValue !== undefined) {
+        overrides[prop] ??= shallowRef(defined)
+        // Pre-flush watchers can read the new vnode before onBeforeUpdate runs.
+        void overrides[prop].value
+      }
+      if (defined) return propValue
+
       const _componentDefault = componentDefaults.value?.[prop]
       if (_componentDefault !== undefined) return _componentDefault
       const _globalDefault = defaults.value?.global?.[prop]
