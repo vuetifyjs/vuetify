@@ -20,7 +20,7 @@ export function weekInfo (locale: string): { firstDay: number, firstWeekSize: nu
     VE VI WS YE ZA ZW`.includes(code): {
       return { firstDay: 0, firstWeekSize: 1 }
     }
-    case `AI AL AM AR AU AZ BA BM BN BY CL CM CN CR CY EC GE HR KG KZ LB LK LV
+    case `AE AI AL AM AR AU AZ BA BM BN BY CL CM CN CR CY EC GE HR KG KZ LB LK LV
     MD ME MK MN MY NZ RO RS SI TJ TM TR UA UY UZ VN XK`.includes(code): {
       return { firstDay: 1, firstWeekSize: 1 }
     }
@@ -28,7 +28,7 @@ export function weekInfo (locale: string): { firstDay: number, firstWeekSize: nu
     IT LI LT LU MC MQ NL NO PL RE RU SE SK SM VA`.includes(code): {
       return { firstDay: 1, firstWeekSize: 4 }
     }
-    case `AE AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY`.includes(code): {
+    case `AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY`.includes(code): {
       return { firstDay: 6, firstWeekSize: 1 }
     }
     case code === 'MV': {
