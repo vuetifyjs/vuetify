@@ -19,7 +19,7 @@ Two years ago I wrote the first State of the Union and promised it would be the 
 
 ![Hero image for State of the Union 2026](https://cdn.vuetifyjs.com/docs/images/blog/state-of-the-union-2026/state-of-the-union-2026-hero.png "State of the Union 2026 hero image"){ height=112 }
 
-🖊️ John Leider • 📅 November 23rd, 2026
+🖊️ John Leider • 📅 December 14th, 2026
 
 <PromotedEntry />
 
@@ -49,7 +49,7 @@ The short version of the last two years: weekly downloads of `vuetify` more than
 
 ## Looking Back – The Journey So Far { #looking-back }
 
-![Timeline of Vuetify milestones from September 2024 to November 2026](https://cdn.vuetifyjs.com/docs/images/blog/state-of-the-union-2026/timeline.png "Vuetify milestones, September 2024 to November 2026")
+![Timeline of Vuetify milestones from September 2024 to December 2026](https://cdn.vuetifyjs.com/docs/images/blog/state-of-the-union-2026/timeline.png "Vuetify milestones, September 2024 to December 2026")
 
 ### The reset
 
@@ -59,7 +59,7 @@ So I changed how I build the team. A job listing drew over 130 applications, and
 
 <AboutTeamMember v-if="jacek" v-bind="{ member: jacek }" class="mb-4" />
 
-Having Jacek run the framework freed me to work on the bigger architectural questions, and it shows. That turned out to matter more than I expected, because when the money ran out, the two of us became the team that kept shipping. He wrote four of this year's monthly updates himself, and so far every 2026 minor on the roadmap has landed in its target quarter.
+Having Jacek run the framework freed me to work on the bigger architectural questions, and it shows. That turned out to matter more than I expected, because when the money ran out, the two of us became the team that kept shipping. He wrote several of this year's monthly updates himself, and so far every 2026 minor on the roadmap has landed in its target quarter.
 
 ### Vuetify 3, finished properly
 
@@ -77,13 +77,14 @@ Vuetify 3 kept improving right up to its last minor:
 
 We also wanted the upgrade to be boring. Every breaking change in v4 can be reverted with a drop-in snippet, so you can upgrade first and migrate visuals at your own pace. The [upgrade guide](/getting-started/upgrade-guide/), [vuetify-codemods](https://github.com/vuetifyjs/vuetify-codemods), the [ESLint plugin](https://github.com/vuetifyjs/eslint-plugin-vuetify), and new tools in Vuetify MCP all shipped to support it.
 
-Then the minors came on schedule. The [2026 roadmap](/introduction/roadmap/) targeted one per quarter, and each landed inside its quarter:
+Then the minors came on schedule. The [2026 roadmap](/introduction/roadmap/) planned a minor each quarter, and each landed inside its quarter:
 
 * [**v4.1 (Ascendant)**](/getting-started/release-notes/?version=v4.1.0) in June promoted seven components from labs, including [`v-file-upload`](/components/file-upload/), [`v-date-input`](/components/date-inputs/), and [`v-color-input`](/components/color-inputs/).
 * [**v4.2 (Crusader)**](/getting-started/release-notes/?version=v4.2.0) in September made `@vuetify/v0` Vuetify's first runtime dependency.
 * [**v4.3 (Paladin)**](/blog/announcing-vuetify-4.3/) in October added right-click menus to [`v-menu`](/components/menus/), opt-in Material Design Expressive styles for 7 components, and steadier SSR layouts.
+* [**v4.4 (Arbiter)**](/getting-started/release-notes/?version=v4.4.0) on December 8th emptied labs, added the long-requested `v-drag` and `v-drop` directives, and rewrote the type declarations so TypeScript has far less to check.
 
-Since the last State of the Union we've published **118 stable releases** of `vuetify`. Patches now ship weekly.
+Since the last State of the Union we've published more than **120 stable releases** of `vuetify`. Patches now ship weekly.
 
 ### Vuetify0
 
@@ -120,7 +121,7 @@ When you write a State of the Union, you're making promises in public. Here's ho
 | Make sure we never hit a funding crisis like that again | **Not kept.** More on that [below](#funding). |
 | "This is just the first of many blog posts to come" | **Kept.** There's been an update every month since April 2025. |
 
-And one promise we made since: in May 2026 we said that by November 1st, 2026, labs would be drained, with every component either graduating or being retired. **We missed that.** v4.1 and v4.3 promoted ten components out of labs, but v4.3 also added new ones, and the roadmap still has a list of labs components targeted for Q4. I'd rather tell you that here than let it quietly disappear from the roadmap.
+And one promise we made since: in May 2026 we said that by November 1st, 2026, labs would be drained, with every component either graduating or being retired. **We missed that date.** v4.1 and v4.3 promoted ten components out of labs, but v4.3 also added new ones. [v4.4](/getting-started/release-notes/?version=v4.4.0) finished the job on December 8th, five weeks late, by promoting the last 16 components and directives. I'd rather tell you that here than let the date quietly disappear.
 
 ## Current State – Where We Are Now { #current-state }
 
@@ -128,11 +129,11 @@ And one promise we made since: in May 2026 we said that by November 1st, 2026, l
 
 In the 2024 post I was excited that Vuetify 3 had passed Vuetify 2. Since then, usage has more than doubled.
 
-![Monthly npm downloads of vuetify from January 2024 to October 2026](https://cdn.vuetifyjs.com/docs/images/blog/state-of-the-union-2026/downloads.png "Monthly npm downloads of vuetify")
+![Monthly npm downloads of vuetify from January 2024 to November 2026](https://cdn.vuetifyjs.com/docs/images/blog/state-of-the-union-2026/downloads.png "Monthly npm downloads of vuetify")
 
 * `vuetify` had **618,714** downloads in the week of November 15–21, 2024. In the same week this year, November 16–22, it had **1,396,782**.
-* All of 2024 was **28.4 million** downloads, and 2025 was **34.1 million**. 2026 passed both with more than a month to go, at **45.2 million** through November 22nd.
-* Since January 2024, **287 people** have committed to the framework, **1,261 pull requests** were merged, and the open issue backlog went from about **737** to **223**.
+* All of 2024 was **28.4 million** downloads, and 2025 was **34.1 million**. 2026 passed both with time to spare, and stands at **51.0 million** through December 13th.
+* Since January 2024, **299 people** have committed to the framework, **1,289 pull requests** were merged, and the open issue backlog went from about **737** to **187**.
 
 Here's the same chart I shared in 2024, two years later:
 
@@ -151,7 +152,7 @@ For a business, the real question is simple: can we bet on this? Here's the answ
 * **Real apps, already on 4.** Open source projects like [Mealie](https://github.com/mealie-recipes/mealie) and [Modoboa](https://github.com/modoboa/modoboa) already run on Vuetify 4.
 * **Help when you need it.** [Direct support plans](/introduction/enterprise-support/) put the Vuetify team in a chat with your developers, [Epicmax](https://www.epicmax.co/?ref=vuetify) is our official consulting partner, and [Enterprise Sponsorship](/sponsor/) adds priority fixes, roadmap input, and office hours.
 
-For developers, the story is just as practical. The [Vuetify MCP](https://github.com/vuetifyjs/mcp) keeps your AI assistant from answering with Vuetify 2 code, and `@vuetify/mcp` downloads in 2026 are already three times the 2025 total. The [Vuetify0 docs](https://0.vuetifyjs.com/) publish `llms.txt` and offer Ask AI on every page, and the Vuetify repo has an `AGENTS.md` to guide AI tools. "By hand or by AI agent, it should just work."
+For developers, the story is just as practical. The [Vuetify MCP](https://github.com/vuetifyjs/mcp) keeps your AI assistant from answering with Vuetify 2 code, and `@vuetify/mcp` downloads in 2026 are already nearly four times the 2025 total. The [Vuetify0 docs](https://0.vuetifyjs.com/) publish `llms.txt` and offer Ask AI on every page, and the Vuetify repo has an `AGENTS.md` to guide AI tools. "By hand or by AI agent, it should just work."
 
 ### How Vuetify is funded 💙 { #funding }
 
@@ -159,17 +160,17 @@ Vuetify is MIT licensed, and it always will be. Nothing is gated behind a paid t
 
 Here is the honest part. In the [post-mortem](/blog/state-of-the-union-2024-post-mortem/) I put $5,000 of my own money into Open Collective and wrote, "If 30 companies matched me, we'd fund Vuetify for years." They didn't. My $5,000, what was already in the fund, and what came in each month stretched the rebuilt team a little over a year, but we never landed the new sponsorship to replace it, and the fund ran out. Since April the monthly updates have said that funds were exhausted, then running low, and in August we said the team had scaled down. Today most of that team contributes quietly, if at all, and the day-to-day work is mostly Jacek and me. In 2024 I wrote that we would never hit a crisis like that again. I was wrong, and the fix is still in progress.
 
-What changed is how we're responding. Vuetify One now has Solo and Team plans, Open Collective backers get One benefits automatically, and Snips is now included with Vuetify One. We added an [Enterprise Sponsorship](/sponsor/) page for companies that run Vuetify in production, and we're moving away from one-off sales toward relationships that last.
+What changed is how we're responding. Vuetify One now has Solo and Team plans, and Open Collective backers get One benefits automatically. We added an [Enterprise Sponsorship](/sponsor/) page for companies that run Vuetify in production, and we're moving away from one-off sales toward relationships that last. If Vuetify is part of how your business ships, the most useful thing you can do is [sponsor it](/sponsor/).
 
 A big thank you to the companies that back Vuetify, including [DeepCloud](https://www.deepcloud.swiss/), [Abacus](https://www.abacus.ch/), [hoop.swiss](https://www.hoop.swiss/), and the [City of Munich](https://www.muenchen.de/). Everyone else is on our [sponsors page](/introduction/sponsors-and-backers/). You're the reason we get to keep doing this.
 
 ### Roadmap Updates 🛣️ { #roadmap }
 
-Here's what's on deck for the rest of 2026. Everything else lives on the [Vuetify Roadmap](/introduction/roadmap/) and the [Vuetify0 roadmap](https://0.vuetifyjs.com/roadmap).
+Here's what's on deck. Everything else lives on the [Vuetify Roadmap](/introduction/roadmap/) and the [Vuetify0 roadmap](https://0.vuetifyjs.com/roadmap).
 
-* [**v4.4 (Arbiter)**](https://github.com/vuetifyjs/vuetify/milestone/95), with a deadline of **December 8th**. It includes the long-standing `v-drag` directive.
+* [**v4.4 (Arbiter)**](https://github.com/vuetifyjs/vuetify/milestone/95) shipped on December 8th, the date on its milestone, with `v-drag`, `v-drop`, and labs emptied. The [release notes](/getting-started/release-notes/?version=v4.4.0) have the details.
 * [**Vuetify0 v1.5**](https://github.com/vuetifyjs/0/milestone/10), due **December 15th**, with a headless DatePicker and DateRangePicker.
-* [**Vuetify 5 (Tardis)**](https://github.com/vuetifyjs/vuetify/milestone/87) is in planning and has no date yet.
+* [**Vuetify 5 (Tardis)**](https://github.com/vuetifyjs/vuetify/milestone/87) is planned for 2027. The milestone has no date yet.
 
 ## Looking Ahead – The Future { #looking-ahead }
 
@@ -191,7 +192,7 @@ Going back to the four lessons from 2024, here's how they held up:
 
 1. **Sustainability is key.** Still true, and still the hardest one. Passion alone isn't enough, and neither is a single revenue stream. We're building several, and we're doing it without gating features.
 2. **Community is your foundation.** Every monthly update this year ends by naming the people who sent a PR. When the Discord was taken, the community is what made starting over worth it.
-3. **Set clear goals.** Published dates changed everything. Vuetify 4 and every step on the road to Vuetify0 1.0 landed when we said they would, and the one big goal we missed, draining labs, I've told you about plainly.
+3. **Set clear goals.** Published dates changed everything. Vuetify 4 and every step on the road to Vuetify0 1.0 landed when we said they would, and the one big goal we missed, draining labs, landed five weeks late and I've told you about it plainly.
 4. **Developer retention is a challenge.** We solved part of it by giving people focused roles they could own, and by putting a Framework Czar in charge of the day-to-day.
 
 I'd add a fifth: **build on precedent.** Vuetify0 exists because a decade of solving the same problems taught us which answers last. That's the foundation I want the next ten years built on.

@@ -20,7 +20,7 @@ Latest news, updates, and stories about Vuetify.
 
 ## State of the Union 2026
 
-🖊️ John Leider • 📅 November 23rd, 2026
+🖊️ John Leider • 📅 December 14th, 2026
 
 Two years after the last State of the Union. Vuetify 4 and Vuetify0 1.0 shipped, weekly downloads more than doubled, the tooling learned to talk to AI agents, and an honest look at the promises we kept, the ones we missed, and where Vuetify goes next... { .text-medium-emphasis }
 
