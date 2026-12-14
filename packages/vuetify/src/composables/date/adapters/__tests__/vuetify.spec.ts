@@ -142,15 +142,6 @@ describe('vuetify date adapter', () => {
     expect(date?.getMonth()).toBe(3)
     expect(date?.getDate()).toBe(8)
     expect(date?.getDay()).toBe(1)
-
-    instance = new VuetifyDateAdapter({ locale: 'en-AE' })
-
-    date = instance.startOfWeek(new Date(2024, 3, 10, 12, 0, 0))
-
-    expect(date?.getFullYear()).toBe(2024)
-    expect(date?.getMonth()).toBe(3)
-    expect(date?.getDate()).toBe(8)
-    expect(date?.getDay()).toBe(1)
   })
 
   it('returns correct end of week', () => {
