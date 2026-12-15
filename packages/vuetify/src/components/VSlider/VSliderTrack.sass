@@ -94,6 +94,8 @@
 
   .v-slider-track__tick-label
     position: absolute
+    top: 50%
+    inset-inline-start: 50%
     user-select: none
     white-space: nowrap
 
@@ -329,9 +331,6 @@
         @include tools.rtl()
           transform: translate(50%, -50%)
 
-      .v-slider-track__tick-label
-        inset-inline-start: 50%
-
     &.v-input--vertical
       .v-slider-track__tick--first,
       .v-slider-track__tick--last,
@@ -347,9 +346,6 @@
 
         @include tools.rtl()
           transform: translate(50%, 50%)
-
-      .v-slider-track__tick-label
-        top: 50%
 
     // Lines up background images across segments as if they were one track
     &.v-input--horizontal
