@@ -132,6 +132,33 @@ describe('VMenu', () => {
     await expect.poll(() => screen.getByTestId('inner')).toHaveFocus()
   })
 
+  it('should move focus within a menu opened from a dialog on Tab', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VCard>
+          <VTextField data-testid="field" />
+          <VBtn data-testid="btn">
+            Open
+            <VMenu activator="parent" closeOnContentClick={ false }>
+              <VCard>
+                <VBtn data-testid="first">First</VBtn>
+                <VBtn data-testid="second">Second</VBtn>
+              </VCard>
+            </VMenu>
+          </VBtn>
+        </VCard>
+      </VDialog>
+    ))
+
+    await userEvent.click(screen.getByTestId('btn'))
+    const first = await screen.findByTestId('first')
+    await expect.poll(() => first).toBeVisible()
+    first.focus()
+
+    await userEvent.keyboard('{Tab}')
+    await expect.poll(() => screen.getByTestId('second')).toHaveFocus()
+  })
+
   it('should close when Tab exits the content with no next focusable element', async () => {
     const model = ref(false)
     render(() => (

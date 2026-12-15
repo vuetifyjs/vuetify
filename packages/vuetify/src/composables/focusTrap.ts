@@ -22,16 +22,17 @@ export const makeFocusTrapProps = propsFactory({
 
 const registry = new Map<symbol, {
   isActive: Ref<boolean>
-  contentEl: Ref<HTMLElement | undefined>
+  localTop: Readonly<Ref<boolean>>
+  contentEl: Readonly<Ref<HTMLElement | undefined>>
 }>()
 let subscribers = 0
 
-function lastActiveTrap (): HTMLElement | undefined {
-  let el: HTMLElement | undefined
-  for (const { isActive, contentEl } of registry.values()) {
-    if (isActive.value && contentEl.value) el = contentEl.value
+function lastActiveTrap () {
+  let trap
+  for (const entry of registry.values()) {
+    if (entry.isActive.value && entry.contentEl.value) trap = entry
   }
-  return el
+  return trap
 }
 
 function onKeydown (e: KeyboardEvent) {
@@ -53,8 +54,10 @@ function onKeydown (e: KeyboardEvent) {
   }
 
   if (!closestTrap) {
-    const trapEl = lastActiveTrap() // assuming last registered == topmost panel
-    if (!trapEl) return
+    const trap = lastActiveTrap() // assuming last registered == topmost panel
+    // focus is in an overlay opened from within the trap, teleported outside of it
+    if (!trap || !trap.localTop.value) return
+    const trapEl = trap.contentEl.value!
 
     const focusable = focusableChildren(trapEl).filter(x => x.tabIndex >= 0)
     e.preventDefault()
@@ -185,7 +188,7 @@ export function useFocusTrap (
   if (IN_BROWSER) {
     watch(() => props.retainFocus, val => {
       if (val) {
-        registry.set(trapId, { isActive, contentEl })
+        registry.set(trapId, { isActive, localTop, contentEl })
       } else {
         registry.delete(trapId)
       }
