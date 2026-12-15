@@ -130,6 +130,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
     const transitionDuration = computed(() => props.transition === false ? undefined : convertToUnit(
       isObject(props.transition) ? props.transition.duration : undefined, 'ms'
     ))
+    const bufferOpacity = toRef(() => isNullOrUndefined(props.bufferOpacity) ? undefined : parseFloat(props.bufferOpacity))
     const bgOpacity = toRef(() => isNullOrUndefined(props.bgOpacity) ? undefined : parseFloat(props.bgOpacity))
     const opacity = toRef(() => isNullOrUndefined(props.opacity) ? undefined : parseFloat(props.opacity))
     const isWavy = toRef(() => props.shape === 'wavy')
@@ -343,7 +344,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                   ...textColorStyles.value,
                   [isReversed.value ? 'left' : 'right']: `calc(${height.value} * -1)`,
                   borderTop: `calc(${height.value} / 2) dotted`,
-                  opacity: props.bufferOpacity != null ? parseFloat(props.bufferOpacity) : undefined,
+                  opacity: bufferOpacity.value,
                   top: `calc(50% - ${height.value} / 4)`,
                   width: convertToUnit(100 - normalizedBuffer.value, '%'),
                   '--v-progress-linear-stream-to': `calc(${height.value} * ${isReversed.value ? 1 : -1})`,
@@ -361,7 +362,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
               style={[
                 bufferColorStyles.value,
                 {
-                  opacity: props.bufferOpacity != null ? parseFloat(props.bufferOpacity) : undefined,
+                  opacity: bufferOpacity.value,
                   width: convertToUnit(bufferWidth.value, '%'),
                 },
                 splitStyles.value?.buffer,
