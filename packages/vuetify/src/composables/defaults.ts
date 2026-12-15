@@ -169,7 +169,7 @@ export function internalUseDefaults (
           const rendered = propsOnRender.value
           const raw = getRawProp(vm.vnode.props, prop)
           if (raw === undefined) return false
-          if (rendered === vm.vnode.props || !(prop in vm.props)) return true
+          if (getRawProp(rendered, prop) !== undefined || !(prop in vm.props)) return true
 
           // Vue assigns props one at a time. Don't notify sync watchers until this one is resolved.
           const resolved = vm.props[prop]
