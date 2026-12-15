@@ -1,5 +1,5 @@
 // Utilities
-import { computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRaw, toRef, triggerRef, unref, watchEffect } from 'vue'
+import { computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRaw, toRef, unref, watchEffect } from 'vue'
 import { isString } from '@/util'
 import { getCurrentInstance } from '@/util/getCurrentInstance'
 import { mergeDeep, toKebabCase } from '@/util/helpers'
@@ -120,25 +120,20 @@ export function internalUseDefaults (
   }
 
   const componentDefaults = computed(() => defaults.value?.[props._as ?? name])
-  const defaultKeys = computed(() => {
-    const component = componentDefaults.value
-    const global = defaults.value?.global
-    if (!component && !global) return undefined
-    return new Set([...Object.keys(component ?? {}), ...Object.keys(global ?? {})])
-  })
+  const globalDefaults = computed(() => defaults.value?.global)
+  const overrides: Record<string, ComputedRef<boolean>> = Object.create(null)
 
-  const overrides = new Map<string, ComputedRef<boolean>>()
-  const vnodeChange = shallowRef<void>()
+  const renderedVNode = shallowRef(vm.vnode)
   const vnode = computed(() => {
-    // Track declared props so pre-flush watchers see the new vnode.
+    // Watchers on other props can read computed defaults before onBeforeUpdate.
     for (const key in toRaw(vm.props)) void vm.props[key]
-    void vnodeChange.value
+    void renderedVNode.value
     return vm.vnode
   })
 
   onBeforeUpdate(() => {
-    // Catch overrides that leave all resolved prop values unchanged.
-    if (overrides.size && vnode.value !== vm.vnode) triggerRef(vnodeChange)
+    // Adding or removing an override can leave all resolved props unchanged.
+    renderedVNode.value = vm.vnode
   })
 
   const _props = new Proxy(props, {
@@ -148,19 +143,21 @@ export function internalUseDefaults (
         return [componentDefaults.value?.[prop], propValue].filter(v => v != null)
       }
 
-      if (!defaultKeys.value?.has(prop)) return propValue
+      const component = componentDefaults.value
+      const global = globalDefaults.value
+      if (!(component && prop in component) && !(global && prop in global)) return propValue
 
-      let override = overrides.get(prop)
       // Vue already tracks overrides of declared props that resolve to undefined.
-      if (!override && (vm.props[prop] !== undefined || !(prop in vm.props))) {
-        override = computed(() => propIsDefined(vnode.value, prop))
-        overrides.set(prop, override)
+      if (vm.props[prop] !== undefined || !(prop in vm.props)) {
+        overrides[prop] ??= computed(() => propIsDefined(vnode.value, prop))
+        void overrides[prop].value
       }
-      if (override?.value) return propValue
 
-      const _componentDefault = componentDefaults.value?.[prop]
+      // A watcher can read the new vnode before the cached override is invalidated.
+      if (propIsDefined(vm.vnode, prop)) return propValue
+      const _componentDefault = component?.[prop]
       if (_componentDefault !== undefined) return _componentDefault
-      const _globalDefault = defaults.value?.global?.[prop]
+      const _globalDefault = global?.[prop]
       if (_globalDefault !== undefined) return _globalDefault
       return propValue
     },

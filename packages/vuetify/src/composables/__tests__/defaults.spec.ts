@@ -58,6 +58,16 @@ describe('defaults', () => {
     expect(wrapper.attributes('style')).toContain('caret-color: blue;')
   })
 
+  it.each([
+    ['inherited', Object.create({ disabled: true })],
+    ['non-enumerable', Object.defineProperty({}, 'disabled', { value: true })],
+  ])('applies %s default properties', (_, defaults) => {
+    const vuetify = createVuetify({ defaults: { VBtn: defaults } })
+    const wrapper = mount(VBtn, { global: { plugins: [vuetify] } })
+
+    expect(wrapper.attributes('disabled')).toBeDefined()
+  })
+
   it('restores an inherited color when an explicit color becomes undefined', async () => {
     const vuetify = createVuetify({ defaults: { VBtn: { color: 'primary' } } })
     const wrapper = mount(VBtn, { global: { plugins: [vuetify] } })
@@ -73,7 +83,9 @@ describe('defaults', () => {
     const vuetify = createVuetify({
       defaults: { Probe: { disabled: true }, global: { startAngle: 90 } },
     })
+    const overrides = shallowRef<{ disabled?: boolean, 'start-angle'?: number }>({ 'start-angle': 0 })
     const angles: number[] = []
+    const disabledOnOverride: boolean[] = []
     const disabledOnAngleChange: boolean[] = []
     const Probe = defineComponent({
       name: 'Probe',
@@ -83,12 +95,12 @@ describe('defaults', () => {
         const disabled = computed(() => defaults.disabled)
         const angle = computed(() => defaults.startAngle)
         watch(angle, value => angles.push(value), { immediate: true })
+        watch(overrides, () => disabledOnOverride.push(defaults.disabled))
         watch(() => props.startAngle, () => disabledOnAngleChange.push(disabled.value))
         return () => h('button', { disabled: disabled.value })
       },
     })
 
-    const overrides = shallowRef<{ disabled?: boolean, 'start-angle'?: number }>({ 'start-angle': 0 })
     const wrapper = mount(() => h(Probe, overrides.value), {
       global: { plugins: [vuetify] },
     })
@@ -105,6 +117,7 @@ describe('defaults', () => {
     await nextTick()
 
     expect(angles).toEqual([0, 90, 45, 90])
+    expect(disabledOnOverride).toEqual([false, true, false])
     expect(disabledOnAngleChange).toEqual([true, false])
   })
 
