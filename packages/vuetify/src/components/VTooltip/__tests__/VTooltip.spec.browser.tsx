@@ -5,6 +5,9 @@ import { VDialog } from '@/components/VDialog'
 import { VList, VListItem } from '@/components/VList'
 import { VMenu } from '@/components/VMenu'
 
+// Directives
+import vTooltip from '@/directives/tooltip'
+
 // Utilities
 import { render, screen, userEvent, wait } from '@test'
 import { ref } from 'vue'
@@ -186,5 +189,21 @@ describe('VTooltip', () => {
     await expect.poll(() => screen.getByText('Tooltip')).toBeVisible()
     await userEvent.keyboard('{Escape}')
     await expect.poll(() => dialog.value).toBe(false)
+  })
+
+  it('should give each directive tooltip a unique id', async () => {
+    render({
+      directives: { vTooltip },
+      setup: () => () => (
+        <div>
+          <button v-tooltip="A" data-testid="a">A</button>
+          <button v-tooltip="B" data-testid="b">B</button>
+        </div>
+      ),
+    })
+
+    const describedBy = (id: string) => screen.getByTestId(id).getAttribute('aria-describedby')
+    await expect.poll(() => describedBy('a')).toBeTruthy()
+    expect(describedBy('a')).not.toBe(describedBy('b'))
   })
 })
