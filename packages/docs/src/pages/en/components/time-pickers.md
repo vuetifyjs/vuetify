@@ -35,6 +35,10 @@ The `v-time-picker` component lets users type a time or pick it on a clock dial.
 
 <ApiInline hide-links />
 
+::: info
+For Material Design 3 sizes and typography, see [Material Design 3 time pickers](/features/md3-time-pickers/).
+:::
+
 ## Examples
 
 ### Props

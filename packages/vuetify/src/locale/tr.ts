@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} seçildi',
     header: 'Ay girin',
     range: {
-      title: 'Ayları girin',
+      title: 'Ayları seçin',
+      header: 'Ayları girin',
     },
     ariaLabel: {
       previousYear: 'Önceki yıl',
@@ -113,6 +114,9 @@ export default {
     minute: 'Dakika',
     second: 'Saniye',
     notAllowed: 'Değere izin verilmiyor',
+  },
+  passwordInput: {
+    toggle: 'Şifreyi göster',
   },
   pagination: {
     ariaLabel: {

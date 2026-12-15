@@ -1,6 +1,6 @@
 <template>
   <v-video
-    actions="play (prev next) elapsed progress remaining (volume cc fullscreen)"
+    actions="play (prev next) progress (volume cc fullscreen)"
     class="mx-auto"
     color="primary"
     image="https://cdn.vuetifyjs.com/docs/images/components/v-video/vt-video-poster.jpg"

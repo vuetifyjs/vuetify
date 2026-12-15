@@ -120,6 +120,7 @@
     "isPristine": "Returns true if the input has not been modified in any way.",
     "menu": "Returns true if the menu is currently open.",
     "search": "The current search text.",
-    "select": "The function used to select an items. The first argument expects the value of the item."
+    "select": "The function used to select an items. The first argument expects the value of the item.",
+    "sortedItems": "Filtered and sorted **items** across all pages, in display order."
   }
 }

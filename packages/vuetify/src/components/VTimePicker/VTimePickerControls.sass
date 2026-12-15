@@ -51,6 +51,7 @@
     .v-field
       width: $time-picker-controls-field-width
       background-color: $time-picker-controls-field-background
+      border-radius: $time-picker-controls-field-border-radius
       color: inherit
       transition: color .25s settings.$standard-easing
 
@@ -72,6 +73,12 @@
       .v-time-picker--variant-input &
         width: $time-picker-controls-input-seconds-field-width
 
+    .v-time-picker:not(.v-time-picker--variant-input) .v-time-picker-controls__time:not(.v-time-picker-controls__time--with-ampm, .v-time-picker-controls__time--with-seconds) &
+      width: $time-picker-controls-24hr-field-width
+
+      .v-field
+        width: $time-picker-controls-24hr-field-width
+
     .v-time-picker-controls__time--with-seconds:not(.v-time-picker-controls__time--with-ampm) &
       width: $time-picker-controls-24hr-seconds-field-width
 
@@ -80,7 +87,7 @@
 
     .v-field__input
       padding: 0
-      font-weight: 500
+      font-weight: $time-picker-controls-field-font-weight
       text-align: center
       line-height: 1
       align-self: center

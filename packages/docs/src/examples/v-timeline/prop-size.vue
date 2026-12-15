@@ -1,5 +1,5 @@
 <template>
-  <v-timeline>
+  <v-timeline :side="$vuetify.display.xs ? 'end' : undefined">
     <v-timeline-item
       dot-color="purple-lighten-2"
       fill-dot

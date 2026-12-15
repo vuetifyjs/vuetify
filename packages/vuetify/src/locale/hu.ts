@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} kiválasztva',
     header: 'Adja meg a hónapot',
     range: {
-      title: 'Adja meg a hónapokat',
+      title: 'Hónapok kiválasztása',
+      header: 'Adja meg a hónapokat',
     },
     ariaLabel: {
       previousYear: 'Előző év',
@@ -113,6 +114,9 @@ export default {
     minute: 'Perc',
     second: 'Másodperc',
     notAllowed: 'Az érték nem engedélyezett',
+  },
+  passwordInput: {
+    toggle: 'Jelszó megjelenítése',
   },
   pagination: {
     ariaLabel: {

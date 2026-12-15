@@ -1,9 +1,9 @@
 <template>
   <v-card
     class="mx-auto"
+    max-width="400"
     prepend-icon="$vuetify"
     subtitle="The #1 Vue UI Library"
-    width="400"
   >
     <template v-slot:title>
       <span class="font-weight-black">Welcome to Vuetify</span>

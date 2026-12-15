@@ -20,62 +20,18 @@ Display helpers control content visibility and display type based on the viewpor
 | Class | Properties |
 | - | - |
 | **d-none** | display: none; |
-| **d-sm-none** | display: none; |
-| **d-md-none** | display: none; |
-| **d-lg-none** | display: none; |
-| **d-xl-none** | display: none; |
-| **d-xxl-none** | display: none; |
-| **d-sm-flex** | display: flex; |
-| **d-md-flex** | display: flex; |
-| **d-lg-flex** | display: flex; |
-| **d-xl-flex** | display: flex; |
-| **d-xxl-flex** | display: flex; |
-| **d-sm-inline** | display: inline; |
-| **d-md-inline** | display: inline; |
-| **d-lg-inline** | display: inline; |
-| **d-xl-inline** | display: inline; |
-| **d-xxl-inline** | display: inline; |
-| **d-sm-inline-block** | display: inline-block; |
-| **d-md-inline-block** | display: inline-block; |
-| **d-lg-inline-block** | display: inline-block; |
-| **d-xl-inline-block** | display: inline-block; |
-| **d-xxl-inline-block** | display: inline-block; |
-| **d-sm-table** | display: table; |
-| **d-md-table** | display: table; |
-| **d-lg-table** | display: table; |
-| **d-xl-table** | display: table; |
-| **d-xxl-table** | display: table; |
-| **d-sm-table-cell** | display: table-cell; |
-| **d-md-table-cell** | display: table-cell; |
-| **d-lg-table-cell** | display: table-cell; |
-| **d-xl-table-cell** | display: table-cell; |
-| **d-xxl-table-cell** | display: table-cell; |
-| **d-sm-table-row** | display: table-row; |
-| **d-md-table-row** | display: table-row; |
-| **d-lg-table-row** | display: table-row; |
-| **d-xl-table-row** | display: table-row; |
-| **d-xxl-table-row** | display: table-row; |
-| **d-sm-flex** | display: flex; |
-| **d-md-flex** | display: flex; |
-| **d-lg-flex** | display: flex; |
-| **d-xl-flex** | display: flex; |
-| **d-xxl-flex** | display: flex; |
-| **d-sm-inline-flex** | display: inline-flex; |
-| **d-md-inline-flex** | display: inline-flex; |
-| **d-lg-inline-flex** | display: inline-flex; |
-| **d-xl-inline-flex** | display: inline-flex; |
-| **d-xxl-inline-flex** | display: inline-flex; |
-| **d-print-none** | display: none; |
-| **d-print-inline** | display: inline; |
-| **d-print-inline-block** | display: inline-block; |
-| **d-print-block** | display: block; |
-| **d-print-table** | display: table; |
-| **d-print-table-cell** | display: table-cell; |
-| **d-print-table-row** | display: table-row; |
-| **d-print-flex** | display: flex; |
-| **d-print-inline-flex** | display: inline-flex; |
-| **d-sr-only** | display: none; |
-| **d-sr-only-focusable** | display: none; { style="max-height: 420px;" fixed-header } |
+| **d-inline** | display: inline; |
+| **d-inline-block** | display: inline-block; |
+| **d-block** | display: block; |
+| **d-table** | display: table; |
+| **d-table-row** | display: table-row; |
+| **d-table-cell** | display: table-cell; |
+| **d-flex** | display: flex; |
+| **d-inline-flex** | display: inline-flex; |
+
+Add a breakpoint to apply a class from that breakpoint up, such as `d-md-none`.
+
+Add `print` to apply a class only when printing, such as `d-print-block`.
 
 <PromotedEntry />
 
@@ -84,21 +40,6 @@ Display helpers control content visibility and display type based on the viewpor
 ## Usage
 
 Specify the element's `display` property. These classes can be applied to all breakpoints from `xs` to `xxl`. When using a base class,`.d-{value}`, it is inferred to be `.d-xs-{value}`.
-
-- `.d-{value}` for `xs`
-- `.d-{breakpoint}-{value}` for `sm`, `md`, `lg`, `xl`, and `xxl`
-
-The _value_ property is one of:
-
-- `none`
-- `inline`
-- `inline-block`
-- `block`
-- `table`
-- `table-cell`
-- `table-row`
-- `flex`
-- `inline-flex`
 
 When setting a specific breakpoint for a display helper class, it will apply to all screen widths from the designation and up. For example, `d-lg-flex` will apply to `lg`, `xl` and `xxl` size screens.
 

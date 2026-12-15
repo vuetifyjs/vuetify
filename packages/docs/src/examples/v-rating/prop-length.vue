@@ -2,6 +2,7 @@
   <div class="text-center">
     <v-rating
       v-model="rating"
+      class="flex-wrap justify-center"
       length="10"
     ></v-rating>
   </div>

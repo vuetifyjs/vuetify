@@ -1,4 +1,5 @@
 @use 'sass:math';
+@use '../VBtn/variables' as btn;
 
 $date-picker-width: 328px !default;
 $date-picker-show-week-width: 368px !default;
@@ -6,6 +7,9 @@ $date-picker-show-week-width: 368px !default;
 $date-picker-landscape-header-width: 170px !default;
 $date-picker-controls-height: var(--v-date-picker-controls-height, 56px) !default;
 $date-picker-controls-padding: 4px 12px !default;
+$date-picker-controls-btn-height: btn.$button-height !default;
+$date-picker-controls-font-weight: 400 !default;
+$date-picker-controls-letter-spacing: initial !default;
 $date-picker-controls-docked-toggle-btn-padding: 12px 8px !default;
 $date-picker-controls-docked-toggle-append-margin-inline: 4px -4px !default;
 
@@ -14,6 +18,9 @@ $date-picker-header-height: 70px !default;
 $date-picker-month-btn-height: 24px !default;
 $date-picker-month-btn-size: 0.875rem !default;
 $date-picker-month-day-btn-size: 36px !default;
+$date-picker-month-day-btn-font-weight: null !default;
+$date-picker-month-day-btn-line-height: null !default;
+$date-picker-month-day-btn-text-box: null !default;
 $date-picker-month-column-gap: 4px !default;
 $date-picker-month-cell-padding: math.div($date-picker-month-column-gap, 2) !default;
 $date-picker-month-day-size: 40px !default;
@@ -26,6 +33,11 @@ $date-picker-months-height: 288px !default;
 
 $date-picker-years-height: 288px !default;
 $date-picker-years-padding-inline: 32px !default;
+$date-picker-years-gap: 8px 24px !default;
+$date-picker-years-btn-height: btn.$button-height !default;
+$date-picker-years-btn-width: null !default;
+$date-picker-years-btn-font-size: null !default;
+$date-picker-years-btn-font-weight: null !default;
 
 $date-picker-month-range-selection-inset: 2px !default;
 $date-picker-month-range-selection-border-radius: 999px !default;

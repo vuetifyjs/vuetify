@@ -34,7 +34,9 @@ Sizing utility classes are used to modify the dimensions of an element.
 | **w-50**     | width: 50%     |
 | **w-66**     | width: 66% |
 | **w-75**     | width: 75%     |
-| **w-100**    | width: 100% { style="max-height: 420px;" fixed-header }  |
+| **w-100**    | width: 100% |
+
+{ collapsible }
 
 <PromotedEntry />
 

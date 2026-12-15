@@ -10,7 +10,7 @@ related:
   - /components/hotkeys/
   - /components/lists/
 features:
-  github: /labs/VCommandPalette/
+  github: /components/VCommandPalette/
   label: 'C: VCommandPalette'
   report: true
 ---
@@ -21,23 +21,11 @@ The `v-command-palette` component provides a keyboard-driven command interface t
 
 <PageFeatures />
 
-::: success
-This feature was introduced in v4.0, is a labs component and is available for testing and feedback.
+::: warning
+
+This feature was introduced in [v3.12.0](/getting-started/release-notes/?version=v3.12.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.6** may require import from `vuetify/labs/VCommandPalette` (labs).
+
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js { resource="src/plugins/vuetify.js" }
-import { VCommandPalette } from 'vuetify/labs/VCommandPalette'
-
-export default createVuetify({
-  components: {
-    VCommandPalette,
-  },
-})
-```
 
 ## Usage
 

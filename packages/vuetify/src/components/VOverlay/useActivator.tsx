@@ -80,13 +80,28 @@ export const makeActivatorProps = propsFactory({
   ...makeDelayProps(),
 }, 'VOverlay-activator')
 
+// browsers emulate mouseenter on tap, after the finger lifts, and send mouseleave only on the next tap elsewhere
+let lastTouchTime = -Infinity
+let isTouchTracked = false
+function trackTouch () {
+  if (isTouchTracked) return
+  isTouchTracked = true
+  const onTouch = () => lastTouchTime = performance.now()
+  document.addEventListener('touchstart', onTouch, { capture: true, passive: true })
+  document.addEventListener('touchend', onTouch, { capture: true, passive: true })
+}
+function isEmulatedFromTouch (e: MouseEvent) {
+  return !!e.sourceCapabilities?.firesTouchEvents || performance.now() - lastTouchTime < 1000
+}
+
 export function useActivator (
   props: ActivatorProps,
-  { isActive, isTop, contentEl, isSubmenu = false }: {
+  { isActive, isTop, contentEl, isSubmenu = false, openOnTouchHold = false }: {
     isActive: Ref<boolean>
     isTop: Ref<boolean>
     contentEl: Ref<HTMLElement | undefined>
     isSubmenu?: boolean
+    openOnTouchHold?: boolean
   }
 ) {
   const vm = getCurrentInstance('useActivator')
@@ -95,9 +110,11 @@ export function useActivator (
   const parentMenu = inject(VMenuSymbol, null)
 
   let isHovered = false
+  let isTouchHeld = false
   let isFocused = false
   let firstEnter = true
   const openedByHover = ref(false)
+  const openedByTouch = shallowRef(false)
   let delayCallbackFiredOpen = false
 
   // a submenu chain collapses on mouseleave only when its root was hover-opened
@@ -132,9 +149,12 @@ export function useActivator (
       reopenLock = true
       setTimeout(() => reopenLock = false, 50)
       openedByHover.value = false
+      openedByTouch.value = false
       delayCallbackFiredOpen = false
       return
     }
+    openedByTouch.value = isTouchHeld
+    isTouchHeld = false
     if (!delayCallbackFiredOpen) {
       openedByHover.value = false
     }
@@ -156,6 +176,14 @@ export function useActivator (
     },
   })
 
+  const hoverTouchHold = createTouchHold({
+    handler: ({ target }) => {
+      activatorEl.value = target
+      isTouchHeld = true
+      isActive.value = true
+    },
+  })
+
   const availableEvents = {
     onClick: (e: MouseEvent) => {
       if (reopenLock && !isActive.value) return
@@ -167,6 +195,7 @@ export function useActivator (
       isActive.value = !isActive.value
     },
     onMouseenter: (e: MouseEvent) => {
+      if (openOnTouchHold && isEmulatedFromTouch(e)) return
       isHovered = true
       activatorEl.value = (e.currentTarget || e.target) as HTMLElement
       if (props.target === 'cursor') {
@@ -234,6 +263,8 @@ export function useActivator (
     if (props.contextMenu) {
       events.onContextmenu = availableEvents.onContextmenu
       events.onTouchstart = availableEvents.onTouchstart
+    } else if (openOnTouchHold && props.openOnHover) {
+      events.onTouchstart = hoverTouchHold.onTouchstart
     }
     if (openOnFocus.value) {
       events.onFocus = availableEvents.onFocus
@@ -331,7 +362,7 @@ export function useActivator (
   })
 
   watchEffect(() => {
-    if (activatorEl.value && props.contextMenu) preventCallout(activatorEl.value)
+    if (activatorEl.value && (props.contextMenu || (openOnTouchHold && props.openOnHover))) preventCallout(activatorEl.value)
   })
 
   // clearing earlier makes the leave transition fly back to the activator
@@ -350,7 +381,10 @@ export function useActivator (
 
   const targetRef = templateRef()
   const isMounted = shallowRef(false)
-  onMounted(() => isMounted.value = true)
+  onMounted(() => {
+    isMounted.value = true
+    trackTouch()
+  })
   const target = computed(() => {
     void isMounted.value
     if ((props.target === 'cursor' || (props.contextMenu && !props.target)) && cursorTarget.value) return cursorTarget.value
@@ -377,6 +411,7 @@ export function useActivator (
 
   onScopeDispose(() => {
     touchHold.cancel()
+    hoverTouchHold.cancel()
     scope?.stop()
   })
 
@@ -390,6 +425,7 @@ export function useActivator (
     contentEvents,
     scrimEvents,
     openedByHover,
+    openedByTouch,
     onAfterLeave,
   }
 }

@@ -3,8 +3,10 @@ import { VDataTable } from '../VDataTable'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 
 // Utilities
-import { render, screen, showcase, userEvent } from '@test'
-import { nextTick, ref } from 'vue'
+import { page, render, screen, showcase, userEvent } from '@test'
+import { cdp } from 'vitest/browser'
+import { createApp, nextTick, ref, shallowRef } from 'vue'
+import { createVuetify } from '@/framework'
 
 const DESSERT_HEADERS = [
   { title: 'Dessert (100g serving)', key: 'name' },
@@ -300,6 +302,26 @@ describe('VDataTable', () => {
     expect(screen.getByCSS('#body-append')).toHaveTextContent(DESSERT_ITEMS.length)
   })
 
+  it('should release a detached cell after replacing the table', async () => {
+    const key = shallowRef(1)
+    const app = createApp({
+      setup: () => () => <VDataTable key={ key.value } items={ DESSERT_ITEMS } />,
+    })
+    const container = document.createElement('div')
+    app.use(createVuetify())
+    app.mount(container)
+
+    const cell = new WeakRef(container.querySelector('td')!)
+    key.value++
+    await nextTick()
+    app.unmount()
+
+    await expect.poll(async () => {
+      await cdp().send('HeapProfiler.collectGarbage')
+      return !!cell.deref()
+    }, { timeout: 7000 }).toBe(false)
+  })
+
   describe('sort', () => {
     it('should sort by sortBy', async () => {
       render(() => (
@@ -328,6 +350,28 @@ describe('VDataTable', () => {
 
       expectedFat = DESSERT_ITEMS.map(d => d.fat).toSorted((a, b) => b - a)
       expect(actualFat).toEqual(expectedFat)
+    })
+
+    it('should prefer header initialSortOrder over the table prop', async () => {
+      render(() => (
+        <VDataTable
+          items={ DESSERT_ITEMS }
+          headers={[
+            { title: 'Calories', key: 'calories', initialSortOrder: 'desc' },
+            { title: 'Fat', key: 'fat' },
+          ]}
+          initialSortOrder="asc"
+        />
+      ))
+
+      const calories = screen.getByRole('columnheader', { name: 'Calories' })
+      const fat = screen.getByRole('columnheader', { name: 'Fat' })
+
+      await userEvent.click(page.getByRole('columnheader', { name: 'Calories' }))
+      expect(calories).toHaveAttribute('aria-sort', 'descending')
+
+      await userEvent.click(page.getByRole('columnheader', { name: 'Fat' }))
+      expect(fat).toHaveAttribute('aria-sort', 'ascending')
     })
 
     it('should sort by groupBy and sortBy', async () => {

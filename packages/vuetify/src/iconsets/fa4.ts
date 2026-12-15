@@ -72,6 +72,8 @@ const aliases: IconAliases = {
   volumeLow: 'fa-volume-off',
   volumeOff: 'fa-volume-off',
   search: 'fa-magnifying-glass',
+  eye: 'fa-eye',
+  eyeOff: 'fa-eye-slash',
 }
 
 const fa: IconSet = {

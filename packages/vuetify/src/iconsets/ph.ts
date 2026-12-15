@@ -75,6 +75,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-ph:speaker-low',
   volumeOff: 'i-ph:speaker-x',
   search: 'i-ph:magnifying-glass',
+  eye: 'i-ph:eye',
+  eyeOff: 'i-ph:eye-slash',
 }
 
 const ph: IconSet = {

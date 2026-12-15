@@ -3,7 +3,7 @@
     class="d-flex flex-column mx-auto py-8"
     elevation="3"
     height="500"
-    width="360"
+    max-width="360"
   >
     <div class="d-flex justify-center mt-auto text-headline-small ">
       Rating overview

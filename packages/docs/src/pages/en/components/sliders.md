@@ -1,5 +1,4 @@
 ---
-emphasized: true
 meta:
   nav: Sliders
   title: Slider component

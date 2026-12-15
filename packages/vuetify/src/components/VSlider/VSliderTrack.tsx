@@ -16,11 +16,10 @@ import { convertToUnit, genericComponent, propsFactory, useRender } from '@/util
 
 // Types
 import type { PropType } from 'vue'
-import type { SliderThumbState, Tick } from './slider'
+import type { SliderThumbState } from './slider'
+import type { VSliderTrackSlots } from './VSliderTrack.types'
 
-export type VSliderTrackSlots = {
-  'tick-label': { tick: Tick, index: number }
-}
+export type { VSliderTrackSlots }
 
 export const makeVSliderTrackProps = propsFactory({
   start: {
@@ -148,6 +147,9 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
     }
 
     useRender(() => {
+      const hasStartSegment = !!visualStartThumb.value || visualStart.value > 0
+      const hasStopSegment = !!visualStopThumb.value || visualStop.value < 100
+
       const fill = (
         <div
           class={[
@@ -189,20 +191,20 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
         >
           { isPill.value ? (
             <>
-              { visualStart.value > 0 && genBackground('before') }
-              { visualStop.value < 100 && genBackground('after') }
+              { hasStartSegment && genBackground('before') }
+              { hasStopSegment && genBackground('after') }
             </>
           ) : genBackground()}
           { fill }
 
-          { isPill.value && visualStart.value > 0 && (
+          { isPill.value && hasStartSegment && (
             <div
               key="stop-start"
               class={['v-slider-track__stop', 'v-slider-track__stop--start', tickColorClasses.value]}
               style={ tickColorStyles.value }
             />
           )}
-          { isPill.value && visualStop.value < 100 && (
+          { isPill.value && hasStopSegment && (
             <div
               key="stop-end"
               class={['v-slider-track__stop', 'v-slider-track__stop--end', tickColorClasses.value]}

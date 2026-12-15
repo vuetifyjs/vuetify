@@ -1,5 +1,4 @@
 ---
-emphasized: true
 meta:
   nav: Click outside
   title: Click outside directive

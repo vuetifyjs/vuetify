@@ -1,5 +1,5 @@
 <template>
-  <v-row class="align-center justify-space-around">
+  <div class="d-flex flex-wrap align-center justify-center ga-8">
     <v-time-picker
       v-model="picker"
       scrollable="clock"
@@ -9,7 +9,7 @@
       scrollable="controls"
       variant="input"
     ></v-time-picker>
-  </v-row>
+  </div>
 </template>
 
 <script setup>

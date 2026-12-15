@@ -1,5 +1,5 @@
 <template>
-  <v-card style="margin: auto" width="400">
+  <v-card max-width="400" style="margin: auto">
     <v-responsive
       :style="{ background: `rgb(${red}, ${green}, ${blue})` }"
       height="300px"

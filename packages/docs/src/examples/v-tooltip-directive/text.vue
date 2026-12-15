@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex justify-center ga-4 py-10">
+  <div class="d-flex flex-wrap justify-center ga-4 py-8">
     <v-btn v-tooltip>
       From activator
     </v-btn>

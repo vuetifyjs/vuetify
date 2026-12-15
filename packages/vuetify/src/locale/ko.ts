@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0}개 선택됨',
     header: '월 입력',
     range: {
-      title: '월 입력',
+      title: '월 선택',
+      header: '월 입력',
     },
     ariaLabel: {
       previousYear: '이전 연도',
@@ -113,6 +114,9 @@ export default {
     minute: '분',
     second: '초',
     notAllowed: '값이 허용되지 않습니다',
+  },
+  passwordInput: {
+    toggle: '비밀번호 표시',
   },
   pagination: {
     ariaLabel: {

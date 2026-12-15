@@ -56,6 +56,10 @@ export const md3: Blueprint = {
         rounded: 'circle',
       },
     },
+    VDateRangePicker: {
+      elevation: 1,
+      rounded: 'xl',
+    },
     VFileInput: {
       variant: 'outlined',
     },
@@ -69,6 +73,17 @@ export const md3: Blueprint = {
       //     rounded: 'xl',
       //   },
       // },
+    },
+    VMonthPicker: {
+      color: 'primary',
+      divided: true,
+      headerColor: '',
+      elevation: 1,
+      rounded: 'xl',
+
+      VBtn: {
+        color: 'high-emphasis',
+      },
     },
     VNumberInput: {
       variant: 'outlined',

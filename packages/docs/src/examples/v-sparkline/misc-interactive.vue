@@ -1,6 +1,6 @@
 <template>
-  <v-container>
-    <v-card class="pa-4 pb-2 mx-auto" rounded="lg" width="500">
+  <v-container class="pa-0 pa-sm-4">
+    <v-card class="pa-4 pb-2 mx-auto" max-width="500" rounded="lg">
       <div class="d-flex align-center ga-2 mb-1">
         <v-icon icon="mdi-chevron-down" size="18"></v-icon>
         <span class="text-uppercase text-body-small font-weight-bold">Weekly Downloads</span>
@@ -86,7 +86,7 @@
     const currentWeekday = adapter.toJsDate(today).getDay()
     let week = null
 
-    for (const d of data.downloads.slice(0, (-currentWeekday))) {
+    for (const d of data.downloads.slice(0, -(currentWeekday || 7))) {
       const parsed = adapter.parseISO(d.day)
       const isMonday = adapter.isSameDay(parsed, adapter.startOfWeek(parsed, 1))
       if (!week || isMonday) {

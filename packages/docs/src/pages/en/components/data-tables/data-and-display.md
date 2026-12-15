@@ -128,6 +128,12 @@ Unless you are using the **multi-sort** prop seen below, this array will almost 
 
 <ExamplesExample file="v-data-table/prop-sort-by" />
 
+### Initial sort order
+
+Use **initial-sort-order** to pick the direction of the first click on an unsorted column. Set **initialSortOrder** on a header to change it for that column only. Neither sorts the table on load, use **sort-by** for that.
+
+<ExamplesExample file="v-data-table/prop-initial-sort-order" />
+
 ### Multi sort
 
 Using the **multi-sort** prop will allow user to sort on multiple columns at the same time. You can specify whether new columns should be added first or last to the **sort-by** array. By specifying optional **modifier** key, you can support both modes.

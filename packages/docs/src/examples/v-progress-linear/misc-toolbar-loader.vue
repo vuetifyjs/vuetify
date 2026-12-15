@@ -1,7 +1,7 @@
 <template>
   <v-card
     class="mx-auto mt-6"
-    width="344"
+    max-width="344"
   >
     <v-toolbar>
       <v-btn icon>

@@ -1,7 +1,8 @@
 ---
+emphasized: true
 meta:
   title: Date range pickers
-  description: The date range picker component lets users select a start and end date across two adjacent months.
+  description: The date range picker component lets users select a start and end date with adjacent calendars or vertically scrolling months.
   keywords: date range picker, vuetify date range picker, vue date range picker
 related:
   - /components/date-pickers/
@@ -9,29 +10,21 @@ related:
   - /components/month-pickers/
 features:
   label: 'C: VDateRangePicker'
-  github: /labs/VDateRangePicker/
+  github: /components/VDateRangePicker/
   report: true
 ---
 
 # Date range pickers
 
-The `v-date-range-picker` component renders two synchronized `v-date-picker` panels side-by-side, letting users select a contiguous date range across two months at once.
+The `v-date-range-picker` component lets users select a contiguous date range. It renders two synchronized `v-date-picker` panels side-by-side, or a single column of months with the **scrollable** prop.
 
 <page-features />
 
 ::: warning
 
-This feature requires [v4.1.0](/getting-started/release-notes/?version=v4.1.0)
+This feature was introduced in [v4.1.0](/getting-started/release-notes/?version=v4.1.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.6** may require import from `vuetify/labs/VDateRangePicker` (labs).
 
 :::
-
-## Installation
-
-Labs components require manual import and registration with the Vuetify instance.
-
-```js
-import { VDateRangePicker } from 'vuetify/labs/VDateRangePicker'
-```
 
 ## Usage
 
@@ -52,7 +45,15 @@ The model value is an array of two dates. Clicking a date sets the start; the ne
 
 ## Guide
 
-The component is a thin wrapper around two `v-date-picker` instances. It forces `multiple="range"`, hides each panel's header, and keeps the right panel one month ahead of the left.
+The component shares a range selection across its calendars. In the two-panel layout, it forces `multiple="range"`, hides each panel's header, and keeps the right panel one month ahead of the left. Use **independent-months** to navigate the two panels independently.
+
+### Props
+
+#### Scrollable
+
+Use **scrollable** to show months in a single vertically scrolling column. Note: without **min/max**, the list spans from 100 years back to 52 years ahead.
+
+<ExamplesExample file="v-date-range-picker/prop-scrollable" />
 
 ### Misc
 

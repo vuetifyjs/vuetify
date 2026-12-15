@@ -1,5 +1,5 @@
 <template>
-  <div class="text-center">
+  <div class="text-center py-8">
     <v-tooltip :open-on-hover="false" open-on-click>
       <template v-slot:activator="{ props }">
         <v-btn v-bind="props">Click me</v-btn>

@@ -3,13 +3,15 @@ import './VTimePickerClock.sass'
 
 // Composables
 import { useBackgroundColor, useTextColor } from '@/composables/color'
+import { useLocale } from '@/composables/locale'
 
 // Utilities
-import { computed, onScopeDispose, ref, watch } from 'vue'
+import { computed, onScopeDispose, ref, toRef, watch } from 'vue'
 import { debounce, genericComponent, IN_BROWSER, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
+import type { VTimePickerViewMode } from './shared'
 interface Point {
   x: number
   y: number
@@ -47,6 +49,10 @@ export const makeVTimePickerClockProps = propsFactory({
   modelValue: {
     type: Number,
   },
+  viewMode: {
+    type: String as PropType<VTimePickerViewMode>,
+    default: 'hour',
+  },
 }, 'VTimePickerClock')
 
 export const VTimePickerClock = genericComponent()({
@@ -60,6 +66,7 @@ export const VTimePickerClock = genericComponent()({
   },
 
   setup (props, { emit }) {
+    const { t, current } = useLocale()
     const clockRef = ref<HTMLElement | null>(null)
     const innerClockRef = ref<HTMLElement | null>(null)
     const inputValue = ref<number | undefined>(undefined)
@@ -76,7 +83,17 @@ export const VTimePickerClock = genericComponent()({
     const degreesPerUnit = computed(() => 360 / roundCount.value)
     const degrees = computed(() => degreesPerUnit.value * Math.PI / 180)
     const displayedValue = computed(() => props.modelValue == null ? props.min : props.modelValue)
-    const innerRadiusScale = computed(() => 0.62)
+    let innerRadiusScale = 0.62
+
+    const valueText = toRef(() => {
+      if (props.modelValue == null) return undefined
+      if (props.viewMode === 'hour') {
+        return new Intl.DateTimeFormat(current.value, { hour: 'numeric', hourCycle: props.ampm ? 'h12' : 'h23' })
+          .format(new Date(2000, 0, 1, props.modelValue))
+      }
+      return new Intl.NumberFormat(current.value, { style: 'unit', unit: props.viewMode, unitDisplay: 'long' })
+        .format(props.modelValue)
+    })
 
     const genChildren = computed(() => {
       const children = []
@@ -124,15 +141,11 @@ export const VTimePickerClock = genericComponent()({
       return props.double && (value - props.min >= roundCount.value)
     }
 
-    function handScale (value: number) {
-      return isInner(value) ? innerRadiusScale.value : 1
-    }
-
     function getPosition (value: number) {
       const rotateRadians = props.rotate * Math.PI / 180
       return {
-        x: Math.sin((value - props.min) * degrees.value + rotateRadians) * handScale(value),
-        y: -Math.cos((value - props.min) * degrees.value + rotateRadians) * handScale(value),
+        x: Math.sin((value - props.min) * degrees.value + rotateRadians),
+        y: -Math.cos((value - props.min) * degrees.value + rotateRadians),
       }
     }
 
@@ -148,8 +161,14 @@ export const VTimePickerClock = genericComponent()({
       return insideClick ? props.max - roundCount.value + 1 : props.min
     }
 
-    function getTransform (i: number) {
-      const { x, y } = getPosition(i)
+    function getTransform (value: number) {
+      const { x, y } = getPosition(value)
+      if (isInner(value)) {
+        return {
+          left: `calc(50% + ${x * 50}% * var(--v-time-picker-clock-inner-scale))`,
+          top: `calc(50% + ${y * 50}% * var(--v-time-picker-clock-inner-scale))`,
+        }
+      }
       return {
         left: `${Math.round(50 + x * 50)}%`,
         top: `${Math.round(50 + y * 50)}%`,
@@ -186,7 +205,7 @@ export const VTimePickerClock = genericComponent()({
       const center = { x: width / 2, y: -width / 2 }
       const coords = { x: clientX - left, y: top - clientY }
       const handAngle = Math.round(angle(center, coords) - props.rotate + 360) % 360
-      const insideClick = props.double && euclidean(center, coords) < (innerWidth as number + innerWidth * innerRadiusScale.value) / 4
+      const insideClick = props.double && euclidean(center, coords) < (innerWidth as number + innerWidth * innerRadiusScale) / 4
       const checksCount = Math.ceil(15 / degreesPerUnit.value)
       let value
 
@@ -203,6 +222,11 @@ export const VTimePickerClock = genericComponent()({
       if (props.disabled) return
 
       e.preventDefault()
+
+      if (props.double) {
+        const scale = getComputedStyle(e.currentTarget as Element).getPropertyValue('--v-time-picker-clock-inner-scale')
+        innerRadiusScale = parseFloat(scale) || innerRadiusScale
+      }
 
       window.addEventListener('mousemove', onDragMove)
       window.addEventListener('touchmove', onDragMove, { passive: false })
@@ -234,9 +258,53 @@ export const VTimePickerClock = genericComponent()({
 
     onScopeDispose(removeListeners)
 
+    function findNextAllowed (current: number, delta: number): number {
+      let value = current
+      const maxIterations = count.value
+      for (let i = 0; i < maxIterations; i++) {
+        value = ((value - props.min + delta + count.value) % count.value) + props.min
+        if (isAllowed(value)) return value
+      }
+      return current
+    }
+
+    function onKeydown (e: KeyboardEvent) {
+      if (props.disabled || props.readonly) return
+
+      let newValue: number | null = null
+      const current = displayedValue.value
+
+      switch (e.key) {
+        case 'ArrowUp':
+          newValue = findNextAllowed(current, 1)
+          break
+        case 'ArrowDown':
+          newValue = findNextAllowed(current, -1)
+          break
+        case 'Enter':
+          e.preventDefault()
+          emit('change', current)
+          return
+      }
+
+      if (newValue !== null && newValue !== current) {
+        e.preventDefault()
+        update(newValue)
+      }
+    }
+
     useRender(() => {
       return (
         <div
+          role="spinbutton"
+          tabindex={ props.disabled || props.readonly ? -1 : 0 }
+          aria-label={ t(`$vuetify.timePicker.${props.viewMode}`) }
+          aria-valuemin={ props.min }
+          aria-valuemax={ props.max }
+          aria-valuenow={ props.modelValue ?? undefined }
+          aria-valuetext={ valueText.value }
+          aria-disabled={ props.disabled || undefined }
+          aria-readonly={ props.readonly || undefined }
           class={[
             {
               'v-time-picker-clock': true,
@@ -244,6 +312,7 @@ export const VTimePickerClock = genericComponent()({
               'v-time-picker-clock--readonly': props.readonly,
             },
           ]}
+          onKeydown={ onKeydown }
           onMousedown={ onMouseDown }
           onTouchstart={ onMouseDown }
           onWheel={ wheel }
@@ -260,7 +329,7 @@ export const VTimePickerClock = genericComponent()({
               ]}
               style={[
                 {
-                  transform: `rotate(${props.rotate + degreesPerUnit.value * (displayedValue.value - props.min)}deg) scaleY(${handScale(displayedValue.value)})`,
+                  transform: `rotate(${props.rotate + degreesPerUnit.value * (displayedValue.value - props.min)}deg) scaleY(${isInner(displayedValue.value) ? 'var(--v-time-picker-clock-inner-scale)' : 1})`,
                 },
                 textColorStyles.value,
               ]}
@@ -272,6 +341,7 @@ export const VTimePickerClock = genericComponent()({
 
                 return (
                   <div
+                    aria-hidden="true"
                     class={[
                       {
                         'v-time-picker-clock__item': true,

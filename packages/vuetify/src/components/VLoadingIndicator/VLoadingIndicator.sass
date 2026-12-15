@@ -1,0 +1,66 @@
+@use 'sass:map'
+@use '../../styles/settings'
+@use '../../styles/tools'
+@use './variables' as *
+
+@include tools.layer('components')
+  .v-loading-indicator
+    --v-loading-indicator-shape-size: #{$loading-indicator-shape-size}
+
+    align-items: center
+    display: inline-flex
+    flex: none
+    height: $loading-indicator-size
+    justify-content: center
+    position: relative
+    vertical-align: middle
+    width: $loading-indicator-size
+
+    @each $name, $multiplier in $loading-indicator-sizes
+      &--size-#{$name}
+        --v-loading-indicator-shape-size: #{map.get($loading-indicator-shape-sizes, $name)}
+
+        $size: $loading-indicator-size + (settings.$size-scale * $multiplier)
+        height: $size
+        width: $size
+
+  .v-loading-indicator__shape
+    animation: loading-indicator-spin $loading-indicator-rotation-duration linear infinite
+    fill: currentColor
+    height: var(--v-loading-indicator-shape-size)
+    overflow: visible
+    position: relative
+    width: var(--v-loading-indicator-shape-size)
+
+  .v-loading-indicator:not(.v-loading-indicator--visible) > .v-loading-indicator__shape
+    animation-play-state: paused
+
+  @media (prefers-reduced-motion: reduce)
+    .v-loading-indicator__shape
+      animation: none
+
+  @keyframes loading-indicator-spin
+    to
+      rotate: 360deg
+
+  .v-loading-indicator__container
+    border-radius: 50%
+    inset: 0
+    position: absolute
+
+    &--tonal
+      background: currentColor
+      opacity: $loading-indicator-container-opacity
+
+  @media (forced-colors: active)
+    .v-loading-indicator__shape
+      fill: none
+      stroke: currentColor
+      stroke-width: $loading-indicator-forced-colors-stroke-width
+
+      > path
+        vector-effect: non-scaling-stroke
+
+    .v-loading-indicator--contained
+      border: $loading-indicator-forced-colors-stroke-width solid
+      border-radius: 50%

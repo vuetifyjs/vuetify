@@ -1,5 +1,5 @@
 <template>
-  <v-container class="d-flex flex-column align-center ga-4">
+  <v-container class="d-flex flex-column align-center ga-4 px-0 px-sm-4">
     <transition :name="transition" mode="out-in">
       <v-img
         :key="index"
@@ -7,7 +7,8 @@
         aspect-ratio="1"
         class="rounded-xl"
         gradient="to bottom, transparent 40%, rgba(0, 0, 0, .8)"
-        width="358"
+        max-width="358"
+        width="100%"
         cover
       >
         <div class="d-flex flex-column justify-end align-center fill-height pb-8 text-white text-center">
@@ -25,10 +26,11 @@
         actions="prev skip-backward play skip-forward next"
         class="mobile-player"
         color="#6d64a5"
-        gap="8"
+        gap="4"
+        max-width="358"
         progress-variant="wavy"
         start-at="1:00"
-        width="358"
+        width="100%"
         hide-buffer
         hide-thumb
         hide-time
@@ -69,9 +71,10 @@
       </v-audio>
     </v-defaults-provider>
 
-    <div class="d-flex justify-space-between" style="width: 358px">
+    <div class="d-flex justify-space-between w-100" style="max-width: 358px">
       <v-btn
         :active="shuffle"
+        class="px-4"
         prepend-icon="mdi-shuffle-variant"
         rounded="pill"
         size="large"
@@ -82,6 +85,7 @@
       <v-btn
         :active="liked.has(index)"
         :prepend-icon="liked.has(index) ? 'mdi-heart' : 'mdi-heart-outline'"
+        class="px-4"
         rounded="pill"
         size="large"
         text="Like"
@@ -90,6 +94,7 @@
       ></v-btn>
       <v-btn
         :active="repeat"
+        class="px-4"
         prepend-icon="mdi-repeat"
         rounded="pill"
         size="large"

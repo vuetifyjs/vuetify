@@ -42,7 +42,7 @@
             </template>
 
             <v-list-item-title>
-              <div class="d-inline-block" v-html="child.items[0]._highlightResult.hierarchy.lvl1.value" />
+              <div class="d-inline-block" v-html="getPageTitle(child)" />
 
               <v-list-item-subtitle class="d-inline-flex ps-1">
                 &rsaquo; Home
@@ -50,37 +50,36 @@
             </v-list-item-title>
           </v-list-item>
 
-          <template v-if="child.items[0]._highlightResult.hierarchy.lvl1.matchLevel !== 'full'">
-            <v-list-item
-              v-for="(item, it) in child.items"
-              :key="`search-${i}-${ci}-${it}-children`"
-              :append-icon="item.url.indexOf('#') > -1 ? 'mdi-chevron-right' : undefined"
-              :prepend-icon="item.url.indexOf('#') > -1 ? 'mdi-pound' : undefined"
-              :to="item.url"
-              class="ps-6 mb-0"
-              slim
-              @click="onSearchClick(child.name, item.url)"
-            >
-              <template #prepend>
-                <v-icon size="14" />
-              </template>
+          <v-list-item
+            v-for="(item, it) in getSubItems(child)"
+            :key="`search-${i}-${ci}-${it}-children`"
+            :append-icon="item.url.indexOf('#') > -1 ? 'mdi-chevron-right' : undefined"
+            :prepend-icon="item.url.indexOf('#') > -1 ? 'mdi-pound' : undefined"
+            :to="item.url"
+            class="ps-6 mb-0"
+            slim
+            @click="onSearchClick(child.name, item.url)"
+          >
+            <template #prepend>
+              <v-icon size="14" />
+            </template>
 
-              <template #append>
-                <v-icon size="16" />
-              </template>
+            <template #append>
+              <v-icon size="16" />
+            </template>
 
-              <v-list-item-subtitle
-                class="text-wrap font-weight-bold"
-                v-html="makeBreadcrumbs(item._highlightResult.hierarchy)"
-              />
+            <v-list-item-subtitle
+              v-if="hasSubHeading(item)"
+              class="text-wrap font-weight-bold"
+              v-html="makeBreadcrumbs(item._highlightResult.hierarchy)"
+            />
 
-              <v-list-item-subtitle
-                v-if="item.content"
-                class="text-body-small text-wrap text-high-emphasis font-weight-regular"
-                v-html="truncateContent(item)"
-              />
-            </v-list-item>
-          </template>
+            <v-list-item-subtitle
+              v-if="item.content"
+              class="text-body-small text-wrap text-high-emphasis font-weight-regular"
+              v-html="truncateContent(item)"
+            />
+          </v-list-item>
         </template>
       </AppSheet>
     </template>
@@ -109,6 +108,26 @@
     }
 
     return str
+  }
+  function hasSubHeading (item: any) {
+    return !!makeBreadcrumbs(item._highlightResult.hierarchy)
+  }
+  function isMatched (highlight: any) {
+    return !!highlight && highlight.matchLevel !== 'none'
+  }
+  function hasOwnMatch (item: any) {
+    const { hierarchy, content } = item._highlightResult
+    const subLevels = Object.keys(hierarchy).filter(lvl => lvl !== 'lvl0' && lvl !== 'lvl1')
+
+    return isMatched(content) || subLevels.some(lvl => isMatched(hierarchy[lvl]))
+  }
+  function getSubItems (group: any) {
+    return group.items.filter(hasOwnMatch)
+  }
+  function getPageTitle (group: any) {
+    const item = group.items.find((item: any) => isMatched(item._highlightResult.hierarchy.lvl1)) ?? group.items[0]
+
+    return item._highlightResult.hierarchy.lvl1.value
   }
   function truncateContent (item: any) {
     const val = item._highlightResult.content.value.trim()

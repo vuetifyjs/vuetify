@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} изабрано',
     header: 'Унесите месец',
     range: {
-      title: 'Унесите месеце',
+      title: 'Изаберите месеце',
+      header: 'Унесите месеце',
     },
     ariaLabel: {
       previousYear: 'Претходна година',
@@ -113,6 +114,9 @@ export default {
     minute: 'Минути',
     second: 'Секунде',
     notAllowed: 'Вредност није дозвољена',
+  },
+  passwordInput: {
+    toggle: 'Прикажи лозинку',
   },
   pagination: {
     ariaLabel: {

@@ -7,6 +7,16 @@ import { VMenu } from '@/components/VMenu'
 // Utilities
 import { render, screen, userEvent, wait } from '@test'
 
+function dispatchTouch (type: string, target: Element) {
+  const touch = new Touch({ identifier: 1, target, clientX: 10, clientY: 10 })
+  target.dispatchEvent(new TouchEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    touches: type === 'touchend' ? [] : [touch],
+    changedTouches: [touch],
+  }))
+}
+
 describe('VTooltip', () => {
   it('should not focus the activator after closing on mouseleave', async () => {
     render(() => (
@@ -59,6 +69,62 @@ describe('VTooltip', () => {
     expect(document.activeElement).not.toBe(tooltipBtn)
     // the menu should remain open
     expect(screen.queryByCSS('.v-menu .v-overlay__content')).toBeVisible()
+  })
+
+  it('should not open on tap', async () => {
+    render(() => (
+      <VBtn data-testid="btn">
+        Tap me
+        <VTooltip activator="parent" openDelay={ 0 } closeDelay={ 0 }>Tooltip</VTooltip>
+      </VBtn>
+    ))
+
+    const btn = screen.getByTestId('btn')
+    await expect.poll(() => btn).toHaveAttribute('aria-describedby')
+    dispatchTouch('touchstart', btn)
+    dispatchTouch('touchend', btn)
+    btn.dispatchEvent(new MouseEvent('mouseenter'))
+    btn.click()
+
+    await wait(700)
+    expect(screen.getByCSS('.v-tooltip .v-overlay__content')).not.toBeVisible()
+  })
+
+  it('should open on long press and close after release', async () => {
+    render(() => (
+      <VBtn data-testid="btn">
+        Hold me
+        <VTooltip activator="parent" openDelay={ 0 } closeDelay={ 0 }>Tooltip</VTooltip>
+      </VBtn>
+    ))
+
+    const btn = screen.getByTestId('btn')
+    await expect.poll(() => btn).toHaveAttribute('aria-describedby')
+    dispatchTouch('touchstart', btn)
+
+    const content = screen.getByCSS('.v-tooltip .v-overlay__content')
+    await expect.poll(() => content).toBeVisible()
+    await wait(2000)
+    expect(content).toBeVisible()
+
+    dispatchTouch('touchend', btn)
+    await expect.poll(() => content, { timeout: 3000 }).not.toBeVisible()
+  })
+
+  it('should stay open while hovered with a mouse', async () => {
+    render(() => (
+      <VBtn data-testid="btn">
+        Hover me
+        <VTooltip activator="parent" openDelay={ 0 } closeDelay={ 0 }>Tooltip</VTooltip>
+      </VBtn>
+    ))
+
+    await userEvent.hover(screen.getByTestId('btn'))
+
+    const content = screen.getByCSS('.v-tooltip .v-overlay__content')
+    await expect.poll(() => content).toBeVisible()
+    await wait(2000)
+    expect(content).toBeVisible()
   })
 
   it('should position at target="parent" when initially open', async () => {

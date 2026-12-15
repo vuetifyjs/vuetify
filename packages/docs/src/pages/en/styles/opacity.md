@@ -35,7 +35,9 @@ Utilities for controlling the opacity of elements in your application.
 | **opacity-selected** | opacity: var(--v-selected-opacity); |
 | **opacity-activated** | opacity: var(--v-activated-opacity); |
 | **opacity-pressed** | opacity: var(--v-pressed-opacity); |
-| **opacity-dragged** | opacity: var(--v-dragged-opacity); { style="max-height: 420px;" fixed-header } |
+| **opacity-dragged** | opacity: var(--v-dragged-opacity); |
+
+{ collapsible }
 
 <PromotedEntry />
 
@@ -53,7 +55,7 @@ Using the [v-hover](/components/hover/) component, conditionally apply an opacit
 
 ## SASS variables
 
-You can also use the following SASS variables to customize the opacity color and width:
+Use the following SASS variables to change which opacity classes are generated:
 
 ```sass { resource="src/styles/settings.scss" }
 @use 'vuetify/settings' with (

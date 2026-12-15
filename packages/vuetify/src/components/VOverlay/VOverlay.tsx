@@ -57,9 +57,9 @@ import {
 } from '@/util'
 
 // Types
-import type { PropType, Ref } from 'vue'
+import type { PropType } from 'vue'
+import type { OverlaySlots } from './VOverlay.types'
 import type { BackgroundColorData } from '@/composables/color'
-import type { TemplateRef } from '@/util'
 
 const overlayActivators = new WeakMap<Element, HTMLElement>()
 
@@ -86,10 +86,7 @@ function Scrim (props: ScrimProps) {
   )
 }
 
-export type OverlaySlots = {
-  default: { isActive: Ref<boolean> }
-  activator: { isActive: boolean, props: Record<string, any>, targetRef: TemplateRef }
-}
+export type { OverlaySlots }
 
 export const makeVOverlayProps = propsFactory({
   absolute: Boolean,
@@ -135,6 +132,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
 
   props: {
     _disableGlobalStack: Boolean,
+    _openOnTouchHold: Boolean,
     _passive: Boolean,
     _submenu: Boolean,
 
@@ -182,7 +180,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       contentEvents,
       scrimEvents,
       openedByHover,
-    } = useActivator(props, { isActive, isTop: localTop, contentEl, isSubmenu: props._submenu })
+      openedByTouch,
+    } = useActivator(props, { isActive, isTop: localTop, contentEl, isSubmenu: props._submenu, openOnTouchHold: props._openOnTouchHold })
     const { teleportTarget } = useTeleport(() => {
       const target = props.attach || props.contained
       if (target) return target
@@ -305,7 +304,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
           contentEl.value._clickOutside.lastMousedownWasOutside = false
         }
       } else {
-        if (contentEl.value) contentEl.value.inert = true
+        if (contentEl.value && (!props.openOnHover || props._submenu)) contentEl.value.inert = true
         returnFocusToActivator()
       }
     }, { flush: 'post' })
@@ -492,6 +491,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       localTop,
       updateLocation,
       openedByHover,
+      openedByTouch,
     }
   },
 })

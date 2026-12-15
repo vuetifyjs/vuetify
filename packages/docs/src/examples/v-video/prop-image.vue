@@ -10,7 +10,7 @@
       @loaded="loaded = true"
     ></v-video>
 
-    <div class="d-flex justify-center ga-3">
+    <div class="d-flex flex-wrap justify-center ga-3">
       <v-btn text="randomize image" @click="randomizePoster"></v-btn>
       <v-btn text="restore original" @click="posterId = null"></v-btn>
       <v-btn

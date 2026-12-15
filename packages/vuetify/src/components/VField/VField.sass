@@ -121,7 +121,7 @@
   /* region ELEMENTS */
   .v-field__input
     align-items: center
-    color: inherit
+    color: $field-input-color
     column-gap: $field-input-column-gap
     display: flex
     flex-wrap: wrap
@@ -162,6 +162,10 @@
     // Remove Firefox red outline
     &:invalid
       box-shadow: none
+
+    @supports (color: rgb(from currentColor r g b / 1))
+      // requires at least Chrome 131, FF 133, Safari 18
+      color: rgb(from $field-input-color r g b / 1)
 
   .v-field__field
     flex: 1 0

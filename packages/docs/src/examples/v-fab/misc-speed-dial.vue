@@ -112,7 +112,7 @@
         icon
       >
         <v-icon>{{ open ? 'mdi-close' : 'mdi-crown' }}</v-icon>
-        <v-speed-dial v-model="open" :location="menuLocation" :transition="transition" activator="parent">
+        <v-speed-dial v-model="open" v-bind="menu" activator="parent">
           <v-btn key="1" color="success" icon>
             <v-icon size="24">$success</v-icon>
           </v-btn>
@@ -143,15 +143,19 @@
   const fabLocation = shallowRef('right bottom')
   const transition = shallowRef('slide-y-reverse-transition')
 
-  watch(menuLocation, reopen)
-  watch(transition, reopen)
-  watch(fabLocation, () => open.value = false)
-  watch(fabPosition, () => open.value = false)
+  const menu = shallowRef({ location: menuLocation.value, transition: transition.value })
 
-  function reopen () {
+  let timeout
+
+  watch([menuLocation, transition], () => {
     open.value = false
-    setTimeout(() => open.value = true, 400)
-  }
+    clearTimeout(timeout)
+    timeout = setTimeout(() => {
+      menu.value = { location: menuLocation.value, transition: transition.value }
+      open.value = true
+    }, 400)
+  })
+  watch([fabLocation, fabPosition], () => open.value = false)
 </script>
 
 <style scoped>

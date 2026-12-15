@@ -77,7 +77,7 @@ The third argument takes options. Each of them also accepts a ref.
 | Option | Default | Description |
 | - | - | - |
 | **event** | `'keydown'` | With `'keydown'`, holding the keys calls the function repeatedly. `'keyup'` calls it once, on release |
-| **inputs** | `false` | Hotkeys are ignored while an input, textarea or contenteditable element has focus. Set to `true` for shortcuts such as <v-kbd>Ctrl</v-kbd>+<v-kbd>S</v-kbd> that should work while typing |
+| **inputs** | `false` | Hotkeys are ignored while a text field, textarea, select or contenteditable element has focus. Checkboxes, radios, sliders and button inputs only block the keys they act on, such as <v-kbd>Space</v-kbd>, <v-kbd>Enter</v-kbd> and the arrows. Set to `true` for shortcuts such as <v-kbd>Ctrl</v-kbd>+<v-kbd>S</v-kbd> that should work while typing |
 | **preventDefault** | `true` | Set to `false` to keep the browser's own action for the same keys |
 | **sequenceTimeout** | `1000` | Milliseconds allowed between the steps of a sequence |
 

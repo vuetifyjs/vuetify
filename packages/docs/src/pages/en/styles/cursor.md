@@ -30,7 +30,9 @@ Utilities for controlling the cursor styling when hovering over elements.
 | **cursor-pointer** | cursor: pointer; |
 | **cursor-progress** | cursor: progress; |
 | **cursor-text** | cursor: text; |
-| **cursor-wait** | cursor: wait; { style="max-height: 420px;" fixed-header } |
+| **cursor-wait** | cursor: wait; |
+
+{ collapsible }
 
 <PromotedEntry />
 
@@ -42,7 +44,7 @@ Apply custom cursor styling to a component or element.
 
 ## SASS variables
 
-You can also use the following SASS variables to customize the border color and width:
+Use the following SASS variables to change which cursor classes are generated:
 
 ```scss { resource="src/styles/settings.scss" }
 @use 'vuetify/settings' with (

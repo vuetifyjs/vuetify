@@ -1,5 +1,5 @@
 // Utilities
-import { render, screen, userEvent, wait } from '@test'
+import { render, screen, scroll, userEvent, wait, waitIdle } from '@test'
 import { ref } from 'vue'
 import { VDataTableVirtual } from '..'
 
@@ -43,6 +43,47 @@ describe('VDataTableVirtual', () => {
     expect(rows.length).toBeLessThan(items.length)
     await expect.element(rows[0]).not.toHaveStyle({ height: '0px' })
     await expect.element(rows[rows.length - 1]).toHaveStyle({ height: '0px' })
+  })
+
+  describe('keeps visible rows in place when items change', () => {
+    type Row = { id: string, height: number }
+
+    it.each([
+      ['prepending', (rows: Row[]) => [...['a', 'b', 'c'].map(id => ({ id, height: 72 })), ...rows]],
+      ['removing from the start', (rows: Row[]) => rows.slice(3)],
+      ['refreshing every object', (rows: Row[]) => rows.map(row => ({ ...row }))],
+    ])('%s', async (_, change) => {
+      const items = ref<Row[]>(Array.from({ length: 80 }, (_, i) => ({ id: String(i), height: i >= 30 && i < 50 ? 160 : 40 })))
+
+      render(() => (
+        <VDataTableVirtual
+          items={ items.value }
+          headers={[{ title: 'ID', key: 'id' }]}
+          height={ 400 }
+          expanded={['33']}
+        >
+          {{
+            'item.id': ({ item }: { item: Row }) => <div style={{ height: `${item.height}px` }}>{ item.id }</div>,
+            'expanded-row': () => <tr><td style="height: 100px">details</td></tr>,
+          }}
+        </VDataTableVirtual>
+      ))
+
+      const root = document.querySelector('.v-table__wrapper') as HTMLElement
+      for (let top = 300; top <= 2400; top += 300) {
+        await scroll({ top }, root)
+      }
+      await waitIdle()
+
+      const anchor = screen.getByText('38')
+      const top = anchor.getBoundingClientRect().top
+
+      items.value = change(items.value)
+      await waitIdle()
+      await waitIdle()
+
+      expect(screen.getByText('38').getBoundingClientRect().top).toBeCloseTo(top, 0)
+    })
   })
 
   it('should reserve expanded-row height after scrolling out of view', async () => {

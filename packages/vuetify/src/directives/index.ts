@@ -1,4 +1,6 @@
 export { ClickOutside } from './click-outside'
+export { Drag } from './drag'
+export { Drop } from './drop'
 export { Intersect } from './intersect'
 export { Mutate } from './mutate'
 export { Resize } from './resize'

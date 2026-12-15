@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex justify-space-around">
+  <div class="d-flex justify-center ga-8 py-8">
     <v-btn>
       Start
       <v-tooltip

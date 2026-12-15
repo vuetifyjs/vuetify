@@ -3,30 +3,32 @@ import { useDisplay } from '@/composables/display'
 import { useElementSize } from '@/composables/resizeObserver'
 
 // Utilities
-import { computed, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
-import { clamp, debounce, getPropertyFromItem, IN_BROWSER, propsFactory } from '@/util'
+import { computed, nextTick, onScopeDispose, ref, shallowRef, toRaw, watch } from 'vue'
+import { clamp, debounce, getPropertyFromItem, IN_BROWSER, isFunction, isNullOrUndefined, isUndefined, propsFactory } from '@/util'
 
 // Types
 import type { PropType, Ref } from 'vue'
+import type { ScrollToPosition } from './virtual.types'
 import type { SelectItemKey } from '@/util'
+
+export type { ScrollToPosition }
 
 const UP = -1
 const DOWN = 1
 
-/** Determines how large each batch of items should be */
+/** Determines how large each batch of items should be, and the rendered margin when overscan is not set */
 const BUFFER_PX = 100
 
 type VirtualProps = {
-  itemHeight: number | string | null | undefined
+  itemHeight: number | string | ((item: any, index: number) => number) | null | undefined
   itemKey: SelectItemKey
   height: number | string | undefined
+  overscan: number | string | null
 }
-
-export type ScrollToPosition = 'start' | 'center' | 'end'
 
 export const makeVirtualProps = propsFactory({
   itemHeight: {
-    type: [Number, String],
+    type: [Number, String, Function] as PropType<number | string | ((item: any, index: number) => number)>,
     default: null,
   },
   itemKey: {
@@ -34,13 +36,20 @@ export const makeVirtualProps = propsFactory({
     default: null,
   },
   height: [Number, String],
+  overscan: {
+    type: [Number, String],
+    default: null, // null for 100px fallback in v4.x, use actual number after switching to v0
+    validator: (value: number | string | null) => isNullOrUndefined(value) || Number(value) >= 0,
+  },
 }, 'virtual')
 
 export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   const display = useDisplay()
 
   const itemHeight = shallowRef(0)
-  watch(() => parseFloat(props.itemHeight || 0), value => {
+  watch(() => isFunction(props.itemHeight)
+    ? (items.value.length ? props.itemHeight(items.value[0], 0) : 0)
+    : parseFloat(props.itemHeight || 0), value => {
     itemHeight.value = value
   }, { immediate: true })
 
@@ -62,6 +71,8 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   const markerRef = ref<HTMLElement>()
   /** markerRef's offsetTop, lazily evaluated */
   let markerOffset = 0
+  /** The initial window is a guess that scrolling alone never shrinks */
+  let fitWindow = false
 
   const { height: containerHeight } = useElementSize(containerRef)
   const viewportHeight = computed(() => {
@@ -74,6 +85,11 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     return !!(containerRef.value && markerRef.value && viewportHeight.value && itemHeight.value)
   })
 
+  function getSizeKey (item: T) {
+    return getPropertyFromItem(item, props.itemKey, toRaw(item))
+  }
+
+  let sizeKeys = items.value.map(getSizeKey)
   let sizes = Array.from<number | null>({ length: items.value.length })
   let offsets = Array.from<number>({ length: items.value.length })
   let heights = new Map<number, number>()
@@ -81,20 +97,35 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   let targetScrollIndex = -1
   let targetScrollPosition: ScrollToPosition = 'start'
   let targetScrollHeight = 0
+  let anchorShift = 0
+  let lastScrollTop = 0
+  let scrollVelocity = 0
+  let lastScrollTime = 0
 
   function getSize (index: number) {
-    return sizes[index] || itemHeight.value
+    return sizes[index] || (isFunction(props.itemHeight) ? props.itemHeight(items.value[index], index) : itemHeight.value)
   }
 
   const updateOffsets = debounce(() => {
     const start = performance.now()
+    const anchor = !~targetScrollIndex && lastScrollTop > markerOffset ? calculateIndex(lastScrollTop - markerOffset) : 0
+    const anchorOffset = offsets[anchor]
     offsets[0] = 0
     const length = items.value.length
     for (let i = 1; i <= length; i++) {
       offsets[i] = (offsets[i - 1] || 0) + getSize(i - 1)
     }
     updateTime.value = Math.max(updateTime.value, performance.now() - start)
-    calculateVisibleItems()
+
+    // A new size estimate moves every unmeasured item above the viewport
+    const shift = isUndefined(anchorOffset) ? 0 : offsets[anchor]! - anchorOffset
+    if (anchor && shift && containerRef.value) {
+      containerRef.value.scrollTop += shift
+      lastScrollTop = containerRef.value.scrollTop
+      _calculateVisibleItems()
+    } else {
+      calculateVisibleItems()
+    }
   }, updateTime)
 
   const unwatch = watch(hasInitialRender, v => {
@@ -104,6 +135,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
 
     unwatch()
     markerOffset = markerRef.value!.offsetTop
+    fitWindow = true
     updateOffsets.immediate()
     calculateVisibleItems()
 
@@ -114,6 +146,10 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
         if (~targetScrollIndex) scrollToIndex(targetScrollIndex, targetScrollPosition)
       })
     })
+  })
+
+  watch(() => props.itemHeight, () => {
+    if (isFunction(props.itemHeight)) updateOffsets.immediate()
   })
 
   onScopeDispose(() => {
@@ -135,6 +171,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   function handleItemResize (index: number, height: number) {
     const prevHeight = sizes[index]
     const prevItemHeight = itemHeight.value
+    const prevSize = getSize(index)
 
     if (height > 0) {
       if (prevHeight) {
@@ -145,8 +182,8 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
       itemHeight.value = estimateItemHeight()
     }
 
-    if (prevHeight !== height || prevItemHeight !== itemHeight.value) {
-      sizes[index] = height
+    sizes[index] = height
+    if (prevSize !== getSize(index) || (!isFunction(props.itemHeight) && prevItemHeight !== itemHeight.value)) {
       updateOffsets()
     }
   }
@@ -164,10 +201,6 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   function calculateIndex (scrollTop: number) {
     return binaryClosest(offsets, scrollTop)
   }
-
-  let lastScrollTop = 0
-  let scrollVelocity = 0
-  let lastScrollTime = 0
 
   watch(viewportHeight, (val, oldVal) => {
     calculateVisibleItems()
@@ -225,13 +258,20 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     const scrollTop = lastScrollTop - markerOffset
     const direction = Math.sign(scrollVelocity)
 
-    const startPx = Math.max(0, scrollTop - BUFFER_PX)
-    const start = clamp(calculateIndex(startPx), 0, items.value.length)
+    const overscan = isNullOrUndefined(props.overscan) ? undefined : parseInt(props.overscan, 10)
 
-    const endPx = scrollTop + viewportHeight.value + BUFFER_PX
-    const end = clamp(calculateIndex(endPx) + 1, start + 1, items.value.length)
+    const startIndex = isUndefined(overscan) ? calculateIndex(Math.max(0, scrollTop - BUFFER_PX)) : calculateIndex(scrollTop) - overscan
+    const start = clamp(startIndex, 0, items.value.length)
 
-    if (
+    const viewportEnd = scrollTop + viewportHeight.value
+    const endIndex = (isUndefined(overscan) ? calculateIndex(viewportEnd + BUFFER_PX) : calculateIndex(viewportEnd) + overscan) + 1
+    const end = clamp(endIndex, start + 1, items.value.length)
+
+    if (!isUndefined(overscan) || fitWindow) {
+      fitWindow = false
+      first.value = start
+      last.value = end
+    } else if (
       // Only update the side we're scrolling towards,
       // the other side will be updated incidentally
       (direction !== UP || start < first.value) &&
@@ -270,6 +310,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
 
   function scrollToIndex (index: number, position: ScrollToPosition = 'start') {
     if (targetScrollIndex !== index) targetScrollHeight = 0
+    anchorShift = 0
 
     const offset = calculateOffset(index)
     if (!containerRef.value || (index && !offset)) {
@@ -281,7 +322,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     // Move the window first so paddingTop/Bottom make scrollHeight large enough
     // before we assign scrollTop (otherwise the browser clamps the scroll).
     const itemSize = itemHeight.value || 16
-    const buffer = Math.ceil(BUFFER_PX / itemSize)
+    const buffer = isNullOrUndefined(props.overscan) ? Math.ceil(BUFFER_PX / itemSize) : parseInt(props.overscan, 10)
     const viewport = Math.max(1, Math.ceil((viewportHeight.value || 0) / itemSize))
 
     // paddingTop comes from first and must not exceed the scrollTop assigned below
@@ -331,10 +372,44 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   })
 
   watch(items, () => {
-    sizes = Array.from({ length: items.value.length })
+    const scrollTop = containerRef.value?.scrollTop ?? 0
+    const viewStart = calculateIndex(scrollTop - markerOffset)
+    const viewEnd = calculateIndex(scrollTop - markerOffset + viewportHeight.value)
+    const previousKeys = sizeKeys
+    const previousOffset = offsets[viewStart] ?? 0
+    const knownSizes = new Map(previousKeys.map((key, index) => [key, sizes[index]]))
+
+    sizeKeys = items.value.map(getSizeKey)
+    sizes = sizeKeys.map(key => knownSizes.get(key) ?? null)
     offsets = Array.from({ length: items.value.length })
     heights = new Map()
+    for (const size of sizes) {
+      if (size) heights.set(size, (heights.get(size) ?? 0) + 1)
+    }
     updateOffsets.immediate()
+
+    // Native scroll anchoring is suppressed by paddingTop on an ancestor and missing in Safari < 27.
+    // Assign an absolute scrollTop so it doesn't add up where native anchoring did apply (renderless)
+    let anchor = scrollTop > markerOffset && !~targetScrollIndex ? sizeKeys.indexOf(previousKeys[viewStart]) : -1
+    for (let index = viewStart; ~anchor && index <= Math.min(viewEnd, previousKeys.length - 1); index++) {
+      if (sizeKeys[anchor + index - viewStart] !== previousKeys[index]) anchor = -1
+    }
+    if (~anchor) {
+      const length = last.value - first.value
+      first.value = clamp(first.value + anchor - viewStart, 0, Math.max(0, items.value.length - 1))
+      last.value = clamp(first.value + length, first.value + 1, items.value.length)
+      paddingTop.value = calculateOffset(first.value)
+      paddingBottom.value = calculateOffset(items.value.length) - calculateOffset(last.value)
+      anchorShift = (offsets[anchor] ?? 0) - previousOffset
+      if (anchorShift) {
+        nextTick(() => {
+          if (!anchorShift || !containerRef.value) return
+          containerRef.value.scrollTop = scrollTop + anchorShift
+          lastScrollTop = containerRef.value.scrollTop
+          anchorShift = 0
+        })
+      }
+    }
     calculateVisibleItems()
   }, { deep: 1 })
 

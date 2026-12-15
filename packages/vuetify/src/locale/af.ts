@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} gekies',
     header: 'Voer maand in',
     range: {
-      title: 'Voer maande in',
+      title: 'Kies maande',
+      header: 'Voer maande in',
     },
     ariaLabel: {
       previousYear: 'Vorige jaar',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minute',
     second: 'Sekondes',
     notAllowed: 'Waarde word nie toegelaat nie',
+  },
+  passwordInput: {
+    toggle: 'Wys wagwoord',
   },
   pagination: {
     ariaLabel: {

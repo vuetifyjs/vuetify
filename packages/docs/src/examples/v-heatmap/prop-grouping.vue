@@ -1,25 +1,24 @@
 <template>
-  <v-container>
-    <v-row justify="center">
-      <v-heatmap
-        :cell-size="[56, 32]"
-        :columns="columns"
-        :gap="1"
-        :group-by="(v) => v.percentile"
-        :items="items"
-        :thresholds="linearScale"
-        group-gap="12"
-        rounded="0"
-      >
-        <template v-slot:group-header="{ group }">
-          <div class="text-center text-title-large">{{ group.key }} percentile</div>
-        </template>
-        <template v-slot:cell="{ item }">
-          <span class="v-heatmap__cell-text">{{ item.value.toFixed(2) }}x</span>
-        </template>
-      </v-heatmap>
-    </v-row>
-  </v-container>
+  <div class="overflow-x-auto py-4">
+    <v-heatmap
+      :cell-size="[56, 32]"
+      :columns="columns"
+      :gap="1"
+      :group-by="(v) => v.percentile"
+      :items="items"
+      :thresholds="linearScale"
+      class="mx-auto"
+      group-gap="12"
+      rounded="0"
+    >
+      <template v-slot:group-header="{ group }">
+        <div class="text-center text-title-large">{{ group.key }} percentile</div>
+      </template>
+      <template v-slot:cell="{ item }">
+        <span class="v-heatmap__cell-text">{{ item.value.toFixed(2) }}x</span>
+      </template>
+    </v-heatmap>
+  </div>
 </template>
 
 <script setup>

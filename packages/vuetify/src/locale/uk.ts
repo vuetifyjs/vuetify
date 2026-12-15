@@ -43,7 +43,8 @@ export default {
     itemsSelected: 'Вибрано {0}',
     header: 'Введіть місяць',
     range: {
-      title: 'Введіть місяці',
+      title: 'Виберіть місяці',
+      header: 'Введіть місяці',
     },
     ariaLabel: {
       previousYear: 'Попередній рік',
@@ -113,6 +114,9 @@ export default {
     minute: 'Хвилина',
     second: 'Секунда',
     notAllowed: 'Значення неприпустиме',
+  },
+  passwordInput: {
+    toggle: 'Показати пароль',
   },
   pagination: {
     ariaLabel: {

@@ -73,6 +73,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-material-symbols:volume-mute',
   volumeOff: 'i-material-symbols:volume-off',
   search: 'i-material-symbols:search',
+  eye: 'i-material-symbols:visibility',
+  eyeOff: 'i-material-symbols:visibility-off',
 }
 
 const ms: IconSet = {

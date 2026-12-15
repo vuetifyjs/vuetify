@@ -72,6 +72,8 @@ const aliases: IconAliases = {
   volumeLow: 'mdi-volume-low',
   volumeOff: 'mdi-volume-variant-off',
   search: 'mdi-magnify',
+  eye: 'mdi-eye',
+  eyeOff: 'mdi-eye-off',
 }
 
 const mdi: IconSet = {

@@ -9,21 +9,22 @@
         { prependIcon: 'mdi-arrow-left', value: 'left', title :'left' },
         { prependIcon: 'mdi-eye-off', value: 'hidden', title :'hidden' },
       ]"
+      max-width="350"
       prefix="Legend mode: "
       rounded="xl"
       variant="solo"
-      width="350"
+      width="100%"
       item-props
       single-line
     ></v-select>
 
-    <v-sheet class="pa-6" elevation="2" rounded="xl">
+    <v-sheet class="pa-2 pa-sm-6" elevation="2" rounded="xl">
       <v-pie
         :items="items"
         :legend="legendConfig"
+        :size="$vuetify.display.xs ? 120 : 300"
         :tooltip="{ subtitleFormat: (s) => `${formatNumber(s.value)} respondents (${(100 * s.value / total).toFixed(1)}%)` }"
         inner-cut="85"
-        size="300"
         animation
         hide-slice
       >
