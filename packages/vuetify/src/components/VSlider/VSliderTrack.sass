@@ -78,19 +78,20 @@
     height: var(--v-slider-tick-size)
     transform: translate(calc(var(--v-slider-tick-size) / -2), calc(var(--v-slider-tick-size) / -2))
 
-    &--first .v-slider-track__tick-label
-      @include tools.ltr()
-        transform: none
+    @if $slider-tick-label-flush-ends
+      &--first .v-slider-track__tick-label
+        @include tools.ltr()
+          transform: none
 
-      @include tools.rtl()
-        transform: translateX(100%)
+        @include tools.rtl()
+          transform: translateX(100%)
 
-    &--last .v-slider-track__tick-label
-      @include tools.ltr()
-        transform: translateX(-100%)
+      &--last .v-slider-track__tick-label
+        @include tools.ltr()
+          transform: translateX(-100%)
 
-      @include tools.rtl()
-        transform: none
+        @include tools.rtl()
+          transform: none
 
   .v-slider-track__tick-label
     position: absolute
@@ -137,22 +138,24 @@
       &--first
         margin-inline-start: calc(var(--v-slider-tick-size) + 1px)
 
-        .v-slider-track__tick-label
-          @include tools.ltr()
-            transform: translateX(0%)
+        @if $slider-tick-label-flush-ends
+          .v-slider-track__tick-label
+            @include tools.ltr()
+              transform: translateX(0%)
 
-          @include tools.rtl()
-            transform: translateX(0%)
+            @include tools.rtl()
+              transform: translateX(0%)
 
       &--last
         margin-inline-start: calc(100% - var(--v-slider-tick-size) - 1px)
 
-        .v-slider-track__tick-label
-          @include tools.ltr()
-            transform: translateX(-100%)
+        @if $slider-tick-label-flush-ends
+          .v-slider-track__tick-label
+            @include tools.ltr()
+              transform: translateX(-100%)
 
-          @include tools.rtl()
-            transform: translateX(100%)
+            @include tools.rtl()
+              transform: translateX(100%)
 
   // Vertical
   .v-slider.v-input--vertical
