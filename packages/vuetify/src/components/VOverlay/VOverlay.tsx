@@ -268,8 +268,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
     function returnFocusToActivator () {
       const el = activatorEl.value
       if (!el || !el.isConnected) return
-      // Skip submenus; the outermost close in the cascade will restore focus.
-      if (el.closest('.v-menu > .v-overlay__content')) return
+      // the outermost menu closing in the cascade will restore focus
+      if (menu?.skipFocusRestore()) return
 
       if (contentEl.value?._clickOutside?.lastMousedownWasOutside) return
 

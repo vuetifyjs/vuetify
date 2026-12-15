@@ -104,6 +104,34 @@ describe('VMenu', () => {
     expect(document.activeElement).toBe(btn)
   })
 
+  it('should return focus to an activator inside another menu when closed by v-model', async () => {
+    const inner = ref(false)
+    render(() => (
+      <VBtn data-testid="outer">
+        Outer
+        <VMenu activator="parent" closeOnContentClick={ false }>
+          <VCard>
+            <VBtn data-testid="inner">
+              Inner
+              <VMenu v-model={ inner.value } activator="parent" closeOnContentClick={ false }>
+                <VCard>
+                  <VBtn data-testid="apply" onClick={ () => inner.value = false }>Apply</VBtn>
+                </VCard>
+              </VMenu>
+            </VBtn>
+          </VCard>
+        </VMenu>
+      </VBtn>
+    ))
+
+    await userEvent.click(screen.getByTestId('outer'))
+    await userEvent.click(await screen.findByTestId('inner'))
+    await userEvent.click(await screen.findByTestId('apply'))
+
+    await expect.poll(() => screen.queryByTestId('apply')).toBeNull()
+    await expect.poll(() => screen.getByTestId('inner')).toHaveFocus()
+  })
+
   it('should close when Tab exits the content with no next focusable element', async () => {
     const model = ref(false)
     render(() => (
