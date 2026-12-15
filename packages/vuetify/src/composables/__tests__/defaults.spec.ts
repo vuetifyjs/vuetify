@@ -69,7 +69,7 @@ describe('defaults', () => {
     expect(wrapper.classes()).toContain('bg-primary')
   })
 
-  it('updates computed values when adding or removing overrides that match Vue prop defaults', async () => {
+  it('updates computed defaults when Vue resolves an override to the same value', async () => {
     const vuetify = createVuetify({
       defaults: { Probe: { disabled: true }, global: { startAngle: 90 } },
     })
@@ -82,9 +82,9 @@ describe('defaults', () => {
         const defaults = useDefaults(props)
         const disabled = computed(() => defaults.disabled)
         const angle = computed(() => defaults.startAngle)
-        watch(angle, value => angles.push(value))
+        watch(angle, value => angles.push(value), { immediate: true })
         watch(() => props.startAngle, () => disabledOnAngleChange.push(disabled.value))
-        return () => h('button', { disabled: disabled.value }, angle.value)
+        return () => h('button', { disabled: disabled.value })
       },
     })
 
@@ -94,23 +94,17 @@ describe('defaults', () => {
     })
     const button = wrapper.get('button')
     expect(button.element.disabled).toBe(true)
-    expect(button.text()).toBe('0')
 
     overrides.value = { disabled: false }
     await nextTick()
     expect(button.element.disabled).toBe(false)
-    expect(button.text()).toBe('90')
 
     overrides.value = { 'start-angle': 45 }
     await nextTick()
-    expect(button.element.disabled).toBe(true)
-    expect(button.text()).toBe('45')
-
     overrides.value = { disabled: false }
     await nextTick()
-    expect(button.element.disabled).toBe(false)
-    expect(button.text()).toBe('90')
-    expect(angles).toEqual([90, 45, 90])
+
+    expect(angles).toEqual([0, 90, 45, 90])
     expect(disabledOnAngleChange).toEqual([true, false])
   })
 

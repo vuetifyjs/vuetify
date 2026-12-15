@@ -104,8 +104,7 @@ export function injectNestedDefaults<T = Record<string, unknown>> (name: string)
 }
 
 function propIsDefined (vnode: VNode, prop: string) {
-  return !!vnode.props && (typeof vnode.props[prop] !== 'undefined' ||
-    typeof vnode.props[toKebabCase(prop)] !== 'undefined')
+  return vnode.props?.[prop] !== undefined || vnode.props?.[toKebabCase(prop)] !== undefined
 }
 
 export function internalUseDefaults (
@@ -129,17 +128,17 @@ export function internalUseDefaults (
   })
 
   const overrides = new Map<string, ComputedRef<boolean>>()
-  const update = shallowRef<void>()
+  const vnodeChange = shallowRef<void>()
   const vnode = computed(() => {
-    // A watcher on any declared prop can read a cached default before onBeforeUpdate.
+    // Track declared props so pre-flush watchers see the new vnode.
     for (const key in toRaw(vm.props)) void vm.props[key]
-    void update.value
+    void vnodeChange.value
     return vm.vnode
   })
 
   onBeforeUpdate(() => {
-    // Adding or removing an override can leave every resolved prop unchanged.
-    if (overrides.size && vnode.value !== vm.vnode) triggerRef(update)
+    // Catch overrides that leave all resolved prop values unchanged.
+    if (overrides.size && vnode.value !== vm.vnode) triggerRef(vnodeChange)
   })
 
   const _props = new Proxy(props, {
@@ -152,7 +151,7 @@ export function internalUseDefaults (
       if (!defaultKeys.value?.has(prop)) return propValue
 
       let override = overrides.get(prop)
-      // When Vue resolves a declared prop to undefined, any override already changes its value.
+      // Vue already tracks overrides of declared props that resolve to undefined.
       if (!override && (vm.props[prop] !== undefined || !(prop in vm.props))) {
         override = computed(() => propIsDefined(vnode.value, prop))
         overrides.set(prop, override)
