@@ -1074,7 +1074,8 @@ describe('VMenu', () => {
       await userEvent.click(screen.getByTestId('tip-content'))
 
       await userEvent.keyboard('{Escape}')
-      await expect.poll(() => screen.queryByTestId('tip-content')).toBeNull()
+      await expect.poll(() => screen.queryByTestId('tip-content')).not.toBeVisible()
+      expect(screen.getByTestId('menu-content')).toBeVisible()
 
       await userEvent.keyboard('{Escape}')
       await expect.poll(() => screen.queryByTestId('menu-content')).toBeNull()
