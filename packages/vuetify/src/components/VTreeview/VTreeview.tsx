@@ -58,7 +58,7 @@ export const makeVTreeviewProps = propsFactory({
   modelValue: Array,
   hovered: {
     type: null as unknown as PropType<unknown>,
-    default: null,
+    default: null as unknown,
   },
 }, 'VTreeview')
 

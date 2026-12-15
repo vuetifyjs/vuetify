@@ -46,7 +46,7 @@ export const VTreeviewItem = genericComponent<VTreeviewItemSlots>()({
   },
 
   setup (props, { slots, emit }) {
-    const { visibleIds, setHovered } = inject(VTreeviewSymbol, { visibleIds: ref() })
+    const { visibleIds, setHovered } = inject(VTreeviewSymbol, { visibleIds: computed(() => null) })
 
     const vListItemRef = ref<VListItem>()
 
