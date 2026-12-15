@@ -9,7 +9,7 @@ import { makeVInputProps, VInput } from '@/components/VInput/VInput'
 import { VLabel } from '@/components/VLabel'
 
 // Composables
-import { makeSliderProps, useSlider, useSteps } from './slider'
+import { makeSliderProps, toTrackPosition, useSlider, useSteps } from './slider'
 import { useTextColor } from '@/composables/color'
 import { makeFocusProps, useFocus } from '@/composables/focus'
 import { forwardRefs } from '@/composables/forwardRefs'
@@ -90,6 +90,8 @@ export const VSlider = genericComponent<VSliderSlots>()({
       isReversed,
       trackFillColor,
       trackSize,
+      tickSize,
+      showTicks,
       vertical,
       getThumbState,
     } = useSlider({
@@ -177,6 +179,7 @@ export const VSlider = genericComponent<VSliderSlots>()({
             'v-slider',
             {
               'v-slider--has-labels': !!slots['tick-label'] || hasLabels.value,
+              'v-slider--show-ticks': !!showTicks.value,
               'v-slider--focused': isFocused.value,
               'v-slider--pressed': mousePressed.value,
               'v-slider--disabled': disabled.value,
@@ -218,7 +221,8 @@ export const VSlider = genericComponent<VSliderSlots>()({
                 style={{
                   '--v-slider-track-size': convertToUnit(trackSize.value),
                   '--v-slider-thumb-gap': convertToUnit(props.thumbGap),
-                  '--v-slider-inner-icon-position': hasInner.value ? convertToUnit(visualPosition.value, '%') : undefined,
+                  '--v-slider-tick-size': convertToUnit(tickSize.value),
+                  '--v-slider-inner-icon-position': hasInner.value ? toTrackPosition(visualPosition.value) : undefined,
                 }}
                 onMousedown={ !readonly.value ? onSliderMousedown : undefined }
                 onTouchstartPassive={ !readonly.value ? onSliderTouchstart : undefined }
