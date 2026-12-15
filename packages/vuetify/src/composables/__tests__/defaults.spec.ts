@@ -59,17 +59,10 @@ describe('defaults', () => {
   })
 
   it.each([
-    ['inherited', Object.create({ disabled: true })],
-    ['non-enumerable', Object.defineProperty({}, 'disabled', { value: true })],
-  ])('applies %s default properties', (_, defaults) => {
+    ['inherited', Object.create({ color: 'primary' })],
+    ['non-enumerable', Object.defineProperty({}, 'color', { value: 'primary' })],
+  ])('restores the %s color when the override becomes undefined', async (_, defaults) => {
     const vuetify = createVuetify({ defaults: { VBtn: defaults } })
-    const wrapper = mount(VBtn, { global: { plugins: [vuetify] } })
-
-    expect(wrapper.attributes('disabled')).toBeDefined()
-  })
-
-  it('restores an inherited color when an explicit color becomes undefined', async () => {
-    const vuetify = createVuetify({ defaults: { VBtn: { color: 'primary' } } })
     const wrapper = mount(VBtn, { global: { plugins: [vuetify] } })
 
     expect(wrapper.classes()).toContain('bg-primary')
@@ -114,8 +107,7 @@ describe('defaults', () => {
       setup (props) {
         const defaults = useDefaults(props)
         const disabled = computed(() => defaults.disabled)
-        const angle = computed(() => defaults.startAngle)
-        watch(angle, value => angles.push(value), { immediate: true })
+        watch(() => defaults.startAngle, value => angles.push(value), { immediate: true })
         watch(overrides, () => disabledOnOverride.push(defaults.disabled))
         watch(() => props.startAngle, () => disabledOnAngleChange.push(disabled.value))
         return () => h('button', { disabled: disabled.value })
@@ -151,7 +143,7 @@ describe('defaults', () => {
       setup (props) {
         const defaults = useDefaults(props)
         watch(() => defaults.max, value => changes.push(value), { flush: 'sync' })
-        return () => h('progress', { value: props.value, max: defaults.max })
+        return () => null
       },
     })
     const wrapper = mount(Probe, {

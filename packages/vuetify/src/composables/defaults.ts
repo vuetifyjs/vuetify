@@ -163,25 +163,26 @@ export function internalUseDefaults (
       }
 
       // Vue already tracks overrides of declared props that resolve to undefined.
-      if (vm.props[prop] !== undefined || !(prop in vm.props)) {
-        overrides[prop] ??= computed(() => {
-          void propsOnChange.value
-          const rendered = propsOnRender.value
-          const raw = getRawProp(vm.vnode.props, prop)
-          if (raw === undefined) return false
-          if (getRawProp(rendered, prop) !== undefined || !(prop in vm.props)) return true
+      if (vm.props[prop] === undefined && prop in vm.props) return value
 
-          // Vue assigns props one at a time. Don't notify sync watchers until this one is resolved.
-          const resolved = vm.props[prop]
-          if (Object.is(raw, resolved)) return true
-          if (resolved !== true || (raw !== '' && raw !== toKebabCase(prop))) return false
+      overrides[prop] ??= computed(() => {
+        void propsOnChange.value
+        const rendered = propsOnRender.value
+        const raw = getRawProp(vm.vnode.props, prop)
+        if (raw === undefined) return false
+        if (getRawProp(rendered, prop) !== undefined || !(prop in vm.props)) return true
 
-          // Vue casts shorthand attributes to true only when Boolean precedes String.
-          const option = vm.type.props?.[prop]
-          return wrapInArray(option?.type ?? option).find(type => type === Boolean || type === String) === Boolean
-        })
-        void overrides[prop].value
-      }
+        // Vue assigns props one at a time. Don't notify sync watchers until this one is resolved.
+        const resolved = vm.props[prop]
+        if (Object.is(raw, resolved)) return true
+        if (resolved !== true || (raw !== '' && raw !== toKebabCase(prop))) return false
+
+        // Vue casts shorthand attributes to true only when Boolean precedes String.
+        const option = vm.type.props?.[prop]
+        const types = wrapInArray(option?.type ?? option)
+        return types.find(type => type === Boolean || type === String) === Boolean
+      })
+      void overrides[prop].value
 
       return value
     },
