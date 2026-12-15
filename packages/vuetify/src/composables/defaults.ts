@@ -123,17 +123,16 @@ export function internalUseDefaults (
   const globalDefaults = computed(() => defaults.value?.global)
   const overrides: Record<string, ComputedRef<boolean>> = Object.create(null)
 
-  const renderedVNode = shallowRef(vm.vnode)
-  const vnode = computed(() => {
+  const propsOnRender = shallowRef(vm.vnode.props)
+  const propsOnChange = computed(() => {
     // Watchers on other props can read computed defaults before onBeforeUpdate.
     for (const key in toRaw(vm.props)) void vm.props[key]
-    void renderedVNode.value
-    return vm.vnode
+    return vm.vnode.props
   })
 
   onBeforeUpdate(() => {
     // Adding or removing an override can leave all resolved props unchanged.
-    renderedVNode.value = vm.vnode
+    propsOnRender.value = vm.vnode.props
   })
 
   const _props = new Proxy(props, {
@@ -149,7 +148,12 @@ export function internalUseDefaults (
 
       // Vue already tracks overrides of declared props that resolve to undefined.
       if (vm.props[prop] !== undefined || !(prop in vm.props)) {
-        overrides[prop] ??= computed(() => propIsDefined(vnode.value, prop))
+        overrides[prop] ??= computed(() => {
+          // Keep the render hook from scanning every prop again.
+          void propsOnChange.value
+          void propsOnRender.value
+          return propIsDefined(vm.vnode, prop)
+        })
         void overrides[prop].value
       }
 
