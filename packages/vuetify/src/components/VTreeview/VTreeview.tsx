@@ -56,19 +56,25 @@ export const makeVTreeviewProps = propsFactory({
   }), ['nav', 'openStrategy', 'segmented']),
 
   modelValue: Array,
+  hovered: {
+    type: null as unknown as PropType<unknown>,
+    default: null,
+  },
 }, 'VTreeview')
 
-export const VTreeview = genericComponent<new <T, O, A, S, M>(
+export const VTreeview = genericComponent<new <T, O, A, S, M, H = unknown>(
   props: {
     items?: T[]
     opened?: O
     activated?: A
     selected?: S
     modelValue?: M
+    hovered?: H
     'onUpdate:opened'?: (value: O) => void
     'onUpdate:activated'?: (value: A) => void
     'onUpdate:selected'?: (value: S) => void
     'onUpdate:modelValue'?: (value: M) => void
+    'onUpdate:hovered'?: (value: H) => void
   },
   slots: VTreeviewChildrenSlots<T> & {
     'no-data': never
@@ -83,6 +89,7 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
     'update:activated': (val: unknown) => true,
     'update:selected': (val: unknown) => true,
     'update:modelValue': (val: unknown) => true,
+    'update:hovered': (val: unknown) => true,
     'click:open': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
     'click:select': (value: { id: unknown, value: boolean, path: unknown[] }) => true,
   },
@@ -95,6 +102,7 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
     const color = toRef(() => props.color)
     const activated = useProxiedModel(props, 'activated')
     const _selected = useProxiedModel(props, 'selected')
+    const hovered = useProxiedModel(props, 'hovered')
 
     const selected = computed({
       get: () => props.modelValue ?? _selected.value,
@@ -136,7 +144,12 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
       return arr
     }
 
-    provide(VTreeviewSymbol, { visibleIds })
+    provide(VTreeviewSymbol, {
+      visibleIds,
+      setHovered: (id: unknown) => {
+        hovered.value = id
+      },
+    })
 
     provideDefaults({
       VTreeviewGroup: {
@@ -187,6 +200,7 @@ export const VTreeview = genericComponent<new <T, O, A, S, M>(
           v-model:opened={ opened.value }
           v-model:activated={ activated.value }
           v-model:selected={ selected.value }
+          onMouseleave={ () => { hovered.value = null } }
         >
           { visibleIds.value?.size === 0 && !props.hideNoData && (
             slots['no-data']?.() ?? (<VListItem key="no-data" title={ t(props.noDataText) } />)

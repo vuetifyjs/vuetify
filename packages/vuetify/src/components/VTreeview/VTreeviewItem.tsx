@@ -46,7 +46,7 @@ export const VTreeviewItem = genericComponent<VTreeviewItemSlots>()({
   },
 
   setup (props, { slots, emit }) {
-    const visibleIds = inject(VTreeviewSymbol, { visibleIds: ref() }).visibleIds
+    const { visibleIds, setHovered } = inject(VTreeviewSymbol, { visibleIds: ref() })
 
     const vListItemRef = ref<VListItem>()
 
@@ -96,6 +96,7 @@ export const VTreeviewItem = genericComponent<VTreeviewItemSlots>()({
           aria-busy={ props.loading || undefined }
           ripple={ false }
           onClick={ isActivatable.value ? activateGroupActivator : undefined }
+          onMouseenter={ () => setHovered?.(vListItemRef.value?.id ?? null) }
         >
           {{
             ...slots,
