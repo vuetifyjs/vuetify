@@ -142,6 +142,29 @@ describe('defaults', () => {
     expect(disabledOnAngleChange).toEqual([true, false])
   })
 
+  it('keeps an unchanged default stable for synchronous watchers during a prop update', async () => {
+    const vuetify = createVuetify({ defaults: { Probe: { max: 100 } } })
+    const changes: number[] = []
+    const Probe = defineComponent({
+      name: 'Probe',
+      props: { value: Number, max: { type: Number, default: 0 } },
+      setup (props) {
+        const defaults = useDefaults(props)
+        watch(() => defaults.max, value => changes.push(value), { flush: 'sync' })
+        return () => h('progress', { value: props.value, max: defaults.max })
+      },
+    })
+    const wrapper = mount(Probe, {
+      props: { value: 10 },
+      global: { plugins: [vuetify] },
+    })
+
+    await wrapper.setProps({ value: 35, max: 100 })
+    expect(changes).toEqual([])
+    await wrapper.setProps({ value: 50, max: 150 })
+    expect(changes).toEqual([150])
+  })
+
   it.each([false, true])('forwards useDefaults through a nested provider (scoped: %s)', async scoped => {
     const vuetify = createVuetify({ defaults: { Owner: { disabled: true } } })
     const override = shallowRef(false)

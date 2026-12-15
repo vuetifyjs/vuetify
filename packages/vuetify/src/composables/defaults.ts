@@ -1,6 +1,6 @@
 // Utilities
 import { computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRaw, toRef, unref, watchEffect } from 'vue'
-import { isString } from '@/util'
+import { isString, wrapInArray } from '@/util'
 import { getCurrentInstance } from '@/util/getCurrentInstance'
 import { mergeDeep, toKebabCase } from '@/util/helpers'
 import { injectSelf } from '@/util/injectSelf'
@@ -103,8 +103,9 @@ export function injectNestedDefaults<T = Record<string, unknown>> (name: string)
   return toRef(() => defaults.value?.[self]?.[name] as Partial<T> | undefined)
 }
 
-function propIsDefined (vnode: VNode, prop: string) {
-  return vnode.props?.[prop] !== undefined || vnode.props?.[toKebabCase(prop)] !== undefined
+function getRawProp (props: VNode['props'], prop: string) {
+  const value = props?.[prop]
+  return value !== undefined ? value : props?.[toKebabCase(prop)]
 }
 
 function hasDefault (defaults: Record<string, unknown> | undefined, prop: string) {
@@ -153,7 +154,7 @@ export function internalUseDefaults (
 
       // A watcher can read the new vnode before the cached override is invalidated.
       let value = propValue
-      if (propIsDefined(vm.vnode, prop)) {
+      if (getRawProp(vm.vnode.props, prop) !== undefined) {
         if (!hasDefault(component, prop) && !hasDefault(global, prop)) return propValue
       } else {
         const local = component?.[prop]
@@ -164,10 +165,20 @@ export function internalUseDefaults (
       // Vue already tracks overrides of declared props that resolve to undefined.
       if (vm.props[prop] !== undefined || !(prop in vm.props)) {
         overrides[prop] ??= computed(() => {
-          // Keep the render hook from scanning every prop again.
           void propsOnChange.value
-          void propsOnRender.value
-          return propIsDefined(vm.vnode, prop)
+          const rendered = propsOnRender.value
+          const raw = getRawProp(vm.vnode.props, prop)
+          if (raw === undefined) return false
+          if (rendered === vm.vnode.props || !(prop in vm.props)) return true
+
+          // Vue assigns props one at a time. Don't notify sync watchers until this one is resolved.
+          const resolved = vm.props[prop]
+          if (Object.is(raw, resolved)) return true
+          if (resolved !== true || (raw !== '' && raw !== toKebabCase(prop))) return false
+
+          // Vue casts shorthand attributes to true only when Boolean precedes String.
+          const option = vm.type.props?.[prop]
+          return wrapInArray(option?.type ?? option).find(type => type === Boolean || type === String) === Boolean
         })
         void overrides[prop].value
       }
