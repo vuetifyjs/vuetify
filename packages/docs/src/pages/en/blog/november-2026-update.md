@@ -26,7 +26,7 @@ Welcome to the November update. Most of what went into [v4.4.0 Arbiter](#in-4-4)
 
 ![Hero image for November update](https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/november-hero.png "November hero image"){ height=112 }
 
-🖊️ Jacek Czarniecki • 📅 December 13, 2026
+🖊️ Jacek Czarniecki • 📅 December 15, 2026
 
 <PromotedEntry />
 
