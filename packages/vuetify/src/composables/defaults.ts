@@ -146,6 +146,14 @@ export function internalUseDefaults (
       const global = globalDefaults.value
       if (!(component && prop in component) && !(global && prop in global)) return propValue
 
+      // A watcher can read the new vnode before the cached override is invalidated.
+      let value = propValue
+      if (!propIsDefined(vm.vnode, prop)) {
+        const local = component?.[prop]
+        value = local !== undefined ? local : global?.[prop]
+        if (value === undefined || Object.is(value, propValue)) return propValue
+      }
+
       // Vue already tracks overrides of declared props that resolve to undefined.
       if (vm.props[prop] !== undefined || !(prop in vm.props)) {
         overrides[prop] ??= computed(() => {
@@ -157,13 +165,7 @@ export function internalUseDefaults (
         void overrides[prop].value
       }
 
-      // A watcher can read the new vnode before the cached override is invalidated.
-      if (propIsDefined(vm.vnode, prop)) return propValue
-      const _componentDefault = component?.[prop]
-      if (_componentDefault !== undefined) return _componentDefault
-      const _globalDefault = global?.[prop]
-      if (_globalDefault !== undefined) return _globalDefault
-      return propValue
+      return value
     },
   })
 

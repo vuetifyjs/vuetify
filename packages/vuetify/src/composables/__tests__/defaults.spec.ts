@@ -79,6 +79,27 @@ describe('defaults', () => {
     expect(wrapper.classes()).toContain('bg-primary')
   })
 
+  it('keeps an override when the inherited default initially matches it', async () => {
+    const disabled = shallowRef(false)
+    const override = shallowRef(false)
+    const vuetify = createVuetify({ defaults: { VBtn: { disabled } } })
+    const wrapper = mount(() => h(VBtn, override.value ? { disabled: false } : {}), {
+      global: { plugins: [vuetify] },
+    })
+    const button = wrapper.get('button')
+    expect(button.element.disabled).toBe(false)
+
+    override.value = true
+    await nextTick()
+    disabled.value = true
+    await nextTick()
+    expect(button.element.disabled).toBe(false)
+
+    override.value = false
+    await nextTick()
+    expect(button.element.disabled).toBe(true)
+  })
+
   it('updates computed defaults when Vue resolves an override to the same value', async () => {
     const vuetify = createVuetify({
       defaults: { Probe: { disabled: true }, global: { startAngle: 90 } },
