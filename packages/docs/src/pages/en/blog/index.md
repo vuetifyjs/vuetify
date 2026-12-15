@@ -20,11 +20,19 @@ Latest news, updates, and stories about Vuetify.
 
 ## November 2026 Update
 
-🖊️ Jacek Czarniecki • 📅 December 13th, 2026
+🖊️ Jacek Czarniecki • 📅 December 15th, 2026
 
 v4.4.0 moves every labs component into the core, adds drag and drop, and makes type-checking up to 3x faster. A few components changed their API on the way out of labs, so check the list before the upgrade. { .text-medium-emphasis }
 
 [Read More](/blog/november-2026-update/) { .text-end }
+
+## State of the Union 2026
+
+🖊️ John Leider • 📅 December 14th, 2026
+
+Two years after the last State of the Union. Vuetify 4 and Vuetify0 1.0 shipped, weekly downloads more than doubled, the tooling learned to talk to AI agents, and an honest look at the promises we kept, the ones we missed, and where Vuetify goes next... { .text-medium-emphasis }
+
+[Read More](/blog/state-of-the-union-2026/) { .text-end }
 
 ## Announcing Vuetify0 v1.4
 
