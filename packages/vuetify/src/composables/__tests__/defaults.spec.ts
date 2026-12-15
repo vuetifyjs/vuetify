@@ -142,6 +142,32 @@ describe('defaults', () => {
     expect(disabledOnAngleChange).toEqual([true, false])
   })
 
+  it.each([false, true])('forwards useDefaults through a nested provider (scoped: %s)', async scoped => {
+    const vuetify = createVuetify({ defaults: { Owner: { disabled: true } } })
+    const override = shallowRef(false)
+    const Owner = defineComponent({
+      name: 'Owner',
+      setup () {
+        const defaults = { VBtn: useDefaults() }
+        return () => h(VDefaultsProvider, { defaults, scoped }, () =>
+          h(VBtn, override.value ? { disabled: false } : {})
+        )
+      },
+    })
+
+    const wrapper = mount(Owner, { global: { plugins: [vuetify] } })
+    const button = wrapper.get('button')
+    expect(button.element.disabled).toBe(true)
+
+    override.value = true
+    await nextTick()
+    expect(button.element.disabled).toBe(false)
+
+    override.value = false
+    await nextTick()
+    expect(button.element.disabled).toBe(true)
+  })
+
   it.each([false, true])('keeps nested root defaults under a provideDefaults ancestor (ancestor: %s)', hasAncestor => {
     const vuetify = createVuetify({
       defaults: {

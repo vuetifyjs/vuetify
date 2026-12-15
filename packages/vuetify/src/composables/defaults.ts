@@ -107,6 +107,11 @@ function propIsDefined (vnode: VNode, prop: string) {
   return vnode.props?.[prop] !== undefined || vnode.props?.[toKebabCase(prop)] !== undefined
 }
 
+function hasDefault (defaults: Record<string, unknown> | undefined, prop: string) {
+  // Check declared keys without invoking getters, then handle values exposed only by a proxy.
+  return defaults && (prop in defaults || defaults[prop] !== undefined)
+}
+
 export function internalUseDefaults (
   props: Record<string, any> = {},
   name?: string,
@@ -136,7 +141,7 @@ export function internalUseDefaults (
   })
 
   const _props = new Proxy(props, {
-    get (target, prop: string) {
+    get (target, prop) {
       const propValue = Reflect.get(target, prop)
       if (prop === 'class' || prop === 'style') {
         return [componentDefaults.value?.[prop], propValue].filter(v => v != null)
@@ -144,11 +149,13 @@ export function internalUseDefaults (
 
       const component = componentDefaults.value
       const global = globalDefaults.value
-      if (!(component && prop in component) && !(global && prop in global)) return propValue
+      if (!isString(prop) || (!component && !global)) return propValue
 
       // A watcher can read the new vnode before the cached override is invalidated.
       let value = propValue
-      if (!propIsDefined(vm.vnode, prop)) {
+      if (propIsDefined(vm.vnode, prop)) {
+        if (!hasDefault(component, prop) && !hasDefault(global, prop)) return propValue
+      } else {
         const local = component?.[prop]
         value = local !== undefined ? local : global?.[prop]
         if (value === undefined || Object.is(value, propValue)) return propValue
