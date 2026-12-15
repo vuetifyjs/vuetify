@@ -15,7 +15,7 @@ import { VWindow, VWindowItem } from '@/components/VWindow'
 
 // Utilities
 import { commands, render, screen, touch, userEvent, wait } from '@test'
-import { nextTick, ref } from 'vue'
+import { mergeProps, nextTick, ref } from 'vue'
 
 describe('VMenu', () => {
   describe('open-on-focus with template activator', () => {
@@ -130,6 +130,37 @@ describe('VMenu', () => {
 
     await expect.poll(() => screen.queryByTestId('apply')).toBeNull()
     await expect.poll(() => screen.getByTestId('inner')).toHaveFocus()
+  })
+
+  it('should capture focus on Tab when the activator has a tooltip', async () => {
+    render(() => (
+      <>
+        <VMenu>
+          {{
+            activator: ({ props: menuProps }: any) => (
+              <VTooltip text="Actions">
+                {{
+                  activator: ({ props: tooltipProps }: any) => (
+                    <VBtn { ...mergeProps(menuProps, tooltipProps) } data-testid="activator">Open</VBtn>
+                  ),
+                }}
+              </VTooltip>
+            ),
+            default: () => <VBtn data-testid="first">First</VBtn>,
+          }}
+        </VMenu>
+        <VBtn>After</VBtn>
+      </>
+    ))
+
+    await userEvent.tab()
+    await expect.poll(() => screen.getByTestId('activator')).toHaveFocus()
+    await expect.poll(() => screen.getByText('Actions')).toBeVisible()
+    await userEvent.keyboard('{Enter}')
+    await expect.poll(() => screen.getByTestId('first')).toBeVisible()
+
+    await userEvent.keyboard('{Tab}')
+    await expect.poll(() => screen.getByTestId('first')).toHaveFocus()
   })
 
   it('should move focus within a menu opened from a dialog on Tab', async () => {
