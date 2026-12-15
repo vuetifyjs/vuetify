@@ -58,11 +58,23 @@ describe('defaults', () => {
     expect(wrapper.attributes('style')).toContain('caret-color: blue;')
   })
 
+  it('restores an inherited color when an explicit color becomes undefined', async () => {
+    const vuetify = createVuetify({ defaults: { VBtn: { color: 'primary' } } })
+    const wrapper = mount(VBtn, { global: { plugins: [vuetify] } })
+
+    expect(wrapper.classes()).toContain('bg-primary')
+    await wrapper.setProps({ color: 'secondary' })
+    expect(wrapper.classes()).toContain('bg-secondary')
+    await wrapper.setProps({ color: undefined })
+    expect(wrapper.classes()).toContain('bg-primary')
+  })
+
   it('updates computed values when adding or removing overrides that match Vue prop defaults', async () => {
     const vuetify = createVuetify({
       defaults: { Probe: { disabled: true }, global: { startAngle: 90 } },
     })
     const angles: number[] = []
+    const disabledOnAngleChange: boolean[] = []
     const Probe = defineComponent({
       name: 'Probe',
       props: { disabled: Boolean, startAngle: { type: Number, default: 0 } },
@@ -71,6 +83,7 @@ describe('defaults', () => {
         const disabled = computed(() => defaults.disabled)
         const angle = computed(() => defaults.startAngle)
         watch(angle, value => angles.push(value))
+        watch(() => props.startAngle, () => disabledOnAngleChange.push(disabled.value))
         return () => h('button', { disabled: disabled.value }, angle.value)
       },
     })
@@ -93,10 +106,12 @@ describe('defaults', () => {
     expect(button.element.disabled).toBe(true)
     expect(button.text()).toBe('45')
 
-    overrides.value = {}
+    overrides.value = { disabled: false }
     await nextTick()
+    expect(button.element.disabled).toBe(false)
     expect(button.text()).toBe('90')
     expect(angles).toEqual([90, 45, 90])
+    expect(disabledOnAngleChange).toEqual([true, false])
   })
 
   it.each([false, true])('keeps nested root defaults under a provideDefaults ancestor (ancestor: %s)', hasAncestor => {
