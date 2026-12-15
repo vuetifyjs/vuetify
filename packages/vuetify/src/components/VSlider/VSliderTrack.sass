@@ -233,11 +233,13 @@
     .v-slider-track__stop
       position: absolute
 
-      &--start
-        --v-slider-tick-position: calc(var(--v-slider-pill-stop-indicator-inset) + #{$slider-pill-stop-indicator-size} / 2)
+    .v-slider-track__stop--start,
+    .v-slider-track__tick--first
+      --v-slider-tick-position: calc(var(--v-slider-pill-stop-indicator-inset) + #{$slider-pill-stop-indicator-size} / 2)
 
-      &--end
-        --v-slider-tick-position: calc(100% - var(--v-slider-pill-stop-indicator-inset) - #{$slider-pill-stop-indicator-size} / 2)
+    .v-slider-track__stop--end,
+    .v-slider-track__tick--last
+      --v-slider-tick-position: calc(100% - var(--v-slider-pill-stop-indicator-inset) - #{$slider-pill-stop-indicator-size} / 2)
 
     &.v-input--horizontal
       .v-slider-track
@@ -285,12 +287,16 @@
       &--filled
         background-color: $slider-pill-tick-filled-background
 
-      &--first, &--last
+      &--first:not(.v-slider-track__tick--filled), &--last:not(.v-slider-track__tick--filled)
         background-color: transparent
 
     &.v-input--horizontal
       .v-slider-track__stop
         inset-inline-start: var(--v-slider-tick-position)
+
+      .v-slider-track__tick--first,
+      .v-slider-track__tick--last
+        margin-inline-start: 0
 
       .v-slider-track__tick,
       .v-slider-track__stop
@@ -303,6 +309,8 @@
           transform: translate(50%, -50%)
 
     &.v-input--vertical
+      .v-slider-track__tick--first,
+      .v-slider-track__tick--last,
       .v-slider-track__stop
         bottom: var(--v-slider-tick-position)
 
