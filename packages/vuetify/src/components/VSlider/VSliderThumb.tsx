@@ -2,7 +2,7 @@
 import './VSliderThumb.sass'
 
 // Components
-import { VSliderSymbol } from './slider'
+import { toTrackPosition, VSliderSymbol } from './slider'
 import { VScaleTransition } from '../transitions'
 
 // Composables
@@ -158,7 +158,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
     })
 
     useRender(() => {
-      const positionPercentage = convertToUnit(indexFromEnd.value ? 100 - props.position : props.position, '%')
+      const position = toTrackPosition(indexFromEnd.value ? 100 - props.position : props.position)
 
       const valueText = getValueText(props.modelValue)
       const thumbLabelVisible = thumbLabel.value === 'always' ||
@@ -179,7 +179,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
           ]}
           style={[
             {
-              '--v-slider-thumb-position': positionPercentage,
+              '--v-slider-thumb-position': position,
               '--v-slider-thumb-size': convertToUnit(thumbSize.value),
             },
             props.style,

@@ -61,7 +61,7 @@ describe('VSlider', () => {
   it('should treat reverse bound to undefined as not reversed', async () => {
     render(() => <VSlider modelValue={ 20 } reverse={ undefined } />)
 
-    expect(screen.getByCSS('.v-slider-thumb').style.getPropertyValue('--v-slider-thumb-position')).toBe('20%')
+    expect(screen.getByCSS('.v-slider-thumb').style.getPropertyValue('--v-slider-thumb-position')).toMatch(/^calc\(20% /)
   })
 
   it('should show focus ring only after keyboard interaction', async () => {
