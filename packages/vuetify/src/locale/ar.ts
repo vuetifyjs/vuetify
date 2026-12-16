@@ -93,8 +93,8 @@ export default {
   },
   input: {
     clear: 'مسح {0}',
-    prependAction: 'إجراء في بداية {0}',
-    appendAction: 'إجراء في نهاية {0}',
+    prependAction: 'إجراء في بداية الحقل {0}',
+    appendAction: 'إجراء في نهاية الحقل {0}',
     otp: 'أدخل رمز التحقق',
   },
   fileInput: {
