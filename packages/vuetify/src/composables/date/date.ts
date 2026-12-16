@@ -49,6 +49,7 @@ const defaultLocales: Record<string, string> = {
   en: 'en-US',
   // es: '', # not the same value for all variants
   et: 'et-EE',
+  eu: 'eu-ES',
   fa: 'fa-IR',
   fi: 'fi-FI',
   // fr: '', #not the same value for all variants

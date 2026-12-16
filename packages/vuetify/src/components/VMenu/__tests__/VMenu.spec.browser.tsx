@@ -15,7 +15,7 @@ import { VWindow, VWindowItem } from '@/components/VWindow'
 
 // Utilities
 import { commands, render, screen, touch, userEvent, wait } from '@test'
-import { nextTick, ref } from 'vue'
+import { mergeProps, nextTick, ref } from 'vue'
 
 describe('VMenu', () => {
   describe('open-on-focus with template activator', () => {
@@ -76,6 +76,118 @@ describe('VMenu', () => {
     await expect.poll(() => screen.queryByTestId('menu-content')).toBeNull()
 
     expect(document.activeElement).toBe(input)
+  })
+
+  it('should return focus to an activator inside a dialog after clicking an item', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VCard>
+          <VBtn data-testid="btn">
+            Open
+            <VMenu activator="parent">
+              <VList>
+                <VListItem data-testid="item" link>Item</VListItem>
+              </VList>
+            </VMenu>
+          </VBtn>
+        </VCard>
+      </VDialog>
+    ))
+
+    const btn = screen.getByTestId('btn')
+    await userEvent.click(btn)
+    await expect.poll(() => screen.queryByTestId('item')).toBeVisible()
+
+    await userEvent.click(screen.getByTestId('item'))
+    await expect.poll(() => screen.queryByTestId('item')).toBeNull()
+
+    expect(document.activeElement).toBe(btn)
+  })
+
+  it('should return focus to an activator inside another menu when closed by v-model', async () => {
+    const inner = ref(false)
+    render(() => (
+      <VBtn data-testid="outer">
+        Outer
+        <VMenu activator="parent" closeOnContentClick={ false }>
+          <VCard>
+            <VBtn data-testid="inner">
+              Inner
+              <VMenu v-model={ inner.value } activator="parent" closeOnContentClick={ false }>
+                <VCard>
+                  <VBtn data-testid="apply" onClick={ () => inner.value = false }>Apply</VBtn>
+                </VCard>
+              </VMenu>
+            </VBtn>
+          </VCard>
+        </VMenu>
+      </VBtn>
+    ))
+
+    await userEvent.click(screen.getByTestId('outer'))
+    await userEvent.click(await screen.findByTestId('inner'))
+    await userEvent.click(await screen.findByTestId('apply'))
+
+    await expect.poll(() => screen.queryByTestId('apply')).toBeNull()
+    await expect.poll(() => screen.getByTestId('inner')).toHaveFocus()
+  })
+
+  it('should capture focus on Tab when the activator has a tooltip', async () => {
+    render(() => (
+      <>
+        <VMenu>
+          {{
+            activator: ({ props: menuProps }: any) => (
+              <VTooltip text="Actions">
+                {{
+                  activator: ({ props: tooltipProps }: any) => (
+                    <VBtn { ...mergeProps(menuProps, tooltipProps) } data-testid="activator">Open</VBtn>
+                  ),
+                }}
+              </VTooltip>
+            ),
+            default: () => <VBtn data-testid="first">First</VBtn>,
+          }}
+        </VMenu>
+        <VBtn>After</VBtn>
+      </>
+    ))
+
+    await userEvent.tab()
+    await expect.poll(() => screen.getByTestId('activator')).toHaveFocus()
+    await expect.poll(() => screen.getByText('Actions')).toBeVisible()
+    await userEvent.keyboard('{Enter}')
+    await expect.poll(() => screen.getByTestId('first')).toBeVisible()
+
+    await userEvent.keyboard('{Tab}')
+    await expect.poll(() => screen.getByTestId('first')).toHaveFocus()
+  })
+
+  it('should move focus within a menu opened from a dialog on Tab', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VCard>
+          <VTextField data-testid="field" />
+          <VBtn data-testid="btn">
+            Open
+            <VMenu activator="parent" closeOnContentClick={ false }>
+              <VCard>
+                <VBtn data-testid="first">First</VBtn>
+                <VBtn data-testid="second">Second</VBtn>
+              </VCard>
+            </VMenu>
+          </VBtn>
+        </VCard>
+      </VDialog>
+    ))
+
+    await userEvent.click(screen.getByTestId('btn'))
+    const first = await screen.findByTestId('first')
+    await expect.poll(() => first).toBeVisible()
+    first.focus()
+
+    await userEvent.keyboard('{Tab}')
+    await expect.poll(() => screen.getByTestId('second')).toHaveFocus()
   })
 
   it('should close when Tab exits the content with no next focusable element', async () => {
@@ -569,6 +681,84 @@ describe('VMenu', () => {
     await expect.poll(() => screen.queryByTestId('menu-content')).toBeNull()
   })
 
+  describe('enter transition', () => {
+    beforeEach(() => commands.setReduceMotionDisabled())
+
+    afterEach(() => commands.setReduceMotionEnabled())
+
+    it('should stay open when hovering the content', async () => {
+      let entered = false
+      render(() => (
+        <VMenu openOnHover openDelay={ 100 } closeDelay={ 50 } onAfterEnter={ () => entered = true }>
+          {{
+            activator: ({ props }: any) => <VBtn data-testid="activator" { ...props }>Menu</VBtn>,
+            default: () => (
+              <VList>
+                <VListItem data-testid="item" title="Item" />
+              </VList>
+            ),
+          }}
+        </VMenu>
+      ))
+
+      await userEvent.hover(screen.getByTestId('activator'))
+      await expect.poll(() => screen.queryByTestId('item')).toBeTruthy()
+      await userEvent.hover(screen.getByTestId('item'), { force: true })
+      await expect.poll(() => entered).toBe(true)
+      await wait(100)
+
+      expect(screen.getByTestId('item')).toBeVisible()
+    })
+
+    it('should not let a double-click on the activator reach the content', async () => {
+      const clicked: string[] = []
+      render(() => (
+        <VMenu location="center">
+          {{
+            activator: ({ props }: any) => <VBtn data-testid="activator" { ...props }>Menu</VBtn>,
+            default: () => (
+              <VList>
+                {['1', '2', '3'].map(value => <VListItem title={ value } onClick={ () => clicked.push(value) } />)}
+              </VList>
+            ),
+          }}
+        </VMenu>
+      ))
+
+      const activator = screen.getByTestId('activator')
+      await userEvent.click(activator)
+      await wait(50)
+      await userEvent.click(activator, { force: true })
+      await expect.poll(() => document.querySelector('.v-overlay--active')).toBeNull()
+
+      expect(clicked).toEqual([])
+    })
+
+    it('should accept pointer events after reopening during the leave transition', async () => {
+      const model = ref(false)
+      let entered = 0
+      render(() => (
+        <>
+          <VBtn id="activator">Menu</VBtn>
+          <VMenu v-model={ model.value } activator="#activator" onAfterEnter={ () => entered++ }>
+            <VList>
+              <VListItem data-testid="item" title="Item" />
+            </VList>
+          </VMenu>
+        </>
+      ))
+
+      model.value = true
+      await expect.poll(() => entered).toBe(1)
+      model.value = false
+      await wait(30)
+      model.value = true
+      await expect.poll(() => entered).toBe(2)
+
+      expect(getComputedStyle(screen.getByTestId('item')).pointerEvents).toBe('auto')
+    })
+  })
+
   describe('window inside a menu above the activator', () => {
     beforeEach(() => commands.setReduceMotionDisabled())
 
@@ -884,7 +1074,8 @@ describe('VMenu', () => {
       await userEvent.click(screen.getByTestId('tip-content'))
 
       await userEvent.keyboard('{Escape}')
-      await expect.poll(() => screen.queryByTestId('tip-content')).toBeNull()
+      await expect.poll(() => screen.queryByTestId('tip-content')).not.toBeVisible()
+      expect(screen.getByTestId('menu-content')).toBeVisible()
 
       await userEvent.keyboard('{Escape}')
       await expect.poll(() => screen.queryByTestId('menu-content')).toBeNull()

@@ -13,7 +13,7 @@ import { useScopeId } from '@/composables/scopeId'
 
 // Utilities
 import { computed, mergeProps, onScopeDispose, ref, toRef, useId, watch } from 'vue'
-import { genericComponent, omit, propsFactory, useRender } from '@/util'
+import { genericComponent, getCurrentInstance, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
@@ -63,6 +63,11 @@ export const VTooltip = genericComponent<OverlaySlots>()({
 
   setup (props, { emit, slots }) {
     const isActive = useProxiedModel(props, 'modelValue')
+    const vm = getCurrentInstance('VTooltip')
+    // model-value with nothing listening keeps it on, so Escape and outside clicks go to the overlays below
+    const isPinned = toRef(() => props.modelValue && !(
+      vm.vnode.props?.['onUpdate:modelValue'] || vm.vnode.props?.['onUpdate:model-value']
+    ))
     const { scopeId } = useScopeId()
 
     const { colorClasses, colorStyles } = useColor(() => ({
@@ -138,6 +143,8 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           ]}
           id={ id.value }
           { ...overlayProps }
+          persistent={ props.persistent || isPinned.value }
+          noClickAnimation={ props.noClickAnimation || isPinned.value }
           contentClass={[
             colorClasses.value,
             props.contentClass,
@@ -146,7 +153,8 @@ export const VTooltip = genericComponent<OverlaySlots>()({
             { style: [colorStyles.value], onTouchstart: clearTouchClose },
             props.contentProps,
           )}
-          v-model={ isActive.value }
+          modelValue={ isPinned.value || isActive.value }
+          onUpdate:modelValue={ (value: boolean) => isActive.value = value }
           transition={ transition.value }
           absolute
           location={ location.value }

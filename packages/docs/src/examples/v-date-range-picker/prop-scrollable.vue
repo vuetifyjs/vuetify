@@ -35,7 +35,11 @@
               <v-btn :disabled="isPristine" text="Save" @click="save"></v-btn>
             </v-toolbar>
 
-            <v-date-range-picker v-model="proxy.value" scrollable>
+            <v-date-range-picker
+              v-model="proxy.value"
+              min-width="350"
+              scrollable
+            >
               <template v-if="!mobile" v-slot:footer>
                 <v-btn :disabled="!proxy.value.length" text="Clear" @click="proxy.value = []"></v-btn>
                 <v-spacer></v-spacer>

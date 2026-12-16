@@ -56,7 +56,7 @@ export function useStack (
       globalStack.push([vm.uid, _zIndex.value, passive])
     }
 
-    if (!passive && !contained) {
+    if (createStackEntry && !passive && !contained) {
       parent?.activeChildren.add(vm.uid)
     }
 
