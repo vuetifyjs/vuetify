@@ -84,7 +84,7 @@ export default {
     },
   },
   calendar: {
-    moreEvents: '{0} أكثر',
+    moreEvents: '{0} إضافية',
     today: 'اليوم',
   },
   heatmap: {
@@ -93,8 +93,8 @@ export default {
   },
   input: {
     clear: 'مسح {0}',
-    prependAction: '{0} إجراء مُسبق',
-    appendAction: '{0} إجراء مُلحق',
+    prependAction: 'إجراء في بداية {0}',
+    appendAction: 'إجراء في نهاية {0}',
     otp: 'أدخل رمز التحقق',
   },
   fileInput: {
@@ -120,11 +120,11 @@ export default {
   },
   pagination: {
     ariaLabel: {
-      root: 'الإنتقال بين الصفحات',
+      root: 'التنقل بين الصفحات',
       next: 'الصفحة التالية',
       previous: 'الصفحة السابقة',
-      page: '{0} انتقل إلى الصفحة',
-      currentPage: '{0} الصفحة الحالية رقمها',
+      page: 'انتقل إلى الصفحة {0}',
+      currentPage: 'الصفحة الحالية رقم {0}',
       first: 'الصفحة الأولى',
       last: 'الصفحة الأخيرة',
     },
@@ -135,7 +135,7 @@ export default {
   },
   rating: {
     ariaLabel: {
-      item: 'القييم {0} من {1}',
+      item: 'التقييم {0} من {1}',
     },
   },
   rangeSlider: {
@@ -153,11 +153,11 @@ export default {
     empty: 'لا مزيد',
   },
   rules: {
-    required: 'هذه الخانة مطلوبه',
+    required: 'هذا الحقل مطلوب',
     email: 'يرجى إدخال بريد إلكتروني صالح',
-    number: 'هذه الخانة يمكن أن تحتوي على أرقام فقط',
-    integer: 'هذه الخانة يمكن أن تحتوي على أعداد صحيحة فقط',
-    capital: 'هذه الخانة يمكن أن تحتوي على أحرف كبيرة فقط',
+    number: 'هذا الحقل يمكن أن يحتوي على أرقام فقط',
+    integer: 'هذا الحقل يمكن أن يحتوي على أعداد صحيحة فقط',
+    capital: 'هذا الحقل يمكن أن يحتوي على أحرف كبيرة فقط',
     maxLength: 'يجب أن تدخل بحد أقصى {0} حرف',
     minLength: 'يجب أن تدخل بحد أدنى {0} حرف',
     strictLength: 'طول الحقل المدخل غير صالح',
@@ -190,7 +190,7 @@ export default {
   media: {
     play: 'تشغيل',
     pause: 'إيقاف مؤقت',
-    seek: 'بحث',
+    seek: 'التقديم والترجيع',
     volume: 'مستوى الصوت',
     mute: 'كتم الصوت',
     unmute: 'إلغاء كتم الصوت',
