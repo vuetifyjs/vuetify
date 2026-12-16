@@ -1,11 +1,16 @@
 // Components
 import { VTooltip } from '../VTooltip'
 import { VBtn } from '@/components/VBtn'
+import { VDialog } from '@/components/VDialog'
 import { VList, VListItem } from '@/components/VList'
 import { VMenu } from '@/components/VMenu'
 
+// Directives
+import vTooltip from '@/directives/tooltip'
+
 // Utilities
 import { render, screen, userEvent, wait } from '@test'
+import { ref } from 'vue'
 
 function dispatchTouch (type: string, target: Element) {
   const touch = new Touch({ identifier: 1, target, clientX: 10, clientY: 10 })
@@ -141,5 +146,64 @@ describe('VTooltip', () => {
     await expect.poll(() => content.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       screen.getByTestId('btn').getBoundingClientRect().bottom
     )
+  })
+
+  it('should close before the dialog below it on Escape', async () => {
+    const dialog = ref(true)
+    render(() => (
+      <VDialog v-model={ dialog.value }>
+        <VBtn data-testid="other">Other</VBtn>
+        <VBtn data-testid="btn">
+          Button
+          <VTooltip activator="parent" text="Tooltip" />
+        </VBtn>
+      </VDialog>
+    ))
+
+    const other = await screen.findByTestId('other')
+    await expect.poll(() => other).toBeVisible()
+    other.focus()
+    await userEvent.tab()
+    await expect.poll(() => screen.getByTestId('btn')).toHaveFocus()
+    await expect.poll(() => screen.getByText('Tooltip')).toBeVisible()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => screen.getByText('Tooltip')).not.toBeVisible()
+    expect(dialog.value).toBe(true)
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => dialog.value).toBe(false)
+  })
+
+  it('should let Escape reach the dialog when pinned with model-value', async () => {
+    const dialog = ref(true)
+    render(() => (
+      <VDialog v-model={ dialog.value }>
+        <VBtn>
+          Button
+          <VTooltip activator="parent" modelValue text="Tooltip" />
+        </VBtn>
+      </VDialog>
+    ))
+
+    await expect.poll(() => screen.getByText('Tooltip')).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => dialog.value).toBe(false)
+  })
+
+  it('should give each directive tooltip a unique id', async () => {
+    render({
+      directives: { vTooltip },
+      setup: () => () => (
+        <div>
+          <button v-tooltip="A" data-testid="a">A</button>
+          <button v-tooltip="B" data-testid="b">B</button>
+        </div>
+      ),
+    })
+
+    const describedBy = (id: string) => screen.getByTestId(id).getAttribute('aria-describedby')
+    await expect.poll(() => describedBy('a')).toBeTruthy()
+    expect(describedBy('a')).not.toBe(describedBy('b'))
   })
 })

@@ -62,6 +62,7 @@ import type { OverlaySlots } from './VOverlay.types'
 import type { BackgroundColorData } from '@/composables/color'
 
 const overlayActivators = new WeakMap<Element, HTMLElement>()
+const escapedByTooltip = new WeakSet<KeyboardEvent>()
 
 interface ScrimProps {
   [key: string]: unknown
@@ -268,8 +269,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
     function returnFocusToActivator () {
       const el = activatorEl.value
       if (!el || !el.isConnected) return
-      // Skip submenus; the outermost close in the cascade will restore focus.
-      if (el.closest('.v-overlay__content')) return
+      // the outermost menu closing in the cascade will restore focus
+      if (menu?.skipFocusRestore()) return
 
       if (contentEl.value?._clickOutside?.lastMousedownWasOutside) return
 
@@ -304,31 +305,41 @@ export const VOverlay = genericComponent<OverlaySlots>()({
           contentEl.value._clickOutside.lastMousedownWasOutside = false
         }
       } else {
-        if (contentEl.value && (!props.openOnHover || props._submenu)) contentEl.value.inert = true
         returnFocusToActivator()
+        if (
+          contentEl.value &&
+          (!props.openOnHover || props._submenu) &&
+          !contentEl.value.contains(getActiveElement())
+        ) {
+          contentEl.value.inert = true
+        }
       }
     }, { flush: 'post' })
 
+    // tooltips are outside the global stack, so they run first and take Escape from the overlay below
+    const capture = props._disableGlobalStack
+
     IN_BROWSER && watch(isActive, val => {
       if (val) {
-        window.addEventListener('keydown', onKeydown)
+        window.addEventListener('keydown', onKeydown, { capture })
       } else {
-        window.removeEventListener('keydown', onKeydown)
+        window.removeEventListener('keydown', onKeydown, { capture })
       }
     }, { immediate: true })
 
     onBeforeUnmount(() => {
       if (!IN_BROWSER) return
 
-      window.removeEventListener('keydown', onKeydown)
+      window.removeEventListener('keydown', onKeydown, { capture })
     })
 
     function onKeydown (e: KeyboardEvent) {
-      if (e.key === 'Escape' && globalTop.value) {
+      if (e.key === 'Escape' && globalTop.value && (capture || !escapedByTooltip.has(e))) {
         if (!contentEl.value?.contains(getActiveElement())) {
           emit('keydown', e)
         }
         if (!props.persistent) {
+          if (capture) escapedByTooltip.add(e)
           isActive.value = false
           if (contentEl.value?.contains(getActiveElement())) {
             activatorEl.value?.focus()
