@@ -346,6 +346,31 @@ describe('VDialog', () => {
       expect(router.currentRoute.value.path).toBe('/page2')
     })
 
+    it('should open and close when the router has no history', async () => {
+      const router = {
+        options: {},
+        beforeEach: () => () => {},
+        afterEach: () => () => {},
+        onError: () => () => {},
+        resolve: (to: string) => ({ fullPath: to }),
+      }
+
+      const model = ref(true)
+      render(() => (
+        <VDialog v-model={ model.value } data-testid="dialog">Content</VDialog>
+      ), {
+        global: {
+          plugins: [{ install: app => { app.config.globalProperties.$router = router as unknown as Router } }],
+        },
+      })
+
+      await expect(screen.findByTestId('dialog')).resolves.toBeVisible()
+      await wait()
+
+      model.value = false
+      await expect.poll(() => screen.queryByTestId('dialog')).toBeNull()
+    })
+
     describe('with browser history', () => {
       const startUrl = window.location.href
       let router: Router

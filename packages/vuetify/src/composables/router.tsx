@@ -132,7 +132,7 @@ export function useBackButton (router: Router | undefined, cb: () => NavigationG
   let disposed = false
   const removers: (() => void)[] = []
 
-  if (IN_BROWSER && router?.beforeEach) {
+  if (IN_BROWSER && router?.beforeEach && router.options?.history) {
     nextTick(() => {
       if (disposed) return
 
