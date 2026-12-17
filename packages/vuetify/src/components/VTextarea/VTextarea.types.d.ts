@@ -44,6 +44,7 @@ export interface VTextareaProps {
   id?: string
   indentDetails?: boolean
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   loading?: string | boolean
   maxErrors?: string | number
   maxHeight?: string | number
@@ -103,6 +104,7 @@ type VTextareaDefaultKeys =
   | 'focused'
   | 'glow'
   | 'indentDetails'
+  | 'labelVariant'
   | 'maxErrors'
   | 'messages'
   | 'noResize'

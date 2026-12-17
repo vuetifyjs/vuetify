@@ -79,6 +79,7 @@ export interface VComboboxProps<Item = Record<string, any>> {
   itemType?: SelectItemKey<Item>
   itemValue?: SelectItemKey<Item>
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   listProps?: VListProps
   loading?: string | boolean
   maxErrors?: string | number
@@ -166,6 +167,7 @@ type VComboboxDefaultKeys =
   | 'itemTitle'
   | 'itemType'
   | 'itemValue'
+  | 'labelVariant'
   | 'maxErrors'
   | 'menu'
   | 'menuIcon'

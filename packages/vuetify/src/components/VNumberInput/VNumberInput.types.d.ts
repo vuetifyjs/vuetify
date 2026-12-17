@@ -54,6 +54,7 @@ export interface VNumberInputProps {
   indentDetails?: boolean
   inset?: boolean
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   loading?: string | boolean
   max?: number
   maxErrors?: string | number
@@ -118,6 +119,7 @@ type VNumberInputDefaultKeys =
   | 'hideInput'
   | 'indentDetails'
   | 'inset'
+  | 'labelVariant'
   | 'max'
   | 'maxErrors'
   | 'messages'

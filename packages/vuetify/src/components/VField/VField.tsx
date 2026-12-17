@@ -22,6 +22,7 @@ import { computed, ref, toRef, useId, watch } from 'vue'
 import {
   animate,
   convertToUnit,
+  deprecate,
   EventProp,
   genericComponent,
   getActiveElement,
@@ -41,6 +42,9 @@ import type { GenericProps } from '@/util'
 
 const allowedVariants = ['underlined', 'outlined', 'filled', 'solo', 'solo-inverted', 'solo-filled', 'plain'] as const
 type Variant = typeof allowedVariants[number]
+
+const allowedLabelVariants = ['auto', 'inline', 'fixed', 'adjacent'] as const
+type LabelVariant = typeof allowedLabelVariants[number]
 
 export const makeVFieldProps = propsFactory({
   appendInnerIcon: IconValue,
@@ -67,9 +71,15 @@ export const makeVFieldProps = propsFactory({
   flat: Boolean,
   iconColor: [Boolean, String],
   label: String,
+  labelVariant: {
+    type: String as PropType<LabelVariant>,
+    default: 'auto',
+    validator: (v: any) => allowedLabelVariants.includes(v),
+  },
   persistentClear: Boolean,
   prependInnerIcon: IconValue,
   reverse: Boolean,
+  /** @deprecated use labelVariant="inline" instead */
   singleLine: Boolean,
   variant: {
     type: String as PropType<Variant>,
@@ -122,9 +132,19 @@ export const VField = genericComponent<new <T>(
     const { roundedClasses, roundedStyles } = useRounded(props)
     const { rtlClasses } = useRtl()
 
+    if (props.singleLine) {
+      deprecate('single-line', 'label-variant="inline"')
+    }
+
     const isActive = toRef(() => props.dirty || props.active)
     const hasLabel = toRef(() => !!(props.label || slots.label))
-    const hasFloatingLabel = toRef(() => !props.singleLine && hasLabel.value)
+    const labelPlacement = toRef((): LabelVariant => {
+      if (props.singleLine && props.labelVariant === 'auto') return 'inline'
+      return props.labelVariant
+    })
+    const hasFloatingLabel = toRef(() => (
+      hasLabel.value && (labelPlacement.value === 'auto' || labelPlacement.value === 'fixed')
+    ))
 
     const uid = useId()
     const id = computed(() => props.id || `input-${uid}`)
@@ -150,9 +170,15 @@ export const VField = genericComponent<new <T>(
     const { textColorClasses, textColorStyles } = useTextColor(color)
 
     watch(isActive, val => {
-      if (hasFloatingLabel.value && !PREFERS_REDUCED_MOTION()) {
-        const el: HTMLElement = labelRef.value!.$el
-        const targetEl: HTMLElement = floatingLabelRef.value!.$el
+      if (
+        labelPlacement.value === 'auto' &&
+        hasFloatingLabel.value &&
+        labelRef.value &&
+        floatingLabelRef.value &&
+        !PREFERS_REDUCED_MOTION()
+      ) {
+        const el: HTMLElement = labelRef.value.$el
+        const targetEl: HTMLElement = floatingLabelRef.value.$el
 
         requestAnimationFrame(() => {
           const rect = nullifyTransforms(el)
@@ -201,15 +227,15 @@ export const VField = genericComponent<new <T>(
     }))
 
     const floatingLabelProps = toRef(() => {
-      const ariaHidden = !isActive.value
+      const visible = labelPlacement.value === 'fixed' || isActive.value
       return {
-        'aria-hidden': ariaHidden,
-        for: ariaHidden ? undefined : id.value,
+        'aria-hidden': !visible,
+        for: visible ? id.value : undefined,
       }
     })
 
     const mainLabelProps = toRef(() => {
-      const ariaHidden = hasFloatingLabel.value && isActive.value
+      const ariaHidden = labelPlacement.value === 'auto' && isActive.value
       return {
         'aria-hidden': ariaHidden,
         for: ariaHidden ? undefined : id.value,
@@ -217,27 +243,35 @@ export const VField = genericComponent<new <T>(
     })
 
     function onClick (e: MouseEvent) {
-      if (e.target !== getActiveElement()) {
+      const target = e.target instanceof Element ? e.target : (e.target as Node).parentElement
+      if (e.target !== getActiveElement() && !target?.closest('label')) {
         e.preventDefault()
       }
     }
 
     useRender(() => {
       const isOutlined = props.variant === 'outlined'
+      const isAdjacent = hasLabel.value && labelPlacement.value === 'adjacent'
       const hasPrepend = !!(slots['prepend-inner'] || props.prependInnerIcon)
       const hasClear = !!(props.clearable || slots.clear) && !props.disabled
       const hasAppend = !!(slots['append-inner'] || props.appendInnerIcon || hasClear)
-      const label = () => (
-        slots.label
-          ? slots.label({
-            ...slotProps.value,
-            label: props.label,
-            props: { for: id.value },
-          })
-          : props.label
-      )
+      function renderLabel () {
+        return (
+          <>
+            { slots.label
+              ? slots.label({
+                ...slotProps.value,
+                label: props.label,
+                props: { for: id.value },
+              })
+              : props.label
+            }
+            { slots['label-append']?.(slotProps.value) }
+          </>
+        )
+      }
 
-      return (
+      const field = (
         <div
           class={[
             'v-field',
@@ -254,8 +288,11 @@ export const VField = genericComponent<new <T>(
               'v-field--persistent-clear': props.persistentClear,
               'v-field--prepended': hasPrepend,
               'v-field--reverse': props.reverse,
-              'v-field--single-line': props.singleLine,
-              'v-field--no-label': !label(),
+              'v-field--single-line': labelPlacement.value === 'inline',
+              'v-field--label-auto': hasLabel.value && labelPlacement.value === 'auto',
+              'v-field--label-adjacent': isAdjacent,
+              'v-field--label-fixed': hasLabel.value && labelPlacement.value === 'fixed',
+              'v-field--no-label': !hasLabel.value,
               [`v-field--variant-${props.variant}`]: true,
             },
             themeClasses.value,
@@ -275,7 +312,6 @@ export const VField = genericComponent<new <T>(
           { ...attrs }
         >
           <div class="v-field__overlay" />
-
           <LoaderSlot
             name="v-field"
             active={ !!props.loading }
@@ -303,23 +339,24 @@ export const VField = genericComponent<new <T>(
               <VFieldLabel
                 key="floating-label"
                 ref={ floatingLabelRef }
+                id={ labelPlacement.value === 'fixed' ? props.labelId : undefined }
                 class={[textColorClasses.value]}
                 floating
                 { ...floatingLabelProps.value }
                 style={ textColorStyles.value }
               >
-                { label() }
+                { renderLabel() }
               </VFieldLabel>
             )}
 
-            { hasLabel.value && (
+            { hasLabel.value && labelPlacement.value !== 'adjacent' && labelPlacement.value !== 'fixed' && (
               <VFieldLabel
                 key="label"
                 ref={ labelRef }
                 id={ props.labelId }
                 { ...mainLabelProps.value }
               >
-                { label() }
+                { renderLabel() }
               </VFieldLabel>
             )}
 
@@ -411,10 +448,11 @@ export const VField = genericComponent<new <T>(
                   <div class="v-field__outline__notch">
                     <VFieldLabel
                       ref={ floatingLabelRef }
+                      id={ labelPlacement.value === 'fixed' ? props.labelId : undefined }
                       floating
                       { ...floatingLabelProps.value }
                     >
-                      { label() }
+                      { renderLabel() }
                     </VFieldLabel>
                   </div>
                 )}
@@ -424,13 +462,34 @@ export const VField = genericComponent<new <T>(
             )}
 
             { isPlainOrUnderlined.value && hasFloatingLabel.value && (
-              <VFieldLabel ref={ floatingLabelRef } floating { ...floatingLabelProps.value }>
-                { label() }
+              <VFieldLabel
+                ref={ floatingLabelRef }
+                id={ labelPlacement.value === 'fixed' ? props.labelId : undefined }
+                floating
+                { ...floatingLabelProps.value }
+              >
+                { renderLabel() }
               </VFieldLabel>
             )}
           </div>
         </div>
       )
+
+      return isAdjacent ? (
+        <>
+          <VFieldLabel
+            key="adjacent-label"
+            id={ props.labelId }
+            class={['v-field-label--adjacent', textColorClasses.value]}
+            style={ textColorStyles.value }
+            { ...mainLabelProps.value }
+          >
+            { renderLabel() }
+          </VFieldLabel>
+
+          { field }
+        </>
+      ) : field
     })
 
     return {
