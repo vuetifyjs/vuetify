@@ -23,10 +23,7 @@ import { clamp, convertToUnit, genericComponent, isNullOrUndefined, isObject, pr
 
 // Types
 import type { PropType } from 'vue'
-
-type VProgressLinearSlots = {
-  default: { value: number, buffer: number }
-}
+import type { VProgressLinearSlots } from './VProgressLinear.types'
 
 export const makeVProgressLinearProps = propsFactory({
   absolute: Boolean,
@@ -119,7 +116,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
       textColorStyles: trackColorStyles,
     } = useTextColor(() => props.bgColor)
     const { roundedClasses, roundedStyles } = useRounded(props)
-    const { isIntersecting } = useElementIntersection(root)
+    const { isIntersecting } = useElementIntersection(() => props.active ? root.value : undefined, { immediate: false })
     const { state: revealState, duration: revealDuration } = useReveal(props)
 
     const max = computed(() => parseFloat(props.max))
@@ -133,7 +130,9 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
     const transitionDuration = computed(() => props.transition === false ? undefined : convertToUnit(
       isObject(props.transition) ? props.transition.duration : undefined, 'ms'
     ))
+    const bufferOpacity = toRef(() => isNullOrUndefined(props.bufferOpacity) ? undefined : parseFloat(props.bufferOpacity))
     const bgOpacity = toRef(() => isNullOrUndefined(props.bgOpacity) ? undefined : parseFloat(props.bgOpacity))
+    const opacity = toRef(() => isNullOrUndefined(props.opacity) ? undefined : parseFloat(props.opacity))
     const isWavy = toRef(() => props.shape === 'wavy')
     // undefined keeps split without the stop until the next major
     const hasStopIndicator = toRef(() => !props.indeterminate && (
@@ -232,6 +231,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
         return (
           <path
             class={['v-progress-linear__wave', bar]}
+            style={{ opacity: opacity.value }}
             d={ wave }
             pathLength={ 100 + offset }
           />
@@ -275,7 +275,11 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                   cy={ center }
                 />
               )}
-              <path ref={ waveEl } class="v-progress-linear__wave" />
+              <path
+                ref={ waveEl }
+                class="v-progress-linear__wave"
+                style={{ opacity: opacity.value }}
+              />
             </>
           )}
         </svg>
@@ -340,7 +344,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                   ...textColorStyles.value,
                   [isReversed.value ? 'left' : 'right']: `calc(${height.value} * -1)`,
                   borderTop: `calc(${height.value} / 2) dotted`,
-                  opacity: props.bufferOpacity != null ? parseFloat(props.bufferOpacity) : undefined,
+                  opacity: bufferOpacity.value,
                   top: `calc(50% - ${height.value} / 4)`,
                   width: convertToUnit(100 - normalizedBuffer.value, '%'),
                   '--v-progress-linear-stream-to': `calc(${height.value} * ${isReversed.value ? 1 : -1})`,
@@ -358,7 +362,7 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
               style={[
                 bufferColorStyles.value,
                 {
-                  opacity: props.bufferOpacity != null ? parseFloat(props.bufferOpacity) : undefined,
+                  opacity: bufferOpacity.value,
                   width: convertToUnit(bufferWidth.value, '%'),
                 },
                 splitStyles.value?.buffer,
@@ -384,7 +388,10 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                   ]}
                   style={[
                     barColorStyles.value,
-                    { width: convertToUnit(barWidth.value, '%') },
+                    {
+                      opacity: opacity.value,
+                      width: convertToUnit(barWidth.value, '%'),
+                    },
                     splitStyles.value?.bar,
                   ]}
                 />
@@ -405,7 +412,10 @@ export const VProgressLinear = genericComponent<VProgressLinearSlots>()({
                         bar,
                         barColorClasses.value,
                       ]}
-                      style={ barColorStyles.value }
+                      style={[
+                        barColorStyles.value,
+                        { opacity: opacity.value },
+                      ]}
                     />
                   ))}
                 </div>

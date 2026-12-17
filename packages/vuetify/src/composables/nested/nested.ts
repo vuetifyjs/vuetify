@@ -36,31 +36,11 @@ import { consoleError, getCurrentInstance, isFunction, isNullOrUndefined, isObje
 
 // Types
 import type { InjectionKey, MaybeRefOrGetter, PropType, Ref } from 'vue'
-import type { ActiveStrategy } from './activeStrategies'
-import type { OpenStrategy } from './openStrategies'
-import type { SelectStrategy } from './selectStrategies'
 import type { ListItem } from '@/composables/list-items'
+import type { ActiveStrategyProp, ItemsRegistrationType, OpenStrategyProp, SelectStrategyProp } from '@/composables/nested/nested.types'
 import type { EventProp, ValueComparator } from '@/util'
 
-export type ActiveStrategyProp =
-  | 'single-leaf'
-  | 'leaf'
-  | 'independent'
-  | 'single-independent'
-  | ActiveStrategy
-  | ((mandatory: boolean) => ActiveStrategy)
-export type SelectStrategyProp =
-  | 'single-leaf'
-  | 'leaf'
-  | 'independent'
-  | 'single-independent'
-  | 'classic'
-  | 'trunk'
-  | 'branch'
-  | SelectStrategy
-  | ((mandatory: boolean) => SelectStrategy)
-export type OpenStrategyProp = 'single' | 'multiple' | 'list' | OpenStrategy
-export type ItemsRegistrationType = 'props' | 'render'
+export type { ActiveStrategyProp, ItemsRegistrationType, OpenStrategyProp, SelectStrategyProp }
 
 export interface NestedProps {
   activatable: boolean
@@ -166,25 +146,6 @@ export const useNested = (
   const parents = shallowRef(new Map<unknown, unknown>())
   const disabled = shallowRef(new Set<unknown>())
 
-  const opened = useProxiedModel(
-    props,
-    'opened',
-    props.opened,
-    v => new Set(Array.isArray(v) ? v.map(i => toRaw(i)) : v),
-    v => [...v.values()],
-  )
-
-  // opening multiple nodes in a sync loop cannot wait for the proxied model to catch up
-  let batch: Set<unknown> | null = null
-  function currentOpened () {
-    if (!batch) queueMicrotask(() => { batch = null })
-    return batch ?? opened.value
-  }
-  function setOpened (value: Set<unknown>) {
-    batch = value
-    opened.value = value
-  }
-
   const activeStrategy = computed(() => {
     if (isFunction(props.activeStrategy)) return props.activeStrategy(props.mandatory)
     if (isObject(props.activeStrategy)) return props.activeStrategy
@@ -247,6 +208,25 @@ export const useNested = (
     return value
   }
 
+  const opened = useProxiedModel(
+    props,
+    'opened',
+    props.opened,
+    v => new Set(Array.isArray(v) ? v.map(i => toRaw(resolveValue(i))) : v),
+    v => [...v.values()],
+  )
+
+  // opening multiple nodes in a sync loop cannot wait for the proxied model to catch up
+  let batch: Set<unknown> | null = null
+  function currentOpened () {
+    if (!batch) queueMicrotask(() => { batch = null })
+    return batch ?? opened.value
+  }
+  function setOpened (value: Set<unknown>) {
+    batch = value
+    opened.value = value
+  }
+
   const activated = useProxiedModel(
     props,
     'activated',
@@ -293,6 +273,7 @@ export const useNested = (
 
   const itemsUpdatePropagation = throttle(() => {
     nextTick(() => {
+      if (isUnmounted) return
       children.value = new Map(children.value)
       parents.value = new Map(parents.value)
     })

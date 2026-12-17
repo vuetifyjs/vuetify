@@ -104,7 +104,7 @@
     "discord": "userquin",
     "focus": [
       "[vuetifyjs/create](https://github.com/vuetifyjs/create)",
-      "[Nuxt](https://github.com/userquin/vuetify-nuxt-module)"
+      "[Nuxt](https://github.com/vuetifyjs/nuxt-module)"
     ],
     "languages": [
       "Spanish",
@@ -209,7 +209,7 @@
     "discord": "psi#8085",
     "focus": [
       "[vuetifyjs](https://github.com/vuetifyjs)",
-      "[Nuxt](https://github.com/userquin/vuetify-nuxt-module)"
+      "[Nuxt](https://github.com/vuetifyjs/nuxt-module)"
     ],
     "languages": [
       "Tagalog / Filipino",
@@ -249,26 +249,6 @@
     "name": "Yuchao Wu",
     "team": "legends",
     "joined": "Mar 2023"
-  },
-  "kieuminhcanh": {
-    "discord": "kieuminhcanh",
-    "focus": [
-      "[vuetifyjs/studio](https://github.com/vuetifyjs/studio)"
-    ],
-    "funding": [
-      "[GitHub Sponsors](https://github.com/sponsors/kieuminhcanh)",
-      "[Patreon](https://patreon.com/kieuminhcanh)",
-      "[Open Collective](https://opencollective.com/vuetify)"
-    ],
-    "languages": [
-      "English",
-      "Vietnamese"
-    ],
-    "location": "California, US",
-    "name": "Ken Kieu",
-    "team": "legends",
-    "twitter": "kieuminhcanh",
-    "joined": "April 2024"
   },
   "jacekkarczmarczyk": {
     "discord": "jacek#3542",

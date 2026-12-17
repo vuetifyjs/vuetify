@@ -18,6 +18,7 @@
     "globalTop": "Used by activator to determine a components position in the global stack order.",
     "id": "The unique identifier of the component.",
     "localTop": "Used by activator to determine a components position in the local stack order.",
+    "openedByTouch": "**FOR INTERNAL USE ONLY**",
     "target": "Ref to the current target element.",
     "updateLocation": "Function used for locationStrategy positioning."
   }

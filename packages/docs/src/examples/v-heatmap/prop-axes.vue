@@ -1,25 +1,24 @@
 <template>
-  <v-container>
-    <v-row justify="center">
-      <v-heatmap
-        :cell-size="40"
-        :columns="columns"
-        :gap="6"
-        :items="items"
-        :rows="rows"
-        :thresholds="thresholds"
-        rounded="20"
-      >
-        <template v-slot:row-header="{ row }">
-          <span class="text-capitalize font-weight-bold">{{ row }}</span>&nbsp;(°F)
-        </template>
+  <div class="overflow-x-auto py-4">
+    <v-heatmap
+      :cell-size="40"
+      :columns="columns"
+      :gap="6"
+      :items="items"
+      :rows="rows"
+      :thresholds="thresholds"
+      class="mx-auto"
+      rounded="20"
+    >
+      <template v-slot:row-header="{ row }">
+        <span class="text-capitalize font-weight-bold">{{ row }}</span>&nbsp;(°F)
+      </template>
 
-        <template v-slot:cell="{ item }">
-          <span class="v-heatmap__cell-text text-white">{{ item.value }}</span>
-        </template>
-      </v-heatmap>
-    </v-row>
-  </v-container>
+      <template v-slot:cell="{ item }">
+        <span class="v-heatmap__cell-text text-white">{{ item.value }}</span>
+      </template>
+    </v-heatmap>
+  </div>
 </template>
 
 <script setup>

@@ -45,3 +45,9 @@ When customizing rows with the `#item` slot, you must bind the provided `itemRef
 The `expanded-row` slot may hold any number of rows. Use `v-data-table-row` instead of plain `<tr>` for rows that should line up with the parent columns.
 
 <ExamplesExample file="v-data-table/virtual-expanded-rows" />
+
+### Infinite loading
+
+To load more rows as the user scrolls, add a "Loading more..." row with [v-intersect](/directives/intersect/) to the `#tfoot` slot. The slot renders inside the scroll container, so it only becomes visible at the end of the list. The `#bottom` slot renders outside the scroll container and is always visible.
+
+<ExamplesExample file="v-data-table/virtual-infinite" />

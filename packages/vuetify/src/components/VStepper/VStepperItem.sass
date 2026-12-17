@@ -41,6 +41,9 @@
     &--disabled
       pointer-events: none
 
+    &:not(.v-stepper-item--editable)
+      cursor: default
+
     .v-stepper--alt-labels &
       flex-direction: column
       justify-content: flex-start
@@ -93,7 +96,7 @@
   .v-stepper-item__overlay
     background-color: currentColor
     opacity: 0
-    transition: opacity .2s ease-in-out
+    transition: opacity $stepper-item-transition-duration $stepper-item-transition-timing-function
 
   .v-stepper-item__overlay,
   .v-stepper-item__underlay

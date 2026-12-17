@@ -12,6 +12,7 @@
     <AppDrawerPinnedItems :rail="rail" />
 
     <AppListList
+      v-if="!mobile || listRequested"
       v-model:opened="opened"
       :items="app.items"
       nav
@@ -37,6 +38,16 @@
   const user = useUserStore()
 
   const { mobile } = useDisplay()
+
+  // The closed mobile drawer doesn't need its list for the first paint
+  const listRequested = shallowRef(false)
+  watch(() => app.drawer, value => {
+    if (value) listRequested.value = true
+  }, { immediate: true })
+  onMounted(() => {
+    const idle = window.requestIdleCallback ?? setTimeout
+    idle(() => { listRequested.value = true })
+  })
 
   const rail = shallowRef(user.ecosystem.docs.railDrawer)
   const _opened = shallowRef([])

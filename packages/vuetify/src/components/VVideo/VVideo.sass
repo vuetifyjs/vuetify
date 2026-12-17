@@ -1,0 +1,168 @@
+@use '../../styles/settings'
+@use '../../styles/tools'
+@use './variables' as *
+
+@include tools.layer('components')
+  .v-video
+    display: flex
+    flex-direction: column
+    align-items: center
+    position: relative
+    --v-video-aspect-ratio: #{$video-aspect-ratio}
+    --v-video-controls-height: #{$video-controls-height}
+    --v-video-controls-pill-border-radius: #{$video-controls-pill-border-radius}
+
+    @at-root
+      @include tools.density('v-video', $video-density) using ($modifier)
+        --v-video-controls-height: #{$video-controls-height + $modifier * 2}
+
+    &__video
+      position: absolute
+      width: 100%
+      height: 100%
+      object-fit: cover
+      z-index: 0
+
+      &::-webkit-media-controls
+        display: none !important
+
+      & ~ *
+        z-index: 1
+
+    &__overlay
+      position: absolute
+      inset: 0
+      display: grid
+      place-items: center
+      padding: $video-overlay-padding
+      border-radius: inherit
+      pointer-events: none
+
+      @media (prefers-reduced-motion: no-preference)
+        transition: padding-bottom .28s settings.$standard-easing
+
+      > *
+        grid-area: 1 / 1
+        pointer-events: auto
+
+    &__content
+      position: relative
+      border-radius: inherit
+      z-index: 0
+      @include tools.elevation($video-elevation)
+
+    &:not(.v-video--idle):not(.v-video--error)
+      .v-video__content .v-video__overlay-fill
+        &, > *
+          pointer-events: none
+
+    &:not(.v-video--error)
+      .v-video__content
+        cursor: pointer
+
+    &__overlay-fill
+      position: absolute
+      inset: 0
+      display: flex
+      align-items: center
+      justify-content: center
+      border-radius: inherit
+
+      > .v-img
+        position: absolute
+        border-radius: inherit
+        inset: 0
+
+    &__play-overlay
+      transition: opacity .3s settings.$standard-easing, visibility .3s
+
+      @media (prefers-reduced-motion: no-preference)
+        transition: opacity .3s settings.$standard-easing, visibility .3s, padding-bottom .28s settings.$standard-easing
+
+    &--playing &__play-overlay
+      opacity: 0
+      visibility: hidden
+
+    &:has(.v-video-controls:not(.v-video-controls--detached))
+      .v-video__content > .v-video__overlay-fill:not(.v-video__poster)
+        padding-bottom: var(--v-video-controls-height) // controls size
+
+      .v-video__overlay
+        padding-bottom: calc(var(--v-video-controls-height) + #{$video-overlay-padding})
+
+    &__center-icon.v-icon-btn
+      border: $video-center-icon-border
+      transition-property: transform, opacity
+      transition-duration: 0.28s
+      transition-timing-function: settings.$standard-easing
+
+      &.v-video__center-icon--play
+        opacity: $video-center-icon-opacity
+        // fast loads move the icon before it becomes visible
+        animation: v-video-center-icon-in .3s settings.$standard-easing $video-center-icon-appear-delay backwards
+
+    &__content:hover &__center-icon--play
+      transform: $video-center-icon-hover-transform
+      opacity: 1
+
+    &--variant-player
+      width: $video-player-width
+
+      > .v-video__content
+        width: 100%
+        aspect-ratio: var(--v-video-aspect-ratio)
+
+    &--variant-background
+      outline: none
+      position: absolute
+      inset: 0
+      pointer-events: none
+
+      > .v-video__content
+        width: 100%
+        height: 100%
+
+    // Integration with VVideoControls: pull controls up to overlap the video,
+    // and hide them by default until hover / pause.
+    .v-video-controls
+      opacity: 0
+
+      &:not(.v-video-controls--detached)
+        margin-top: calc(-1 * var(--v-video-controls-height))
+
+      &--detached
+        opacity: 1
+
+      &--floating:not(.v-video-controls--detached)
+        margin-top: calc(-1 * var(--v-video-controls-height) - #{$video-controls-floating-margin})
+        margin-bottom: $video-controls-floating-margin
+
+    &--controls-visible .v-video-controls
+      opacity: 1
+
+    &--controls-idle.v-video--playing
+      &,
+      .v-video__content
+        cursor: none
+
+      .v-video-controls
+        &,
+        *
+          pointer-events: none
+
+    &--rounded
+      border-radius: $video-rounded-border-radius
+
+    &:fullscreen .v-video__content
+      min-height: 100% !important
+      min-width: 100% !important
+
+  @keyframes v-video-center-icon-in
+    from
+      opacity: 0
+
+  .poster-fade-out
+    &-leave-active
+      transition: opacity 1s linear 0.3s
+    &-leave-to
+      opacity: 0

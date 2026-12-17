@@ -75,6 +75,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-ri:volume-down-line',
   volumeOff: 'i-ri:volume-mute-line',
   search: 'i-ri:search-line',
+  eye: 'i-ri:eye-line',
+  eyeOff: 'i-ri:eye-off-line',
 }
 
 const ri: IconSet = {

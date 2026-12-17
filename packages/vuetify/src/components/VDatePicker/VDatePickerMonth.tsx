@@ -37,29 +37,18 @@ import {
 
 // Types
 import type { PropType } from 'vue'
-import type { CalendarDay, CalendarWeekdays } from '@/composables/calendar'
+import type {
+  DatePickerDay,
+  DatePickerEventColors,
+  DatePickerEventColorValue,
+  DatePickerEvents,
+  VDatePickerMonthSlots,
+} from './VDatePickerMonth.types'
+import type { CalendarWeekdays } from '@/composables/calendar'
 import type { TouchValue } from '@/directives/touch'
 import type { GenericProps } from '@/util'
 
-export type DatePickerEventColorValue = boolean | string | string[]
-
-export type DatePickerEventColors = DatePickerEventColorValue |
-Record<string, DatePickerEventColorValue> | ((date: string) => DatePickerEventColorValue)
-
-export type DatePickerEvents = string[] |
-((date: string) => DatePickerEventColorValue) | Record<string, DatePickerEventColorValue>
-
-export type DatePickerDay = Pick<CalendarDay, 'date' | 'isoDate' | 'isAdjacent' | 'isToday'>
-
-export type VDatePickerMonthSlots = {
-  day: {
-    props: {
-      onClick: () => void
-    }
-    item: any
-    i: number
-  }
-}
+export type { DatePickerDay, DatePickerEventColorValue, DatePickerEventColors, DatePickerEvents, VDatePickerMonthSlots }
 
 export const makeVDatePickerMonthProps = propsFactory({
   color: String,
@@ -85,6 +74,7 @@ export const makeVDatePickerMonthProps = propsFactory({
     default: () => null,
   },
   noAutoNavigation: Boolean,
+  tabindex: [Number, String],
   previewValue: null as any as PropType<unknown>,
   ...omit(makeCalendarProps(), ['displayValue']),
 }, 'VDatePickerMonth')
@@ -438,9 +428,11 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
             class="v-date-picker-month__days"
             role="grid"
             onMouseleave={ range.clearPreview }
+            onMousedown={ (e: MouseEvent) => e.preventDefault() } // preserve virtual focus
             onWheel={ onWheel }
             v-touch={ touch }
             { ...containerProps.value }
+            tabindex={ props.tabindex ?? containerProps.value.tabindex }
           >
             { !props.hideWeekdays && (
               <div key="weekday-labels" class="v-date-picker-month__days-row">
@@ -483,7 +475,6 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
                       'aria-current': item.isToday ? 'date' : undefined,
                       id: `${uid}-day-${item.isoDate}`,
                       'data-v-date': !disabled ? item.isoDate : undefined,
-                      onMousedown: (e: MouseEvent) => e.preventDefault(), // preserve virtual focus
                       onClick: () => onDayClick(item),
                       onMouseenter: () => range.setPreview(item.date),
                       onFocus: () => range.setPreview(item.date),

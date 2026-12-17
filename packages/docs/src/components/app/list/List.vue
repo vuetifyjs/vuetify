@@ -6,6 +6,7 @@
     :nav="nav"
     color="primary"
     density="compact"
+    items-registration="props"
     item-props
     slim
   >
@@ -100,9 +101,11 @@
   function generateApiItems (locale: string) {
     return apiList.map(name => {
       const path = kebabCase(name.startsWith('v-') ? name + '-directive' : name)
+      const to = `/${locale}/api/${path}/`
       return {
         title: name,
-        to: `/${locale}/api/${path}`,
+        to,
+        value: to,
       }
     })
   }
@@ -131,6 +134,7 @@
         subtitle: litem.subtitle && te(litem.subtitle) ? t(litem.subtitle) : litem.subtitle,
         emphasized: route?.meta?.emphasized ?? false,
         to,
+        value: to,
         disabled: !route,
       }
     } else if (item.divider) {
@@ -146,6 +150,7 @@
       const p = item.subfolder ? `${item.subfolder}/${item.title}` : path
       return {
         title: t(item.title!),
+        value: `${path}/${item.title}`,
         emphasized: item.emphasized,
         children: item.items.map(item => generateListItem(item, p, locale, t)),
       }
@@ -169,7 +174,8 @@
   })
 
   const { t, te, locale } = useI18n()
-  const opened = ref<string[]>([])
+  const opened = defineModel<string[]>('opened', { default: () => [] })
+  const route = useRoute()
 
   const computedItems = computed(() => props.items?.map(item => {
     if (item.divider || item.subheader) return generateListItem(item)
@@ -195,4 +201,22 @@
       emphasized: item.emphasized,
     }
   }))
+
+  // Items of closed groups are not rendered, so the active link can't open its own ancestors
+  function findAncestors (items: any[], path: string, trail: string[] = []): string[] | undefined {
+    for (const item of items) {
+      if (item.to === path) return trail
+      if (!item.children) continue
+      const found = findAncestors(item.children, path, [...trail, item.value])
+      if (found) return found
+    }
+  }
+
+  watch([() => route.path, () => props.items], ([path]) => {
+    const ancestors = findAncestors(computedItems.value ?? [], path)
+    const missing = ancestors?.filter(value => !opened.value.includes(value))
+    if (missing?.length) {
+      opened.value = [...opened.value, ...missing]
+    }
+  }, { immediate: true })
 </script>

@@ -43,7 +43,8 @@ export default {
     itemsSelected: 'เลือกแล้ว {0} รายการ',
     header: 'ป้อนเดือน',
     range: {
-      title: 'ป้อนเดือน',
+      title: 'เลือกเดือน',
+      header: 'ป้อนเดือน',
     },
     ariaLabel: {
       previousYear: 'ปีก่อนหน้า',
@@ -113,6 +114,9 @@ export default {
     minute: 'นาที',
     second: 'วินาที',
     notAllowed: 'ค่าไม่ได้รับอนุญาต',
+  },
+  passwordInput: {
+    toggle: 'แสดงรหัสผ่าน',
   },
   pagination: {
     ariaLabel: {

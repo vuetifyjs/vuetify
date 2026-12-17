@@ -9,12 +9,9 @@ import { easingPatterns, useTransition } from '@/util/easing'
 
 // Types
 import type { Boundary } from './util/line'
+import type { VBarlineSlots } from './VBarline.types'
 
-export type VBarlineSlots = {
-  default: void
-  label: { index: number, value: string }
-  tooltip: { index: number, value: number }
-}
+export type { VBarlineSlots }
 
 export interface Bar {
   x: number

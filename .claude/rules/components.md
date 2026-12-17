@@ -13,6 +13,7 @@ The `.tsx` file holds markup, coordination and light logic. Heavy logic (data sh
 ```
 components/VExample/
 ├── VExample.tsx
+├── VExample.types.d.ts # public declarations, see Types
 ├── VExample.sass
 ├── _variables.scss
 ├── example.ts          # local composable: useExample(props)
@@ -70,6 +71,16 @@ export const VExample = genericComponent<VExampleSlots>()({
 - Prop type assertions go inline: `type: X as PropType<…>`
 - No utility classes (`d-flex`, `ma-2`, `text-center`) in component markup — users can disable or override utilities. Style through the component's own `.sass`
 
+## Types
+
+Published declarations come from the hand-written `VExample.types.d.ts`, not from what TS infers from the `.tsx`. It holds `VExampleProps` (members sorted), `VExampleDefaultKeys`, `VExampleEmits`, `VExampleSlots` and `export declare const VExample: VuetifyComponent<…>`.
+
+- Props spread from shared composables are written out flat in every component that uses them
+- The `.tsx` imports slot and helper types from `./VExample.types` and re-exports them, instead of declaring them twice
+- Imports only other `.types` modules (`@/composables/density.types`), and the file ends with `export {}`. The build throws otherwise
+- Use `VBadgeProps`, not `VBadge['$props']`
+- `pnpm lint` generates a drift check (`test/types.check.ts`, gitignored) comparing props, defaults, emits, slots and exposed against the source. It does not see JSDoc: copy `@deprecated` by hand
+
 ## Passing props down
 
 Composables and children need the reactive source, not a snapshot. An unwrapped value is read once in `setup` and never updates.
@@ -101,6 +112,7 @@ const fieldProps = VExampleField.filterProps(props)
 
 ## Adding a prop
 
+- `VExample.types.d.ts` — the prop, plus a `DefaultKeys` entry when it has a default. A prop added to a shared composable goes into every component that spreads it; the drift check lists them
 - `packages/docs/src/data/new-in.json` — add `"propName": "<next minor>"` under the component (`props`, `slots`, `events` or `exposed`)
 - `packages/api-generator/src/locale/en/VExample.json` — description. Props from a shared composable go in that composable's file (`border.json`, `elevation.json`). Don't restate the default, the API table already shows it
 - Docs example when the prop needs one: `packages/docs/src/examples/v-example/prop-<name>.vue`, referenced from the page with `<ExamplesExample file="v-example/prop-<name>" />`
@@ -112,6 +124,7 @@ New components start in labs.
 - `src/labs/VExample/` with the anatomy above
 - `src/labs/VExample/index.ts` — **components only**. Re-exporting composables, utils or types from a component barrel breaks api-generator
 - `src/labs/components.ts` — `export * from './VExample'`
+- On promotion out of labs: export its `Props` / `Slots` / `Emits` from `src/component-types.ts` (the `vuetify/types` entry)
 - New translation keys in **every** `src/locale/*.ts` — recent commits ship real translations, not English copies
 - `packages/api-generator/src/locale/en/VExample.json`
 - Docs:

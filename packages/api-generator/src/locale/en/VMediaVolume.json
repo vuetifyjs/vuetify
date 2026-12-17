@@ -7,10 +7,14 @@
     "label": "Passed to `aria-label` and, when **inline**, shown in a tooltip. Without it the label comes from the locale.",
     "menuProps": "Props passed to the VMenu holding the slider. The menu opens on hover and focus, and a click on the button toggles mute. On touch, a tap opens and closes the menu instead.",
     "modelValue": "Volume (0 ~ 100).",
+    "muted": "Mutes without changing the volume. The slider shows 0 while muted, and moving it unmutes.",
     "slider": "`visible` shows the slider, `hover` keeps an **inline** slider collapsed until the control is hovered or focused, `hidden` leaves only the mute button. A menu always opens on hover, so `hover` has no effect there. The slider is always hidden on iOS and iPadOS, which ignore volume set from JavaScript.",
     "sliderProps": "Props passed to the slider, e.g. `color`, `step` or `width`."
   },
+  "events": {
+    "update:muted": "Emitted when the muted state changes."
+  },
   "exposed": {
-    "toggleMuted": "Switches between 0 and the last non-zero volume."
+    "toggleMuted": "Mutes, or unmutes and restores the last non-zero volume when the volume is 0."
   }
 }

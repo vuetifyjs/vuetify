@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} seleccionats',
     header: 'Introdueix el mes',
     range: {
-      title: 'Introdueix els mesos',
+      title: 'Selecciona mesos',
+      header: 'Introdueix els mesos',
     },
     ariaLabel: {
       previousYear: 'Any anterior',
@@ -113,6 +114,9 @@ export default {
     minute: 'Minuts',
     second: 'Segons',
     notAllowed: 'El valor no està permès',
+  },
+  passwordInput: {
+    toggle: 'Mostra la contrasenya',
   },
   pagination: {
     ariaLabel: {

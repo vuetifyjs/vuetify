@@ -1,9 +1,9 @@
 <template>
   <v-container class="pa-md-12 text-center">
     <v-sheet
-      class="d-inline-flex ga-1 pa-4 align-center justify-center mx-auto"
+      :rounded="$vuetify.display.xs ? 'xl' : 'pill'"
+      class="d-inline-flex flex-wrap gc-1 gr-4 pa-4 align-center justify-center mx-auto"
       color="surface-light"
-      rounded="pill"
     >
       <v-sheet
         :rounded="!mic ? 'lg' : 'xl'"
@@ -11,7 +11,6 @@
         color="surface"
         height="48"
         width="88"
-        flat
       >
         <v-icon-btn
           v-model:active="micOptions"
@@ -46,7 +45,6 @@
         color="surface"
         height="48"
         width="88"
-        flat
       >
         <v-icon-btn
           v-model:active="videoOptions"

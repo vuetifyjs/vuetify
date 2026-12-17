@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <div class="d-flex ga-3 mb-2">
+    <div class="d-flex flex-wrap align-center ga-3 mb-2">
       <v-chip>Server items: {{ serverItems.length }}</v-chip>
       <v-chip>Loaded items: {{ items.length }}</v-chip>
       <v-spacer></v-spacer>
@@ -20,7 +20,7 @@
       </template>
     </v-infinite-scroll>
 
-    <div class="d-flex ga-3 mt-2">
+    <div class="d-flex flex-wrap ga-3 mt-2">
       <v-btn @click="prependFewMore(); reset('start')">prepend items + reset('start')</v-btn>
       <v-btn @click="appendFewMore(); reset('end')">append items + reset('end')</v-btn>
       <v-btn @click="reset()">just reset()</v-btn>

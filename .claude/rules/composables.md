@@ -73,6 +73,8 @@ export function useExample () {
 - Internal code imports `@/composables/example`, never the barrel
 - New exposed members of a public composable go in `packages/docs/src/data/new-in.json`
 - Changing the return shape or arguments of a public composable is breaking — `next` branch
+- Types that published declarations need live in `example.types.d.ts` next to the composable, which imports and re-exports them. Same constraints as component `.types.d.ts` (see `components.md`)
+- Changing a prop in `makeExampleProps` means editing every component `.types.d.ts` that spreads it — run `pnpm lint` for the list
 - Props coming from a shared composable are described once in `packages/api-generator/src/locale/en/example.json`, not in each component's file
 
 ## Tests

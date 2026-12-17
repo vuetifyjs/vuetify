@@ -1,5 +1,5 @@
 <template>
-  <v-timeline>
+  <v-timeline :side="$vuetify.display.xs ? 'end' : undefined">
     <v-timeline-item
       dot-color="purple-lighten-2"
       fill-dot
@@ -106,3 +106,9 @@
     </v-timeline-item>
   </v-timeline>
 </template>
+
+<example-meta lang="json">
+{
+  "figma": "https://www.figma.com/design/5f4g4pbbBsk9TTWX4Xvlx1/PRO-v4---Official-Vuetify-4---UI-Kit---Snips?node-id=14461-128631"
+}
+</example-meta>

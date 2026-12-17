@@ -1,5 +1,5 @@
 // Utilities
-import { computed, inject, provide, ref, shallowRef, toRef, unref, watchEffect } from 'vue'
+import { camelize, computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRef, unref, watchEffect } from 'vue'
 import { isString } from '@/util'
 import { getCurrentInstance } from '@/util/getCurrentInstance'
 import { mergeDeep, toKebabCase } from '@/util/helpers'
@@ -7,14 +7,10 @@ import { injectSelf } from '@/util/injectSelf'
 
 // Types
 import type { ComputedRef, InjectionKey, Ref, VNode } from 'vue'
+import type { DefaultsInstance, DefaultsOptions } from './defaults.types'
 import type { MaybeRef } from '@/util'
 
-export type DefaultsInstance = undefined | {
-  [key: string]: undefined | Record<string, unknown>
-  global?: Record<string, unknown>
-}
-
-export type DefaultsOptions = Partial<DefaultsInstance>
+export type { DefaultsInstance, DefaultsOptions }
 
 export const DefaultsSymbol: InjectionKey<Ref<DefaultsInstance>> = Symbol.for('vuetify:defaults')
 export const RootDefaultsSymbol: InjectionKey<Ref<DefaultsInstance>> = Symbol.for('vuetify:defaults:root')
@@ -112,6 +108,20 @@ function propIsDefined (vnode: VNode, prop: string) {
     typeof vnode.props[toKebabCase(prop)] !== 'undefined')
 }
 
+function definedPropsChanged (
+  previous: VNode['props'],
+  next: VNode['props'],
+  hasDefault: (key: string) => boolean,
+) {
+  for (const key in previous) {
+    if ((previous[key] === undefined) !== (next?.[key] === undefined) && hasDefault(key)) return true
+  }
+  for (const key in next) {
+    if ((previous?.[key] === undefined) !== (next[key] === undefined) && hasDefault(key)) return true
+  }
+  return false
+}
+
 export function internalUseDefaults (
   props: Record<string, any> = {},
   name?: string,
@@ -125,12 +135,25 @@ export function internalUseDefaults (
   }
 
   const componentDefaults = computed(() => defaults.value?.[props._as ?? name])
+
+  let renderedProps = vm.vnode.props
+  const overridesVersion = shallowRef(0)
+  function hasDefault (key: string) {
+    const prop = camelize(key)
+    return componentDefaults.value?.[prop] !== undefined || defaults.value?.global?.[prop] !== undefined
+  }
+  onBeforeUpdate(() => {
+    if (definedPropsChanged(renderedProps, vm.vnode.props, hasDefault)) overridesVersion.value++
+    renderedProps = vm.vnode.props // vnode.props isn't reactive
+  })
+
   const _props = new Proxy(props, {
     get (target, prop: string) {
       const propValue = Reflect.get(target, prop)
       if (prop === 'class' || prop === 'style') {
         return [componentDefaults.value?.[prop], propValue].filter(v => v != null)
       }
+      void overridesVersion.value
       if (propIsDefined(vm.vnode, prop)) return propValue
       const _componentDefault = componentDefaults.value?.[prop]
       if (_componentDefault !== undefined) return _componentDefault

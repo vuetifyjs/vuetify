@@ -1,5 +1,5 @@
 <template>
-  <v-row class="align-center justify-space-around">
+  <div class="d-flex flex-wrap align-center justify-center ga-8">
     <v-time-picker
       v-model="picker"
       scrollable="clock"
@@ -9,7 +9,7 @@
       scrollable="controls"
       variant="input"
     ></v-time-picker>
-  </v-row>
+  </div>
 </template>
 
 <script setup>
@@ -27,3 +27,9 @@
     },
   }
 </script>
+
+<example-meta lang="json">
+  {
+    "figma": "https://www.figma.com/design/5f4g4pbbBsk9TTWX4Xvlx1/PRO-v4---Official-Vuetify-4---UI-Kit---Snips?node-id=14752-321716"
+  }
+</example-meta>

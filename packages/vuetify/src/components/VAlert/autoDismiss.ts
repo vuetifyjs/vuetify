@@ -12,7 +12,7 @@ export function useAutoDismiss (isActive: Ref<boolean>, timeout: MaybeRefOrGette
   const rootEl = ref<HTMLElement>()
   const isHovering = shallowRef(false)
   const isFocused = shallowRef(false)
-  const { isIntersecting } = useElementIntersection(rootEl)
+  const { isIntersecting } = useElementIntersection(() => toValue(timeout) > 0 ? rootEl.value : undefined)
   const timer = useTimer(() => isActive.value = false, { duration: timeout })
   const isCounting = toRef(() => isActive.value && isIntersecting.value && !isHovering.value && !isFocused.value)
   const progress = toRef(() => toValue(timeout) > 0 ? timer.remaining.value / toValue(timeout) * 100 : 100)

@@ -4,6 +4,7 @@
       <template v-slot:activator="{ props: activatorProps }">
         <v-card
           v-bind="activatorProps"
+          :ripple="false"
           height="300"
           image="https://picsum.photos/600/300"
           width="600"
@@ -27,3 +28,9 @@
     }),
   }
 </script>
+
+<example-meta lang="json">
+{
+  "figma": "https://www.figma.com/design/5f4g4pbbBsk9TTWX4Xvlx1/PRO-v4---Official-Vuetify-4---UI-Kit---Snips?node-id=13993-69553"
+}
+</example-meta>

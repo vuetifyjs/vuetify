@@ -12,12 +12,14 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 import { useScopeId } from '@/composables/scopeId'
 
 // Utilities
-import { computed, mergeProps, ref, toRef, useId } from 'vue'
-import { genericComponent, omit, propsFactory, useRender } from '@/util'
+import { computed, mergeProps, onScopeDispose, ref, toRef, useId, watch } from 'vue'
+import { genericComponent, getCurrentInstance, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { OverlaySlots } from '@/components/VOverlay/VOverlay'
+
+const TOUCH_CLOSE_DELAY = 1500
 
 export const makeVTooltipProps = propsFactory({
   id: String,
@@ -61,6 +63,11 @@ export const VTooltip = genericComponent<OverlaySlots>()({
 
   setup (props, { emit, slots }) {
     const isActive = useProxiedModel(props, 'modelValue')
+    const vm = getCurrentInstance('VTooltip')
+    // model-value with nothing listening keeps it on, so Escape and outside clicks go to the overlays below
+    const isPinned = toRef(() => props.modelValue && !(
+      vm.vnode.props?.['onUpdate:modelValue'] || vm.vnode.props?.['onUpdate:model-value']
+    ))
     const { scopeId } = useScopeId()
 
     const { colorClasses, colorStyles } = useColor(() => ({
@@ -93,6 +100,27 @@ export const VTooltip = genericComponent<OverlaySlots>()({
       return isActive.value ? 'scale-transition' : 'fade-transition'
     })
 
+    let touchCloseTimeout = -1
+    function clearTouchClose () {
+      window.clearTimeout(touchCloseTimeout)
+    }
+    function scheduleTouchClose () {
+      clearTouchClose()
+      touchCloseTimeout = window.setTimeout(() => isActive.value = false, TOUCH_CLOSE_DELAY)
+    }
+    watch(() => isActive.value && !!overlay.value?.openedByTouch, (val, _, onCleanup) => {
+      clearTouchClose()
+      if (!val) return
+
+      window.addEventListener('touchend', scheduleTouchClose, { passive: true })
+      window.addEventListener('touchcancel', scheduleTouchClose, { passive: true })
+      onCleanup(() => {
+        window.removeEventListener('touchend', scheduleTouchClose)
+        window.removeEventListener('touchcancel', scheduleTouchClose)
+      })
+    })
+    onScopeDispose(clearTouchClose)
+
     const activatorProps = computed(() =>
       mergeProps({
         'aria-describedby': id.value,
@@ -115,15 +143,18 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           ]}
           id={ id.value }
           { ...overlayProps }
+          persistent={ props.persistent || isPinned.value }
+          noClickAnimation={ props.noClickAnimation || isPinned.value }
           contentClass={[
             colorClasses.value,
             props.contentClass,
           ]}
           contentProps={ mergeProps(
-            { style: [colorStyles.value] },
+            { style: [colorStyles.value], onTouchstart: clearTouchClose },
             props.contentProps,
           )}
-          v-model={ isActive.value }
+          modelValue={ isPinned.value || isActive.value }
+          onUpdate:modelValue={ (value: boolean) => isActive.value = value }
           transition={ transition.value }
           absolute
           location={ location.value }
@@ -131,6 +162,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           role="tooltip"
           activatorProps={ activatorProps.value }
           _disableGlobalStack
+          _openOnTouchHold
           onClick:outside={ e => emit('click:outside', e) }
           onAfterEnter={ () => emit('afterEnter') }
           onAfterLeave={ () => emit('afterLeave') }

@@ -19,51 +19,61 @@ Utilities for controlling the border of elements in your application.
 
 | Class | Properties |
 | - | - |
-| **border** | border: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); |
-| **border-thin** | border-width: thin; |
-| **border-sm** | border-width: 1px; |
-| **border-md** | border-width: 2px; |
-| **border-lg** | border-width: 4px; |
-| **border-xl** | border-width: 8px; |
-| **border-0** | border-width: 0; |
-| **border-t** | border-top-width: thin; |
-| **border-t-0** | border-top-width: 0; |
-| **border-t-thin** | border-top-width: thin; |
-| **border-t-sm** | border-top-width: 1px; |
-| **border-t-md** | border-top-width: 2px; |
-| **border-t-lg** | border-top-width: 4px; |
-| **border-t-xl** | border-top-width: 8px; |
-| **border-e** | border-inline-end-width: thin; |
-| **border-e-0** | border-inline-end-width: 0; |
-| **border-e-thin** | border-inline-end-width: thin; |
-| **border-e-sm** | border-inline-end-width: 1px; |
-| **border-e-md** | border-inline-end-width: 2px; |
-| **border-e-lg** | border-inline-end-width: 4px; |
-| **border-e-xl** | border-inline-end-width: 8px; |
-| **border-b** | border-bottom-width: thin; |
-| **border-b-0** | border-bottom-width: 0; |
-| **border-b-thin** | border-bottom-width: thin; |
-| **border-b-sm** | border-bottom-width: 1px; |
-| **border-b-md** | border-bottom-width: 2px; |
-| **border-b-lg** | border-bottom-width: 4px; |
-| **border-b-xl** | border-bottom-width: 8px; |
-| **border-s** | border-inline-start-width: thin; |
-| **border-s-0** | border-inline-start-width: 0; |
-| **border-s-thin** | border-inline-start-width: thin; |
-| **border-s-sm** | border-inline-start-width: 1px; |
-| **border-s-md** | border-inline-start-width: 2px; |
-| **border-s-lg** | border-inline-start-width: 4px; |
-| **border-s-xl** | border-inline-start-width: 8px; |
+| **border** | border-style: solid;<br>border-width: thin;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-0** | border-style: solid;<br>border-width: 0;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-thin** | border-style: solid;<br>border-width: thin;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-sm** | border-style: solid;<br>border-width: 1px;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-md** | border-style: solid;<br>border-width: 2px;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-lg** | border-style: solid;<br>border-width: 4px;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-xl** | border-style: solid;<br>border-width: 8px;<br>border-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t** | border-block-start-style: solid;<br>border-block-start-width: thin;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t-0** | border-block-start-style: solid;<br>border-block-start-width: 0;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t-thin** | border-block-start-style: solid;<br>border-block-start-width: thin;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t-sm** | border-block-start-style: solid;<br>border-block-start-width: 1px;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t-md** | border-block-start-style: solid;<br>border-block-start-width: 2px;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t-lg** | border-block-start-style: solid;<br>border-block-start-width: 4px;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-t-xl** | border-block-start-style: solid;<br>border-block-start-width: 8px;<br>border-block-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b** | border-block-end-style: solid;<br>border-block-end-width: thin;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b-0** | border-block-end-style: solid;<br>border-block-end-width: 0;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b-thin** | border-block-end-style: solid;<br>border-block-end-width: thin;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b-sm** | border-block-end-style: solid;<br>border-block-end-width: 1px;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b-md** | border-block-end-style: solid;<br>border-block-end-width: 2px;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b-lg** | border-block-end-style: solid;<br>border-block-end-width: 4px;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-b-xl** | border-block-end-style: solid;<br>border-block-end-width: 8px;<br>border-block-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s** | border-inline-start-style: solid;<br>border-inline-start-width: thin;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s-0** | border-inline-start-style: solid;<br>border-inline-start-width: 0;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s-thin** | border-inline-start-style: solid;<br>border-inline-start-width: thin;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s-sm** | border-inline-start-style: solid;<br>border-inline-start-width: 1px;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s-md** | border-inline-start-style: solid;<br>border-inline-start-width: 2px;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s-lg** | border-inline-start-style: solid;<br>border-inline-start-width: 4px;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-s-xl** | border-inline-start-style: solid;<br>border-inline-start-width: 8px;<br>border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e** | border-inline-end-style: solid;<br>border-inline-end-width: thin;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e-0** | border-inline-end-style: solid;<br>border-inline-end-width: 0;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e-thin** | border-inline-end-style: solid;<br>border-inline-end-width: thin;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e-sm** | border-inline-end-style: solid;<br>border-inline-end-width: 1px;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e-md** | border-inline-end-style: solid;<br>border-inline-end-width: 2px;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e-lg** | border-inline-end-style: solid;<br>border-inline-end-width: 4px;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+| **border-e-xl** | border-inline-end-style: solid;<br>border-inline-end-width: 8px;<br>border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity)); |
+
+{ collapsible }
+
+Style and opacity:
+
+| Class | Properties |
+| - | - |
+| **border-solid** | border-style: solid; |
+| **border-dashed** | border-style: dashed; |
+| **border-dotted** | border-style: dotted; |
+| **border-double** | border-style: double; |
+| **border-none** | border-style: none; |
 | **border-opacity-0** | --v-border-opacity: 0; |
 | **border-opacity** | --v-border-opacity: .12; |
 | **border-opacity-25** | --v-border-opacity: .25; |
 | **border-opacity-50** | --v-border-opacity: .5; |
 | **border-opacity-75** | --v-border-opacity: .75; |
 | **border-opacity-100** | --v-border-opacity: 1; |
-| **border-dashed** | border-style: dashed; |
-| **border-dotted** | border-style: dotted; |
-| **border-double** | border-style: double; |
-| **border-solid** | border-style: solid; { style="max-height: 420px;" fixed-header } |
+
+{ collapsible }
 
 <PromotedEntry />
 
@@ -109,7 +119,9 @@ Components that support the **border** property can take advantage of all border
 | **border-surface-light** | --v-border-color: var(--v-theme-surface-light); |
 | **border-surface-variant** | --v-border-color: var(--v-theme-surface-variant); |
 | **border-surface-bright** | --v-border-color: var(--v-theme-surface-bright); |
-| **border-current** | --v-border-color: currentColor; { style="max-height: 420px;" fixed-header } |
+| **border-current** | --v-border-color: currentColor; |
+
+{ collapsible }
 
 ### Components
 

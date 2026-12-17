@@ -23,14 +23,14 @@
 </template>
 
 <script setup>
-  const users = Array.from({ length: 7 })
+  const users = Array.from({ length: 6 })
     .map((_, i) => ({ avatarUrl: `https://cdn.vuetifyjs.com/docs/images/one/snips/avatars/${i}.jpg` }))
 </script>
 
 <script>
   export default {
     data: () => ({
-      users: Array.from({ length: 7 })
+      users: Array.from({ length: 6 })
         .map((_, i) => ({ avatarUrl: `https://cdn.vuetifyjs.com/docs/images/one/snips/avatars/${i}.jpg` })),
     }),
   }

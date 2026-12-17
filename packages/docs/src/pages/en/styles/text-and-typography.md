@@ -79,7 +79,9 @@ Control text size, alignment, wrapping, overflow, transforms and more. By defaul
 | **text-{breakpoint}-body-small** | Set the text-body-small style for the specified breakpoint. |
 | **text-{breakpoint}-label-large** | Set the text-label-large style for the specified breakpoint. |
 | **text-{breakpoint}-label-medium** | Set the text-label-medium style for the specified breakpoint. |
-| **text-{breakpoint}-label-small** | Set the text-label-small style for the specified breakpoint. { style="max-height: 600px;" fixed-header } |
+| **text-{breakpoint}-label-small** | Set the text-label-small style for the specified breakpoint. |
+
+{ collapsible }
 
 <PromotedEntry />
 

@@ -1,6 +1,9 @@
 @forward '../VPicker/variables';
 
 $time-picker-padding: 24px !default;
+$time-picker-title-font-size: null !default;
+$time-picker-title-letter-spacing: null !default;
+$time-picker-title-line-height: null !default;
 $time-picker-controls-btn-font: 56px !default;
 $time-picker-controls-seconds-btn-height: 80px !default;
 $time-picker-controls-separator-width: 24px !default;
@@ -12,8 +15,11 @@ $time-picker-controls-field-background: rgb(var(--v-theme-surface-light)) !defau
 $time-picker-controls-field-overlay-opacity: 0.04 !default;
 
 $time-picker-controls-field-font: 56px !default;
+$time-picker-controls-field-font-weight: 500 !default;
+$time-picker-controls-field-border-radius: null !default;
 $time-picker-controls-field-height: 80px !default;
 $time-picker-controls-field-width: 96px !default;
+$time-picker-controls-24hr-field-width: null !default;
 $time-picker-controls-seconds-field-width: 64px !default;
 $time-picker-controls-24hr-seconds-field-width: 80px !default;
 $time-picker-controls-seconds-field-font: 40px !default;
@@ -45,6 +51,7 @@ $time-picker-clock-end-size: 10px !default;
 $time-picker-clock-end-top: -4px !default;
 $time-picker-clock-inner-hand-height: 14px !default;
 $time-picker-clock-inner-offset: 27px !default;
+$time-picker-clock-inner-scale: .62 !default;
 $time-picker-clock-end-border-width: 2px !default;
 $time-picker-clock-end-border-style: solid !default;
 $time-picker-clock-end-border-color: currentColor !default;

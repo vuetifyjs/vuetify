@@ -8,7 +8,7 @@
     "error": "Puts the component in the manual error state.",
     "hideBuffer": "Hides how much of the file has been buffered on the seek bar.",
     "loop": "Restarts playback when the end is reached. The `ended` event is not emitted while looping.",
-    "muted": "Disables the playback sound and locks the volume control.",
+    "muted": "Mutes playback without changing **volume**. Use with `v-model:muted`.",
     "preload": "Forwarded to the native audio element. The default `metadata` obtains the duration without downloading the whole file.",
     "readonly": "Locks the seek bar while playback, volume and custom actions stay usable. Implied by **disabled**.",
     "rounded": "Applies a border radius to the container.",
@@ -23,6 +23,7 @@
     "error": "Emitted with the native MediaError when the audio fails to load.",
     "update:playing": "Emitted when the playing state changes.",
     "update:progress": "Emitted with the playback position in percent (0 ~ 100).",
+    "update:muted": "Emitted when the muted state changes.",
     "update:volume": "Emitted when the volume changes.",
     "update:playbackRate": "Emitted when the playback rate changes.",
     "update:error": "Emitted with the native MediaError on failure, or `false` once the error is cleared."

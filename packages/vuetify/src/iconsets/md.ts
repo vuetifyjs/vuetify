@@ -72,6 +72,8 @@ const aliases: IconAliases = {
   volumeLow: 'volume_down',
   volumeOff: 'volume_off',
   search: 'search',
+  eye: 'visibility',
+  eyeOff: 'visibility_off',
 }
 
 const md: IconSet = {

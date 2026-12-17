@@ -1,9 +1,12 @@
 // Components
 import { VSelect } from '../VSelect'
+import { VBtn } from '@/components/VBtn'
+import { VCard } from '@/components/VCard'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VDialog } from '@/components/VDialog'
 import { VForm } from '@/components/VForm'
 import { VListItem } from '@/components/VList'
+import { VMenu } from '@/components/VMenu'
 import { VTextField } from '@/components/VTextField'
 
 // Utilities
@@ -49,6 +52,33 @@ const stories = Object.fromEntries(Object.entries({
 )]))
 
 describe('VSelect', () => {
+  it.each(['field', 'form'])('should keep its value when disabling the %s with a controlled menu open', async disabledSource => {
+    const disabled = ref(false)
+    const value = ref('Apple')
+    const onUpdateMenu = vi.fn()
+
+    render(() => (
+      <VForm disabled={ disabledSource === 'form' && disabled.value }>
+        <VSelect
+          v-model={ value.value }
+          label="Fruit"
+          items={['Apple', 'Orange', 'Pear']}
+          menu
+          onUpdate:menu={ onUpdateMenu }
+          disabled={ disabledSource === 'field' ? disabled.value : undefined }
+        />
+      </VForm>
+    ))
+
+    const input = screen.getByRole('combobox', { name: 'Fruit' })
+    const option = await screen.findByRole('option', { name: 'Orange' })
+    disabled.value = true
+    await expect.element(input).toBeDisabled()
+    await userEvent.click(option)
+
+    expect(value.value).toBe('Apple')
+  })
+
   it.each([
     [':autofill', 'CA'],
     [':autofill', 'California'],
@@ -1701,6 +1731,39 @@ describe('VSelect', () => {
 
     await userEvent.click(screen.getByTestId('other-field'))
     await expect.poll(() => select).not.toHaveClass('v-select--active-menu')
+  })
+
+  it('should stay focused after selecting an item inside a dialog or a menu', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VCard>
+          <VSelect data-testid="dialog-select" items={ items } />
+          <VBtn data-testid="filter-btn">
+            Filter
+            <VMenu activator="parent" closeOnContentClick={ false }>
+              <VCard>
+                <VSelect data-testid="menu-select" items={ items } />
+              </VCard>
+            </VMenu>
+          </VBtn>
+        </VCard>
+      </VDialog>
+    ))
+
+    async function selectAndExpectFocus (select: HTMLElement) {
+      await userEvent.click(select)
+      await expect.poll(() => screen.queryAllByRole('option')[2]).toBeVisible()
+      await userEvent.click(screen.getAllByRole('option')[2])
+
+      await expect.poll(() => screen.queryByRole('listbox')).toBeNull()
+      await expect.poll(() => select.querySelector('input[type="text"]')).toHaveFocus()
+      await expect.poll(() => select).toHaveClass('v-input--focused')
+    }
+
+    await selectAndExpectFocus(screen.getByTestId('dialog-select'))
+
+    await userEvent.click(screen.getByTestId('filter-btn'))
+    await selectAndExpectFocus(await screen.findByTestId('menu-select'))
   })
 
   describe('item:added / item:removed', () => {

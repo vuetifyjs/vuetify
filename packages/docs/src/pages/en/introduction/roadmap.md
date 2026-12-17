@@ -32,36 +32,64 @@ The following is a list of all planned components for the year 2026.
 
 ### New form components and features
 
-| Name                                                            | Entering Labs | Production Release |
-|-----------------------------------------------------------------|---------------|--------------------|
-| [v-mask-input](/components/mask-inputs/)                        | *             | Q4 2026            |
-| [v-month-picker](/components/month-pickers)                     | *             | Q4 2026            |
-| [v-date-range-picker](/components/date-range-pickers/)          | *             | Q4 2026            |
-| [v-time-input](/components/time-inputs/)                        | *             | Q4 2026            |
-| v-date-time-picker                                              | Q4 2026       | Q4 2026            |
-| v-password-input                                                | Q4 2026       | Q4 2026            |
+::: info
+Vuetify is made for apps people rely on every day. In v5.0, planned for 2027, it will fit any design system, with all components built on [@vuetify/v0](https://0.vuetifyjs.com/) and Material Design as one option you can pick, swap or bring your own. Every component will keep its proven behavior, and styling them to match your brand will be the fun part. Your app will be leaner, load faster, look consistent and let every user reach their goals with ease.
 
-\* Already in Labs { .text-body-small }
+Where we focus our efforts for v5.0 is still open. Tell us what you would improve, or comment on backlog items you want prioritized, on [Discord](https://discord.gg/vuetify) or in [GitHub Discussions](https://github.com/vuetifyjs/vuetify/discussions). If your company relies on Vuetify, [sponsoring the project](/introduction/sponsors-and-backers/) keeps this work sustainable.
+:::
 
+<!--
+| Name         | Entering Labs | Production Release |
+|--------------|---------------|--------------------|
+| v-app-search | TBD           | TBD                |
+| v-splitter   | TBD           | TBD                |
+| v-kanban     | TBD           | TBD                |
+
+<!--
 ### Other components and features
 
-| Name                                                  | Entering Labs | Production Release |
-|-------------------------------------------------------|---------------|--------------------|
-| [v-command-palette](/components/command-palettes)     | *             | Q4 2026            |
-| [v-pie](/components/pie-charts)                       | *             | Q4 2026            |
-| [v-video](/components/videos)                         | *             | Q4 2026            |
-| [v-heatmap](/components/heatmaps)                     | *             | Q4 2026            |
-| [v-split-btn](/components/split-buttons)              | *             | Q4 2026            |
-| [v-audio](/components/audio-players)                  | *             | Q4 2026            |
-| [v-infinite-carousel](/components/infinite-carousels) | *             | Q4 2026            |
-| [v-loading-indicator](/components/loading-indicators) | *             | Q4 2026            |
-| v-drag (directive)                                    | Q4 2026       | Q4 2026            |
-
-\* Already in Labs { .text-body-small }
+| Name           | Entering Labs | Production Release |
+|----------------|---------------|--------------------|
+| something cool | n/a           | Q1 2027            |
+-->
 
 ## Released
 
 The following are the already released **minor** and **major** version updates. Find more information on the [latest releases](https://github.com/vuetifyjs/vuetify/releases/latest) on GitHub.
+
+### v4.4 (Arbiter)
+
+- **Released:** December 2026
+- **Target Release:** Q4 2026
+- **Notes:** [v4.4 Release](/getting-started/release-notes/?version=v4.4.0)
+- **Overview:**
+  - new [v-drag](/directives/drag/) and [v-drop](/directives/drop/) directives
+  - new [v-password-input](/components/password-inputs/) and [v-swipe](/components/swipe/) components
+  - color props accept functions, gradients and `url()`
+  - VDatePicker/VTimePicker - opt-in MD3 sizes and typography
+  - VMaskInput - gaps, typing hints, segments and dynamic masks
+  - VVirtualScroll - `overscan` prop
+  - VList - `segmented` prop
+  - VHotkey - `label` and `separator` props
+  - TypeScript types overhaul and improved component augmentation/wrapping
+  - Introduced 16 new components and directives to the main framework from Labs:
+    - [v-mask-input](/components/mask-inputs/)
+    - [v-audio](/components/audio-players/)
+    - [v-video](/components/videos/)
+    - [v-time-input](/components/time-inputs/)
+    - [v-month-picker](/components/month-pickers/)
+    - [v-date-range-picker](/components/date-range-pickers/)
+    - [v-infinite-carousel](/components/infinite-carousels/)
+    - [v-command-palette](/components/command-palettes/)
+    - [v-navigation-btn](/components/navigation-buttons/)
+    - [v-split-btn](/components/split-buttons/)
+    - [v-map](/components/maps/)
+    - [v-pie](/components/pie-charts/)
+    - [v-heatmap](/components/heatmaps/)
+    - [v-checkbox-group](/components/checkbox-groups/)
+    - [v-loading-indicator](/components/loading-indicators/)
+    - [v-touch-hold](/directives/touch-hold/)
+- **Milestone Issues:** [Github Issues](https://github.com/vuetifyjs/vuetify/milestone/95)
 
 ### v4.3 (Paladin)
 
@@ -105,7 +133,7 @@ The following are the already released **minor** and **major** version updates. 
   - VDialog/VCommandPalette - `location` and `origin` to enforce specific viewport placement
   - VNumberInput - support for grouping (typically for thousands separators)
   - VDatePicker - improved range selection, keyboard navigation
-  - VDataTable - programatic control over groups state with `v-model:opened`
+  - VDataTable - programmatic control over groups state with `v-model:opened`
   - VSparkline - hover interactivity, markers and tooltips
   - VOtpInputs - grouping fields into segments, a11y and emojis
   - Introduced 7 new components to the main framework from Labs:
@@ -284,11 +312,11 @@ The following are the already released **minor** and **major** version updates. 
 - **Released:** October 2022
 - **Notes:** [v3.0 Release](/getting-started/release-notes/?version=v3.0.0)
 - **Overview:**
-  - Rebuilt for Vue 3 using the new [composition api](https://vue-composition-api-rfc.netlify.com/)
+  - Rebuilt for Vue 3 using the new [composition api](https://vuejs.org/guide/extras/composition-api-faq)
   - Global properties that allow you to make large overarching changes to your app
   - Improved SASS variable customization and extensibility with [Built-In Modules](https://sass-lang.com/documentation/modules)
   - New [Vue CLI presets](https://github.com/vuetifyjs/vue-cli-plugins) for generating pre-built starting projects
-  - First party [Vite](https://vitejs.dev/) support for lightning fast development
+  - First party [Vite](https://vite.dev/) support for lightning fast development
   - Greatly improved TypeScript support
   - Better framework coverage with E2E testing using Cypress
 
@@ -361,11 +389,11 @@ The following releases are old and unsupported **minor** and **major** versions:
 - **Released:** January 2020
 - **Notes:** [v2.2 Release](/getting-started/release-notes/?version=v2.2.0)
 - **Overview:**
-  The introduction of Vuetify Presets. Will include the entire Material Design Studies collection and be *user customizable*. Will streamline the process for altering the default styles for the framework. Thousands of SASS variables will be added and a lookup tree for finding those variables will put into the documentation. For more information on Google's studies, please [navigate here](https://material.io/design/material-studies/about-our-material-studies.html).
+  The introduction of Vuetify Presets. Will include the entire Material Design Studies collection and be *user customizable*. Will streamline the process for altering the default styles for the framework. Thousands of SASS variables will be added and a lookup tree for finding those variables will put into the documentation. For more information on Google's studies, please [navigate here](https://m2.material.io/design/material-studies/about-our-material-studies.html).
 - **Objectives:**
   - Add *thousands* of new SASS variables
   - Create a new Vuetify Service for bootstrapping pre-configured framework options; **Preset**
-  - Create presets for the official [Material Design Studies](https://material.io/design/material-studies/about-our-material-studies.html)
+  - Create presets for the official [Material Design Studies](https://m2.material.io/design/material-studies/about-our-material-studies.html)
   - Add new features and improve code styling of `v-badge`
   - Add new features and improve code styling of `v-expansion-panels`
   - new `v-theme-provider` component
@@ -442,7 +470,7 @@ The following releases are old and unsupported **minor** and **major** versions:
 - **Released:** October 2018
 - **Notes:** [v1.2 Release](/getting-started/release-notes/?version=v1.2.0)
 - **Overview:**
-  Added new components, `v-img`, `v-rating` and `v-hover`. Improved theme propagation system and expanded the functionality of the colors used with components such as HEX and RGBA. Als added numerous new locales.
+  Added new components, `v-img`, `v-rating` and `v-hover`. Improved theme propagation system and expanded the functionality of the colors used with components such as HEX and RGBA. Also added numerous new locales.
 
 ----
 

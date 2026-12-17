@@ -72,6 +72,12 @@ The `rounded` prop can be used to remove the border radius from v-avatar leaving
 
 <ExamplesExample file="v-avatar/prop-tile" />
 
+#### Gradient
+
+The `color` prop also accepts CSS gradients. Use them for split or multi-color avatars, such as theme previews.
+
+<ExamplesExample file="v-avatar/prop-color-gradient" />
+
 ### Slots
 
 #### Default

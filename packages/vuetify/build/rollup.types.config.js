@@ -2,6 +2,7 @@ import fs from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 import dts from 'rollup-plugin-dts'
+import ts from 'typescript'
 import fg from 'fast-glob'
 import mm from 'micromatch'
 import MagicString from 'magic-string'
@@ -30,7 +31,12 @@ function createTypesConfig (input, output, renderChunk, filter) {
       input: file,
       output: [{ file: outputFile, format: 'es', sourcemap: false }],
       plugins: [
-        dts(),
+        dts({
+          compilerOptions: {
+            module: ts.ModuleKind.NodeNext,
+            moduleResolution: ts.ModuleResolutionKind.NodeNext,
+          },
+        }),
         {
           async renderChunk (code) {
             code = new MagicString(code)
@@ -91,12 +97,12 @@ const options = [
   createTypesConfig('entry-bundler.d.ts', 'dist/vuetify.d.ts', async code => {
     code.replaceAll(/type index_d\$1_V(\w+) = V(\w+);/gm, 'declare const index_d$$1_V$1: typeof V$2;')
     code.append('\n\n')
-    code.append((await getShims()).replace(', VNodeChild } from \'vue\'', ' } from \'vue\''))
+    code.append(await getShims())
   }),
   createTypesConfig('labs/entry-bundler.d.ts', 'dist/vuetify-labs.d.ts', async code => {
     code.replaceAll(/type allComponents_d_V(\w+) = V(\w+);/gm, 'declare const allComponents_d_V$1: typeof V$2;')
     code.append('\n\n')
-    code.append((await getShims()).replace(', VNodeChild } from \'vue\'', ' } from \'vue\''))
+    code.append(await getShims())
   }),
   createTypesConfig('framework.d.ts', 'lib/framework.d.ts', async code => {
     code.append('\n\n')

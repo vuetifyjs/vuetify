@@ -8,8 +8,11 @@ import { getObjectValueByPath, isEmpty, isObject, propsFactory } from '@/util'
 
 // Types
 import type { InjectionKey, PropType, Ref } from 'vue'
+import type { MultiSortMode, MultiSortProps, SortItem } from './sort.types'
 import type { DataTableCompareFunction, InternalDataTableHeader } from '../types'
 import type { InternalItem } from '@/composables/filter'
+
+export type { MultiSortMode, MultiSortProps, SortItem }
 
 export const makeDataTableSortProps = propsFactory({
   initialSortOrder: {
@@ -34,15 +37,6 @@ const VDataTableSortSymbol: InjectionKey<{
   toggleSort: (column: InternalDataTableHeader, event?: KeyboardEvent | PointerEvent, mandatory?: boolean) => void
   isSorted: (column: InternalDataTableHeader) => boolean
 }> = Symbol.for('vuetify:data-table-sort')
-
-export type SortItem = { key: string, order?: boolean | 'asc' | 'desc' }
-export type MultiSortProps = {
-  key?: 'ctrl'
-  mode?: MultiSortMode
-  modifier?: 'alt' | 'shift'
-}
-
-export type MultiSortMode = 'append' | 'prepend'
 
 type SortProps = {
   initialSortOrder: 'asc' | 'desc'
@@ -96,8 +90,8 @@ export function provideSort (options: {
     let newSortBy = sortBy.value.map(x => ({ ...x })) ?? []
     const item = newSortBy.find(x => x.key === column.key)
 
-    const initialOrder = initialSortOrder.value
-    const secondaryOrder = initialSortOrder.value === 'desc' ? 'asc' : 'desc'
+    const initialOrder = column.initialSortOrder ?? initialSortOrder.value
+    const secondaryOrder = initialOrder === 'desc' ? 'asc' : 'desc'
     if (!item) {
       const { active, mode } = resolveMultiSort(multiSort.value, event)
       if (active) {
@@ -111,7 +105,7 @@ export function provideSort (options: {
       }
     } else if (item.order === secondaryOrder) {
       if (mandatory || (mustSort.value && newSortBy.length === 1)) {
-        item.order = initialSortOrder.value
+        item.order = initialOrder
       } else {
         newSortBy = newSortBy.filter(x => x.key !== column.key)
       }

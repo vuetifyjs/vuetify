@@ -1,7 +1,7 @@
 <template>
   <v-container class="d-flex justify-center">
     <div>
-      <div class="d-flex ga-4">
+      <div class="d-flex flex-wrap justify-center ga-4">
         <v-btn
           :size="size"
           :text="`size: ${label}`"
@@ -41,3 +41,9 @@
     index.value = (index.value + 1) % sizes.length
   }
 </script>
+
+<example-meta lang="json">
+{
+  "figma": "https://www.figma.com/design/5f4g4pbbBsk9TTWX4Xvlx1/PRO-v4---Official-Vuetify-4---UI-Kit---Snips?node-id=13671-205326"
+}
+</example-meta>

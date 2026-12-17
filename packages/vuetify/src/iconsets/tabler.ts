@@ -73,6 +73,8 @@ const aliases: IconAliases = {
   volumeLow: 'i-tabler:volume-3',
   volumeOff: 'i-tabler:volume-off',
   search: 'i-tabler:search',
+  eye: 'i-tabler:eye',
+  eyeOff: 'i-tabler:eye-off',
 }
 
 const tabler: IconSet = {

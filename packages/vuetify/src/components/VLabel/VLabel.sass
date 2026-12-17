@@ -15,5 +15,9 @@
     text-overflow: ellipsis
     white-space: nowrap
 
+    @supports (color: rgb(from currentColor r g b / 1))
+      // requires at least Chrome 131, FF 133, Safari 18
+      color: rgb(from $label-color r g b / 1)
+
   .v-label--clickable
     cursor: pointer

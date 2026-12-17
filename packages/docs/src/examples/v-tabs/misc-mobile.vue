@@ -1,5 +1,5 @@
 <template>
-  <v-card class="mx-auto" width="350px">
+  <v-card class="mx-auto" max-width="350">
     <v-toolbar color="surface">
       <v-app-bar-nav-icon></v-app-bar-nav-icon>
 
@@ -67,3 +67,9 @@
     },
   }
 </script>
+
+<example-meta lang="json">
+{
+  "figma": "https://www.figma.com/design/5f4g4pbbBsk9TTWX4Xvlx1/PRO-v4---Official-Vuetify-4---UI-Kit---Snips?node-id=14083-152032"
+}
+</example-meta>

@@ -35,14 +35,10 @@ import { genericComponent, isBoolean, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
+import type { VBtnSlots } from './VBtn.types'
 import type { RippleDirectiveBinding } from '@/directives/ripple'
 
-export type VBtnSlots = {
-  default: never
-  prepend: never
-  append: never
-  loader: never
-}
+export type { VBtnSlots }
 
 export const makeVBtnProps = propsFactory({
   active: {
@@ -131,7 +127,7 @@ export const VBtn = genericComponent<VBtnSlots>()({
     const color = toRef(() => isActive.value ? props.activeColor ?? props.color : props.color)
     const variantProps = computed(() => {
       const showColor = (
-        (group?.isSelected.value && (!link.isLink.value || link.isActive?.value)) ||
+        (group?.isSelected.value && (!link.isRouterLink.value || link.isActive?.value)) ||
         (!group || link.isActive?.value)
       )
       return ({

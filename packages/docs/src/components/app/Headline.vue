@@ -1,7 +1,7 @@
 <template>
   <component
     :is="tag"
-    :class="`text-${size} font-weight-${weight} text-${color}`"
+    :class="[`text-${size}`, `font-weight-${weight}`, color && `text-${color}`]"
   >
     {{ t(path) }}
   </component>

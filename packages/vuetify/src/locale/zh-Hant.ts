@@ -43,7 +43,8 @@ export default {
     itemsSelected: '已選擇 {0} 個日期',
     header: '輸入月份',
     range: {
-      title: '輸入月份',
+      title: '選擇月份',
+      header: '輸入月份',
     },
     ariaLabel: {
       previousYear: '上一年',
@@ -113,6 +114,9 @@ export default {
     minute: '分鐘',
     second: '秒',
     notAllowed: '值不允許',
+  },
+  passwordInput: {
+    toggle: '顯示密碼',
   },
   pagination: {
     ariaLabel: {

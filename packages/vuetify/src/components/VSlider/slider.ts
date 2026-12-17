@@ -10,18 +10,11 @@ import { clamp, createRange, formatValue, getDecimals, IN_BROWSER, isBoolean, pr
 
 // Types
 import type { ExtractPropTypes, InjectionKey, PropType, Ref } from 'vue'
+import type { SliderSize, SliderThumbState, SliderVariant, Tick } from './slider.types'
 import type { VSliderTrack } from './VSliderTrack'
 import type { ValueFormat } from '@/util'
 
-export type Tick = {
-  value: number
-  position: number
-  label?: string
-}
-
-export type SliderVariant = 'default' | 'pill'
-export type SliderThumbState = 'idle' | 'active'
-export type SliderSize = 'x-small' | 'small' | 'medium' | 'large' | 'x-large'
+export type { SliderSize, SliderThumbState, SliderVariant, Tick }
 
 type SliderProvide = {
   activeThumbRef: Ref<HTMLElement | undefined>
@@ -215,7 +208,7 @@ export const useSlider = ({
   const thumbSize = toRef(() => props.thumbSize)
   const tickSize = computed(() => parseInt(props.tickSize, 10))
   const trackSize = toRef(() => props.trackSize)
-  const numTicks = computed(() => (max.value - min.value) / step.value)
+  const numTicks = computed(() => Math.floor(Number(((max.value - min.value) / step.value).toFixed(8))))
 
   const thumbColor = computed(() => props.error || form.isDisabled.value ? undefined : props.thumbColor ?? props.color)
   const thumbLabelColor = computed(() => props.error || form.isDisabled.value ? undefined : props.thumbColor)
@@ -359,7 +352,7 @@ export const useSlider = ({
 
     if (!props.ticks) {
       return numTicks.value !== Infinity ? createRange(numTicks.value + 1).map(t => {
-        const value = min.value + (t * step.value)
+        const value = parseFloat((min.value + (t * step.value)).toFixed(decimals.value))
         return {
           value,
           position: position(value),

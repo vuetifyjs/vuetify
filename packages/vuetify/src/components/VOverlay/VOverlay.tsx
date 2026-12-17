@@ -57,11 +57,12 @@ import {
 } from '@/util'
 
 // Types
-import type { PropType, Ref } from 'vue'
+import type { PropType } from 'vue'
+import type { OverlaySlots } from './VOverlay.types'
 import type { BackgroundColorData } from '@/composables/color'
-import type { TemplateRef } from '@/util'
 
 const overlayActivators = new WeakMap<Element, HTMLElement>()
+const escapedByTooltip = new WeakSet<KeyboardEvent>()
 
 interface ScrimProps {
   [key: string]: unknown
@@ -86,10 +87,7 @@ function Scrim (props: ScrimProps) {
   )
 }
 
-export type OverlaySlots = {
-  default: { isActive: Ref<boolean> }
-  activator: { isActive: boolean, props: Record<string, any>, targetRef: TemplateRef }
-}
+export type { OverlaySlots }
 
 export const makeVOverlayProps = propsFactory({
   absolute: Boolean,
@@ -135,6 +133,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
 
   props: {
     _disableGlobalStack: Boolean,
+    _openOnTouchHold: Boolean,
+    _passive: Boolean,
     _submenu: Boolean,
 
     ...omit(makeVOverlayProps(), ['disableInitialFocus']),
@@ -166,7 +166,13 @@ export const VOverlay = genericComponent<OverlaySlots>()({
     const scrimColor = useBackgroundColor(() => {
       return isString(props.scrim) ? props.scrim : null
     })
-    const { globalTop, localTop, stackStyles } = useStack(isActive, () => props.zIndex, props._disableGlobalStack)
+    const { globalTop, localTop, stackStyles } = useStack(
+      isActive,
+      () => props.zIndex,
+      props._disableGlobalStack,
+      props._passive,
+      props.contained,
+    )
     const {
       activatorEl, activatorRef,
       target, targetEl, targetRef,
@@ -175,7 +181,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       contentEvents,
       scrimEvents,
       openedByHover,
-    } = useActivator(props, { isActive, isTop: localTop, contentEl, isSubmenu: props._submenu })
+      openedByTouch,
+    } = useActivator(props, { isActive, isTop: localTop, contentEl, isSubmenu: props._submenu, openOnTouchHold: props._openOnTouchHold })
     const { teleportTarget } = useTeleport(() => {
       const target = props.attach || props.contained
       if (target) return target
@@ -262,8 +269,8 @@ export const VOverlay = genericComponent<OverlaySlots>()({
     function returnFocusToActivator () {
       const el = activatorEl.value
       if (!el || !el.isConnected) return
-      // Skip submenus; the outermost close in the cascade will restore focus.
-      if (el.closest('.v-overlay__content')) return
+      // the outermost menu closing in the cascade will restore focus
+      if (menu?.skipFocusRestore()) return
 
       if (contentEl.value?._clickOutside?.lastMousedownWasOutside) return
 
@@ -298,31 +305,41 @@ export const VOverlay = genericComponent<OverlaySlots>()({
           contentEl.value._clickOutside.lastMousedownWasOutside = false
         }
       } else {
-        if (contentEl.value) contentEl.value.inert = true
         returnFocusToActivator()
+        if (
+          contentEl.value &&
+          (!props.openOnHover || props._submenu) &&
+          !contentEl.value.contains(getActiveElement())
+        ) {
+          contentEl.value.inert = true
+        }
       }
     }, { flush: 'post' })
 
+    // tooltips are outside the global stack, so they run first and take Escape from the overlay below
+    const capture = props._disableGlobalStack
+
     IN_BROWSER && watch(isActive, val => {
       if (val) {
-        window.addEventListener('keydown', onKeydown)
+        window.addEventListener('keydown', onKeydown, { capture })
       } else {
-        window.removeEventListener('keydown', onKeydown)
+        window.removeEventListener('keydown', onKeydown, { capture })
       }
     }, { immediate: true })
 
     onBeforeUnmount(() => {
       if (!IN_BROWSER) return
 
-      window.removeEventListener('keydown', onKeydown)
+      window.removeEventListener('keydown', onKeydown, { capture })
     })
 
     function onKeydown (e: KeyboardEvent) {
-      if (e.key === 'Escape' && globalTop.value) {
+      if (e.key === 'Escape' && globalTop.value && (capture || !escapedByTooltip.has(e))) {
         if (!contentEl.value?.contains(getActiveElement())) {
           emit('keydown', e)
         }
         if (!props.persistent) {
+          if (capture) escapedByTooltip.add(e)
           isActive.value = false
           if (contentEl.value?.contains(getActiveElement())) {
             activatorEl.value?.focus()
@@ -485,6 +502,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       localTop,
       updateLocation,
       openedByHover,
+      openedByTouch,
     }
   },
 })

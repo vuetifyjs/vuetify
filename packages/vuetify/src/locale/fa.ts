@@ -17,9 +17,9 @@ export default {
       sortDescending: 'مرتب‌سازی نزولی',
       sortAscending: 'مرتب‌سازی صعودی',
       sortNone: 'بدون مرتب‌سازی',
-      activateNone: 'غیرفعال‌سازی مرتب‌سازی',
-      activateDescending: 'غیرفعال‌سازی مرتب‌سازی نزولی',
-      activateAscending: 'غیرفعال‌سازی مرتب‌سازی صعودی',
+      activateNone: 'برای حذف مرتب‌سازی فعال کنید',
+      activateDescending: 'برای مرتب‌سازی نزولی فعال کنید',
+      activateAscending: 'برای مرتب‌سازی صعودی فعال کنید',
       selectRow: 'انتخاب ردیف',
       selectAll: 'انتخاب همه',
       selectGroup: 'انتخاب گروه',
@@ -43,7 +43,8 @@ export default {
     itemsSelected: '{0} انتخاب‌شده',
     header: 'ماه را وارد کنید',
     range: {
-      title: 'ماه‌ها را وارد کنید',
+      title: 'انتخاب ماه‌ها',
+      header: 'ماه‌ها را وارد کنید',
     },
     ariaLabel: {
       previousYear: 'سال قبل',
@@ -83,7 +84,7 @@ export default {
     },
   },
   calendar: {
-    moreEvents: '{بیشتر {0',
+    moreEvents: '{0} مورد دیگر',
     today: 'امروز',
   },
   heatmap: {
@@ -92,8 +93,8 @@ export default {
   },
   input: {
     clear: 'پاکسازی {0}',
-    prependAction: '{0} اقدام پیشین',
-    appendAction: '{0} اقدام افزوده‌شده',
+    prependAction: 'عملیات ابتدای {0}',
+    appendAction: 'عملیات انتهای {0}',
     otp: 'کد تأیید را وارد کنید',
   },
   fileInput: {
@@ -114,13 +115,16 @@ export default {
     second: 'ثانیه',
     notAllowed: 'مقدار مجاز نیست',
   },
+  passwordInput: {
+    toggle: 'نمایش رمز عبور',
+  },
   pagination: {
     ariaLabel: {
-      root: 'جهت یابی صفحه',
+      root: 'پیمایش صفحات',
       next: 'صفحه‌ی بعد',
       previous: 'صفحه‌ی قبلی',
-      page: 'برو صفحه {0}',
-      currentPage: '{0} صفحه‌ی فعلی ، صفحه‌ی',
+      page: 'رفتن به صفحه‌ی {0}',
+      currentPage: 'صفحه‌ی {0}، صفحه‌ی فعلی',
       first: 'صفحه‌ی اول',
       last: 'صفحه‌ی آخر',
     },
@@ -186,7 +190,7 @@ export default {
   media: {
     play: 'پخش',
     pause: 'مکث',
-    seek: 'جستجو',
+    seek: 'عقب و جلو بردن',
     volume: 'صدا',
     mute: 'بی‌صدا',
     unmute: 'با صدا',
