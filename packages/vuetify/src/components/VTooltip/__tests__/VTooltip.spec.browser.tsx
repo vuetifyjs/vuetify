@@ -42,6 +42,22 @@ describe('VTooltip', () => {
     expect(description).toHaveTextContent('Saves the draft')
   })
 
+  it('should describe the activator with a custom content id', async () => {
+    render(() => (
+      <VBtn data-testid="activator">
+        Save
+        <VTooltip activator="parent" contentProps={{ id: 'my-tip' }} openDelay={ 0 } text="Saves the draft" />
+      </VBtn>
+    ))
+
+    const activator = screen.getByTestId('activator')
+    await userEvent.hover(activator)
+    await expect.poll(() => screen.queryByRole('tooltip')).toHaveTextContent('Saves the draft')
+
+    expect(activator).toHaveAttribute('aria-describedby', 'my-tip')
+    expect(screen.getByRole('tooltip')).toHaveAttribute('id', 'my-tip')
+  })
+
   it('should not focus the activator after closing on mouseleave', async () => {
     render(() => (
       <VList>

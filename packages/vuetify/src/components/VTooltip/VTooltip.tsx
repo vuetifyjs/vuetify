@@ -75,7 +75,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
     }))
 
     const uid = useId()
-    const id = toRef(() => props.id || `v-tooltip-${uid}`)
+    const id = toRef(() => props.contentProps?.id || props.id || `v-tooltip-${uid}`)
 
     const overlay = ref<VOverlay>()
 
