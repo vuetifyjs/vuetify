@@ -91,6 +91,7 @@ export type VFieldSlots = {
   'prepend-inner': DefaultInputSlot
   'append-inner': DefaultInputSlot
   label: DefaultInputSlot & { label: string | undefined, props: Record<string, any> }
+  'label-append': DefaultInputSlot
   loader: LoaderSlotProps
   default: VFieldSlot
 }
