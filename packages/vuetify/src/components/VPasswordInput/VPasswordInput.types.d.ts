@@ -54,6 +54,7 @@ export interface VPasswordInputProps {
   id?: string
   indentDetails?: boolean
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   loading?: string | boolean
   masked?: boolean
   maskedIcon?: IconValue
@@ -115,6 +116,7 @@ type VPasswordInputDefaultKeys =
   | 'glow'
   | 'hideToggle'
   | 'indentDetails'
+  | 'labelVariant'
   | 'masked'
   | 'maskedIcon'
   | 'maxErrors'

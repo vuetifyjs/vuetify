@@ -5,6 +5,8 @@ import type { LoaderSlotProps } from '@/composables/loader.types'
 import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { ClassValue } from '@/util/shared.types'
 
+export type VFieldLabelVariant = 'auto' | 'inline' | 'fixed' | 'adjacent'
+
 export type VFieldVariant = 'underlined' | 'outlined' | 'filled' | 'solo' | 'solo-inverted' | 'solo-filled' | 'plain'
 
 export interface VFieldBaseProps {
@@ -24,6 +26,7 @@ export interface VFieldBaseProps {
   glow?: boolean
   iconColor?: string | boolean
   label?: string
+  labelVariant?: VFieldLabelVariant
   loading?: string | boolean
   'onClick:appendInner'?: (event: MouseEvent) => void
   'onClick:clear'?: (event: MouseEvent) => void
@@ -32,6 +35,7 @@ export interface VFieldBaseProps {
   prependInnerIcon?: IconValue
   reverse?: boolean
   rounded?: string | number | boolean
+  /** @deprecated use labelVariant="inline" instead */
   singleLine?: boolean
   style?: StyleValue
   theme?: string
@@ -49,6 +53,7 @@ type VFieldBaseDefaultKeys =
   | 'error'
   | 'flat'
   | 'glow'
+  | 'labelVariant'
   | 'persistentClear'
   | 'reverse'
   | 'rounded'

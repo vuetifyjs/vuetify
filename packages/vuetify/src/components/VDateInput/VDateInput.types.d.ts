@@ -80,6 +80,7 @@ export interface VDateInputProps {
   indentDetails?: boolean
   inputFormat?: string
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   landscape?: boolean
   landscapeHeaderWidth?: string | number
   loading?: string | boolean
@@ -186,6 +187,7 @@ type VDateInputDefaultKeys =
   | 'hideTitle'
   | 'hideWeekdays'
   | 'indentDetails'
+  | 'labelVariant'
   | 'landscape'
   | 'location'
   | 'maxErrors'
