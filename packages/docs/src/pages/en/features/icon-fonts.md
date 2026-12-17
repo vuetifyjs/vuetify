@@ -94,6 +94,10 @@ npm install @mdi/font -D
 bun add @mdi/font -D
 ```
 
+```bash [vlt]
+vlt install -D @mdi/font
+```
+
 :::
 
 ```js { resource="src/plugins/vuetify.js" }
@@ -155,6 +159,10 @@ npm install @mdi/js -D
 
 ```bash [bun]
 bun add @mdi/js -D
+```
+
+```bash [vlt]
+vlt install -D @mdi/js
 ```
 
 :::
@@ -245,6 +253,10 @@ npm install unocss @iconify-json/ph -D
 bun add unocss @iconify-json/ph -D
 ```
 
+```bash [vlt]
+vlt install -D unocss @iconify-json/ph
+```
+
 :::
 
 Then configure UnoCSS in your project (read the [UnoCSS integration section](https://unocss.dev/integrations/) for further details).
@@ -325,6 +337,10 @@ npm install material-design-icons-iconfont -D
 bun add material-design-icons-iconfont -D
 ```
 
+```bash [vlt]
+vlt install -D material-design-icons-iconfont
+```
+
 :::
 
 ```js { resource="src/plugins/vuetify.js" }
@@ -377,6 +393,10 @@ npm install @fortawesome/fontawesome-free -D
 
 ```bash [bun]
 bun add @fortawesome/fontawesome-free -D
+```
+
+```bash [vlt]
+vlt install -D @fortawesome/fontawesome-free
 ```
 
 :::
@@ -437,6 +457,10 @@ npm install font-awesome@4.7.0 -D
 bun add font-awesome@4.7.0 -D
 ```
 
+```bash [vlt]
+vlt install -D font-awesome@4.7.0
+```
+
 :::
 
 ```js { resource="src/plugins/vuetify.js" }
@@ -481,6 +505,10 @@ npm install @fortawesome/fontawesome-svg-core @fortawesome/vue-fontawesome @fort
 
 ```bash [bun]
 bun add @fortawesome/fontawesome-svg-core @fortawesome/vue-fontawesome @fortawesome/free-solid-svg-icons @fortawesome/free-regular-svg-icons -D
+```
+
+```bash [vlt]
+vlt install -D @fortawesome/fontawesome-svg-core @fortawesome/vue-fontawesome @fortawesome/free-solid-svg-icons @fortawesome/free-regular-svg-icons
 ```
 
 :::

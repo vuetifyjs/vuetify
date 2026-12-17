@@ -67,6 +67,10 @@ npm install @vue/test-utils vitest resize-observer-polyfill --save-dev
 bun add @vue/test-utils vitest resize-observer-polyfill --dev
 ```
 
+```bash [vlt]
+vlt install --save-dev @vue/test-utils vitest resize-observer-polyfill
+```
+
 :::
 
 Once installed, create a new folder at the root of your application named **tests/spec** and add a new file named **HelloWorld.spec.js**. The following example shows how to setup a basic unit test for a Vuetify component:

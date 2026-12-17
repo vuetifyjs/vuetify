@@ -30,6 +30,7 @@ For more information regarding supported package managers, please visit their of
 * [yarn](https://yarnpkg.com/)
 * [npm](https://npmjs.org/)
 * [bun](https://bun.sh/package-manager)
+* [vlt](https://www.vlt.io/open-source/client)
 
 ## Using Vite
 
@@ -51,6 +52,10 @@ npm create vuetify@latest
 
 ```bash [bun]
 bun create vuetify
+```
+
+```bash [vlt]
+vlt create vuetify@latest
 ```
 
 :::
@@ -119,6 +124,12 @@ cd <project-name>
 bun install
 ```
 
+```bash [vlt]
+vlx nuxi@latest init <project-name>
+cd <project-name>
+vlt install
+```
+
 :::
 
 and then install the required Vuetify modules as dependencies:
@@ -143,6 +154,11 @@ npm i @mdi/font
 ```bash [bun]
 bun add -d vuetify vite-plugin-vuetify
 bun add @mdi/font
+```
+
+```bash [vlt]
+vlt install -D vuetify vite-plugin-vuetify
+vlt install @mdi/font
 ```
 
 :::
@@ -348,6 +364,10 @@ npm i vuetify
 bun add vuetify
 ```
 
+```bash [vlt]
+vlt install vuetify
+```
+
 :::
 
 Then, in your `.vitepress/theme/index.ts`
@@ -389,6 +409,10 @@ npm i vuetify
 
 ```bash [bun]
 bun add vuetify
+```
+
+```bash [vlt]
+vlt install vuetify
 ```
 
 :::
@@ -449,6 +473,10 @@ npm i @fontsource/roboto
 bun add @fontsource/roboto
 ```
 
+```bash [vlt]
+vlt install @fontsource/roboto
+```
+
 :::
 
 Then import the styles you need in your main.ts or main.js:
@@ -492,6 +520,11 @@ npm i @fontsource/roboto
 ```bash [bun]
 bun add --save-dev unplugin-fonts
 bun add @fontsource/roboto
+```
+
+```bash [vlt]
+vlt install --save-dev unplugin-fonts
+vlt install @fontsource/roboto
 ```
 
 :::
