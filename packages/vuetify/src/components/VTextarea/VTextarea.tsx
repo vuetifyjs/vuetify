@@ -209,7 +209,10 @@ export const VTextarea = genericComponent<VTextareaSlots>()({
         if (!el || !vFieldRef.value) return
 
         const { padding, lineHeight } = getLineMetrics(el)
-        const fieldStyle = getComputedStyle(vFieldRef.value.$el)
+        const fieldEl = el.closest('.v-field')
+        if (!fieldEl) return
+
+        const fieldStyle = getComputedStyle(fieldEl)
 
         const min = Math.max(
           parseFloat(props.rows) * lineHeight + padding,
