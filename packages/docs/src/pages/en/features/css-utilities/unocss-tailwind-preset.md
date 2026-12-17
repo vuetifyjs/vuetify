@@ -44,6 +44,11 @@ yarn dlx @vuetify/cli@latest init --type=vuetify --css=unocss-wind4
 bunx @vuetify/cli@latest init --type=vuetify --css=unocss-wind4
 ```
 
+```bash [vlt]
+# generate working project for reference
+vlx @vuetify/cli@latest init --type=vuetify --css=unocss-wind4
+```
+
 ::::
 
 ## Establish CSS layer order
@@ -95,6 +100,10 @@ npm i -D unocss @unocss/preset-wind4
 
 ```bash [bun]
 bun add -D unocss @unocss/preset-wind4
+```
+
+```bash [vlt]
+vlt install -D unocss @unocss/preset-wind4
 ```
 
 :::
@@ -152,6 +161,10 @@ npm i -D unocss @unocss/preset-wind4 @unocss/nuxt
 
 ```bash [bun]
 bun add -D unocss @unocss/preset-wind4 @unocss/nuxt
+```
+
+```bash [vlt]
+vlt install -D unocss @unocss/preset-wind4 @unocss/nuxt
 ```
 
 :::
