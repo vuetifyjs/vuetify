@@ -149,3 +149,76 @@ describe('defaults with props passed after mount', () => {
     expect(wrapper.find('button').attributes('disabled')).toBeDefined()
   })
 })
+
+describe('defaults shared between instances', () => {
+  const Probe = defineComponent({
+    name: 'Probe',
+    props: { color: String, size: String },
+    setup (props) {
+      const _props = useDefaults(props, 'Probe')
+      return () => h('div', { class: 'probe', 'data-color': _props.color, 'data-size': _props.size })
+    },
+  })
+
+  it('keeps instances under different providers independent', () => {
+    const vuetify = createVuetify()
+
+    const wrapper = mount(() => [
+      h(VDefaultsProvider, { defaults: { Probe: { color: 'red' } } }, () => [h(Probe), h(Probe)]),
+      h(VDefaultsProvider, { defaults: { Probe: { color: 'blue' } } }, () => [h(Probe), h(Probe, { color: 'green' })]),
+    ], { global: { plugins: [vuetify] } })
+
+    expect(wrapper.findAll('.probe').map(el => el.attributes('data-color'))).toEqual(['red', 'red', 'blue', 'green'])
+  })
+
+  it('updates every instance when defaults change', async () => {
+    const vuetify = createVuetify()
+    const color = shallowRef('red')
+
+    const wrapper = mount(() => h(VDefaultsProvider, {
+      defaults: { global: { size: 'small' }, Probe: { color: color.value } },
+    }, () => [h(Probe), h(Probe), h(Probe, { size: 'large' })]), { global: { plugins: [vuetify] } })
+
+    const probes = () => wrapper.findAll('.probe').map(el => [el.attributes('data-color'), el.attributes('data-size')])
+    expect(probes()).toEqual([['red', 'small'], ['red', 'small'], ['red', 'large']])
+
+    color.value = 'blue'
+    await nextTick()
+    expect(probes()).toEqual([['blue', 'small'], ['blue', 'small'], ['blue', 'large']])
+  })
+
+  it('keeps updating instances after the first one unmounts', async () => {
+    const vuetify = createVuetify()
+    const color = shallowRef('red')
+    const showFirst = shallowRef(true)
+
+    const wrapper = mount(() => h(VDefaultsProvider, {
+      defaults: { Probe: { color: color.value } },
+    }, () => [showFirst.value ? h(Probe, { key: 'first' }) : null, h(Probe, { key: 'second' })]), { global: { plugins: [vuetify] } })
+
+    showFirst.value = false
+    await nextTick()
+    color.value = 'blue'
+    await nextTick()
+
+    expect(wrapper.findAll('.probe').map(el => el.attributes('data-color'))).toEqual(['blue'])
+  })
+
+  it('applies nested defaults to children of every instance', async () => {
+    const vuetify = createVuetify({
+      defaults: { Owner: { Probe: { color: 'nested' } } },
+    })
+
+    const Owner = defineComponent({
+      name: 'Owner',
+      setup (props) {
+        useDefaults(props, 'Owner')
+        return () => h(Probe)
+      },
+    })
+
+    const wrapper = mount(() => [h(Owner), h(Owner), h(Probe)], { global: { plugins: [vuetify] } })
+
+    expect(wrapper.findAll('.probe').map(el => el.attributes('data-color'))).toEqual(['nested', 'nested', undefined])
+  })
+})
