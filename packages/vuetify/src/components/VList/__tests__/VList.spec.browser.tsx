@@ -181,6 +181,19 @@ describe('VList', () => {
     expect(screen.getByRole('listbox')).toHaveAttribute('aria-activedescendant', item!.id)
   })
 
+  it('should not re-render items when the list re-renders', async () => {
+    const onVnodeUpdated = vi.fn()
+    const items = ['Alpha', 'Beta'].map(title => ({ title, value: title, props: { onVnodeUpdated } }))
+
+    render(() => <VList items={ items } />)
+
+    const list = screen.getByRole('list')
+    list.dispatchEvent(new FocusEvent('focusin'))
+    await expect.poll(() => list.getAttribute('tabindex')).toBe('-1')
+
+    expect(onVnodeUpdated).not.toHaveBeenCalled()
+  })
+
   describe('value-comparator', () => {
     it('should apply to initial selected', async () => {
       const caseItems = [
