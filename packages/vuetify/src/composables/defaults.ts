@@ -1,5 +1,5 @@
 // Utilities
-import { camelize, computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRef, unref, watchEffect } from 'vue'
+import { camelize, computed, inject, onBeforeUpdate, provide, ref, shallowRef, toRef, unref } from 'vue'
 import { isString } from '@/util'
 import { getCurrentInstance } from '@/util/getCurrentInstance'
 import { mergeDeep, toKebabCase } from '@/util/helpers'
@@ -103,6 +103,8 @@ export function injectNestedDefaults<T = Record<string, unknown>> (name: string)
   return toRef(() => defaults.value?.[self]?.[name] as Partial<T> | undefined)
 }
 
+const noDefaults: Record<string, unknown> = Object.freeze(Object.create(null))
+
 function propIsDefined (vnode: VNode, prop: string) {
   return vnode.props && (typeof vnode.props[prop] !== 'undefined' ||
     typeof vnode.props[toKebabCase(prop)] !== 'undefined')
@@ -122,6 +124,52 @@ function definedPropsChanged (
   return false
 }
 
+type ComponentDefaults = {
+  component: ComputedRef<Record<string, any> | undefined>
+  resolved: ComputedRef<Record<string, unknown>>
+  subcomponents: ComputedRef<Record<string, unknown> | undefined>
+  provided: ComputedRef<DefaultsInstance>
+}
+
+// every instance of a component under the same defaults resolves the same values
+const componentDefaultsCache = new WeakMap<Ref<DefaultsInstance>, Map<string, ComponentDefaults>>()
+
+function createComponentDefaults (defaults: Ref<DefaultsInstance>, name: string): ComponentDefaults {
+  const component = computed(() => defaults.value?.[name])
+  const resolved = computed(() => {
+    const global = defaults.value?.global
+    if (!global && !component.value) return noDefaults
+    const values: Record<string, unknown> = Object.create(null)
+    for (const source of [global, component.value]) {
+      for (const key in source) {
+        if (source[key] !== undefined) values[key] = source[key]
+      }
+    }
+    return values
+  })
+  const subcomponents = computed(() => {
+    const source = component.value
+    let subcomponents: Record<string, unknown> | undefined
+    for (const key in source) {
+      if (key.startsWith(key[0].toUpperCase())) (subcomponents ??= {})[key] = source[key]
+    }
+    return subcomponents
+  })
+  const provided = computed(() => {
+    return subcomponents.value ? mergeDeep(defaults.value ?? {}, subcomponents.value) : defaults.value
+  })
+
+  return { component, resolved, subcomponents, provided }
+}
+
+function getComponentDefaults (defaults: Ref<DefaultsInstance>, name: string) {
+  let byName = componentDefaultsCache.get(defaults)
+  if (!byName) componentDefaultsCache.set(defaults, byName = new Map())
+  let componentDefaults = byName.get(name)
+  if (!componentDefaults) byName.set(name, componentDefaults = createComponentDefaults(defaults, name))
+  return componentDefaults
+}
+
 export function internalUseDefaults (
   props: Record<string, any> = {},
   name?: string,
@@ -134,13 +182,17 @@ export function internalUseDefaults (
     throw new Error('[Vuetify] Could not determine component name')
   }
 
-  const componentDefaults = computed(() => defaults.value?.[props._as ?? name])
+  const {
+    component: componentDefaults,
+    resolved: resolvedDefaults,
+    subcomponents: subcomponentDefaults,
+    provided,
+  } = getComponentDefaults(defaults, props._as ?? name)
 
   let renderedProps = vm.vnode.props
   const overridesVersion = shallowRef(0)
   function hasDefault (key: string) {
-    const prop = camelize(key)
-    return componentDefaults.value?.[prop] !== undefined || defaults.value?.global?.[prop] !== undefined
+    return resolvedDefaults.value[camelize(key)] !== undefined
   }
   onBeforeUpdate(() => {
     if (definedPropsChanged(renderedProps, vm.vnode.props, hasDefault)) overridesVersion.value++
@@ -153,33 +205,19 @@ export function internalUseDefaults (
       if (prop === 'class' || prop === 'style') {
         return [componentDefaults.value?.[prop], propValue].filter(v => v != null)
       }
+      const defaultValue = resolvedDefaults.value[prop]
+      if (defaultValue === undefined) return propValue
       void overridesVersion.value
-      if (propIsDefined(vm.vnode, prop)) return propValue
-      const _componentDefault = componentDefaults.value?.[prop]
-      if (_componentDefault !== undefined) return _componentDefault
-      const _globalDefault = defaults.value?.global?.[prop]
-      if (_globalDefault !== undefined) return _globalDefault
-      return propValue
+      return propIsDefined(vm.vnode, prop) ? propValue : defaultValue
     },
-  })
-
-  const _subcomponentDefaults = shallowRef()
-  watchEffect(() => {
-    if (componentDefaults.value) {
-      const subComponents = Object.entries(componentDefaults.value)
-        .filter(([key]) => key.startsWith(key[0].toUpperCase()))
-      _subcomponentDefaults.value = subComponents.length ? Object.fromEntries(subComponents) : undefined
-    } else {
-      _subcomponentDefaults.value = undefined
-    }
   })
 
   function provideSubDefaults () {
     const injected = injectSelf(DefaultsSymbol, vm)
-    provide(DefaultsSymbol, computed(() => {
-      return _subcomponentDefaults.value ? mergeDeep(
+    provide(DefaultsSymbol, injected === defaults ? provided : computed(() => {
+      return subcomponentDefaults.value ? mergeDeep(
         injected?.value ?? {},
-        _subcomponentDefaults.value
+        subcomponentDefaults.value
       ) : injected?.value
     }))
   }
