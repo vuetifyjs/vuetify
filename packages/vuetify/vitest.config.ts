@@ -56,8 +56,9 @@ export default defineConfig(configEnv => {
         slowTestThreshold: Infinity,
         setupFiles: ['../test/setup/to-have-been-warned.ts'],
         reporters: process.env.GITHUB_ACTIONS
-          ? [['default', { summary: false }], 'github-actions']
+          ? [['default', { summary: false }], 'github-actions', 'json']
           : [IS_RUN ? 'dot' : ['default', { summary: false }]],
+        outputFile: { json: '../vitest-results.json' },
         attachmentsDir: '../test/__attachments__',
         coverage: {
           provider: 'istanbul',

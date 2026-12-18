@@ -71,7 +71,8 @@ jobs:
           key: ${{ runner.os }}-playwright-${{ hashFiles('./pnpm-lock.yaml') }}
       - uses: vuetifyjs/setup-action@cb5ac088588387e65433a762de90c0b06d878677 # master
       - run: pnpm exec playwright install chromium
-      - run: pnpm run test
+      - id: vitest
+        run: pnpm run test
         working-directory: ./packages/vuetify
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -80,6 +81,17 @@ jobs:
           path: packages/vuetify/test/__screenshots__
           if-no-files-found: ignore
           overwrite: true
+      - name: Show failed tests alongside screenshots
+        if: ${{ !cancelled() && steps.vitest.outcome == 'failure' && hashFiles('packages/vuetify/vitest-results.json') != '' }}
+        continue-on-error: true
+        uses: Mattbusel/throng/actions/test-summary@5fc62f88f474d9072680c1f35a4ecf9566f3611a
+        env:
+          CROWDIN_PROJECT_ID: ''
+          CROWDIN_PERSONAL_TOKEN: ''
+        with:
+          report: packages/vuetify/vitest-results.json
+          token: ''
+          comment: 'false'
 
   deploy:
     needs: [lint, test, build-vuetify]
