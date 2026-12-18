@@ -2,7 +2,7 @@
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, inject, provide, shallowRef, toRef, toValue } from 'vue'
+import { computed, inject, provide, shallowRef, toRaw, toRef, toValue } from 'vue'
 import { deepEqual, isObject, isPrimitive, propsFactory, wrapInArray } from '@/util'
 
 // Types
@@ -117,10 +117,12 @@ export function provideSelection (
         return allItems.value.find(item => customComparator(v, item.value))?.value ?? v
       }))
     }
+    let itemValues: Map<unknown, unknown> | undefined
     return new Set(wrapInArray(v).map(v => {
-      return isPrimitive(v)
-        ? allItems.value.find(item => v === item.value)?.value ?? v
-        : allItems.value.find(item => deepEqual(v, item.value))?.value ?? v
+      if (isPrimitive(v)) return v
+      itemValues ??= new Map(allItems.value.map(item => [toRaw(item.value), item.value]))
+      return itemValues.get(toRaw(v)) ??
+        allItems.value.find(item => deepEqual(v, item.value))?.value ?? v
     }))
   }, v => {
     return [...v.values()]
