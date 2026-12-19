@@ -79,6 +79,7 @@ const defaultLocales: Record<string, string> = {
   tr: 'tr-TR',
   az: 'az-AZ',
   uk: 'uk-UA',
+  ur: 'ur-PK',
   uz: 'uz-UZ',
   vi: 'vi-VN',
   zhHans: 'zh-CN',

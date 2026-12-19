@@ -105,6 +105,7 @@ function genDefaults () {
     tr: false,
     az: false,
     uk: false,
+    ur: true,
     uz: false,
     vi: false,
     zhHans: false,
