@@ -77,8 +77,8 @@ export default {
   },
   noDataText: 'کوئی ڈیٹا دستیاب نہیں',
   carousel: {
-    prev: 'پچھلی تصویر',
-    next: 'اگلی تصویر',
+    prev: 'پچھلی سلائیڈ',
+    next: 'اگلی سلائیڈ',
     ariaLabel: {
       delimiter: 'کیروسل سلائیڈ {1} میں سے {0}',
     },
@@ -104,7 +104,7 @@ export default {
   fileUpload: {
     title: 'فائلیں یہاں گھسیٹ کر چھوڑیں',
     divider: 'یا',
-    browse: 'فائلیں تلاش کریں',
+    browse: 'فائلیں منتخب کریں',
   },
   timePicker: {
     am: 'AM',
