@@ -106,4 +106,27 @@ describe('VSwitch', () => {
     expect(onUpdateIndeterminate).not.toHaveBeenCalled()
     expect(input.indeterminate).toBe(true)
   })
+
+  it('should keep indeterminate set by the parent in response to a change', async () => {
+    const model = ref<boolean | null>(true)
+    const indeterminate = ref(false)
+    render(() => (
+      <VSwitch
+        modelValue={ model.value }
+        indeterminate={ indeterminate.value }
+        onUpdate:modelValue={ v => {
+          model.value = v
+          indeterminate.value = !v
+        }}
+      />
+    ))
+    await waitIdle()
+
+    const input = screen.getByCSS('input[type="checkbox"]') as HTMLInputElement
+    await userEvent.click(input)
+    await waitIdle()
+
+    expect(model.value).toBe(false)
+    expect(input.indeterminate).toBe(true)
+  })
 })

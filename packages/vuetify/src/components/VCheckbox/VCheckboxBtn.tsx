@@ -43,8 +43,9 @@ export const VCheckboxBtn = genericComponent<new <T>(
     const controlRef = shallowRef<VSelectionControl>()
 
     function onChange (value: any) {
+      const wasIndeterminate = indeterminate.value
       nextTick(() => {
-        if (indeterminate.value && deepEqual(model.value, value)) {
+        if (wasIndeterminate && indeterminate.value && deepEqual(model.value, value)) {
           indeterminate.value = false
         }
       })

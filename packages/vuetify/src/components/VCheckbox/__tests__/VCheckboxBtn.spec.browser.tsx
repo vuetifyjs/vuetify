@@ -1,7 +1,7 @@
 import { VCheckboxBtn } from '../'
 
 // Utilities
-import { render, screen, userEvent } from '@test'
+import { render, screen, userEvent, waitIdle } from '@test'
 import { ref } from 'vue'
 
 describe('VCheckboxBtn', () => {
@@ -66,6 +66,28 @@ describe('VCheckboxBtn', () => {
     const input = screen.getByCSS('input')
 
     await userEvent.click(input)
+    expect(input).toBePartiallyChecked()
+  })
+
+  it('should keep indeterminate set by the parent in response to a change', async () => {
+    const model = ref(true)
+    const indeterminate = ref(false)
+    render(() => (
+      <VCheckboxBtn
+        modelValue={ model.value }
+        indeterminate={ indeterminate.value }
+        onUpdate:modelValue={ v => {
+          model.value = v
+          indeterminate.value = !v
+        }}
+      />
+    ))
+
+    const input = screen.getByCSS('input')
+
+    await userEvent.click(input)
+    await waitIdle()
+    expect(model.value).toBe(false)
     expect(input).toBePartiallyChecked()
   })
 })
