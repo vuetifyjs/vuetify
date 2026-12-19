@@ -48,18 +48,17 @@ export const VListChildren = genericComponent<new <T extends InternalListItem>(
         )
       }
 
-      const slotsWithItem = {
+      // passing any slots object makes Vue re-render every item whenever this list re-renders
+      const slotsWithItem = (slots.subtitle || slots.prepend || slots.append || slots.title) ? {
         subtitle: slots.subtitle ? (slotProps: any) => slots.subtitle?.({ ...slotProps, item }) : undefined,
         prepend: slots.prepend ? (slotProps: any) => slots.prepend?.({ ...slotProps, item }) : undefined,
         append: slots.append ? (slotProps: any) => slots.append?.({ ...slotProps, item }) : undefined,
         title: slots.title ? (slotProps: any) => slots.title?.({ ...slotProps, item }) : undefined,
-      }
-
-      const listGroupProps = VListGroup.filterProps(itemProps)
+      } : undefined
 
       return children ? (
         <VListGroup
-          { ...listGroupProps }
+          { ...VListGroup.filterProps(itemProps) }
           value={ props.returnObject ? item : itemProps?.value }
           rawId={ itemProps?.value }
         >
