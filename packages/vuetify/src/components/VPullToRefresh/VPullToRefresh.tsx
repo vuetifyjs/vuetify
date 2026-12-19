@@ -6,7 +6,7 @@ import { VIcon } from '@/components/VIcon'
 import { VProgressCircular } from '@/components/VProgressCircular'
 
 // Utilities
-import { computed, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { clamp, convertToUnit, genericComponent, getScrollParents, useRender } from '@/util'
 
 // Types
@@ -32,6 +32,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
   setup (props, { slots, emit }) {
     let touchstartY = 0
     let scrollParents: HTMLElement[] = []
+    let scrollParentOverflows: [HTMLElement, string, string][] = []
 
     const touchDiff = shallowRef(0)
     const containerRef = ref<HTMLElement>()
@@ -46,6 +47,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
     function onTouchstart (e: TouchEvent | MouseEvent) {
       if (refreshing.value || props.disabled) return
       touching.value = true
+      scrollParents = getScrollParents(containerRef.value)
       touchstartY = 'clientY' in e ? e.clientY : e.touches[0].clientY
     }
 
@@ -54,7 +56,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
 
       const touchY = 'clientY' in e ? e.clientY : e.touches[0].clientY
 
-      if (scrollParents.length && !scrollParents[0].scrollTop) {
+      if (!scrollParents[0]?.scrollTop) {
         touchDiff.value = touchY - touchstartY
       }
     }
@@ -75,14 +77,15 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
       }
     }
 
-    onMounted(() => {
-      scrollParents = getScrollParents(containerRef.value)
-    })
-
-    watch([topOffset, refreshing], () => {
-      if (scrollParents.length) {
-        const stopScrolling = topOffset.value && !refreshing.value
-        scrollParents.forEach(p => p.style.overflow = stopScrolling ? 'hidden' : 'auto')
+    watch(() => !!topOffset.value && !refreshing.value, stopScrolling => {
+      if (stopScrolling) {
+        scrollParentOverflows = scrollParents.map(p => [p, p.style.overflowX, p.style.overflowY])
+        scrollParents.forEach(p => p.style.overflow = 'hidden')
+      } else {
+        scrollParentOverflows.forEach(([p, overflowX, overflowY]) => {
+          p.style.overflowX = overflowX
+          p.style.overflowY = overflowY
+        })
       }
     })
 
