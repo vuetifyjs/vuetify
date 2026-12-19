@@ -50,6 +50,8 @@ export type GenericProps<Props, Slots extends Record<string, unknown>> = {
   $slots: MakeSlots<Slots>
 }
 
+export type OptionalUndefined<T> = { [K in keyof T]: {} extends Pick<T, K> ? T[K] | undefined : T[K] }
+
 export type GenericConstructor = new (props: Record<string, any>, slots: any) => { $props: Record<string, any> }
 
 // Target for handwritten *.types.d.ts, keep in sync with DefineComponentWithGenericProps and DefineComponentWithSlots
@@ -66,7 +68,7 @@ export type VuetifyComponent<
     : SlotsOrGeneric extends RawSlots ? SlotsOrGeneric : {},
   GenericKeys extends PropertyKey = SlotsOrGeneric extends GenericConstructor ? keyof InstanceType<SlotsOrGeneric>['$props'] : never,
   BaseEmits extends ObjectEmitsOptions = Omit<Emits, ToListeners<GenericKeys>>,
-  BaseProps = Omit<Props, GenericKeys | DefaultKeys> & Required<Pick<Props, Exclude<DefaultKeys, GenericKeys>>>,
+  BaseProps = OptionalUndefined<Omit<Props, GenericKeys | DefaultKeys>> & Required<Pick<Props, Exclude<DefaultKeys, GenericKeys>>>,
 > = DefineComponent<
   BaseProps,
   Exposed, {}, {}, {},
