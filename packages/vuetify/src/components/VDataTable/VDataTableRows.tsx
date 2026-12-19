@@ -13,17 +13,32 @@ import { useLocale } from '@/composables/locale'
 import { MaybeTransition } from '@/composables/transition'
 
 // Utilities
-import { Fragment, mergeProps } from 'vue'
+import { cloneVNode, Fragment, isVNode, mergeProps } from 'vue'
 import { genericComponent, getPrefixedEventHandlers, isFunction, pick, propsFactory, useRender } from '@/util'
 
 // Types
-import type { Component, PropType, TransitionProps } from 'vue'
+import type { Component, PropType, TransitionProps, VNode, VNodeArrayChildren } from 'vue'
 import type { Group, GroupSummary } from './composables/group'
 import type { CellProps, DataTableItem, DataTableLoading, GroupHeaderSlot, GroupSummarySlot, ItemSlot, RowProps } from './types'
 import type { VDataTableRowsSlots } from './VDataTableRows.types'
 import type { GenericProps } from '@/util'
 
 export type { VDataTableRowsSlots }
+
+// rows in the expanded-row slot belong to the item above, so they share its stripe
+export function expansionNodes (nodes: VNodeArrayChildren | undefined, stripe: string): VNode[] {
+  return (nodes ?? []).flatMap(node =>
+    Array.isArray(node) ? expansionNodes(node, stripe)
+    : !isVNode(node) ? []
+    : node.type === Fragment ? expansionNodes(node.children as VNodeArrayChildren, stripe)
+    : typeof node.type === 'symbol' ? []
+    : [cloneVNode(node, { class: `v-data-table__tr v-data-table__tr--expanded ${stripe}` })]
+  )
+}
+
+export function getStripeClass (rowIndex: number) {
+  return rowIndex % 2 ? 'v-data-table__tr--even' : 'v-data-table__tr--odd'
+}
 
 export const makeVDataTableRowsProps = propsFactory({
   color: String,
@@ -103,6 +118,8 @@ export const VDataTableRows = genericComponent<new <T>(
         )
       }
 
+      let rowIndex = 0
+
       return (
         <>
           { props.items.map((item, index) => {
@@ -141,6 +158,8 @@ export const VDataTableRows = genericComponent<new <T>(
               return slots['group-summary']?.(slotProps) ?? ''
             }
 
+            const stripe = getStripeClass(item.rowIndex ?? rowIndex++)
+
             const slotProps = {
               index: item.virtualIndex ?? index,
               item: item.raw,
@@ -157,6 +176,7 @@ export const VDataTableRows = genericComponent<new <T>(
               props: mergeProps(
                 {
                   key: `item_${item.key ?? item.index}`,
+                  class: stripe,
                   onClick: expandOnClick.value ? () => {
                     toggleExpand(item)
                   } : undefined,
@@ -193,9 +213,9 @@ export const VDataTableRows = genericComponent<new <T>(
                 )}
 
                 { slots['expanded-row']
-                  ? isExpanded(item) && slots['expanded-row'](slotProps)
+                  ? isExpanded(item) && expansionNodes(slots['expanded-row'](slotProps), stripe)
                   : slots.expanded && (
-                    <tr class="v-data-table__tr--expanded">
+                    <tr class={['v-data-table__tr--expanded', stripe]}>
                       <td colspan={ columns.value.length }>
                         { props.expandTransition
                           ? (

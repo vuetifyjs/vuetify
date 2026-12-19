@@ -36,6 +36,24 @@ describe('VDataTable group-by', () => {
     expect(screen.queryAllByCSS('tbody tr:not(.v-data-table-group-header-row)')).toHaveLength(0)
   })
 
+  it('should stripe item rows without counting group headers', () => {
+    render(() => (
+      <VDataTable
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS }
+        groupBy={[{ key: 'category' }]}
+        opened={['root_category_Dairy', 'root_category_Pastry']}
+        itemsPerPage={ -1 }
+        striped="odd"
+      />
+    ))
+
+    const rows = screen.getAllByCSS('tbody > tr:not(.v-data-table-group-header-row)')
+    const striped = rows.map(row => getComputedStyle(row).backgroundImage !== 'none')
+
+    expect(striped).toEqual([true, false, true, false])
+  })
+
   it('should show items of groups listed in opened', () => {
     render(() => (
       <VDataTable

@@ -86,6 +86,37 @@ describe('VDataTableVirtual', () => {
     })
   })
 
+  it('should keep the stripe of a row while scrolling', async () => {
+    render(() => (
+      <VDataTableVirtual
+        items={ VIRTUAL_ITEMS }
+        headers={ VIRTUAL_HEADERS }
+        height={ 300 }
+        itemHeight={ 48 }
+        striped="odd"
+      />
+    ))
+
+    const wrapper = document.querySelector('.v-table__wrapper') as HTMLElement
+    const stripes = () => Object.fromEntries(
+      screen.getAllByCSS('tbody > tr.v-data-table__tr').map(row => [
+        row.textContent,
+        getComputedStyle(row).backgroundImage !== 'none',
+      ])
+    )
+
+    await wait(150)
+    expect(stripes()['Item 0']).toBe(true)
+    expect(stripes()['Item 1']).toBe(false)
+
+    wrapper.scrollTop = 48 * 11 + 20
+    await wait(250)
+
+    const scrolled = stripes()
+    expect(scrolled['Item 11']).toBe(false)
+    expect(scrolled['Item 12']).toBe(true)
+  })
+
   it('should reserve expanded-row height after scrolling out of view', async () => {
     const expanded = ref<string[]>([])
 

@@ -67,14 +67,14 @@
                 pointer-events: none
                 @include tools.absolute(true)
 
-    &.v-table--striped-even
+    &.v-table--striped-even:not(.v-data-table)
       > .v-table__wrapper
         > table
           > tbody
             > tr:nth-child(even)
               background-image: linear-gradient(0deg, $table-stripe-color, $table-stripe-color)
 
-    &.v-table--striped-odd
+    &.v-table--striped-odd:not(.v-data-table)
       > .v-table__wrapper
         > table
           > tbody
