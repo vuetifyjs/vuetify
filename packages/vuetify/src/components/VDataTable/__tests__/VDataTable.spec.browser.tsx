@@ -260,6 +260,29 @@ describe('VDataTable', () => {
     expect(selected.value).toEqual(['Donut'])
   })
 
+  it('should show indeterminate select all after deselecting the page while other pages have a selection', async () => {
+    const selected = ref<string[]>(DESSERT_ITEMS.slice(0, 6).map(item => item.name))
+    render(() => (
+      <VDataTable
+        v-model={ selected.value }
+        headers={ DESSERT_HEADERS }
+        items={ DESSERT_ITEMS }
+        itemValue="name"
+        itemsPerPage={ 5 }
+        showSelect
+      />
+    ))
+
+    const input = screen.getByCSS('thead .v-selection-control input')
+    expect(input).toBeChecked()
+
+    await userEvent.click(input)
+    await nextTick()
+    expect(selected.value).toEqual(['Jelly bean'])
+    expect(input).not.toBeChecked()
+    expect(input).toBePartiallyChecked()
+  })
+
   // https://github.com/vuetifyjs/vuetify/issues/23123
   it('should keep column cells in place when toggling show-select', async () => {
     const showSelect = ref(false)
