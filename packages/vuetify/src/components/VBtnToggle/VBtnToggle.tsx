@@ -8,17 +8,16 @@ import { makeVBtnGroupProps, VBtnGroup } from '@/components/VBtnGroup/VBtnGroup'
 import { makeGroupProps, useGroup } from '@/composables/group'
 
 // Utilities
+import { VBtnToggleSymbol } from './shared'
 import { genericComponent, propsFactory, useRender } from '@/util'
 
 // Types
-import type { InjectionKey } from 'vue'
 import type { BtnToggleSlotProps, DefaultBtnToggleSlot, VBtnToggleSlots } from './VBtnToggle.types'
-import type { GroupProvide } from '@/composables/group'
 import type { GenericProps } from '@/util'
 
 export type { BtnToggleSlotProps, DefaultBtnToggleSlot }
 
-export const VBtnToggleSymbol: InjectionKey<GroupProvide> = Symbol.for('vuetify:v-btn-toggle')
+export { VBtnToggleSymbol }
 
 export const makeVBtnToggleProps = propsFactory({
   ...makeVBtnGroupProps(),

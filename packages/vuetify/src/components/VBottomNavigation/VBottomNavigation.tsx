@@ -2,7 +2,7 @@
 import './VBottomNavigation.sass'
 
 // Components
-import { VBtnToggleSymbol } from '@/components/VBtnToggle/VBtnToggle'
+import { VBtnToggleSymbol } from '@/components/VBtnToggle/shared'
 
 // Composables
 import { makeBorderProps, useBorder } from '@/composables/border'
