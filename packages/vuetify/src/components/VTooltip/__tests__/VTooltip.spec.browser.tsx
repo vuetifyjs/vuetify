@@ -38,7 +38,7 @@ describe('VTooltip', () => {
     await expect.poll(() => screen.queryByRole('tooltip')).toBeNull()
 
     const description = document.getElementById(activator.getAttribute('aria-describedby')!)
-    expect(description).toHaveAttribute('role', 'tooltip')
+    expect(description).toHaveClass('v-tooltip')
     expect(description).toHaveTextContent('Saves the draft')
   })
 

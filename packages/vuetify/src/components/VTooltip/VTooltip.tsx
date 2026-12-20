@@ -75,7 +75,8 @@ export const VTooltip = genericComponent<OverlaySlots>()({
     }))
 
     const uid = useId()
-    const id = toRef(() => props.contentProps?.id || props.id || `v-tooltip-${uid}`)
+    const id = toRef(() => props.id || `v-tooltip-${uid}`)
+    const descriptionId = toRef(() => props.contentProps?.id || id.value)
 
     const overlay = ref<VOverlay>()
 
@@ -123,7 +124,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
 
     const activatorProps = computed(() =>
       mergeProps({
-        'aria-describedby': id.value,
+        'aria-describedby': descriptionId.value,
       }, props.activatorProps)
     )
 
@@ -141,6 +142,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           style={[
             props.style,
           ]}
+          id={ id.value }
           { ...overlayProps }
           persistent={ props.persistent || isPinned.value }
           noClickAnimation={ props.noClickAnimation || isPinned.value }
@@ -149,7 +151,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
             props.contentClass,
           ]}
           contentProps={ mergeProps(
-            { style: [colorStyles.value], id: id.value, role: 'tooltip', onTouchstart: clearTouchClose },
+            { style: [colorStyles.value], role: 'tooltip', onTouchstart: clearTouchClose },
             props.contentProps,
           )}
           modelValue={ isPinned.value || isActive.value }
