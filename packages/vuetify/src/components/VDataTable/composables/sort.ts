@@ -180,13 +180,11 @@ export function sortItems<T extends InternalItem> (
   // read a possibly reactive sortBy once, not on every comparison
   const sortBy = sortByItems.map(({ key, order }) => ({ key, order: order ?? 'asc' }))
 
-  const decoratedItems = items.map(item => {
-    const transformed = options?.transform ? options.transform(item) : item
-    return {
-      item,
-      keys: sortBy.map(({ key }): SortKey => ({ value: getObjectValueByPath(transformed, key) })),
-    }
-  })
+  const decoratedItems = items.map(item => ({
+    item,
+    transformed: options?.transform ? options.transform(item) : item,
+    keys: [] as SortKey[],
+  }))
 
   return decoratedItems.sort((a, b) => {
     for (let i = 0; i < sortBy.length; i++) {
@@ -206,8 +204,11 @@ export function sortItems<T extends InternalItem> (
         if (customResult) return customResult
       }
 
+      const keyA = getSortKey(first, i, key)
+      const keyB = getSortKey(second, i, key)
+
       if (options?.sortFunctions?.[key]) {
-        const customResult = options.sortFunctions[key](first.keys[i].value, second.keys[i].value)
+        const customResult = options.sortFunctions[key](keyA.value, keyB.value)
 
         if (customResult == null) continue
         hasCustomResult = true
@@ -217,9 +218,9 @@ export function sortItems<T extends InternalItem> (
       if (hasCustomResult) continue
 
       // Dates should be compared numerically
-      const asTime = first.keys[i].value instanceof Date && second.keys[i].value instanceof Date
-      const sortA = getSortText(first.keys[i], asTime)
-      const sortB = getSortText(second.keys[i], asTime)
+      const asTime = keyA.value instanceof Date && keyB.value instanceof Date
+      const sortA = getSortText(keyA, asTime)
+      const sortB = getSortText(keyB, asTime)
 
       if (sortA.text !== sortB.text) {
         if (sortA.empty && sortB.empty) return 0
@@ -236,6 +237,10 @@ export function sortItems<T extends InternalItem> (
 
 type SortText = { text: unknown, empty: boolean, number: number }
 type SortKey = { value: unknown, text?: SortText, time?: SortText }
+
+function getSortKey (row: { transformed: unknown, keys: SortKey[] }, index: number, path: string) {
+  return row.keys[index] ??= { value: getObjectValueByPath(row.transformed, path) }
+}
 
 function toSortText (value: any): SortText {
   const text = value != null ? value.toString().toLocaleLowerCase() : value
