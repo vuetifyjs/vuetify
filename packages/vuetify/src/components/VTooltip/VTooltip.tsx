@@ -76,6 +76,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
 
     const uid = useId()
     const id = toRef(() => props.id || `v-tooltip-${uid}`)
+    const descriptionId = toRef(() => props.contentProps?.id || id.value)
 
     const overlay = ref<VOverlay>()
 
@@ -123,7 +124,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
 
     const activatorProps = computed(() =>
       mergeProps({
-        'aria-describedby': id.value,
+        'aria-describedby': descriptionId.value,
       }, props.activatorProps)
     )
 
@@ -150,7 +151,7 @@ export const VTooltip = genericComponent<OverlaySlots>()({
             props.contentClass,
           ]}
           contentProps={ mergeProps(
-            { style: [colorStyles.value], onTouchstart: clearTouchClose },
+            { style: [colorStyles.value], role: 'tooltip', onTouchstart: clearTouchClose },
             props.contentProps,
           )}
           modelValue={ isPinned.value || isActive.value }
@@ -159,7 +160,6 @@ export const VTooltip = genericComponent<OverlaySlots>()({
           absolute
           location={ location.value }
           origin={ origin.value }
-          role="tooltip"
           activatorProps={ activatorProps.value }
           _disableGlobalStack
           _openOnTouchHold

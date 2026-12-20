@@ -31,6 +31,20 @@ async function pasteText (text: string) {
 }
 
 describe('VDateInput', () => {
+  it('should expose the picker as a dialog popup of the combobox', async () => {
+    render(() => <VDateInput label="Date" />)
+
+    const input = screen.getByRole('combobox', { name: 'Date' })
+    expect(input).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(input).toHaveAttribute('aria-expanded', 'false')
+
+    await userEvent.click(input, { force: true })
+
+    const dialog = await screen.findByRole('dialog', { name: 'Date' })
+    expect(input).toHaveAttribute('aria-expanded', 'true')
+    expect(document.getElementById(input.getAttribute('aria-controls')!)).toContainElement(dialog)
+  })
+
   it('should close the picker when tabbing out of the field', async () => {
     const menu = ref(false)
     render(() => (
@@ -93,7 +107,7 @@ describe('VDateInput', () => {
       </VForm>
     ))
 
-    expect(getByRole('textbox')).toHaveAttribute(state)
+    expect(getByRole('combobox')).toHaveAttribute(state)
     const day = await screen.findByText('15', { selector: '.v-date-picker-month__day .v-btn__content' })
     await userEvent.click(day, { force: true })
 
@@ -141,7 +155,7 @@ describe('VDateInput', () => {
     const model = ref('2025-05-21')
     const { emitted, getByRole } = render(<VDateInput v-model={ model.value } />)
 
-    await userEvent.clear(getByRole('textbox'))
+    await userEvent.clear(getByRole('combobox'))
     await userEvent.keyboard('{Enter}')
 
     expect(emitted<Date[]>('update:modelValue')[0][0]).toBeNull()
@@ -267,7 +281,7 @@ describe('VDateInput', () => {
         />
       )
 
-      const input = getByRole<HTMLInputElement>('textbox')
+      const input = getByRole<HTMLInputElement>('combobox')
       expect(input).toHaveAttribute('readonly')
       expect(input.readOnly).toBe(true)
 
