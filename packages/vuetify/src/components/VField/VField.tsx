@@ -169,7 +169,7 @@ export const VField = genericComponent<new <T>(
           const style = getComputedStyle(el)
           const targetStyle = getComputedStyle(targetEl)
           const duration = parseFloat(style.transitionDuration) * 1000 || 150
-          const scale = parseFloat(targetStyle.getPropertyValue('--v-field-label-scale'))
+          const scale = parseFloat(targetStyle.fontSize) / parseFloat(style.fontSize)
           const color = targetStyle.getPropertyValue('color')
 
           el.style.visibility = 'visible'

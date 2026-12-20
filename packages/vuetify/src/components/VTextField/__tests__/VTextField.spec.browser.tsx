@@ -171,6 +171,64 @@ describe('VTextField', () => {
     })
   })
 
+  describe('floating label', () => {
+    function fontSize (element: Element) {
+      return parseFloat(getComputedStyle(element).fontSize)
+    }
+
+    function animationEndScale (element: Element) {
+      const animation = element.getAnimations()
+        .find(a => (a.effect as KeyframeEffect).getKeyframes().some(keyframe => keyframe.transform))
+      const keyframe = (animation?.effect as KeyframeEffect | undefined)?.getKeyframes().at(-1)
+
+      return keyframe ? new DOMMatrix(keyframe.transform as string).a : undefined
+    }
+
+    afterEach(async () => {
+      document.documentElement.style.fontSize = ''
+      document.getElementById('custom-floating-label')?.remove()
+      await commands.setReduceMotionEnabled()
+    })
+
+    it.each(['14px', '16px'])('should be 3/4 of the label size with %s root font size', async rootFontSize => {
+      document.documentElement.style.fontSize = rootFontSize
+
+      for (const variant of variants) {
+        const { element } = render(() => (
+          <VTextField label="Label" variant={ variant } />
+        ))
+        const label = element.querySelector('.v-field-label:not(.v-field-label--floating)')!
+        const floating = element.querySelector<HTMLElement>('.v-field-label--floating')!
+
+        await userEvent.click(element)
+        await expect.element(floating).toBeVisible()
+
+        expect(getComputedStyle(label).fontSize).toBe(rootFontSize)
+        expect(fontSize(floating)).toBe(fontSize(label) * 0.75)
+      }
+    })
+
+    it.each([
+      ['14px root font size', '14px', ''],
+      ['custom floating label size', '16px', '.v-field-label--floating { font-size: 13px }'],
+    ])('should end the animation at the floating label size with %s', async (_, rootFontSize, css) => {
+      document.documentElement.style.fontSize = rootFontSize
+      document.head.append(Object.assign(document.createElement('style'), { id: 'custom-floating-label', textContent: css }))
+      await commands.setReduceMotionDisabled()
+
+      const { element } = render(() => (
+        <VTextField label="Label" variant="outlined" />
+      ))
+      const label = element.querySelector('.v-field-label:not(.v-field-label--floating)')!
+      const floating = element.querySelector('.v-field-label--floating')!
+
+      await userEvent.click(element)
+      await expect.poll(() => animationEndScale(label)).toBeDefined()
+
+      expect(animationEndScale(label)! * fontSize(label)).toBeCloseTo(fontSize(floating), 3)
+    })
+  })
+
   it('keeps -0 with v-model.number', async () => {
     const model = ref()
     const { element } = render(() => (
