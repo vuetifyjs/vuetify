@@ -610,7 +610,10 @@ export function eventName (propName: string) {
 
 // TODO: this should be an array but vue's types don't accept arrays: vuejs/core#8025
 export type EventProp<T extends any[] = any[], F = (...args: T) => void> = F
-export const EventProp = /* #__NO_SIDE_EFFECTS__ */ <T extends any[] = any[]>() => [Function, Array] as PropType<EventProp<T>>
+/* #__NO_SIDE_EFFECTS__ */
+export function EventProp<T extends any[] = any[]> () {
+  return [Function, Array] as PropType<EventProp<T>>
+}
 
 export function hasEvent (props: Record<string, any>, name: string) {
   name = 'on' + capitalize(name)
