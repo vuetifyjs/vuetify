@@ -195,7 +195,7 @@ export function sortItems<T extends InternalItem> (
   },
 ): T[] {
   const stringCollator = new Intl.Collator(locale, { sensitivity: 'accent', usage: 'sort' })
-  // read a possibly reactive sortBy once, not on every comparison
+  // sortByItems can be a reactive proxy, read it once instead of on every comparison
   const sortBy = sortByItems.map(({ key, order }) => ({ key, order: order ?? 'asc' }))
 
   const decoratedItems = items.map(item => ({
