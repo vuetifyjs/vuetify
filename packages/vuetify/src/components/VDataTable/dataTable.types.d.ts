@@ -38,6 +38,7 @@ export interface DataTableItem<T = any> extends Omit<InternalItem<T>, 'type'>, G
   key: any
   index: number
   virtualIndex?: number
+  rowIndex?: number
   columns: {
     [key: string]: any
   }
