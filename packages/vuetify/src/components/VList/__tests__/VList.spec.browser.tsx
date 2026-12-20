@@ -181,6 +181,19 @@ describe('VList', () => {
     expect(screen.getByRole('listbox')).toHaveAttribute('aria-activedescendant', item!.id)
   })
 
+  it('should not re-render items when the list re-renders', async () => {
+    const onVnodeUpdated = vi.fn()
+    const items = ['Alpha', 'Beta'].map(title => ({ title, value: title, props: { onVnodeUpdated } }))
+
+    render(() => <VList items={ items } />)
+
+    const list = screen.getByRole('list')
+    await userEvent.tab()
+    await expect.poll(() => list.getAttribute('tabindex')).toBe('-1')
+
+    expect(onVnodeUpdated).not.toHaveBeenCalled()
+  })
+
   it('should scroll the activated item into view only with track navigation', async () => {
     const activated = ref<string[]>([])
     const navigationStrategy = ref<'focus' | 'track'>('focus')
