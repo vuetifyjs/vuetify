@@ -3,7 +3,7 @@ import { VList, VListItem } from '..'
 
 // Utilities
 import { render, screen, showcase, userEvent } from '@test'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const FAKE_ROUTES = [
@@ -192,6 +192,32 @@ describe('VList', () => {
     await expect.poll(() => list.getAttribute('tabindex')).toBe('-1')
 
     expect(onVnodeUpdated).not.toHaveBeenCalled()
+  })
+
+  it('should scroll the activated item into view only with track navigation', async () => {
+    const activated = ref<string[]>([])
+    const navigationStrategy = ref<'focus' | 'track'>('focus')
+    const items = Array.from({ length: 50 }, (_, i) => ({ title: `Item ${i}`, value: `item-${i}` }))
+
+    render(() => (
+      <VList
+        v-model:activated={ activated.value }
+        items={ items }
+        navigationStrategy={ navigationStrategy.value }
+        maxHeight="200"
+        activatable
+      />
+    ))
+
+    const list = screen.getByRole('listbox')
+
+    activated.value = ['item-40']
+    await nextTick()
+    expect(list.scrollTop).toBe(0)
+
+    navigationStrategy.value = 'track'
+    activated.value = ['item-45']
+    await expect.poll(() => list.scrollTop).toBeGreaterThan(0)
   })
 
   describe('value-comparator', () => {

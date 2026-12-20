@@ -1,5 +1,14 @@
 [
   {
+    "title": "November 2026 Update",
+    "image": "https://cdn.vuetifyjs.com/docs/images/blog/november-2026-update/november-hero.png",
+    "shortDescription": "v4.4.0 moves every labs component into the core, adds drag and drop, and makes type-checking up to 3x faster. A few components changed their API on the way out of labs, so check the list before you update.",
+    "date": "December 15, 2026",
+    "author": "Jacek Czarniecki",
+    "avatar": "https://cdn.vuetifyjs.com/docs/images/team/j-sek.png",
+    "to": "/blog/november-2026-update"
+  },
+  {
     "title": "State of the Union 2026",
     "image": "https://cdn.vuetifyjs.com/docs/images/blog/state-of-the-union-2026/state-of-the-union-2026-hero.png",
     "shortDescription": "Two years after the last State of the Union. Vuetify 4 and Vuetify0 1.0 shipped, weekly downloads more than doubled, the tooling learned to talk to AI agents, and an honest look at the promises we kept, the ones we missed, and where Vuetify goes next...",

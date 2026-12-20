@@ -18,6 +18,14 @@ Latest news, updates, and stories about Vuetify.
 
 <br>
 
+## November 2026 Update
+
+🖊️ Jacek Czarniecki • 📅 December 15th, 2026
+
+v4.4.0 moves every labs component into the core, adds drag and drop, and makes type-checking up to 3x faster. A few components changed their API on the way out of labs, so check the list before the upgrade. { .text-medium-emphasis }
+
+[Read More](/blog/november-2026-update/) { .text-end }
+
 ## State of the Union 2026
 
 🖊️ John Leider • 📅 December 14th, 2026
