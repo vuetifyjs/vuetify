@@ -166,6 +166,24 @@ export function useSortedItems<T extends InternalItem> (
   return { sortedItems }
 }
 
+type SortText = { text: unknown, empty: boolean, number: number }
+type SortKey = { value: unknown, text?: SortText, time?: SortText }
+
+function getSortKey (row: { transformed: unknown, keys: SortKey[] }, index: number, path: string) {
+  return row.keys[index] ??= { value: getObjectValueByPath(row.transformed, path) }
+}
+
+function toSortText (value: any): SortText {
+  const text = value != null ? value.toString().toLocaleLowerCase() : value
+  return { text, empty: isEmpty(text), number: Number(text) }
+}
+
+function getSortText (key: SortKey, asTime: boolean) {
+  return asTime
+    ? key.time ??= toSortText((key.value as Date).getTime())
+    : key.text ??= toSortText(key.value)
+}
+
 export function sortItems<T extends InternalItem> (
   items: T[],
   sortByItems: readonly SortItem[],
@@ -233,22 +251,4 @@ export function sortItems<T extends InternalItem> (
 
     return 0
   }).map(({ item }) => item)
-}
-
-type SortText = { text: unknown, empty: boolean, number: number }
-type SortKey = { value: unknown, text?: SortText, time?: SortText }
-
-function getSortKey (row: { transformed: unknown, keys: SortKey[] }, index: number, path: string) {
-  return row.keys[index] ??= { value: getObjectValueByPath(row.transformed, path) }
-}
-
-function toSortText (value: any): SortText {
-  const text = value != null ? value.toString().toLocaleLowerCase() : value
-  return { text, empty: isEmpty(text), number: Number(text) }
-}
-
-function getSortText (key: SortKey, asTime: boolean) {
-  return asTime
-    ? key.time ??= toSortText((key.value as Date).getTime())
-    : key.text ??= toSortText(key.value)
 }
