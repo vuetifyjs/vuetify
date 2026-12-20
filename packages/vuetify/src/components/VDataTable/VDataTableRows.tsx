@@ -32,7 +32,7 @@ export function expansionNodes (nodes: VNodeArrayChildren | undefined, stripe: s
     : !isVNode(node) ? []
     : node.type === Fragment ? expansionNodes(node.children as VNodeArrayChildren, stripe)
     : typeof node.type === 'symbol' ? []
-    : [cloneVNode(node, { class: `v-data-table__tr v-data-table__tr--expanded ${stripe}` })]
+    : [cloneVNode(node, { class: stripe })]
   )
 }
 
