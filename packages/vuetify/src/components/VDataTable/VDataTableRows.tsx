@@ -25,19 +25,20 @@ import type { GenericProps } from '@/util'
 
 export type { VDataTableRowsSlots }
 
-// rows in the expanded-row slot belong to the item above, so they share its stripe
 export function expansionNodes (nodes: VNodeArrayChildren | undefined, stripe: string): VNode[] {
-  return (nodes ?? []).flatMap(node =>
-    Array.isArray(node) ? expansionNodes(node, stripe)
-    : !isVNode(node) ? []
-    : node.type === Fragment ? expansionNodes(node.children as VNodeArrayChildren, stripe)
-    : typeof node.type === 'symbol' ? []
-    : [cloneVNode(node, { class: stripe })]
-  )
+  return (nodes ?? []).flatMap(node => {
+    if (Array.isArray(node)) return expansionNodes(node, stripe)
+    if (!isVNode(node)) return []
+    if (node.type === Fragment) return expansionNodes(node.children as VNodeArrayChildren, stripe)
+    if (typeof node.type === 'symbol') return []
+    return [cloneVNode(node, { class: stripe })]
+  })
 }
 
 export function getStripeClass (rowIndex: number) {
-  return rowIndex % 2 ? 'v-data-table__tr--even' : 'v-data-table__tr--odd'
+  return rowIndex % 2
+    ? 'v-data-table__tr--even'
+    : 'v-data-table__tr--odd'
 }
 
 export const makeVDataTableRowsProps = propsFactory({
