@@ -320,6 +320,24 @@ describe('VDataTable', () => {
     expect(striped).toEqual([true, true, false, false, true, true, false, false])
   })
 
+  it('should stripe rows from an item slot without bound props', () => {
+    render(() => (
+      <VDataTable
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS }
+        itemsPerPage={ 4 }
+        striped="odd"
+      >
+        {{ item: ({ item }) => <tr><td>{ item.name }</td></tr> }}
+      </VDataTable>
+    ))
+
+    const striped = screen.getAllByCSS('tbody > tr')
+      .map(row => getComputedStyle(row).backgroundImage !== 'none')
+
+    expect(striped).toEqual([true, false, true, false])
+  })
+
   it('should release a detached cell after replacing the table', async () => {
     const key = shallowRef(1)
     const app = createApp({
