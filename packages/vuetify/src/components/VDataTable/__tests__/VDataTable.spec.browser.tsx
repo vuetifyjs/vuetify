@@ -284,6 +284,29 @@ describe('VDataTable', () => {
     expect(selectedRows()).toEqual([true, false, true])
   })
 
+  it('should re-render only the rows whose selection or expansion changed', async () => {
+    const renders: Record<string, number> = {}
+    render(() => (
+      <VDataTable headers={ DESSERT_HEADERS } items={ DESSERT_ITEMS } itemValue="name" showSelect showExpand>
+        {{
+          'item.name': ({ value }) => {
+            renders[value] = (renders[value] ?? 0) + 1
+            return value
+          },
+        }}
+      </VDataTable>
+    ))
+    const otherRenders = () => DESSERT_ITEMS.slice(2).map(item => renders[item.name])
+    const initial = otherRenders()
+
+    await userEvent.click(screen.getAllByCSS('tbody .v-selection-control input')[0])
+    await userEvent.click(screen.getAllByCSS('tbody .v-data-table__td--expanded-row .v-btn')[1])
+
+    expect(screen.getAllByCSS('tbody tr')[0]).toHaveAttribute('data-selected')
+    expect(screen.getAllByCSS('tbody tr')[1]).toHaveAttribute('data-expanded')
+    expect(otherRenders()).toEqual(initial)
+  })
+
   // https://github.com/vuetifyjs/vuetify/issues/23123
   it('should keep column cells in place when toggling show-select', async () => {
     const showSelect = ref(false)
