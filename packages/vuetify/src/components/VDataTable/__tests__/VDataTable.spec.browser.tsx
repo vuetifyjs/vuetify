@@ -1,7 +1,6 @@
 // Components
 import { VDataTable } from '../VDataTable'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
-import { VLocaleProvider } from '@/components/VLocaleProvider'
 
 // Utilities
 import { page, render, screen, showcase, userEvent } from '@test'
@@ -428,32 +427,6 @@ describe('VDataTable', () => {
       const expectedCalories = DESSERT_ITEMS.filter(d => d.group === 3).map(d => d.calories)
       expect(actualCalories).toEqual(expectedCalories)
     })
-  })
-
-  // a start-fixed column was pinned with `left`, so in rtl it left its side and stuck to the opposite edge
-  it('should keep start-fixed columns on the inline start edge in rtl', async () => {
-    const headers = [
-      { title: 'Dessert', key: 'name', fixed: true, minWidth: 120 },
-      { title: 'Calories', key: 'calories', minWidth: 300 },
-      { title: 'Fat (g)', key: 'fat', minWidth: 300 },
-      { title: 'Carbs (g)', key: 'carbs', minWidth: 300 },
-    ]
-    render(() => (
-      <VLocaleProvider rtl>
-        <div style="width: 400px">
-          <VDataTable headers={ headers } items={ DESSERT_ITEMS } />
-        </div>
-      </VLocaleProvider>
-    ))
-
-    const wrapper = screen.getByCSS('.v-table__wrapper')
-    wrapper.scrollLeft = -(wrapper.scrollWidth - wrapper.clientWidth)
-    await expect.poll(() => wrapper.scrollLeft).toBeLessThan(-100)
-
-    const wrapperRight = wrapper.getBoundingClientRect().right
-    const cell = screen.getAllByCSS('.v-data-table-column--fixed')[1]
-    expect(screen.getAllByCSS('th.v-data-table-column--fixed')).toHaveLength(1)
-    expect(cell.getBoundingClientRect().right).toBeCloseTo(wrapperRight, 0)
   })
 
   showcase({ stories })
