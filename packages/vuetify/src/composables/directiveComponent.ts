@@ -63,6 +63,8 @@ export function useDirectiveComponent (
   }
 }
 
+let directiveUid = 0
+
 function mountComponent (component: ConcreteComponent, props?: Record<string, any> | ((binding: DirectiveBinding) => Record<string, any>)) {
   return function (el: HTMLElement, binding: DirectiveBinding, vnode: VNode) {
     const _props = isFunction(props) ? props(binding) : props
@@ -80,12 +82,13 @@ function mountComponent (component: ConcreteComponent, props?: Record<string, an
       ? findComponentParent(vnode, binding.instance!.$)?.provides
       : vnode.ctx?.provides) ?? binding.instance!.$.provides
 
+    const appContext = (binding.instance as ComponentPublicInstance).$.appContext
+    // useId() restarts at 0 in a root render; Object.create, not spread: dev-only config getters warn when read
+    const config = Object.create(appContext.config)
+    config.idPrefix = `${appContext.config.idPrefix || 'v'}-d${directiveUid++}`
+
     const node = h(component, mergeProps(_props, value), children)
-    node.appContext = Object.assign(
-      Object.create(null),
-      (binding.instance as ComponentPublicInstance).$.appContext,
-      { provides }
-    )
+    node.appContext = Object.assign(Object.create(null), appContext, { provides, config })
 
     render(node, el)
   }

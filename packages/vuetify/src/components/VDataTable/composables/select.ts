@@ -2,7 +2,7 @@
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, inject, provide, shallowRef, toRef, toValue } from 'vue'
+import { computed, inject, provide, shallowRef, toRaw, toRef, toValue } from 'vue'
 import { deepEqual, isObject, isPrimitive, propsFactory, wrapInArray } from '@/util'
 
 // Types
@@ -117,11 +117,29 @@ export function provideSelection (
         return allItems.value.find(item => customComparator(v, item.value))?.value ?? v
       }))
     }
-    return new Set(wrapInArray(v).map(v => {
-      return isPrimitive(v)
-        ? allItems.value.find(item => v === item.value)?.value ?? v
-        : allItems.value.find(item => deepEqual(v, item.value))?.value ?? v
-    }))
+
+    let itemValues: Map<unknown, unknown> | undefined
+    const matched = new Set<unknown>()
+    const copies = []
+
+    for (const value of wrapInArray(v)) {
+      if (isPrimitive(value)) {
+        matched.add(value)
+        continue
+      }
+
+      itemValues ??= new Map(allItems.value.map(item => [toRaw(item.value), item.value]))
+      const itemValue = itemValues.get(toRaw(value))
+      if (itemValue) matched.add(itemValue)
+      else copies.push(value)
+    }
+
+    for (const copy of copies) {
+      const original = allItems.value.find(item => !matched.has(item.value) && deepEqual(copy, item.value))
+      matched.add(original ? original.value : copy)
+    }
+
+    return matched
   }, v => {
     return [...v.values()]
   })

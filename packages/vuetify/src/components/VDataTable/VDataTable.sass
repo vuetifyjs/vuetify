@@ -87,7 +87,7 @@
   .v-data-table__th--sticky
     background-color: $table-background
     background-image: inherit
-    left: 0
+    inset-inline-start: 0
     z-index: 1
 
     @include tools.layer('overrides')
@@ -98,14 +98,14 @@
       position: sticky
 
   .v-data-table-column--fixed-end
-    left: unset
-    right: 0
+    inset-inline-start: unset
+    inset-inline-end: 0
 
   .v-data-table-column--last-fixed
-    border-right: 1px solid rgba(var(--v-border-color), var(--v-border-opacity))
+    border-inline-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity))
 
   .v-data-table-column--first-fixed-end
-    border-left: 1px solid rgba(var(--v-border-color), var(--v-border-opacity))
+    border-inline-start: 1px solid rgba(var(--v-border-color), var(--v-border-opacity))
 
   .v-data-table.v-table--fixed-header > .v-table__wrapper > table > thead > tr
     > th.v-data-table-column--fixed,

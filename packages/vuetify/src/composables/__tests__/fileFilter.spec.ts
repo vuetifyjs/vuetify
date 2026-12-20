@@ -14,6 +14,17 @@ describe('fileFilter', () => {
     expect(rejected.map(x => x.name)).toEqual(['file_2.txt', 'file_4.png'])
   })
 
+  it('by extension with multiple dots', () => {
+    const { filterAccepted } = useFileFilter({ filterByType: '.tar.gz' })
+    const { accepted, rejected } = filterAccepted([
+      new File([], 'backup.tar.gz', { type: 'application/gzip' }),
+      new File([], 'image.gz', { type: 'application/gzip' }),
+      new File([], 'backup.tar', { type: 'application/x-tar' }),
+    ])
+    expect(accepted.map(x => x.name)).toEqual(['backup.tar.gz'])
+    expect(rejected.map(x => x.name)).toEqual(['image.gz', 'backup.tar'])
+  })
+
   it('by type', () => {
     const { filterAccepted } = useFileFilter({ filterByType: 'image/png, image/jpeg' })
     const { accepted, rejected } = filterAccepted([

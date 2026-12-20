@@ -7,7 +7,7 @@ import { useDefaults } from '@/composables/defaults'
 
 // Utilities
 import { mount } from '@vue/test-utils'
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, nextTick, shallowRef } from 'vue'
 import { createVuetify } from '@/framework'
 
 describe('defaults', () => {
@@ -126,5 +126,26 @@ describe('defaults', () => {
     const wrapper = mount(Container, { global: { plugins: [vuetify] } })
 
     expect(wrapper.find('[data-color]').attributes('data-color')).toBe('global')
+  })
+})
+
+describe('defaults with props passed after mount', () => {
+  it('should override an inherited default when the prop starts being passed with the same resolved value', async () => {
+    const vuetify = createVuetify()
+    const passed = shallowRef(false)
+
+    const wrapper = mount(() => h(VDefaultsProvider, { defaults: { VBtn: { disabled: true } } }, () =>
+      h(VBtn, passed.value ? { disabled: false } : {})
+    ), { global: { plugins: [vuetify] } })
+
+    expect(wrapper.find('button').attributes('disabled')).toBeDefined()
+
+    passed.value = true
+    await nextTick()
+    expect(wrapper.find('button').attributes('disabled')).toBeUndefined()
+
+    passed.value = false
+    await nextTick()
+    expect(wrapper.find('button').attributes('disabled')).toBeDefined()
   })
 })
