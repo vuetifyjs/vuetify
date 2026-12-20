@@ -98,23 +98,15 @@ describe('VDataTableVirtual', () => {
     ))
 
     const wrapper = document.querySelector('.v-table__wrapper') as HTMLElement
-    const stripes = () => Object.fromEntries(
-      screen.getAllByCSS('tbody > tr.v-data-table__tr').map(row => [
-        row.textContent,
-        getComputedStyle(row).backgroundImage !== 'none',
-      ])
-    )
+    const stripes = () => screen.getAllByCSS('tbody > tr.v-data-table__tr').map(row => [
+      Number(row.textContent!.replace('Item ', '')),
+      getComputedStyle(row).backgroundImage !== 'none',
+    ] as const)
 
-    await wait(150)
-    expect(stripes()['Item 0']).toBe(true)
-    expect(stripes()['Item 1']).toBe(false)
-
-    wrapper.scrollTop = 48 * 11 + 20
-    await wait(250)
-
-    const scrolled = stripes()
-    expect(scrolled['Item 11']).toBe(false)
-    expect(scrolled['Item 12']).toBe(true)
+    for (let top = 0; top <= 480; top += 48) {
+      await scroll({ top }, wrapper)
+      expect(stripes().every(([index, striped]) => striped === (index % 2 === 0))).toBe(true)
+    }
   })
 
   it('should reserve expanded-row height after scrolling out of view', async () => {

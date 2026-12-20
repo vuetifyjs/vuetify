@@ -303,7 +303,6 @@ describe('VDataTable', () => {
     expect(screen.getByCSS('#body-append')).toHaveTextContent(DESSERT_ITEMS.length)
   })
 
-  // https://github.com/vuetifyjs/vuetify/issues/23091
   it('should stripe expanded rows the same as the row they belong to', () => {
     render(() => (
       <VDataTable
