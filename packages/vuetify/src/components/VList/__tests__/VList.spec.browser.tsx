@@ -188,7 +188,7 @@ describe('VList', () => {
     render(() => <VList items={ items } />)
 
     const list = screen.getByRole('list')
-    list.dispatchEvent(new FocusEvent('focusin'))
+    await userEvent.tab()
     await expect.poll(() => list.getAttribute('tabindex')).toBe('-1')
 
     expect(onVnodeUpdated).not.toHaveBeenCalled()
