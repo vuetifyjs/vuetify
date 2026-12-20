@@ -8,6 +8,7 @@ interface HTMLExpandElement extends HTMLElement {
   }
 }
 
+/* #__NO_SIDE_EFFECTS__ */
 export default function (expandedParentClass = '', type: 'x' | 'y' | 'both' = 'y') {
   return {
     onBeforeEnter (el: HTMLExpandElement) {

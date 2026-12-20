@@ -5,6 +5,7 @@ import { makeComponentProps } from '@/composables/component'
 import { camelize, capitalize, h } from 'vue'
 import { genericComponent } from './defineComponent'
 
+/* #__NO_SIDE_EFFECTS__ */
 export function createSimpleFunctional (
   klass: string,
   tag = 'div',
