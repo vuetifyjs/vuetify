@@ -235,6 +235,32 @@ describe('VDataTable - sorting', () => {
     ])
   })
 
+  it('should sort dates by time, numeric strings by value and raw items with a custom function', () => {
+    const items = transformItems([
+      { date: new Date(2024, 0, 10), amount: '10', priority: 'low' },
+      { date: new Date(2023, 5, 4), amount: '9', priority: 'high' },
+      { date: new Date(2024, 0, 8), amount: '100', priority: 'medium' },
+    ])
+
+    expect(
+      sortItems(items, [{ key: 'date', order: 'desc' }])
+        .map(i => i.raw.amount)
+    ).toStrictEqual(['10', '100', '9'])
+
+    expect(
+      sortItems(items, [{ key: 'amount', order: 'asc' }])
+        .map(i => i.raw.amount)
+    ).toStrictEqual(['9', '10', '100'])
+
+    const rank: Record<string, number> = { low: 0, medium: 1, high: 2 }
+    expect(
+      _sortItems(items, [{ key: 'priority', order: 'desc' }], 'en', {
+        transform: item => item.columns,
+        sortRawFunctions: { priority: (a, b) => rank[a.priority] - rank[b.priority] },
+      }).map(i => i.raw.priority)
+    ).toStrictEqual(['high', 'medium', 'low'])
+  })
+
   it('should sort items with nullable column', () => {
     const items = transformItems([
       { string: 'foo', number: 1 },
