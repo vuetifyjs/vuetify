@@ -25,9 +25,9 @@ export type SlotsToProps<
     | { [K in keyof T]?: T[K] }
     | { $stable?: boolean }
   )
-  'v-slots'?: { [K in keyof T]?: T[K] | false }
+  'v-slots'?: { [K in keyof T]?: T[K] | false | undefined } | undefined
 } & {
-  [K in keyof T as `v-slot:${K & string}`]?: T[K] | false
+  [K in keyof T as `v-slot:${K & string}`]?: T[K] | false | undefined
 }
 
 export type RawSlots = Record<string, unknown>
@@ -91,19 +91,19 @@ export type DefaultKeysOf<C> = C extends ComponentOptionsBase<any, any, any, any
 
 export type EmitsToProps<T extends EmitsOptions> = T extends string[]
   ? {
-    [K in string & `on${Capitalize<T[number]>}`]?: (...args: any[]) => any
+    [K in string & `on${Capitalize<T[number]>}`]?: ((...args: any[]) => any) | undefined
   }
   : T extends ObjectEmitsOptions
     ? {
       [K in string &
         `on${Capitalize<string & keyof T>}`]?: K extends `on${infer C}`
         ? T[Uncapitalize<C>] extends null
-          ? (...args: any[]) => any
-          : (
+          ? ((...args: any[]) => any) | undefined
+          : ((
             ...args: T[Uncapitalize<C>] extends (...args: infer P) => any
               ? P
               : never
-          ) => any
+          ) => any) | undefined
         : never
     }
     : {}
