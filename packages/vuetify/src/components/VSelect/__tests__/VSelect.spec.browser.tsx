@@ -1,7 +1,9 @@
 // Components
 import { VSelect } from '../VSelect'
+import { VAutocomplete } from '@/components/VAutocomplete'
 import { VBtn } from '@/components/VBtn'
 import { VCard } from '@/components/VCard'
+import { VCombobox } from '@/components/VCombobox'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VDialog } from '@/components/VDialog'
 import { VForm } from '@/components/VForm'
@@ -1019,6 +1021,33 @@ describe('VSelect', () => {
       await userEvent.click(element, { position: { x: 10, y: 55 } })
 
       expect(onFocus).toHaveBeenCalledTimes(1)
+    })
+
+    it.each([
+      ['VSelect', VSelect],
+      ['VAutocomplete', VAutocomplete],
+      ['VCombobox', VCombobox],
+    ])('%s should only emit focus changes when entering or leaving the field', async (_, Component: any) => {
+      const onFocus = vi.fn()
+      render(() => (
+        <div>
+          <Component items={ items } onUpdate:focused={ onFocus } />
+          <button>Next</button>
+        </div>
+      ))
+
+      await userEvent.click(screen.getByCSS('.v-field'))
+      await expect.poll(() => screen.queryByRole('listbox')).toBeVisible()
+
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => screen.getAllByRole('option')[0]).toHaveFocus()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => screen.getByRole('combobox')).toHaveFocus()
+      expect(onFocus.mock.calls).toEqual([[true]])
+
+      await userEvent.keyboard('{Tab}')
+      await expect.poll(() => screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+      expect(onFocus.mock.calls).toEqual([[true], [false]])
     })
   })
 

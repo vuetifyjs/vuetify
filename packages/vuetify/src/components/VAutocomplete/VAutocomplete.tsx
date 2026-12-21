@@ -388,10 +388,16 @@ export const VAutocomplete = genericComponent<new <
       flushPendingFocus()
     }
 
+    function setFocused (focused: boolean) {
+      if (isFocused.value === focused) return
+      isFocused.value = focused
+      emit('update:focused', focused)
+    }
+
     function onAfterLeave () {
       if (isFocused.value) {
         if (vMenuRef.value?.contentEl?._clickOutside?.lastMousedownWasOutside) {
-          isFocused.value = false
+          setFocused(false)
         } else {
           vTextFieldRef.value?.focus()
         }
@@ -400,17 +406,17 @@ export const VAutocomplete = genericComponent<new <
     }
 
     function onFocusin (e: FocusEvent) {
-      isFocused.value = true
+      setFocused(true)
       setTimeout(() => {
         listHasFocus.value = true
       })
     }
     function onFocusout (e: FocusEvent) {
       listHasFocus.value = false
-      if (!vTextFieldRef.value?.$el.contains(e.relatedTarget as Node)) {
-        if (repairOrphanedFocus(e)) return
-        isFocused.value = false
-      }
+      const next = e.relatedTarget as Node | null
+      if (vTextFieldRef.value?.$el.contains(next) || vMenuRef.value?.contentEl?.contains(next)) return
+      if (repairOrphanedFocus(e)) return
+      setFocused(false)
     }
     function onUpdateModelValue (v: any) {
       if (v == null || (v === '' && !props.multiple && !hasSelectionSlot.value)) {
@@ -437,9 +443,8 @@ export const VAutocomplete = genericComponent<new <
       if (
         menuContent?.contains(next) ||
         (!next && performance.now() - mousedownInsideContentAt < 10)
-      ) {
-        isFocused.value = true
-      }
+      ) return
+      setFocused(false)
     }
 
     /** @param set - null means toggle */
@@ -561,7 +566,7 @@ export const VAutocomplete = genericComponent<new <
         slots['no-data']
       )
       const isDirty = model.value.length > 0
-      const textFieldProps = VTextField.filterProps(props)
+      const textFieldProps = omit(VTextField.filterProps(props), ['onUpdate:focused'])
 
       const menuSlotProps = {
         search,
@@ -576,7 +581,8 @@ export const VAutocomplete = genericComponent<new <
           name={ props.autocomplete === 'suppress' ? props.name : undefined }
           v-model={ search.value }
           onUpdate:modelValue={ onUpdateModelValue }
-          v-model:focused={ isFocused.value }
+          focused={ isFocused.value }
+          onUpdate:focused={ v => v && setFocused(true) }
           validationValue={ model.externalValue }
           counterValue={ counterValue.value }
           dirty={ isDirty }
