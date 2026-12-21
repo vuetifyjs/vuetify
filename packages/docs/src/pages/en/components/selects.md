@@ -89,6 +89,17 @@ You can specify the specific properties within your items array that correspond 
 
 <ExamplesExample file="v-select/prop-custom-title-and-value" />
 
+When **items** contains strings or numbers and **item-title** formats them, the formatted title is also used as the value unless you set **item-value**. To keep the original value in the model, return the item itself from **item-value**. Selecting **Level 2** here sets `level` to the number `2`, not the string `'Level 2'`:
+
+```vue
+<v-select
+  v-model="level"
+  :items="[1, 2, 3]"
+  :item-title="n => `Level ${n}`"
+  :item-value="n => n"
+></v-select>
+```
+
 When customizing items with the `item` slot, you should disable the default `title` prop rendering to avoid duplicate text.
 You can do this by setting `:title="null"` on `v-list-item`.
 
