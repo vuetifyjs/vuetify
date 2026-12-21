@@ -369,6 +369,38 @@ describe.each([
       const inputs = screen.getAllByCSS('.v-checkbox-btn input') as HTMLInputElement[]
       expect(inputs.filter(el => el.checked)).toHaveLength(2)
     })
+
+    it('should update the parent when its value is 0', async () => {
+      const zeroItems = [
+        {
+          id: 0,
+          title: 'Root',
+          children: [
+            { id: 1, title: 'First' },
+            { id: 2, title: 'Second' },
+          ],
+        },
+      ]
+
+      render(() => (
+        <VTreeview
+          items={ zeroItems }
+          itemValue="id"
+          selectable
+          openAll
+          selectStrategy="classic"
+          itemsRegistration={ itemsRegistration }
+        />
+      ))
+
+      const getInputs = () => screen.getAllByCSS('.v-checkbox-btn input') as HTMLInputElement[]
+
+      await userEvent.click(screen.getByText('First'))
+      await expect.poll(() => getInputs().map(el => el.indeterminate || el.checked)).toEqual([true, true, false])
+
+      await userEvent.click(screen.getByText('Second'))
+      await expect.poll(() => getInputs().map(el => el.checked)).toEqual([true, true, true])
+    })
   })
 
   describe('open', () => {

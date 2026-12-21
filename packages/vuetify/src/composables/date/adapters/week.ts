@@ -15,6 +15,9 @@ export function weekInfo (locale: string): { firstDay: number, firstWeekSize: nu
     case locale === '001': {
       return { firstDay: 1, firstWeekSize: 1 }
     }
+    case locale === 'ar': { // Arabic, not Argentina (AR)
+      return { firstDay: 6, firstWeekSize: 1 }
+    }
     case `AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN JM JP KE
     KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PY SA SG SV TH TT TW UM US
     VE VI WS YE ZA ZW`.includes(code): {

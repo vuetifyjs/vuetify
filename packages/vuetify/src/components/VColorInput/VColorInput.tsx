@@ -12,6 +12,7 @@ import { makeVTextFieldProps, VTextField } from '@/components/VTextField/VTextFi
 import { makeFocusProps } from '@/composables/focus'
 import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
+import { useMenuActivator } from '@/composables/menuActivator'
 import { closeWhenFocusLeaves, useOpenOnFocus } from '@/composables/openOnFocus'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
@@ -75,6 +76,7 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
   setup (props, { slots }) {
     const model = useProxiedModel(props, 'modelValue')
     const menu = shallowRef(false)
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
     const form = useForm(props)
     const vMenuRef = shallowRef<VMenu>()
     const vTextFieldRef = shallowRef<VTextField>()
@@ -175,13 +177,18 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
           onUpdate:modelValue={ val => {
             model.value = val
           }}
+          role={ props.role ?? 'combobox' }
+          aria-haspopup="dialog"
+          aria-expanded={ ariaExpanded.value }
+          aria-controls={ ariaControls.value }
         >
           {{
             ...slots,
             ...slotWithPip,
-            default: () => (
+            default: ({ id }) => (
               <>
                 <VMenu
+                  id={ menuId.value }
                   ref={ vMenuRef }
                   v-model={ menu.value }
                   activator="parent"
@@ -189,6 +196,8 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
                   closeOnContentClick={ false }
                   openOnClick={ false }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
+                  contentProps={{ role: 'dialog', 'aria-labelledby': `${id.value}-label`, ...props.menuProps?.contentProps }}
                 >
                   <VConfirmEdit
                     { ...confirmEditProps }
