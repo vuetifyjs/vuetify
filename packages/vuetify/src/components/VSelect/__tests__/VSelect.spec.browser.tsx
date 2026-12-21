@@ -54,6 +54,16 @@ const stories = Object.fromEntries(Object.entries({
 )]))
 
 describe('VSelect', () => {
+  it('should expose the native title when hovering a selected value', () => {
+    render(() => (
+      <VSelect title="Choose a state" items={ items } modelValue="California" />
+    ))
+
+    const selection = screen.getByText('California')
+    expect(selection.closest('[title]')).toHaveAttribute('title', 'Choose a state')
+    expect(screen.getByRole('combobox')).toHaveAttribute('title', 'Choose a state')
+  })
+
   it.each(['field', 'form'])('should keep its value when disabling the %s with a controlled menu open', async disabledSource => {
     const disabled = ref(false)
     const value = ref('Apple')
