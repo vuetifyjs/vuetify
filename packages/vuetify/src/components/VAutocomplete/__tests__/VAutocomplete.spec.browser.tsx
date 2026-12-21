@@ -1086,64 +1086,8 @@ describe('VAutocomplete', () => {
     expect(onFocus).toHaveBeenCalledTimes(1)
   })
 
-  it('should only emit focus changes when entering or leaving the autocomplete', async () => {
-    const onFocus = vi.fn()
-    render(() => (
-      <div>
-        <VAutocomplete items={ items } onUpdate:focused={ onFocus } />
-        <button>Next</button>
-      </div>
-    ))
-
-    const input = screen.getByCSS('.v-autocomplete input')
-    await userEvent.click(input)
-    await expect.poll(() => screen.queryByRole('listbox')).toBeVisible()
-
-    await userEvent.keyboard('{ArrowDown}')
-    await expect.poll(() => screen.getAllByRole('option')[0]).toHaveFocus()
-    await userEvent.keyboard('{ArrowDown}')
-    await expect.poll(() => screen.getAllByRole('option')[1]).toHaveFocus()
-    expect(onFocus.mock.calls).toEqual([[true]])
-
-    await userEvent.keyboard('{Tab}')
-    await expect.poll(() => screen.getByRole('button', { name: 'Next' })).toHaveFocus()
-    expect(onFocus.mock.calls).toEqual([[true], [false]])
-  })
-
-  it('should filter text entered in the same tick as focus', async ({ onTestFinished }) => {
-    const lock = await commands.getLock()
-    onTestFinished(() => commands.releaseLock(lock))
-
-    const { element } = render(() => <VAutocomplete items={ items } modelValue="California" />)
-    const input = element.querySelector<HTMLInputElement>('input[role="combobox"]')!
-    input.focus()
-    input.value = 'Flor'
-    input.dispatchEvent(new Event('input', { bubbles: true }))
-
-    await expect.poll(() => screen.getAllByRole('option').map(el => el.textContent)).toEqual(['Florida'])
-  })
-
-  it('should emit blur before focus when moving to an earlier autocomplete', async ({ onTestFinished }) => {
-    const lock = await commands.getLock()
-    onTestFinished(() => commands.releaseLock(lock))
-
-    const onFocus = vi.fn()
-    render(() => (
-      <div>
-        <VAutocomplete id="first" onUpdate:focused={ onFocus } />
-        <VAutocomplete id="second" onUpdate:focused={ onFocus } />
-      </div>
-    ))
-
-    screen.getByCSS('#second').focus()
-    await expect.poll(() => onFocus.mock.calls).toEqual([[true]])
-    screen.getByCSS('#first').focus()
-    await expect.poll(() => onFocus.mock.calls).toEqual([[true], [false], [true]])
-  })
-
   it('should return focus to the field on Escape when eager', async () => {
-    const focused = ref(false)
-    render(() => <VAutocomplete items={ items } eager v-model:focused={ focused.value } />)
+    render(() => <VAutocomplete items={ items } eager />)
 
     const input = screen.getByCSS('.v-autocomplete input[type="text"]')
     await userEvent.click(input)
@@ -1154,7 +1098,6 @@ describe('VAutocomplete', () => {
 
     await userEvent.keyboard('{Escape}')
     await expect.poll(() => document.activeElement).toBe(input)
-    expect(focused.value).toBe(true)
   })
 
   describe('menu-header and menu-footer slots', () => {

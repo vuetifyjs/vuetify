@@ -437,7 +437,6 @@ export const VAutocomplete = genericComponent<new <
       menu.value = false
     }
 
-    // Only the native blur event tells us whether focus moved into the menu.
     function onBlur (e: FocusEvent) {
       const next = e.relatedTarget as Node | null
       const menuContent = vMenuRef.value?.contentEl
@@ -567,7 +566,7 @@ export const VAutocomplete = genericComponent<new <
         slots['no-data']
       )
       const isDirty = model.value.length > 0
-      const { 'onUpdate:focused': _, ...textFieldProps } = VTextField.filterProps(props)
+      const textFieldProps = omit(VTextField.filterProps(props), ['onUpdate:focused'])
 
       const menuSlotProps = {
         search,
