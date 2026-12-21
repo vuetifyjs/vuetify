@@ -292,12 +292,12 @@ export const VAutocomplete = genericComponent<new <
           break
         case 'Enter':
           e.preventDefault()
-          menu.value = true
           selectHighlighted()
+          menu.value = true
           break
         case 'Tab':
           selectHighlighted()
-          menu.value = false
+          closeOnBlur()
           break
         default:
           onSelectionKeydown(e)
@@ -306,7 +306,7 @@ export const VAutocomplete = genericComponent<new <
 
     function selectHighlighted () {
       const item = firstSelectableItem.value
-      if (!highlightFirst.value || !item) return
+      if (!menu.value || !highlightFirst.value || !item) return
       if (model.value.some(({ value }) => value === item.value)) return
 
       select(item)
@@ -393,7 +393,6 @@ export const VAutocomplete = genericComponent<new <
         if (vMenuRef.value?.contentEl?._clickOutside?.lastMousedownWasOutside) {
           isFocused.value = false
         } else {
-          isPristine.value = true
           vTextFieldRef.value?.focus()
         }
       }
@@ -423,6 +422,13 @@ export const VAutocomplete = genericComponent<new <
     let mousedownInsideContentAt = 0
     function onMousedownContent () {
       mousedownInsideContentAt = performance.now()
+    }
+
+    function closeOnBlur () {
+      if (menu.value && !isPristine.value && search.value) {
+        _searchLock.value ??= search.value
+      }
+      menu.value = false
     }
 
     function onBlur (e: FocusEvent) {
@@ -498,10 +504,7 @@ export const VAutocomplete = genericComponent<new <
           for (const item of model.value) emit('item:removed', item)
           model.value = []
         }
-        menu.value = false
-        if (!isPristine.value && search.value) {
-          _searchLock.value = search.value
-        }
+        closeOnBlur()
         search.value = selectedTitle.value
         isPristine.value = true
         selectionIndex.value = -1
