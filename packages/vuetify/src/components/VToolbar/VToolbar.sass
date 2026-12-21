@@ -12,11 +12,11 @@
     max-width: 100%
     position: relative
     transition: $toolbar-transition
-    transition-property: height, width, transform, max-width, left, right, top, bottom, box-shadow
+    transition-property: height, width, transform, max-width, left, right, top, bottom, box-shadow, background-color
     width: 100%
 
     @media (prefers-reduced-motion: reduce)
-      transition-property: box-shadow
+      transition-property: box-shadow, background-color
 
     @include tools.border($toolbar-border...)
     @include tools.elevation($toolbar-elevation)
