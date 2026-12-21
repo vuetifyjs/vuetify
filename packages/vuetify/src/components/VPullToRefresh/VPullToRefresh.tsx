@@ -6,7 +6,7 @@ import { VIcon } from '@/components/VIcon'
 import { VProgressCircular } from '@/components/VProgressCircular'
 
 // Utilities
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { clamp, convertToUnit, genericComponent, getScrollParents, useRender } from '@/util'
 
 // Types
@@ -47,7 +47,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
     function onTouchstart (e: TouchEvent | MouseEvent) {
       if (refreshing.value || props.disabled) return
       touching.value = true
-      scrollParents = getScrollParents(containerRef.value)
+      scrollParents = getScrollParents(e.target as Element)
       touchstartY = 'clientY' in e ? e.clientY : e.touches[0].clientY
     }
 
@@ -56,7 +56,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
 
       const touchY = 'clientY' in e ? e.clientY : e.touches[0].clientY
 
-      if (!scrollParents[0]?.scrollTop) {
+      if (scrollParents.every(p => !p.scrollTop)) {
         touchDiff.value = touchY - touchstartY
       }
     }
@@ -77,17 +77,24 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
       }
     }
 
+    function restoreOverflow () {
+      scrollParentOverflows.forEach(([p, overflowX, overflowY]) => {
+        p.style.overflowX = overflowX
+        p.style.overflowY = overflowY
+      })
+      scrollParentOverflows = []
+    }
+
     watch(() => !!topOffset.value && !refreshing.value, stopScrolling => {
       if (stopScrolling) {
         scrollParentOverflows = scrollParents.map(p => [p, p.style.overflowX, p.style.overflowY])
         scrollParents.forEach(p => p.style.overflow = 'hidden')
       } else {
-        scrollParentOverflows.forEach(([p, overflowX, overflowY]) => {
-          p.style.overflowX = overflowX
-          p.style.overflowY = overflowY
-        })
+        restoreOverflow()
       }
     })
+
+    onScopeDispose(restoreOverflow)
 
     watch(topOffset, (newVal, oldVal) => {
       goingUp.value = newVal < oldVal

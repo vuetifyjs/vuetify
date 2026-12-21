@@ -53,4 +53,43 @@ describe('VPullToRefresh', () => {
     expect(parent.style.overflow).toBe('')
     expect(parent.style.overflowY).toBe('scroll')
   })
+
+  it('should not refresh while an inner scroller is scrolled down', async () => {
+    const onLoad = vi.fn()
+
+    render(() => (
+      <VPullToRefresh onLoad={ onLoad }>
+        <div data-testid="inner" style="height: 200px; overflow-y: auto">
+          <div data-testid="row" style="height: 1000px" />
+        </div>
+      </VPullToRefresh>
+    ))
+
+    screen.getByTestId('inner').scrollTop = 300
+    pull(screen.getByTestId('row'), 100)
+    expect(onLoad).not.toHaveBeenCalled()
+  })
+
+  it('should restore the inline overflow when unmounted mid-pull', async () => {
+    const show = ref(true)
+
+    render(() => (
+      <div data-testid="parent" style="height: 200px; overflow-y: auto">
+        { show.value && (
+          <VPullToRefresh>
+            <div style="height: 1000px" />
+          </VPullToRefresh>
+        )}
+      </div>
+    ))
+
+    const el = screen.getByCSS('.v-pull-to-refresh')
+    el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientY: 0 }))
+    el.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientY: 100 }))
+    await nextTick()
+
+    show.value = false
+    await nextTick()
+    expect(screen.getByTestId('parent').style.overflow).toBe('')
+  })
 })
