@@ -58,6 +58,22 @@ Not all components have a default transition that animates height when changing 
 
 :::
 
+#### Customizing density
+
+Use [global defaults](/features/global-configuration/) to choose an existing density, such as `VTextField: { density: 'compact' }`. To change how much space each density uses, configure the component's [SASS variables](/features/sass-variables/#usage) instead.
+
+For example, text fields use `$input-density`. Its values are multiples of `$spacer` (4px by default), not target heights. This example reduces the input control height by 4px for **comfortable** and 8px for **compact**, relative to **default**:
+
+```scss { resource="src/styles/settings.scss" }
+@use 'vuetify/settings' with (
+  $input-density: (
+    'default': 0,
+    'comfortable': -1,
+    'compact': -2,
+  ),
+);
+```
+
 ### Combined
 
 Combine the **size** and **density** props to easily change the overall size of a component.
