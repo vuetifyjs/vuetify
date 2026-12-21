@@ -1378,6 +1378,27 @@ describe('VSelect', () => {
     expect(screen.getByCSS('.v-select .v-field')).not.toHaveClass('v-field--focused')
   })
 
+  it('should reference the label from input and listbox only when it is rendered', async () => {
+    render(() => (
+      <div>
+        <VSelect items={ items } aria-label="Unlabeled" menu />
+        <VSelect items={ items } label="Labeled" menu />
+      </div>
+    ))
+
+    await expect.poll(() => screen.queryAllByRole('listbox')).toHaveLength(2)
+
+    const [unlabeled, labeled] = screen.getAllByRole('combobox')
+    expect(unlabeled).not.toHaveAttribute('aria-labelledby')
+    expect(labeled).toHaveAttribute('aria-labelledby')
+
+    const references = [...document.querySelectorAll('[aria-labelledby]')]
+    expect(references).toHaveLength(2)
+    for (const element of references) {
+      expect(document.getElementById(element.getAttribute('aria-labelledby')!)).toHaveTextContent('Labeled')
+    }
+  })
+
   it('should release focus on a single click outside on a non-focusable area', async () => {
     render(() => (
       <div>

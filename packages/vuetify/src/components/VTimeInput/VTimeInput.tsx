@@ -370,7 +370,7 @@ export const VTimeInput = genericComponent<VTimeInputSlots>()({
                   openOnClick={ false }
                   { ...props.menuProps }
                   activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
-                  contentProps={{ role: 'dialog', 'aria-labelledby': `${id.value}-label`, ...props.menuProps?.contentProps }}
+                  contentProps={{ role: 'dialog', 'aria-labelledby': props.label || slots.label ? `${id.value}-label` : undefined, ...props.menuProps?.contentProps }}
                 >
                   <VConfirmEdit
                     { ...confirmEditProps }
