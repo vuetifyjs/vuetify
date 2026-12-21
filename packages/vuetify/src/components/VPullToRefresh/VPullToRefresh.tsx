@@ -6,7 +6,7 @@ import { VIcon } from '@/components/VIcon'
 import { VProgressCircular } from '@/components/VProgressCircular'
 
 // Utilities
-import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
+import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 import { clamp, convertToUnit, genericComponent, getScrollParents, useRender } from '@/util'
 
 // Types
@@ -35,7 +35,6 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
     let scrollParentOverflows: [HTMLElement, string, string][] = []
 
     const touchDiff = shallowRef(0)
-    const containerRef = ref<HTMLElement>()
 
     const refreshing = shallowRef(false)
     const goingUp = shallowRef(false)
@@ -113,7 +112,6 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
           onMouseup={ onTouchend }
           onMouseleave={ onTouchend }
           onMousemove={ onTouchmove }
-          ref={ containerRef }
         >
           <div
             class={[
