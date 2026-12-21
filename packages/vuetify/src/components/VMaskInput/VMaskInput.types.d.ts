@@ -40,6 +40,7 @@ export interface VMaskInputProps {
   id?: string
   indentDetails?: boolean
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   loading?: string | boolean
   mask?: MaskPattern | ((value: string) => MaskPattern) | MaskOptions
   maxErrors?: string | number
@@ -98,6 +99,7 @@ type VMaskInputDefaultKeys =
   | 'focused'
   | 'glow'
   | 'indentDetails'
+  | 'labelVariant'
   | 'maxErrors'
   | 'messages'
   | 'persistentClear'

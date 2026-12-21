@@ -70,6 +70,7 @@ export interface VColorInputProps {
   id?: string
   indentDetails?: boolean
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   landscape?: boolean
   loading?: string | boolean
   maxErrors?: string | number
@@ -157,6 +158,7 @@ type VColorInputDefaultKeys =
   | 'hideSliders'
   | 'hideTitle'
   | 'indentDetails'
+  | 'labelVariant'
   | 'landscape'
   | 'maxErrors'
   | 'messages'

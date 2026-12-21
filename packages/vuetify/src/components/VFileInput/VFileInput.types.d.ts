@@ -49,6 +49,7 @@ export interface VFileInputProps {
   id?: string
   indentDetails?: boolean
   label?: string
+  labelVariant?: 'auto' | 'inline' | 'fixed' | 'adjacent'
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
@@ -105,6 +106,7 @@ type VFileInputDefaultKeys =
   | 'glow'
   | 'hideInput'
   | 'indentDetails'
+  | 'labelVariant'
   | 'maxErrors'
   | 'messages'
   | 'modelValue'

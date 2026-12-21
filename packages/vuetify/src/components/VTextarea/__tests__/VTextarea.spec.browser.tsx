@@ -71,6 +71,33 @@ describe('VTextarea', () => {
     expect(rows.value).toBe(2)
   })
 
+  it('should not change the auto-grow height when the label is adjacent', async () => {
+    await page.viewport(500, 500)
+    const value = 'one\ntwo\nthree\nfour'
+
+    render(() => (
+      <Application>
+        <VTextarea
+          autoGrow
+          rows="1"
+          maxRows="2"
+          variant="underlined"
+          label="Label"
+          labelVariant="adjacent"
+          modelValue={ value }
+        />
+        <VTextarea autoGrow rows="1" maxRows="2" variant="underlined" modelValue={ value } />
+      </Application>
+    ))
+
+    const [adjacent, unlabeled] = screen.getAllByCSS('textarea[rows]')
+
+    await expect.poll(() => (
+      unlabeled.scrollHeight > unlabeled.clientHeight &&
+      adjacent.offsetHeight === unlabeled.offsetHeight
+    )).toBe(true)
+  })
+
   it('should shrink when lines are removed', async () => {
     await page.viewport(500, 500)
     const model = ref('Lorem\nipsum\ndolor')
