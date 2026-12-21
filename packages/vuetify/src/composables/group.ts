@@ -193,7 +193,7 @@ export function useGroup (
     forceMandatoryValue()
 
     const index = items.findIndex(item => item.id === id)
-    items.splice(index, 1)
+    if (index > -1) items.splice(index, 1)
   }
 
   // If mandatory and nothing is selected, then select first non-disabled item
