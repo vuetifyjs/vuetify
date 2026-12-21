@@ -17,6 +17,7 @@ import { makeFocusProps } from '@/composables/focus'
 import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { useLocale } from '@/composables/locale'
+import { useMenuActivator } from '@/composables/menuActivator'
 import { closeWhenFocusLeaves, useOpenOnFocus } from '@/composables/openOnFocus'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { createSegmentedEdit } from '@/composables/segmentedMask'
@@ -143,6 +144,7 @@ export const VDateInput = genericComponent<new <
     )
 
     const menu = useProxiedModel(props, 'menu')
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
     const form = useForm(props)
     const isEditingInput = shallowRef(false)
     const isFocused = shallowRef(props.focused)
@@ -352,10 +354,14 @@ export const VDateInput = genericComponent<new <
           onClick:control={ onClick }
           onUpdate:modelValue={ onUpdateDisplayModel }
           onUpdate:focused={ event => isFocused.value = event }
+          role={ props.role ?? 'combobox' }
+          aria-haspopup="dialog"
+          aria-expanded={ ariaExpanded.value }
+          aria-controls={ ariaControls.value }
         >
           {{
             ...slots,
-            default: () => (
+            default: ({ id }) => (
               <>
                 { isFocused.value && !isReadonly.value && !!text.value && (
                   <div class="v-date-input__format-hint" aria-hidden="true">
@@ -367,6 +373,7 @@ export const VDateInput = genericComponent<new <
                 )}
 
                 <VMenu
+                  id={ menuId.value }
                   ref={ vMenuRef }
                   v-model={ menu.value }
                   activator="parent"
@@ -376,6 +383,8 @@ export const VDateInput = genericComponent<new <
                   closeOnContentClick={ false }
                   openOnClick={ false }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
+                  contentProps={{ role: 'dialog', 'aria-labelledby': `${id.value}-label`, ...props.menuProps?.contentProps }}
                 >
                   <VConfirmEdit
                     { ...confirmEditProps }

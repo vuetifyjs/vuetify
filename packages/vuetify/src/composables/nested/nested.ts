@@ -350,7 +350,7 @@ export const useNested = (
           nodeIds.add(id)
         }
 
-        parentId && id !== parentId && parents.value.set(id, parentId)
+        !isNullOrUndefined(parentId) && id !== parentId && parents.value.set(id, parentId)
 
         isDisabled && disabled.value.add(id)
         isGroup && children.value.set(id, [])
@@ -367,7 +367,7 @@ export const useNested = (
         children.value.delete(id)
         disabled.value.delete(id)
         const parent = parents.value.get(id)
-        if (parent) {
+        if (!isUndefined(parent)) {
           const list = children.value.get(parent) ?? []
           children.value.set(parent, list.filter(child => child !== id))
         }
