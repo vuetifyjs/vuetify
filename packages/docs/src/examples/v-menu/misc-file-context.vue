@@ -1,5 +1,5 @@
 <template>
-  <div class="text-center">
+  <v-container class="text-center">
     <v-menu
       :close-on-content-click="false"
       location="bottom center"
@@ -37,7 +37,7 @@
         </v-list>
       </v-card>
     </v-menu>
-  </div>
+  </v-container>
 </template>
 
 <example-meta lang="json">
