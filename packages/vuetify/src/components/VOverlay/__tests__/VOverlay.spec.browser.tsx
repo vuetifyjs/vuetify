@@ -347,5 +347,63 @@ describe('VOverlay', () => {
       await expect.poll(() => document.documentElement.classList.contains('v-overlay-scroll-blocked')).toBe(true)
       expect(screen.getByCSS('.v-overlay')).toHaveClass('v-overlay--scroll-blocked')
     })
+
+    it.each(['auto', 'scroll'])('should keep the page with overflow %s blocked until the last overlay closes', async overflow => {
+      const root = document.documentElement
+      root.style.overflowY = overflow
+
+      const first = ref(false)
+      const second = ref(false)
+      render(() => (
+        <div style="height: 300vh">
+          <VOverlay v-model={ first.value } data-testid="first" />
+          <VOverlay v-model={ second.value } data-testid="second" />
+        </div>
+      ))
+      root.scrollTop = 100
+
+      first.value = true
+      await expect.poll(() => screen.queryByTestId('first')).toHaveClass('v-overlay--scroll-blocked')
+      second.value = true
+      await expect.poll(() => screen.queryByTestId('second')).toHaveClass('v-overlay--scroll-blocked')
+
+      first.value = false
+      await expect.poll(() => screen.queryByTestId('first')).toBeNull()
+      expect(root).toHaveClass('v-overlay-scroll-blocked')
+
+      second.value = false
+      await expect.poll(() => screen.queryByTestId('second')).toBeNull()
+      expect(root).not.toHaveClass('v-overlay-scroll-blocked')
+      expect(root.scrollTop).toBe(100)
+    })
+
+    it('should keep a shared container blocked until the last contained overlay closes', async () => {
+      const first = ref(false)
+      const second = ref(false)
+      render(() => (
+        <div data-testid="container" style="position: relative; height: 200px; overflow-y: auto">
+          <div style="height: 1000px" />
+          <VOverlay v-model={ first.value } contained data-testid="first" />
+          <VOverlay v-model={ second.value } contained data-testid="second" />
+        </div>
+      ))
+      const container = screen.getByTestId('container')
+      container.scrollTop = 100
+
+      first.value = true
+      await expect.poll(() => container).toHaveClass('v-overlay-scroll-blocked')
+      second.value = true
+      await expect.poll(() => screen.queryByTestId('second')).toHaveClass('v-overlay--scroll-blocked')
+
+      first.value = false
+      await expect.poll(() => screen.queryByTestId('first')).toBeNull()
+      expect(container).toHaveClass('v-overlay-scroll-blocked')
+      expect(document.documentElement).not.toHaveClass('v-overlay-scroll-blocked')
+
+      second.value = false
+      await expect.poll(() => screen.queryByTestId('second')).toBeNull()
+      expect(container).not.toHaveClass('v-overlay-scroll-blocked')
+      expect(container.scrollTop).toBe(100)
+    })
   })
 })
