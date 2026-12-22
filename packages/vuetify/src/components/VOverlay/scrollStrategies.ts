@@ -1,10 +1,10 @@
 // Utilities
-import { effectScope, onScopeDispose, watchEffect } from 'vue'
+import { effectScope, onScopeDispose, shallowRef, watchEffect } from 'vue'
 import { requestNewFrame } from './requestNewFrame'
 import { convertToUnit, getScrollParents, hasScrollbar, IN_BROWSER, isFunction, propsFactory } from '@/util'
 
 // Types
-import type { EffectScope, PropType } from 'vue'
+import type { EffectScope, PropType, ShallowRef } from 'vue'
 import type {
   ScrollStrategyData,
   ScrollStrategyFunction,
@@ -32,7 +32,9 @@ export function useScrollStrategies (
   props: StrategyProps,
   data: ScrollStrategyData
 ) {
-  if (!IN_BROWSER) return
+  const isScrollBlocked = shallowRef(false)
+
+  if (!IN_BROWSER) return { isScrollBlocked }
 
   let scope: EffectScope | undefined
   watchEffect(async () => {
@@ -46,7 +48,7 @@ export function useScrollStrategies (
       if (isFunction(props.scrollStrategy)) {
         props.scrollStrategy(data, props, scope!)
       } else {
-        scrollStrategies[props.scrollStrategy]?.(data, props, scope!)
+        scrollStrategies[props.scrollStrategy]?.(data, props, scope!, isScrollBlocked)
       }
     })
   })
@@ -54,6 +56,8 @@ export function useScrollStrategies (
   onScopeDispose(() => {
     scope?.stop()
   })
+
+  return { isScrollBlocked }
 }
 
 function closeScrollStrategy (data: ScrollStrategyData) {
@@ -67,7 +71,12 @@ function closeScrollStrategy (data: ScrollStrategyData) {
 // Number of open overlays blocking each element
 const blockedElements = new WeakMap<Element, number>()
 
-function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
+function blockScrollStrategy (
+  data: ScrollStrategyData,
+  props: StrategyProps,
+  scope: EffectScope,
+  isScrollBlocked: ShallowRef<boolean>
+) {
   const offsetParent = data.root.value?.offsetParent
   const stopAt = props.contained ? offsetParent : undefined
   const target = getTargetEl(data.target.value, data.contentEl.value)
@@ -79,10 +88,7 @@ function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
   ])].filter(el => blockedElements.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
   const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
-  const scrollableParent = (el => isScrollParent(el) && el)(offsetParent || document.documentElement)
-  if (scrollableParent) {
-    data.root.value!.classList.add('v-overlay--scroll-blocked')
-  }
+  isScrollBlocked.value = isScrollParent(offsetParent || document.documentElement)
 
   scrollElements.forEach(el => {
     blockedElements.set(el, (blockedElements.get(el) ?? 0) + 1)
@@ -123,9 +129,8 @@ function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
 
       el.style.scrollBehavior = scrollBehavior
     })
-    if (scrollableParent) {
-      data.root.value!.classList.remove('v-overlay--scroll-blocked')
-    }
+    // When closing, the offset has to stay until the leave transition ends
+    if (data.isActive.value) isScrollBlocked.value = false
   })
 }
 
