@@ -241,11 +241,13 @@ export function sortItems<T extends InternalItem> (
       const sortB = getSortText(keyB, asTime)
 
       if (sortA.text !== sortB.text) {
-        if (sortA.empty && sortB.empty) return 0
+        if (sortA.empty && sortB.empty) continue
         if (sortA.empty) return -1
         if (sortB.empty) return 1
-        if (!isNaN(sortA.number) && !isNaN(sortB.number)) return sortA.number - sortB.number
-        return stringCollator.compare(sortA.text as string, sortB.text as string)
+        const result = !isNaN(sortA.number) && !isNaN(sortB.number)
+          ? sortA.number - sortB.number
+          : stringCollator.compare(sortA.text as string, sortB.text as string)
+        if (result) return result
       }
     }
 
