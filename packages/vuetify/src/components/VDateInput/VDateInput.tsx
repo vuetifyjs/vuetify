@@ -29,10 +29,11 @@ import { genericComponent, isFunction, omit, pick, propsFactory, useRender, wrap
 // Types
 import type { PropType } from 'vue'
 import type { VDateInputActionsSlot, VDateInputSlots } from './VDateInput.types'
-import type { VDatePickerProps } from '@/components/VDatePicker/VDatePicker.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VDatePickerEmits, VDatePickerProps } from '@/components/VDatePicker/VDatePicker.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { GenericProps } from '@/util'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VDateInputActionsSlot, VDateInputSlots }
 
@@ -46,13 +47,13 @@ export const makeVDateInputProps = propsFactory({
     default: 'bottom start',
   },
   menu: Boolean,
-  menuProps: Object as PropType<VMenuProps>,
+  menuProps: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   openOnFocus: Boolean,
   updateOn: {
     type: Array as PropType<('blur' | 'enter')[]>,
     default: () => ['blur', 'enter'],
   },
-  pickerProps: Object as PropType<VDatePickerProps>,
+  pickerProps: Object as PropType<WithListeners<VDatePickerProps, VDatePickerEmits>>,
 
   ...makeDateFormatProps(),
   ...makeDisplayProps({

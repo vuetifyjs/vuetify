@@ -33,7 +33,8 @@ import { createRange, genericComponent, omit, pick, propsFactory, useRender } fr
 import type { AllowedComponentProps, Component, PropType, TransitionProps } from 'vue'
 import type { VVideoSlots } from './VVideo.types'
 import type { VVideoControlsVariant } from './VVideoControls'
-import type { VVideoControlsProps } from '@/components/VVideo/VVideoControls.types'
+import type { VVideoControlsEmits, VVideoControlsProps } from '@/components/VVideo/VVideoControls.types'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VVideoSlots }
 
@@ -78,7 +79,7 @@ export const makeVVideoProps = propsFactory({
     validator: (value: number) => Number.isFinite(value) && value >= 0,
   },
   controlsProps: {
-    type: Object as PropType<VVideoControlsProps & AllowedComponentProps>,
+    type: Object as PropType<WithListeners<VVideoControlsProps & AllowedComponentProps, VVideoControlsEmits>>,
   },
   rounded: [Boolean, Number, String, Array] as PropType<boolean | number | string | (boolean | number | string)[]>,
 
