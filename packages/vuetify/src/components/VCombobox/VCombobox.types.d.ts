@@ -11,7 +11,7 @@ import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ListItem } from '@/composables/list-items.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
-import type { EmitsToProps, GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { GenericProps, VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 import type { ItemType, SelectItemKey, ValueComparator } from '@/util/shared.types'
 
 export type Value <T, ReturnObject extends boolean, Multiple extends boolean> =
@@ -79,14 +79,14 @@ export interface VComboboxProps<Item = Record<string, any>> {
   itemType?: SelectItemKey<Item>
   itemValue?: SelectItemKey<Item>
   label?: string
-  listProps?: VListProps & EmitsToProps<VListEmits>
+  listProps?: WithListeners<VListProps, VListEmits>
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
   menu?: boolean
   menuElevation?: string | number
   menuIcon?: IconValue
-  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
+  menuProps?: WithListeners<VMenuProps, VMenuEmits>
   messages?: string | readonly string[]
   minWidth?: string | number
   modelModifiers?: Record<string, boolean>

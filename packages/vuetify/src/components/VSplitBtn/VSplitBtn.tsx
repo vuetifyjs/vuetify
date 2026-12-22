@@ -19,7 +19,7 @@ import { genericComponent, omit, propsFactory, useRender } from '@/util'
 import type { PropType } from 'vue'
 import type { VSplitBtnSlots } from './VSplitBtn.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
-import type { EmitsToProps } from '@/util/defineComponent.types'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VSplitBtnSlots }
 
@@ -36,7 +36,7 @@ export const makeVSplitBtnProps = propsFactory({
     type: String,
     default: '$vuetify.splitBtn.menu',
   },
-  menuProps: Object as PropType<VMenuProps & EmitsToProps<VMenuEmits>>,
+  menuProps: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   prependIcon: IconValue,
   text: [String, Number],
 

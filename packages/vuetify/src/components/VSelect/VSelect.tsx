@@ -60,7 +60,7 @@ import type { VSelectGeneric } from './VSelect.types'
 import type { VListEmits, VListProps } from '@/components/VList/VList.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { ListItem } from '@/composables/list-items'
-import type { EmitsToProps } from '@/util/defineComponent.types'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export const makeSelectProps = propsFactory({
   chips: Boolean,
@@ -70,7 +70,7 @@ export const makeSelectProps = propsFactory({
   hideNoData: Boolean,
   hideSelected: Boolean,
   listProps: {
-    type: Object as PropType<VListProps & EmitsToProps<VListEmits>>,
+    type: Object as PropType<WithListeners<VListProps, VListEmits>>,
   },
   menu: Boolean,
   /** @deprecated use menuProps.contentClass instead */
@@ -80,7 +80,7 @@ export const makeSelectProps = propsFactory({
     default: '$dropdown',
   },
   menuProps: {
-    type: Object as PropType<VMenuProps & EmitsToProps<VMenuEmits>>,
+    type: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   },
   multiple: Boolean,
   noDataText: {

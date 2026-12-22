@@ -10,7 +10,7 @@ import type { FilterProps } from '@/composables/filter.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ListItem } from '@/composables/list-items.types'
-import type { DefaultKeysOf, EmitsToProps, GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { DefaultKeysOf, GenericProps, VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 import type { SelectItemKey, ValueComparator } from '@/util/shared.types'
 
 export interface VSelectBaseProps<Item = Record<string, any>> {
@@ -28,12 +28,12 @@ export interface VSelectBaseProps<Item = Record<string, any>> {
   itemTitle?: SelectItemKey<Item>
   itemType?: SelectItemKey<Item>
   itemValue?: SelectItemKey<Item>
-  listProps?: VListProps & EmitsToProps<VListEmits>
+  listProps?: WithListeners<VListProps, VListEmits>
   menu?: boolean
   /** @deprecated use menuProps.contentClass instead */
   menuElevation?: string | number
   menuIcon?: IconValue
-  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
+  menuProps?: WithListeners<VMenuProps, VMenuEmits>
   multiple?: boolean
   noAutoScroll?: boolean
   noDataText?: string

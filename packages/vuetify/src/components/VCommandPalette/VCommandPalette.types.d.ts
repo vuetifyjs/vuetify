@@ -9,7 +9,7 @@ import type { OverlaySlots } from '@/components/VOverlay/VOverlay.types'
 import type { Density } from '@/composables/density.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
 import type { Anchor } from '@/util/anchor.types'
-import type { EmitsToProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 
 export type VCommandPaletteSlots = {
   activator: OverlaySlots['activator']
@@ -54,7 +54,7 @@ export interface VCommandPaletteProps {
   ignoreAccents?: IgnoreAccents
   inputIcon?: string
   items?: VCommandPaletteItem[]
-  listProps?: VListProps & EmitsToProps<VListEmits>
+  listProps?: WithListeners<VListProps, VListEmits>
   location?: Anchor
   locationStrategy?: 'static' | 'connected' | LocationStrategyFunction
   maxHeight?: string | number

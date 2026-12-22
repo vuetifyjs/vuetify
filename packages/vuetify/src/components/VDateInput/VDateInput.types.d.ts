@@ -12,7 +12,7 @@ import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
 import type { Anchor } from '@/util/anchor.types'
-import type { EmitsToProps, GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { GenericProps, VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 import type { JSXComponent } from '@/util/shared.types'
 
 export type VDateInputSlots = Omit<VTextFieldSlots, 'default'> &
@@ -88,7 +88,7 @@ export interface VDateInputProps {
   maxErrors?: string | number
   maxWidth?: string | number
   menu?: boolean
-  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
+  menuProps?: WithListeners<VMenuProps, VMenuEmits>
   messages?: string | readonly string[]
   min?: unknown
   minWidth?: string | number

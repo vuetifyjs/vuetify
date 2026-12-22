@@ -2,7 +2,7 @@
 import type { VBtnGroup, VBtnGroupProps } from '@/components/VBtnGroup/VBtnGroup.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { IconValue } from '@/composables/icons.types'
-import type { DefaultKeysOf, EmitsToProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { DefaultKeysOf, VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 
 export type VSplitBtnSlots = {
   default: never
@@ -16,7 +16,7 @@ export interface VSplitBtnProps extends Omit<VBtnGroupProps, 'connected' | 'dire
   menu?: boolean
   menuIcon?: IconValue
   menuLabel?: string
-  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
+  menuProps?: WithListeners<VMenuProps, VMenuEmits>
   prependIcon?: IconValue
   text?: string | number
 }

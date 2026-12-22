@@ -8,7 +8,7 @@ import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
 import type { Variant } from '@/composables/variant.types'
-import type { EmitsToProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 import type { JSXComponent } from '@/util/shared.types'
 
 export type VColorInputSlots = Omit<VTextFieldSlots, 'default'> & {
@@ -74,7 +74,7 @@ export interface VColorInputProps {
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
-  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
+  menuProps?: WithListeners<VMenuProps, VMenuEmits>
   messages?: string | readonly string[]
   minWidth?: string | number
   mode?: ColorPickerMode

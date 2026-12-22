@@ -108,6 +108,8 @@ export type EmitsToProps<T extends EmitsOptions> = T extends string[]
     }
     : {}
 
+export type WithListeners<Props, Emits extends EmitsOptions> = Props & EmitsToProps<Emits>
+
 export type PublicProps =
   & VNodeProps
   & AllowedComponentProps

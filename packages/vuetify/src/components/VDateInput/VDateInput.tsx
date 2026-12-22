@@ -33,7 +33,7 @@ import type { VDatePickerProps } from '@/components/VDatePicker/VDatePicker.type
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { GenericProps } from '@/util'
-import type { EmitsToProps } from '@/util/defineComponent.types'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VDateInputActionsSlot, VDateInputSlots }
 
@@ -47,7 +47,7 @@ export const makeVDateInputProps = propsFactory({
     default: 'bottom start',
   },
   menu: Boolean,
-  menuProps: Object as PropType<VMenuProps & EmitsToProps<VMenuEmits>>,
+  menuProps: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   openOnFocus: Boolean,
   updateOn: {
     type: Array as PropType<('blur' | 'enter')[]>,
