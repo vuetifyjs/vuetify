@@ -68,8 +68,11 @@ function closeScrollStrategy (data: ScrollStrategyData) {
   bindScroll(getTargetEl(data.target.value, data.contentEl.value), onScroll)
 }
 
-// Number of open overlays blocking each element
-const blockedElements = new WeakMap<Element, number>()
+const locks = new WeakMap<Element, number>()
+
+function isScrollParent (el?: Element | null) {
+  return hasScrollbar(el) || locks.has(el!)
+}
 
 function blockScrollStrategy (
   data: ScrollStrategyData,
@@ -80,18 +83,16 @@ function blockScrollStrategy (
   const offsetParent = data.root.value?.offsetParent
   const stopAt = props.contained ? offsetParent : undefined
   const target = getTargetEl(data.target.value, data.contentEl.value)
-  // hasScrollbar is false for elements that are already blocked
-  const isScrollParent = (el?: Element | null) => hasScrollbar(el) || blockedElements.has(el!)
   const scrollElements = [...new Set([
     ...getScrollParents(target, stopAt, isScrollParent),
     ...getScrollParents(data.contentEl.value, stopAt, isScrollParent),
-  ])].filter(el => blockedElements.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
+  ])].filter(el => locks.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
   const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
   isScrollBlocked.value = isScrollParent(offsetParent || document.documentElement)
 
   scrollElements.forEach(el => {
-    blockedElements.set(el, (blockedElements.get(el) ?? 0) + 1)
+    locks.set(el, (locks.get(el) ?? 0) + 1)
     if (el.classList.contains('v-overlay-scroll-blocked')) return
 
     el.style.setProperty('--v-body-scroll-x', convertToUnit(-el.scrollLeft))
@@ -106,12 +107,12 @@ function blockScrollStrategy (
 
   onScopeDispose(() => {
     scrollElements.forEach(el => {
-      const count = blockedElements.get(el)! - 1
+      const count = locks.get(el)! - 1
       if (count) {
-        blockedElements.set(el, count)
+        locks.set(el, count)
         return
       }
-      blockedElements.delete(el)
+      locks.delete(el)
 
       const x = parseFloat(el.style.getPropertyValue('--v-body-scroll-x'))
       const y = parseFloat(el.style.getPropertyValue('--v-body-scroll-y'))

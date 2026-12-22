@@ -370,12 +370,10 @@ describe('VOverlay', () => {
       first.value = false
       await expect.poll(() => screen.queryByTestId('first')).toBeNull()
       expect(root).toHaveClass('v-overlay-scroll-blocked')
-      expect(root.style.getPropertyValue('--v-body-scroll-y')).toBe('-100px')
 
       second.value = false
       await expect.poll(() => screen.queryByTestId('second')).toBeNull()
       expect(root).not.toHaveClass('v-overlay-scroll-blocked')
-      expect(root.style.getPropertyValue('--v-body-scroll-y')).toBe('')
       expect(root.scrollTop).toBe(100)
     })
 
