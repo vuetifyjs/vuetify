@@ -1,14 +1,14 @@
 // Types
 import type { StyleValue } from 'vue'
 import type { ColorPickerMode, VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { Density } from '@/composables/density.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
 import type { Variant } from '@/composables/variant.types'
-import type { VuetifyComponent } from '@/util/defineComponent.types'
+import type { EmitsToProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { JSXComponent } from '@/util/shared.types'
 
 export type VColorInputSlots = Omit<VTextFieldSlots, 'default'> & {
@@ -74,7 +74,7 @@ export interface VColorInputProps {
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
-  menuProps?: VMenuProps
+  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
   messages?: string | readonly string[]
   minWidth?: string | number
   mode?: ColorPickerMode

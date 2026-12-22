@@ -1,8 +1,8 @@
 // Types
 import type { IgnoreAccents } from '@vuetify/v0'
 import type { Ref, ShallowRef, StyleValue, WritableComputedRef } from 'vue'
-import type { VListProps } from '@/components/VList/VList.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VListEmits, VListProps } from '@/components/VList/VList.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VSelectSlots } from '@/components/VSelect/VSelect.types'
 import type { VTextField } from '@/components/VTextField/VTextField.types'
 import type { Density } from '@/composables/density.types'
@@ -11,7 +11,7 @@ import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ListItem } from '@/composables/list-items.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
-import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { EmitsToProps, GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { ItemType, SelectItemKey, ValueComparator } from '@/util/shared.types'
 
 export type Value <T, ReturnObject extends boolean, Multiple extends boolean> =
@@ -77,14 +77,14 @@ export interface VAutocompleteProps<Item = Record<string, any>> {
   itemType?: SelectItemKey<Item>
   itemValue?: SelectItemKey<Item>
   label?: string
-  listProps?: VListProps
+  listProps?: VListProps & EmitsToProps<VListEmits>
   loading?: string | boolean
   maxErrors?: string | number
   maxWidth?: string | number
   menu?: boolean
   menuElevation?: string | number
   menuIcon?: IconValue
-  menuProps?: VMenuProps
+  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
   messages?: string | readonly string[]
   minWidth?: string | number
   modelModifiers?: Record<string, boolean>

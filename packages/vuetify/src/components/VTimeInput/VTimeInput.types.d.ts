@@ -1,12 +1,12 @@
 // Types
 import type { VConfirmEdit, VConfirmEditProps } from '@/components/VConfirmEdit/VConfirmEdit.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldProps, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { VTimePicker, VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
 import type { DisplayBreakpoint } from '@/composables/display.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { Anchor } from '@/util/anchor.types'
-import type { DefaultKeysOf, VuetifyComponent } from '@/util/defineComponent.types'
+import type { DefaultKeysOf, EmitsToProps, VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VTimeInputActionsSlot = {
   save: () => void
@@ -28,7 +28,7 @@ export interface VTimeInputProps extends ConfirmEditProps, TextFieldProps, Picke
   format?: 'ampm' | '24hr'
   location?: Anchor
   menu?: boolean
-  menuProps?: VMenuProps
+  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
   mobile?: boolean | null
   mobileBreakpoint?: number | DisplayBreakpoint
   openOnFocus?: boolean

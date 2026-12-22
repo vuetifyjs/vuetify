@@ -2,14 +2,14 @@
 import type { IgnoreAccents } from '@vuetify/v0'
 import type { Component, ComponentPublicInstance, StyleValue, TransitionProps } from 'vue'
 import type { VCommandPaletteItem } from '@/components/VCommandPalette/commandPalette.types'
-import type { VListChildrenSlots, VListProps } from '@/components/VList/VList.types'
+import type { VListChildrenSlots, VListEmits, VListProps } from '@/components/VList/VList.types'
 import type { LocationStrategyFunction } from '@/components/VOverlay/locationStrategies.types'
 import type { ScrollStrategyFunction } from '@/components/VOverlay/scrollStrategies.types'
 import type { OverlaySlots } from '@/components/VOverlay/VOverlay.types'
 import type { Density } from '@/composables/density.types'
 import type { FilterFunction, FilterKeyFunctions, FilterKeys, FilterMode } from '@/composables/filter.types'
 import type { Anchor } from '@/util/anchor.types'
-import type { VuetifyComponent } from '@/util/defineComponent.types'
+import type { EmitsToProps, VuetifyComponent } from '@/util/defineComponent.types'
 
 export type VCommandPaletteSlots = {
   activator: OverlaySlots['activator']
@@ -54,7 +54,7 @@ export interface VCommandPaletteProps {
   ignoreAccents?: IgnoreAccents
   inputIcon?: string
   items?: VCommandPaletteItem[]
-  listProps?: VListProps
+  listProps?: VListProps & EmitsToProps<VListEmits>
   location?: Anchor
   locationStrategy?: 'static' | 'connected' | LocationStrategyFunction
   maxHeight?: string | number

@@ -3,7 +3,7 @@ import type { StyleValue } from 'vue'
 import type { VDatePicker, VDatePickerProps, VDatePickerSlots } from '@/components/VDatePicker/VDatePicker.types'
 import type { ControlVariant } from '@/components/VDatePicker/VDatePickerControls.types'
 import type { DatePickerEventColors, DatePickerEvents } from '@/components/VDatePicker/VDatePickerMonth.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { CalendarWeekdays } from '@/composables/calendar.types'
 import type { Density } from '@/composables/density.types'
@@ -12,7 +12,7 @@ import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { ValidateOn, ValidationResult } from '@/composables/validation.types'
 import type { Anchor } from '@/util/anchor.types'
-import type { GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
+import type { EmitsToProps, GenericProps, VuetifyComponent } from '@/util/defineComponent.types'
 import type { JSXComponent } from '@/util/shared.types'
 
 export type VDateInputSlots = Omit<VTextFieldSlots, 'default'> &
@@ -88,7 +88,7 @@ export interface VDateInputProps {
   maxErrors?: string | number
   maxWidth?: string | number
   menu?: boolean
-  menuProps?: VMenuProps
+  menuProps?: VMenuProps & EmitsToProps<VMenuEmits>
   messages?: string | readonly string[]
   min?: unknown
   minWidth?: string | number
