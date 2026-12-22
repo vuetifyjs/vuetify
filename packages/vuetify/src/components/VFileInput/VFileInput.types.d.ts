@@ -21,6 +21,7 @@ export interface VFileInputProps {
   active?: boolean
   appendIcon?: IconValue
   appendInnerIcon?: IconValue
+  autofocus?: boolean
   baseColor?: string
   bgColor?: string
   centerAffix?: boolean
@@ -87,6 +88,7 @@ export interface VFileInputProps {
 
 type VFileInputDefaultKeys =
   | 'active'
+  | 'autofocus'
   | 'centerAffix'
   | 'chips'
   | 'clearable'
