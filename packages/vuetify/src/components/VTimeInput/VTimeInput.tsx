@@ -33,7 +33,7 @@ import type { VTimeInputActionsSlot, VTimeInputSlots } from './VTimeInput.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { VTimePickerViewMode } from '@/components/VTimePicker/shared'
-import type { VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
+import type { VTimePickerEmits, VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
 import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VTimeInputActionsSlot, VTimeInputSlots }
@@ -57,7 +57,7 @@ export const makeVTimeInputProps = propsFactory({
     type: Array as PropType<('blur' | 'enter')[]>,
     default: () => ['blur', 'enter'],
   },
-  pickerProps: Object as PropType<VTimePickerProps>,
+  pickerProps: Object as PropType<WithListeners<VTimePickerProps, VTimePickerEmits>>,
 
   ...makeDisplayProps({
     mobile: null,

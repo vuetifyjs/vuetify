@@ -2,7 +2,7 @@
 import type { VConfirmEdit, VConfirmEditProps } from '@/components/VConfirmEdit/VConfirmEdit.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldProps, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
-import type { VTimePicker, VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
+import type { VTimePicker, VTimePickerEmits, VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
 import type { DisplayBreakpoint } from '@/composables/display.types'
 import type { ForwardRefs } from '@/composables/forwardRefs.types'
 import type { Anchor } from '@/util/anchor.types'
@@ -32,7 +32,7 @@ export interface VTimeInputProps extends ConfirmEditProps, TextFieldProps, Picke
   mobile?: boolean | null
   mobileBreakpoint?: number | DisplayBreakpoint
   openOnFocus?: boolean
-  pickerProps?: VTimePickerProps
+  pickerProps?: WithListeners<VTimePickerProps, VTimePickerEmits>
   updateOn?: ('blur' | 'enter')[]
 }
 

@@ -23,7 +23,7 @@ import { genericComponent, omit, propsFactory, useRender } from '@/util'
 // Types
 import type { PropType } from 'vue'
 import type { VColorInputActionsSlot, VColorInputSlots } from './VColorInput.types'
-import type { VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
+import type { VColorPickerEmits, VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { WithListeners } from '@/util/defineComponent.types'
 
@@ -50,7 +50,7 @@ export const makeVColorInputProps = propsFactory({
     type: String as PropType<VAvatar['$props']['variant']>,
     default: 'text',
   },
-  pickerProps: Object as PropType<VColorPickerProps>,
+  pickerProps: Object as PropType<WithListeners<VColorPickerProps, VColorPickerEmits>>,
 
   ...makeFocusProps(),
   ...makeVConfirmEditProps(),

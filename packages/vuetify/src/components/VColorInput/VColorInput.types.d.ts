@@ -1,6 +1,6 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { ColorPickerMode, VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
+import type { ColorPickerMode, VColorPickerEmits, VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { VTextField, VTextFieldSlots } from '@/components/VTextField/VTextField.types'
 import type { Density } from '@/composables/density.types'
@@ -94,7 +94,7 @@ export interface VColorInputProps {
   persistentCounter?: boolean
   persistentHint?: boolean
   persistentPlaceholder?: boolean
-  pickerProps?: VColorPickerProps
+  pickerProps?: WithListeners<VColorPickerProps, VColorPickerEmits>
   pipIcon?: string
   pipLocation?: 'prepend' | 'append' | 'prepend-inner' | 'append-inner'
   pipVariant?: Variant

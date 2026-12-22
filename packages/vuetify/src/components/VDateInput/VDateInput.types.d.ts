@@ -1,6 +1,6 @@
 // Types
 import type { StyleValue } from 'vue'
-import type { VDatePicker, VDatePickerProps, VDatePickerSlots } from '@/components/VDatePicker/VDatePicker.types'
+import type { VDatePicker, VDatePickerEmits, VDatePickerProps, VDatePickerSlots } from '@/components/VDatePicker/VDatePicker.types'
 import type { ControlVariant } from '@/components/VDatePicker/VDatePickerControls.types'
 import type { DatePickerEventColors, DatePickerEvents } from '@/components/VDatePicker/VDatePickerMonth.types'
 import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
@@ -115,7 +115,7 @@ export interface VDateInputProps {
   persistentCounter?: boolean
   persistentHint?: boolean
   persistentPlaceholder?: boolean
-  pickerProps?: VDatePickerProps
+  pickerProps?: WithListeners<VDatePickerProps, VDatePickerEmits>
   placeholder?: string
   position?: 'fixed' | 'relative' | 'absolute' | 'static' | 'sticky'
   prefix?: string
