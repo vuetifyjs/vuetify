@@ -64,21 +64,30 @@ function closeScrollStrategy (data: ScrollStrategyData) {
   bindScroll(getTargetEl(data.target.value, data.contentEl.value), onScroll)
 }
 
+// Number of open overlays blocking each element
+const blockedElements = new WeakMap<Element, number>()
+
 function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
   const offsetParent = data.root.value?.offsetParent
+  const stopAt = props.contained ? offsetParent : undefined
   const target = getTargetEl(data.target.value, data.contentEl.value)
+  // hasScrollbar is false for elements that are already blocked
+  const isScrollParent = (el?: Element | null) => hasScrollbar(el) || blockedElements.has(el!)
   const scrollElements = [...new Set([
-    ...getScrollParents(target, props.contained ? offsetParent : undefined),
-    ...getScrollParents(data.contentEl.value, props.contained ? offsetParent : undefined),
-  ])].filter(el => !el.classList.contains('v-overlay-scroll-blocked'))
+    ...getScrollParents(target, stopAt, isScrollParent),
+    ...getScrollParents(data.contentEl.value, stopAt, isScrollParent),
+  ])].filter(el => blockedElements.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
   const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
-  const scrollableParent = (el => hasScrollbar(el) && el)(offsetParent || document.documentElement)
+  const scrollableParent = (el => isScrollParent(el) && el)(offsetParent || document.documentElement)
   if (scrollableParent) {
     data.root.value!.classList.add('v-overlay--scroll-blocked')
   }
 
-  scrollElements.forEach((el, i) => {
+  scrollElements.forEach(el => {
+    blockedElements.set(el, (blockedElements.get(el) ?? 0) + 1)
+    if (el.classList.contains('v-overlay-scroll-blocked')) return
+
     el.style.setProperty('--v-body-scroll-x', convertToUnit(-el.scrollLeft))
     el.style.setProperty('--v-body-scroll-y', convertToUnit(-el.scrollTop))
 
@@ -90,7 +99,14 @@ function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
   })
 
   onScopeDispose(() => {
-    scrollElements.forEach((el, i) => {
+    scrollElements.forEach(el => {
+      const count = blockedElements.get(el)! - 1
+      if (count) {
+        blockedElements.set(el, count)
+        return
+      }
+      blockedElements.delete(el)
+
       const x = parseFloat(el.style.getPropertyValue('--v-body-scroll-x'))
       const y = parseFloat(el.style.getPropertyValue('--v-body-scroll-y'))
 
