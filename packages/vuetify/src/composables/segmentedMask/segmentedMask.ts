@@ -73,7 +73,7 @@ export function maskSegmentsFrom (
   let complete = true
 
   const parts: SegmentParts = {}
-  const limited: { segment: ValueSegment, at: number }[] = []
+  const limited: { segment: ValueSegment, digits: string, at: number }[] = []
 
   for (let i = 0; i < segments.length; i++) {
     const segment = segments[i]
@@ -119,11 +119,13 @@ export function maskSegmentsFrom (
 
     if (pending) gaps = true
 
-    parts[segment.key] = digits
+    // a section the caret is still inside of cannot limit the others yet, e.g. 0 typed over 12 is not February
+    if (caret <= start || caret >= section.end) parts[segment.key] = digits
+
     result += pending + digits
     pending = ''
 
-    if (segment.softMax) limited.push({ segment, at: result.length - digits.length })
+    if (segment.softMax) limited.push({ segment, digits, at: result.length - digits.length })
 
     width = base + digits.length
 
@@ -146,8 +148,7 @@ export function maskSegmentsFrom (
   }
 
   // a section read before the one that narrows it is capped afterwards, e.g. 31.04 is April 30th
-  for (const { segment, at } of limited) {
-    const digits = parts[segment.key]
+  for (const { segment, digits, at } of limited) {
     const limit = segment.softMax!(parts)
 
     if (Number(digits) <= limit) continue

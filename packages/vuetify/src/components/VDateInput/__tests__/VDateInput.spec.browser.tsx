@@ -1210,6 +1210,123 @@ describe('VDateInput', () => {
     })
 
     it.each([
+      { inputFormat: 'mm/dd/yyyy', date: '2027-12-31', caret: 0, typing: '03', steps: ['02/31/2027', '03/31/2027'] },
+      { inputFormat: 'dd.mm.yyyy', date: '2027-12-31', caret: 3, typing: '03', steps: ['31.02.2027', '31.03.2027'] },
+      { inputFormat: 'yyyy-mm-dd', date: '2027-12-31', caret: 5, typing: '03', steps: ['2027-02-31', '2027-03-31'] },
+      { inputFormat: 'mm/dd/yyyy', date: '2027-12-31', caret: 0, typing: '02', steps: ['02/31/2027', '02/28/2027'] },
+      { inputFormat: 'mm/dd/yyyy', date: '2027-03-31', caret: 0, typing: '04', steps: ['03/31/2027', '04/30/2027'] },
+      // the year goes through 1994, which has no February 29th
+      {
+        inputFormat: 'mm/dd/yyyy',
+        date: '2024-02-29',
+        caret: 6,
+        typing: '1996',
+        steps: ['02/29/1024', '02/29/1924', '02/29/1994', '02/29/1996'],
+      },
+    ])('should wait for $typing typed at $caret of $inputFormat before capping the day', async ({
+      inputFormat, date, caret, typing, steps,
+    }) => {
+      const { element } = render(() => <VDateInput inputFormat={ inputFormat } modelValue={ date } />)
+
+      await userEvent.click(element)
+      const input = screen.getByCSS('input') as HTMLInputElement
+      input.setSelectionRange(caret, caret)
+
+      for (const [i, step] of steps.entries()) {
+        await userEvent.keyboard(typing[i])
+        expect(input).toHaveValue(step)
+      }
+    })
+
+    it('should wait for the month of an rtl field before capping the day', async () => {
+      const { element } = render(() => <VDateInput modelValue="2027-12-31" />, null, {
+        locale: { locale: 'en', rtl: { en: true } },
+      })
+
+      await userEvent.click(element)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      input.setSelectionRange(0, 0)
+      await userEvent.keyboard('0')
+      expect(input).toHaveValue('02/31/2027')
+
+      await userEvent.keyboard('3')
+      expect(input).toHaveValue('03/31/2027')
+    })
+
+    it('should keep the hint for the end of a range while its start is typed over', async () => {
+      const { element } = render(() => <VDateInput multiple="range" />)
+
+      await userEvent.click(element)
+      const input = screen.getByCSS('input') as HTMLInputElement
+      await userEvent.keyboard('12312027')
+
+      const hint = screen.getByCSS('.v-date-input__format-hint')
+      expect(hint).toHaveTextContent('12/31/2027 - mm/dd/yyyy')
+
+      input.setSelectionRange(0, 0)
+      await userEvent.keyboard('0')
+      expect(hint).toHaveTextContent('02/31/2027 - mm/dd/yyyy')
+    })
+
+    it.each([
+      { leave: 'with an arrow', keys: '{ArrowRight}' },
+      { leave: 'with enter', keys: '{Enter}' },
+      { leave: 'by leaving the field', keys: '{Tab}' },
+    ])('should cap the day of a month left $leave', async ({ keys }) => {
+      const model = ref(new Date(2027, 11, 31))
+      const { element } = render(() => <VDateInput v-model={ model.value } />)
+
+      await userEvent.click(element)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      input.setSelectionRange(0, 0)
+      await userEvent.keyboard('0')
+      expect(input).toHaveValue('02/31/2027')
+
+      await userEvent.keyboard(keys)
+      expect(input).toHaveValue('02/28/2027')
+
+      await userEvent.click(document.body)
+      expect(iso(model.value)).toBe('2027-02-28')
+    })
+
+    it.each([
+      { multiple: false, from: '02/28/2027', typing: '12310', typed: '02/31/2027' },
+      { multiple: 'range', from: '02/28/2027 - 03/05/2027', typing: '12310', typed: '02/31/2027 - 03/05/2027' },
+    ])('should show the capped day on enter when it is the one already picked', async ({ multiple, from, typing, typed }) => {
+      const { element } = render(() => <VDateInput multiple={ multiple } />)
+
+      await userEvent.click(element)
+      const input = screen.getByCSS('input') as HTMLInputElement
+      await userEvent.keyboard(`${from}{Enter}`)
+      expect(input).toHaveValue(from)
+
+      input.setSelectionRange(0, 0)
+      await userEvent.keyboard(typing.slice(0, 4))
+      input.setSelectionRange(0, 0)
+      await userEvent.keyboard(typing.slice(4))
+      expect(input).toHaveValue(typed)
+
+      await userEvent.keyboard('{Enter}')
+      expect(input).toHaveValue(from)
+    })
+
+    it('should type into the day after leaving the month half typed', async () => {
+      const { element } = render(() => <VDateInput modelValue="2027-12-31" />)
+
+      await userEvent.click(element)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      input.setSelectionRange(0, 0)
+      await userEvent.keyboard('0')
+
+      input.setSelectionRange(3, 3)
+      await userEvent.keyboard('1')
+      expect(input).toHaveValue('02/11/2027')
+    })
+
+    it.each([
       { typing: '05/01/2025', expected: '05/10/2025' },
       { typing: '05/25/2025', expected: '05/20/2025' },
       { typing: '05/15/2025', expected: '05/15/2025' },

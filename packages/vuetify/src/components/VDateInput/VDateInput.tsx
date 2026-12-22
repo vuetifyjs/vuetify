@@ -292,11 +292,15 @@ export const VDateInput = genericComponent<new <
         model.value = emptyModelValue()
       } else if (!props.multiple) {
         if (isValid(value)) {
+          // the display does not change when the capped date is the one already picked
+          text.value = maskDate(value).value
           model.value = clampDate(parseDate(value))
         }
       } else {
         const parts = value.trim().split(/\D+-\D+|[^\d\-/.]+/).filter(Boolean)
         if (parts.every(isValid)) {
+          text.value = maskDate(value).value
+
           if (props.multiple === 'range') {
             const [start, stop] = parts
               .map(parseDate)

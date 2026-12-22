@@ -1,6 +1,6 @@
 // Composables
 import { useDate } from '@/composables/date/date'
-import { dateSegments, maskSegmentsFrom, remainingHint, toMaskSource } from '@/composables/segmentedMask'
+import { dateSegments, lastDayInMonth, maskSegmentsFrom, remainingHint, toMaskSource } from '@/composables/segmentedMask'
 
 // Utilities
 import { toRef } from 'vue'
@@ -260,7 +260,10 @@ export function useDateFormat (props: DateFormatProps, locale: Ref<string>, isRt
 
     const pad = (v: number) => String(v).padStart(2, '0')
 
-    return adapter.parseISO(`${year}-${pad(month)}-${pad(day)}`)
+    // the field can be left before the mask gets to cap the day
+    const lastDay = lastDayInMonth({ y: String(year), m: String(month) })
+
+    return adapter.parseISO(`${year}-${pad(month)}-${pad(Math.min(day, lastDay))}`)
   }
 
   function isValid (text: string) {
