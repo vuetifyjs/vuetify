@@ -27,6 +27,7 @@ export {
   createRtl as createV0Rtl,
   KeyboardAdapter,
   PointerAdapter,
+  useClickOutside,
   useDragDrop,
   useRovingFocus,
 } from '@vuetify/v0/composables'

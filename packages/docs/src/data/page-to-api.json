@@ -93,6 +93,7 @@
     "VExpansionPanelText",
     "VExpansionPanelTitle"
   ],
+  "components/fab-menus": ["VFabMenu", "VFabMenuItem"],
   "components/file-inputs": ["VFileInput"],
   "components/file-upload": ["VFileUpload"],
   "components/floating-action-buttons": ["VFab"],

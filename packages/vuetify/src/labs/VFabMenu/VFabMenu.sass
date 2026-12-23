@@ -1,0 +1,104 @@
+@use '../../styles/tools'
+@use './variables' as *
+
+$_enter-delay: calc(var(--v-fab-menu-item-order) * #{$fab-menu-stagger})
+$_leave-delay: calc((var(--v-fab-menu-items) - 1 - var(--v-fab-menu-item-order)) * #{$fab-menu-stagger})
+$_leave-total: calc((var(--v-fab-menu-items) - 1) * #{$fab-menu-stagger} + #{$fab-menu-transition-duration})
+
+@include tools.layer('components')
+  .v-fab:not(.v-fab--app, .v-fab--absolute) .v-fab__container:has(> .v-fab-menu)
+    position: relative
+
+  .v-fab-menu
+    align-items: flex-end
+    display: flex
+    flex-direction: column
+    gap: $fab-menu-item-gap
+    inset-block-end: 100%
+    inset-inline-end: 0
+    padding-block-end: $fab-menu-activator-gap
+    position: absolute
+    // holds the items on screen until the last one has collapsed
+    transition: visibility 0s $_leave-total
+    visibility: hidden
+    width: max-content
+
+    &--active
+      transition: visibility 0s
+      visibility: visible
+
+    .v-fab--top &
+      inset-block: 100% auto
+      padding-block: $fab-menu-activator-gap 0
+
+    .v-fab--start &
+      align-items: flex-start
+      inset-inline: 0 auto
+
+    .v-fab--left &
+      align-items: flex-start
+      left: 0
+      right: auto
+
+    .v-fab--center &
+      align-items: center
+      left: 50%
+      right: auto
+      transform: translateX(-50%)
+
+  .v-fab-menu-item
+    display: grid
+    grid-template-columns: 0fr
+    justify-content: end
+    opacity: 0
+    .v-fab--start &,
+    .v-fab--left &
+      justify-content: start
+
+    .v-fab--center &
+      justify-content: center
+
+    // content fades in after the pill has grown and out before it shrinks
+    transition: grid-template-columns $fab-menu-transition-duration $fab-menu-leave-timing-function $_leave-delay, opacity $fab-menu-transition-duration $fab-menu-enter-timing-function $_leave-delay
+
+    .v-fab-menu--active &
+      grid-template-columns: 1fr
+      opacity: 1
+      transition: grid-template-columns $fab-menu-transition-duration $fab-menu-enter-timing-function $_enter-delay, opacity $fab-menu-transition-duration $fab-menu-leave-timing-function $_enter-delay
+
+    > .v-btn
+      --v-btn-height: #{$fab-menu-item-height}
+      --v-btn-icon-gap: #{$fab-menu-item-icon-gap}
+      font-size: $fab-menu-item-font-size
+      font-weight: $fab-menu-item-font-weight
+      // the label is revealed from the edge facing the activator while the track grows
+      justify-content: flex-end
+      letter-spacing: $fab-menu-item-letter-spacing
+      min-width: 0
+      // padding moves to the edge children so the pill can collapse to zero width
+      padding-inline: 0
+
+      > :is(.v-btn__prepend, .v-btn__content):not(.v-btn__prepend ~ *)
+        padding-inline-start: $fab-menu-item-padding-inline
+
+      > .v-btn__append,
+      > .v-btn__content:not(:has(+ .v-btn__append))
+        padding-inline-end: $fab-menu-item-padding-inline
+
+      .v-fab--start &,
+      .v-fab--left &
+        justify-content: flex-start
+
+      .v-fab--center &
+        justify-content: center
+
+    > .v-btn--variant-elevated
+      @include tools.elevation($fab-menu-item-elevation)
+
+      &:hover
+        @include tools.elevation($fab-menu-item-hover-elevation)
+
+  @media (prefers-reduced-motion: reduce)
+    .v-fab-menu,
+    .v-fab-menu-item
+      transition: none
