@@ -75,6 +75,7 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
 
     const uid = useId()
     const id = toRef(() => props.id || `input-${uid}`)
+    const isSuppressing = toRef(() => props.autocomplete === 'suppress')
 
     const { score, index, level } = usePasswordStrength({
       value: model,
@@ -97,7 +98,7 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
       window.addEventListener('pageshow', onPageshow)
 
       // VTextField forwards data-* attributes to its root, password managers read them on the input
-      if (props.autocomplete === 'suppress') {
+      if (isSuppressing.value) {
         Object.entries(passwordManagerIgnoreAttrs).forEach(([name, value]) => vTextFieldRef.value?.setAttribute(name, value))
       }
     })
@@ -161,11 +162,15 @@ export const VPasswordInput = genericComponent<VPasswordInputSlots>()({
           id={ id.value }
           class={[
             'v-password-input',
-            { 'v-password-input--strength-meter': hasMeter },
+            {
+              'v-password-input--strength-meter': hasMeter,
+              'v-password-input--text-masked': isSuppressing.value && masked.value,
+            },
             props.class,
           ]}
           style={ props.style }
-          type={ masked.value ? 'password' : 'text' }
+          // browsers offer saved logins on any type="password", regardless of autocomplete
+          type={ masked.value && !isSuppressing.value ? 'password' : 'text' }
           hideDetails={ hasMeter && props.hideDetails === true ? 'auto' : props.hideDetails }
           autocomplete={ props.autocomplete ?? (hasMeter ? 'new-password' : 'current-password') }
           spellcheck="false"
