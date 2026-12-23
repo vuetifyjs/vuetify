@@ -90,6 +90,7 @@ type VDialogDefaultKeys =
 export type VDialogEmits = {
   'update:modelValue': (value: boolean) => true
   'click:outside': (e: MouseEvent) => true
+  keydown: (e: KeyboardEvent) => true
   afterEnter: () => true
   afterLeave: () => true
 }
