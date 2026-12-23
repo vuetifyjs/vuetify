@@ -238,6 +238,15 @@ describe('StringDateAdapter', () => {
 })
 
 describe('createDate', () => {
+  it('should use common month names, Latin digits and Saturday as first day for bare ar', () => {
+    const { instance } = createDate(undefined, { current: shallowRef('ar') } as LocaleInstance)
+    const july = new Date(2026, 6, 15)
+
+    expect(instance.format(july, 'month')).toBe('يوليو')
+    expect(instance.format(july, 'dayOfMonth')).toBe('15')
+    expect(instance.toJsDate(instance.startOfWeek(july)).getDay()).toBe(6)
+  })
+
   it('should apply firstDayOfWeek and weekdayFormat for date-io adapters', () => {
     const { instance } = createDate({ adapter: DateFnsAdapter, locale: { en: enUS } }, { current: shallowRef('en') } as LocaleInstance)
     const march = new Date(2025, 2, 15)

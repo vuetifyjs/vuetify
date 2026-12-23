@@ -25,9 +25,9 @@ export type SlotsToProps<
     | { [K in keyof T]?: T[K] }
     | { $stable?: boolean }
   )
-  'v-slots'?: { [K in keyof T]?: T[K] | false }
+  'v-slots'?: { [K in keyof T]?: T[K] | false | undefined } | undefined
 } & {
-  [K in keyof T as `v-slot:${K & string}`]?: T[K] | false
+  [K in keyof T as `v-slot:${K & string}`]?: T[K] | false | undefined
 }
 
 export type RawSlots = Record<string, unknown>
@@ -50,6 +50,8 @@ export type GenericProps<Props, Slots extends Record<string, unknown>> = {
   $slots: MakeSlots<Slots>
 }
 
+export type OptionalUndefined<T> = { [K in keyof T]: {} extends Pick<T, K> ? T[K] | undefined : T[K] }
+
 export type GenericConstructor = new (props: Record<string, any>, slots: any) => { $props: Record<string, any> }
 
 // Target for handwritten *.types.d.ts, keep in sync with DefineComponentWithGenericProps and DefineComponentWithSlots
@@ -66,7 +68,7 @@ export type VuetifyComponent<
     : SlotsOrGeneric extends RawSlots ? SlotsOrGeneric : {},
   GenericKeys extends PropertyKey = SlotsOrGeneric extends GenericConstructor ? keyof InstanceType<SlotsOrGeneric>['$props'] : never,
   BaseEmits extends ObjectEmitsOptions = Omit<Emits, ToListeners<GenericKeys>>,
-  BaseProps = Omit<Props, GenericKeys | DefaultKeys> & Required<Pick<Props, Exclude<DefaultKeys, GenericKeys>>>,
+  BaseProps = OptionalUndefined<Omit<Props, GenericKeys | DefaultKeys>> & Required<Pick<Props, Exclude<DefaultKeys, GenericKeys>>>,
 > = DefineComponent<
   BaseProps,
   Exposed, {}, {}, {},
@@ -89,22 +91,24 @@ export type DefaultKeysOf<C> = C extends ComponentOptionsBase<any, any, any, any
 
 export type EmitsToProps<T extends EmitsOptions> = T extends string[]
   ? {
-    [K in string & `on${Capitalize<T[number]>}`]?: (...args: any[]) => any
+    [K in string & `on${Capitalize<T[number]>}`]?: ((...args: any[]) => any) | undefined
   }
   : T extends ObjectEmitsOptions
     ? {
       [K in string &
         `on${Capitalize<string & keyof T>}`]?: K extends `on${infer C}`
         ? T[Uncapitalize<C>] extends null
-          ? (...args: any[]) => any
-          : (
+          ? ((...args: any[]) => any) | undefined
+          : ((
             ...args: T[Uncapitalize<C>] extends (...args: infer P) => any
               ? P
               : never
-          ) => any
+          ) => any) | undefined
         : never
     }
     : {}
+
+export type WithListeners<Props, Emits extends EmitsOptions> = Props & EmitsToProps<Emits>
 
 export type PublicProps =
   & VNodeProps

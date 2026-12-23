@@ -209,7 +209,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
       target,
       isActive,
     })
-    useScrollStrategies(props, {
+    const { isScrollBlocked } = useScrollStrategies(props, {
       root,
       contentEl,
       targetEl,
@@ -396,6 +396,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
     function onAfterLeave () {
       _onAfterLeave()
       _onActivatorAfterLeave()
+      isScrollBlocked.value = false
       emit('afterLeave')
     }
 
@@ -421,6 +422,7 @@ export const VOverlay = genericComponent<OverlaySlots>()({
                   'v-overlay--absolute': props.absolute || props.contained,
                   'v-overlay--active': isActive.value,
                   'v-overlay--contained': props.contained,
+                  'v-overlay--scroll-blocked': isScrollBlocked.value,
                 },
                 staticLocationClasses.value,
                 themeClasses.value,

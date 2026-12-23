@@ -38,7 +38,7 @@ export const DateAdapterSymbol: InjectionKey<DateInstance> = Symbol.for('vuetify
 
 const defaultLocales: Record<string, string> = {
   af: 'af-ZA',
-  ar: 'ar-DZ', // bare 'ar' would resolve to Argentina in weekInfo
+  // ar: '', # a region would change month names or digits, see weekInfo
   bg: 'bg-BG',
   ca: 'ca-ES',
   ckb: 'ckb-IQ',

@@ -6,11 +6,11 @@
           <v-menu
             :close-on-content-click="false"
             location="top"
-            offset="25"
+            offset="12"
             transition="slide-x-transition"
           >
             <template v-slot:activator="{ props }">
-              <v-icon-btn icon="mdi-emoticon" icon-color="yellow" v-bind="props"></v-icon-btn>
+              <v-icon-btn icon="mdi-emoticon-outline" v-bind="props"></v-icon-btn>
             </template>
 
             <v-card max-width="300">

@@ -22,9 +22,15 @@ function transformItems (items: any[], headers?: DataTableHeader[]) {
   return _items!
 }
 
-function sortItems (items: any[], sortBy: SortItem[], sortFunctions?: Record<string, DataTableCompareFunction>) {
+function sortItems (
+  items: any[],
+  sortBy: SortItem[],
+  sortFunctions?: Record<string, DataTableCompareFunction>,
+  sortRawFunctions?: Record<string, DataTableCompareFunction>,
+) {
   return _sortItems(items, sortBy, 'en', {
     sortFunctions,
+    sortRawFunctions,
     transform: item => item.columns,
   })
 }
@@ -233,6 +239,25 @@ describe('VDataTable - sorting', () => {
       { string: 'baz', number: 1 },
       { string: 'foo', number: 1 },
     ])
+  })
+
+  it('should sort dates, numeric strings and raw values', () => {
+    const items = transformItems([
+      { date: new Date(2024, 0, 10), number: '10', string: 'low' },
+      { date: new Date(2023, 5, 4), number: '9', string: 'high' },
+      { date: new Date(2024, 0, 8), number: '100', string: 'medium' },
+    ])
+    const rank: Record<string, number> = { low: 0, medium: 1, high: 2 }
+
+    const byDate = sortItems(items, [{ key: 'date', order: 'desc' }])
+    const byNumber = sortItems(items, [{ key: 'number', order: 'asc' }])
+    const byRank = sortItems(items, [{ key: 'string', order: 'desc' }], undefined, {
+      string: (a, b) => rank[a.string] - rank[b.string],
+    })
+
+    expect(byDate.map(i => i.raw.date.getDate())).toStrictEqual([10, 8, 4])
+    expect(byNumber.map(i => i.raw.number)).toStrictEqual(['9', '10', '100'])
+    expect(byRank.map(i => i.raw.string)).toStrictEqual(['high', 'medium', 'low'])
   })
 
   it('should sort items with nullable column', () => {
