@@ -1,0 +1,109 @@
+@use '../../styles/tools'
+@use './variables' as *
+
+@include tools.layer('components')
+  .v-floating-toolbar
+    align-items: center
+    display: flex
+    gap: $floating-toolbar-gap
+    max-width: 100%
+    padding: $floating-toolbar-padding
+    transition: $floating-toolbar-transition
+    transition-property: background-color, box-shadow, translate
+    width: max-content
+
+    @media (prefers-reduced-motion: reduce)
+      transition: none
+
+    @include tools.border($floating-toolbar-border...)
+    @include tools.elevation($floating-toolbar-elevation)
+    @include tools.rounded($floating-toolbar-border-radius)
+    @include tools.theme($floating-toolbar-theme...)
+
+    &--vertical
+      flex-direction: column
+
+    &--static
+      position: static
+
+    &--relative
+      position: relative
+
+    &--absolute
+      position: absolute
+
+    &--fixed
+      position: fixed
+
+    &--sticky
+      position: sticky
+
+    &--location-top
+      margin-top: $floating-toolbar-offset
+
+    &--location-bottom
+      margin-bottom: $floating-toolbar-offset
+
+    &--location-start
+      margin-inline-start: $floating-toolbar-vertical-offset
+
+    &--location-end
+      margin-inline-end: $floating-toolbar-vertical-offset
+
+    &--location-left
+      margin-left: $floating-toolbar-vertical-offset
+
+    &--location-right
+      margin-right: $floating-toolbar-vertical-offset
+
+    &--collapsed
+      background-color: transparent
+      @include tools.elevation(0)
+
+  // A 0fr track can't shrink a box below its own padding, so the group carries none
+  .v-floating-toolbar__prepend,
+  .v-floating-toolbar__append
+    display: grid
+    grid-template-columns: 1fr
+    grid-template-rows: 1fr
+    transition: $floating-toolbar-transition
+    transition-property: grid-template-columns, grid-template-rows, margin, opacity
+
+    @media (prefers-reduced-motion: reduce)
+      transition: none
+
+    .v-floating-toolbar--collapsed &
+      opacity: 0
+
+    .v-floating-toolbar--horizontal.v-floating-toolbar--collapsed &
+      grid-template-columns: 0fr
+
+    .v-floating-toolbar--vertical.v-floating-toolbar--collapsed &
+      grid-template-rows: 0fr
+
+  // Cancels the flex gap next to a collapsed group
+  .v-floating-toolbar--collapsed
+    &.v-floating-toolbar--horizontal
+      .v-floating-toolbar__prepend:not(:last-child)
+        margin-inline-end: -$floating-toolbar-gap
+
+      .v-floating-toolbar__append:not(:first-child)
+        margin-inline-start: -$floating-toolbar-gap
+
+    &.v-floating-toolbar--vertical
+      .v-floating-toolbar__prepend:not(:last-child)
+        margin-bottom: -$floating-toolbar-gap
+
+      .v-floating-toolbar__append:not(:first-child)
+        margin-top: -$floating-toolbar-gap
+
+  .v-floating-toolbar__group
+    align-items: center
+    display: flex
+    gap: $floating-toolbar-gap
+    min-height: 0
+    min-width: 0
+    overflow: hidden
+
+    .v-floating-toolbar--vertical &
+      flex-direction: column
