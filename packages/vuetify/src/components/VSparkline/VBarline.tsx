@@ -88,7 +88,7 @@ export const VBarline = genericComponent<VBarlineSlots>()({
 
       const gridX = maxX / (totalValues === 1 ? 2 : totalValues)
       const gridY = (maxY - minY) / ((maxValue - minValue) || 1)
-      const horizonY = maxY - Math.abs(minValue * gridY)
+      const horizonY = maxY + minValue * gridY
 
       return values.map((value, index) => {
         const height = Math.abs(gridY * value)
