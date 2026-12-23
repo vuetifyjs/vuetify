@@ -6,7 +6,7 @@ import { VIcon } from '@/components/VIcon'
 import { VProgressCircular } from '@/components/VProgressCircular'
 
 // Utilities
-import { computed, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 import { clamp, convertToUnit, genericComponent, getScrollParents, useRender } from '@/util'
 
 // Types
@@ -32,9 +32,9 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
   setup (props, { slots, emit }) {
     let touchstartY = 0
     let scrollParents: HTMLElement[] = []
+    let scrollParentOverflows: [HTMLElement, string, string][] = []
 
     const touchDiff = shallowRef(0)
-    const containerRef = ref<HTMLElement>()
 
     const refreshing = shallowRef(false)
     const goingUp = shallowRef(false)
@@ -46,6 +46,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
     function onTouchstart (e: TouchEvent | MouseEvent) {
       if (refreshing.value || props.disabled) return
       touching.value = true
+      scrollParents = getScrollParents(e.target as Element)
       touchstartY = 'clientY' in e ? e.clientY : e.touches[0].clientY
     }
 
@@ -54,7 +55,7 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
 
       const touchY = 'clientY' in e ? e.clientY : e.touches[0].clientY
 
-      if (scrollParents.length && !scrollParents[0].scrollTop) {
+      if (scrollParents.every(p => !p.scrollTop)) {
         touchDiff.value = touchY - touchstartY
       }
     }
@@ -75,16 +76,24 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
       }
     }
 
-    onMounted(() => {
-      scrollParents = getScrollParents(containerRef.value)
-    })
+    function restoreOverflow () {
+      scrollParentOverflows.forEach(([p, overflowX, overflowY]) => {
+        p.style.overflowX = overflowX
+        p.style.overflowY = overflowY
+      })
+      scrollParentOverflows = []
+    }
 
-    watch([topOffset, refreshing], () => {
-      if (scrollParents.length) {
-        const stopScrolling = topOffset.value && !refreshing.value
-        scrollParents.forEach(p => p.style.overflow = stopScrolling ? 'hidden' : 'auto')
+    watch(() => !!topOffset.value && !refreshing.value, stopScrolling => {
+      if (stopScrolling) {
+        scrollParentOverflows = scrollParents.map(p => [p, p.style.overflowX, p.style.overflowY])
+        scrollParents.forEach(p => p.style.overflow = 'hidden')
+      } else {
+        restoreOverflow()
       }
     })
+
+    onScopeDispose(restoreOverflow)
 
     watch(topOffset, (newVal, oldVal) => {
       goingUp.value = newVal < oldVal
@@ -103,7 +112,6 @@ export const VPullToRefresh = genericComponent<VPullToRefreshSlots>()({
           onMouseup={ onTouchend }
           onMouseleave={ onTouchend }
           onMousemove={ onTouchmove }
-          ref={ containerRef }
         >
           <div
             class={[

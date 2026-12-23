@@ -17,6 +17,7 @@ import { makeFocusProps } from '@/composables/focus'
 import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { useLocale } from '@/composables/locale'
+import { useMenuActivator } from '@/composables/menuActivator'
 import { closeWhenFocusLeaves, useOpenOnFocus } from '@/composables/openOnFocus'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { createSegmentedEdit } from '@/composables/segmentedMask'
@@ -29,10 +30,11 @@ import { clamp, genericComponent, omit, propsFactory, useRender } from '@/util'
 // Types
 import type { PropType } from 'vue'
 import type { VTimeInputActionsSlot, VTimeInputSlots } from './VTimeInput.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { VTimePickerViewMode } from '@/components/VTimePicker/shared'
-import type { VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
+import type { VTimePickerEmits, VTimePickerProps } from '@/components/VTimePicker/VTimePicker.types'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VTimeInputActionsSlot, VTimeInputSlots }
 
@@ -49,13 +51,13 @@ export const makeVTimeInputProps = propsFactory({
     default: 'bottom start',
   },
   menu: Boolean,
-  menuProps: Object as PropType<VMenuProps>,
+  menuProps: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   openOnFocus: Boolean,
   updateOn: {
     type: Array as PropType<('blur' | 'enter')[]>,
     default: () => ['blur', 'enter'],
   },
-  pickerProps: Object as PropType<VTimePickerProps>,
+  pickerProps: Object as PropType<WithListeners<VTimePickerProps, VTimePickerEmits>>,
 
   ...makeDisplayProps({
     mobile: null,
@@ -125,6 +127,7 @@ export const VTimeInput = genericComponent<VTimeInputSlots>()({
 
     const model = useProxiedModel(props, 'modelValue', null)
     const menu = useProxiedModel(props, 'menu')
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
     const form = useForm(props)
     const isEditingInput = shallowRef(false)
     const isFocused = shallowRef(props.focused)
@@ -338,10 +341,14 @@ export const VTimeInput = genericComponent<VTimeInputSlots>()({
           onClick:control={ onClick }
           onUpdate:modelValue={ onUpdateDisplayModel }
           onUpdate:focused={ event => isFocused.value = event }
+          role={ props.role ?? 'combobox' }
+          aria-haspopup="dialog"
+          aria-expanded={ ariaExpanded.value }
+          aria-controls={ ariaControls.value }
         >
           {{
             ...slots,
-            default: () => (
+            default: ({ id }) => (
               <>
                 { showHint.value && (
                   <div class="v-time-input__format-hint" aria-hidden="true">
@@ -353,6 +360,7 @@ export const VTimeInput = genericComponent<VTimeInputSlots>()({
                 )}
 
                 <VMenu
+                  id={ menuId.value }
                   ref={ vMenuRef }
                   v-model={ menu.value }
                   activator="parent"
@@ -362,6 +370,8 @@ export const VTimeInput = genericComponent<VTimeInputSlots>()({
                   closeOnContentClick={ false }
                   openOnClick={ false }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
+                  contentProps={{ role: 'dialog', 'aria-labelledby': props.label || slots.label ? `${id.value}-label` : undefined, ...props.menuProps?.contentProps }}
                 >
                   <VConfirmEdit
                     { ...confirmEditProps }

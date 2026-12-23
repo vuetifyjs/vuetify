@@ -229,7 +229,7 @@ export const VCombobox = genericComponent<new <
     ))
     const { menu, closeOnSelect } = useSelectionMenu(props, { vMenuRef, menuDisabled, isFocused })
 
-    const { menuId, ariaExpanded, ariaControls } = useMenuActivator(props, menu)
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
 
     const {
       listEvents,
@@ -458,10 +458,16 @@ export const VCombobox = genericComponent<new <
       }
       flushPendingFocus()
     }
+    function setFocused (focused: boolean) {
+      if (isFocused.value === focused) return
+      isFocused.value = focused
+      emit('update:focused', focused)
+    }
+
     function onAfterLeave () {
       if (isFocused.value) {
         if (vMenuRef.value?.contentEl?._clickOutside?.lastMousedownWasOutside) {
-          isFocused.value = false
+          setFocused(false)
         } else {
           vTextFieldRef.value?.focus()
         }
@@ -545,17 +551,17 @@ export const VCombobox = genericComponent<new <
       }
     }
     function onFocusin (e: FocusEvent) {
-      isFocused.value = true
+      setFocused(true)
       setTimeout(() => {
         listHasFocus.value = true
       })
     }
     function onFocusout (e: FocusEvent) {
       listHasFocus.value = false
-      if (!vTextFieldRef.value?.$el.contains(e.relatedTarget as Node)) {
-        if (repairOrphanedFocus(e)) return
-        isFocused.value = false
-      }
+      const next = e.relatedTarget as Node | null
+      if (vTextFieldRef.value?.$el.contains(next) || vMenuRef.value?.contentEl?.contains(next)) return
+      if (repairOrphanedFocus(e)) return
+      setFocused(false)
     }
 
     let mousedownInsideContentAt = 0
@@ -569,9 +575,8 @@ export const VCombobox = genericComponent<new <
       if (
         menuContent?.contains(next) ||
         (!next && performance.now() - mousedownInsideContentAt < 10)
-      ) {
-        isFocused.value = true
-      }
+      ) return
+      setFocused(false)
     }
 
     watch(isFocused, (val, oldVal) => {
@@ -635,7 +640,7 @@ export const VCombobox = genericComponent<new <
         slots['no-data']
       )
       const isDirty = model.value.length > 0
-      const textFieldProps = VTextField.filterProps(props)
+      const textFieldProps = omit(VTextField.filterProps(props), ['onUpdate:focused'])
 
       const menuSlotProps = {
         search,
@@ -649,7 +654,8 @@ export const VCombobox = genericComponent<new <
           form={ props.autocomplete === 'suppress' ? '' : undefined }
           name={ props.autocomplete === 'suppress' ? props.name : undefined }
           v-model={ search.value }
-          v-model:focused={ isFocused.value }
+          focused={ isFocused.value }
+          onUpdate:focused={ v => v && setFocused(true) }
           validationValue={ model.externalValue }
           counterValue={ counterValue.value }
           dirty={ isDirty }
@@ -705,6 +711,7 @@ export const VCombobox = genericComponent<new <
                   onAfterEnter={ onAfterEnter }
                   onAfterLeave={ onAfterLeave }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
                   contentClass={['v-combobox__content', elevationClasses.value, props.menuProps?.contentClass]}
                 >
                   <VSheet
@@ -732,7 +739,7 @@ export const VCombobox = genericComponent<new <
                         onFocusout={ onFocusout }
                         tabindex="-1"
                         aria-live="polite"
-                        aria-labelledby={ `${id.value}-label` }
+                        aria-labelledby={ props.label || slots.label ? `${id.value}-label` : undefined }
                         aria-multiselectable={ props.multiple }
                         color={ props.itemColor ?? props.color }
                         { ...listEvents }

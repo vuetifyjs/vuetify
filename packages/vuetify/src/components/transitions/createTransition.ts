@@ -14,6 +14,7 @@ export const makeTransitionProps = propsFactory({
   origin: String,
 }, 'transition')
 
+/* #__NO_SIDE_EFFECTS__ */
 export function createCssTransition (
   name: string,
   origin?: string,
@@ -82,6 +83,7 @@ export function createCssTransition (
   })
 }
 
+/* #__NO_SIDE_EFFECTS__ */
 export function createJavascriptTransition (
   name: string,
   functions: Record<string, any>,

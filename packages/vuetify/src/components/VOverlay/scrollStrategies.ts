@@ -1,10 +1,10 @@
 // Utilities
-import { effectScope, onScopeDispose, watchEffect } from 'vue'
+import { effectScope, onScopeDispose, shallowRef, watchEffect } from 'vue'
 import { requestNewFrame } from './requestNewFrame'
 import { convertToUnit, getScrollParents, hasScrollbar, IN_BROWSER, isFunction, propsFactory } from '@/util'
 
 // Types
-import type { EffectScope, PropType } from 'vue'
+import type { EffectScope, PropType, ShallowRef } from 'vue'
 import type {
   ScrollStrategyData,
   ScrollStrategyFunction,
@@ -32,7 +32,9 @@ export function useScrollStrategies (
   props: StrategyProps,
   data: ScrollStrategyData
 ) {
-  if (!IN_BROWSER) return
+  const isScrollBlocked = shallowRef(false)
+
+  if (!IN_BROWSER) return { isScrollBlocked }
 
   let scope: EffectScope | undefined
   watchEffect(async () => {
@@ -46,7 +48,7 @@ export function useScrollStrategies (
       if (isFunction(props.scrollStrategy)) {
         props.scrollStrategy(data, props, scope!)
       } else {
-        scrollStrategies[props.scrollStrategy]?.(data, props, scope!)
+        scrollStrategies[props.scrollStrategy]?.(data, props, scope!, isScrollBlocked)
       }
     })
   })
@@ -54,6 +56,8 @@ export function useScrollStrategies (
   onScopeDispose(() => {
     scope?.stop()
   })
+
+  return { isScrollBlocked }
 }
 
 function closeScrollStrategy (data: ScrollStrategyData) {
@@ -64,21 +68,33 @@ function closeScrollStrategy (data: ScrollStrategyData) {
   bindScroll(getTargetEl(data.target.value, data.contentEl.value), onScroll)
 }
 
-function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
+const locks = new WeakMap<Element, number>()
+
+function isScrollParent (el?: Element | null) {
+  return hasScrollbar(el) || locks.has(el!)
+}
+
+function blockScrollStrategy (
+  data: ScrollStrategyData,
+  props: StrategyProps,
+  scope: EffectScope,
+  isScrollBlocked: ShallowRef<boolean>
+) {
   const offsetParent = data.root.value?.offsetParent
+  const stopAt = props.contained ? offsetParent : undefined
   const target = getTargetEl(data.target.value, data.contentEl.value)
   const scrollElements = [...new Set([
-    ...getScrollParents(target, props.contained ? offsetParent : undefined),
-    ...getScrollParents(data.contentEl.value, props.contained ? offsetParent : undefined),
-  ])].filter(el => !el.classList.contains('v-overlay-scroll-blocked'))
+    ...getScrollParents(target, stopAt, isScrollParent),
+    ...getScrollParents(data.contentEl.value, stopAt, isScrollParent),
+  ])].filter(el => locks.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
   const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
-  const scrollableParent = (el => hasScrollbar(el) && el)(offsetParent || document.documentElement)
-  if (scrollableParent) {
-    data.root.value!.classList.add('v-overlay--scroll-blocked')
-  }
+  isScrollBlocked.value = isScrollParent(offsetParent || document.documentElement)
 
-  scrollElements.forEach((el, i) => {
+  scrollElements.forEach(el => {
+    locks.set(el, (locks.get(el) ?? 0) + 1)
+    if (el.classList.contains('v-overlay-scroll-blocked')) return
+
     el.style.setProperty('--v-body-scroll-x', convertToUnit(-el.scrollLeft))
     el.style.setProperty('--v-body-scroll-y', convertToUnit(-el.scrollTop))
 
@@ -90,7 +106,14 @@ function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
   })
 
   onScopeDispose(() => {
-    scrollElements.forEach((el, i) => {
+    scrollElements.forEach(el => {
+      const count = locks.get(el)! - 1
+      if (count) {
+        locks.set(el, count)
+        return
+      }
+      locks.delete(el)
+
       const x = parseFloat(el.style.getPropertyValue('--v-body-scroll-x'))
       const y = parseFloat(el.style.getPropertyValue('--v-body-scroll-y'))
 
@@ -107,9 +130,8 @@ function blockScrollStrategy (data: ScrollStrategyData, props: StrategyProps) {
 
       el.style.scrollBehavior = scrollBehavior
     })
-    if (scrollableParent) {
-      data.root.value!.classList.remove('v-overlay--scroll-blocked')
-    }
+    // When closing, the offset has to stay until the leave transition ends
+    if (data.isActive.value) isScrollBlocked.value = false
   })
 }
 

@@ -260,6 +260,53 @@ describe('VDataTable', () => {
     expect(selected.value).toEqual(['Donut'])
   })
 
+  it('should select deep-equal rows separately with return-object', async () => {
+    const items = [DESSERT_ITEMS[0], DESSERT_ITEMS[1], { ...DESSERT_ITEMS[0] }]
+    const selected = shallowRef<any[]>([])
+    render(() => (
+      <VDataTable
+        v-model={ selected.value }
+        headers={ DESSERT_HEADERS }
+        items={ items }
+        returnObject
+        showSelect
+      />
+    ))
+    const selectedRows = () => screen.getAllByCSS('tbody tr').map(row => row.hasAttribute('data-selected'))
+
+    await userEvent.click(screen.getAllByCSS('tbody .v-selection-control input')[2])
+    expect(selected.value).toEqual([items[2]])
+    expect(selected.value[0]).toBe(items[2])
+    expect(selectedRows()).toEqual([false, false, true])
+
+    selected.value = JSON.parse(JSON.stringify([items[0], items[2]]))
+    await nextTick()
+    expect(selectedRows()).toEqual([true, false, true])
+  })
+
+  it('should re-render only the rows whose selection or expansion changed', async () => {
+    const renders: Record<string, number> = {}
+    render(() => (
+      <VDataTable headers={ DESSERT_HEADERS } items={ DESSERT_ITEMS } itemValue="name" showSelect showExpand>
+        {{
+          'item.name': ({ value }) => {
+            renders[value] = (renders[value] ?? 0) + 1
+            return value
+          },
+        }}
+      </VDataTable>
+    ))
+    const otherRenders = () => DESSERT_ITEMS.slice(2).map(item => renders[item.name])
+    const initial = otherRenders()
+
+    await userEvent.click(screen.getAllByCSS('tbody .v-selection-control input')[0])
+    await userEvent.click(screen.getAllByCSS('tbody .v-data-table__td--expanded-row .v-btn')[1])
+
+    expect(screen.getAllByCSS('tbody tr')[0]).toHaveAttribute('data-selected')
+    expect(screen.getAllByCSS('tbody tr')[1]).toHaveAttribute('data-expanded')
+    expect(otherRenders()).toEqual(initial)
+  })
+
   // https://github.com/vuetifyjs/vuetify/issues/23123
   it('should keep column cells in place when toggling show-select', async () => {
     const showSelect = ref(false)
@@ -300,6 +347,42 @@ describe('VDataTable', () => {
     await userEvent.click(screen.getByCSS('tr:nth-child(1) > .v-data-table__td > .v-btn'))
 
     expect(screen.getByCSS('#body-append')).toHaveTextContent(DESSERT_ITEMS.length)
+  })
+
+  it('should stripe expanded rows the same as the row they belong to', () => {
+    render(() => (
+      <VDataTable
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS }
+        itemsPerPage={ 4 }
+        striped="odd"
+      >
+        {{ expanded: () => <div>expanded</div> }}
+      </VDataTable>
+    ))
+
+    const striped = screen.getAllByCSS('tbody > tr')
+      .map(row => getComputedStyle(row).backgroundImage !== 'none')
+
+    expect(striped).toEqual([true, true, false, false, true, true, false, false])
+  })
+
+  it('should stripe rows from an item slot without bound props', () => {
+    render(() => (
+      <VDataTable
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS }
+        itemsPerPage={ 4 }
+        striped="odd"
+      >
+        {{ item: ({ item }) => <tr><td>{ item.name }</td></tr> }}
+      </VDataTable>
+    ))
+
+    const striped = screen.getAllByCSS('tbody > tr')
+      .map(row => getComputedStyle(row).backgroundImage !== 'none')
+
+    expect(striped).toEqual([true, false, true, false])
   })
 
   it('should release a detached cell after replacing the table', async () => {

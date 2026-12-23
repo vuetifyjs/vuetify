@@ -3,7 +3,7 @@ import vTouch from '../'
 
 // Utilities
 import { commands, render } from '@test'
-import { defineComponent } from 'vue'
+import { defineComponent, nextTick, shallowRef } from 'vue'
 
 // Types
 import type { PropType } from 'vue'
@@ -91,6 +91,40 @@ describe('v-touch', () => {
       expect(start).toHaveBeenCalledTimes(1)
       expect(move).not.toHaveBeenCalled()
     })
+  })
+
+  it('removes parent listeners on unmount', async () => {
+    const left = vi.fn()
+    const onTouchend = vi.fn()
+    const show = shallowRef(true)
+
+    render(() => (
+      <div style="width: 200px; height: 200px; background: red;" onTouchend={ onTouchend }>
+        { show.value && <TestComponent value={{ left, parent: true }} /> }
+      </div>
+    ))
+
+    show.value = false
+    await nextTick()
+    await commands.drag([150, 100], [60, 100])
+
+    await expect.poll(() => onTouchend).toHaveBeenCalledTimes(1)
+    expect(left).not.toHaveBeenCalled()
+  })
+
+  it('removes capture listeners when the value changes', async () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    const value = shallowRef<TouchValue>({ left: first, options: { capture: true } })
+
+    render(() => <TestComponent value={ value.value } />)
+
+    value.value = { left: second, options: { capture: true } }
+    await nextTick()
+    await commands.drag([150, 100], [60, 100])
+
+    await expect.poll(() => second).toHaveBeenCalledTimes(1)
+    expect(first).not.toHaveBeenCalled()
   })
 
   describe('ignores the axis a nested element scrolled', () => {

@@ -25,6 +25,7 @@ export default {
         '@': './src',
       },
     }],
+    './build/babel-plugin-pure-components',
   ],
   env: {
     test: {

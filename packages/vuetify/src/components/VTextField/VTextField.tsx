@@ -229,7 +229,6 @@ export const VTextField = genericComponent<VTextFieldSlots>()({
                 onMousedown={ onControlMousedown }
                 onClick={ onControlClick }
                 onClick:clear={ (e: MouseEvent) => onClear(e, reset) }
-                role={ props.role }
                 { ...omit(fieldProps, ['onClick:clear']) }
                 id={ id.value }
                 labelId={ `${id.value}-label` }
@@ -262,7 +261,7 @@ export const VTextField = genericComponent<VTextFieldSlots>()({
                         type={ props.type }
                         onFocus={ focus }
                         onBlur={ blur }
-                        aria-labelledby={ `${id.value}-label` }
+                        aria-labelledby={ props.label || slots.label ? `${id.value}-label` : undefined }
                         { ...slotProps }
                         { ...inputAttrs }
                       />

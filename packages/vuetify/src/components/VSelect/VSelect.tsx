@@ -57,9 +57,10 @@ import {
 // Types
 import type { Component, PropType } from 'vue'
 import type { VSelectGeneric } from './VSelect.types'
-import type { VListProps } from '@/components/VList/VList.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VListEmits, VListProps } from '@/components/VList/VList.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { ListItem } from '@/composables/list-items'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export const makeSelectProps = propsFactory({
   chips: Boolean,
@@ -69,7 +70,7 @@ export const makeSelectProps = propsFactory({
   hideNoData: Boolean,
   hideSelected: Boolean,
   listProps: {
-    type: Object as PropType<VListProps>,
+    type: Object as PropType<WithListeners<VListProps, VListEmits>>,
   },
   menu: Boolean,
   /** @deprecated use menuProps.contentClass instead */
@@ -79,7 +80,7 @@ export const makeSelectProps = propsFactory({
     default: '$dropdown',
   },
   menuProps: {
-    type: Object as PropType<VMenuProps>,
+    type: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   },
   multiple: Boolean,
   noDataText: {
@@ -177,14 +178,14 @@ export const VSelect = genericComponent<VSelectGeneric>()({
     ))
     const { menu, closeOnSelect } = useSelectionMenu(props, { vMenuRef, menuDisabled, isFocused })
 
-    const { menuId, ariaExpanded, ariaControls } = useMenuActivator(props, menu)
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
 
     const computedMenuProps = computed(() => {
       return {
         ...props.menuProps,
         activatorProps: {
-          ...(props.menuProps?.activatorProps || {}),
-          'aria-haspopup': 'listbox', // Set aria-haspopup to 'listbox'
+          ...fieldActivatorProps.value,
+          ...props.menuProps?.activatorProps,
         },
       }
     })
@@ -400,9 +401,8 @@ export const VSelect = genericComponent<VSelectGeneric>()({
       if (
         vMenuRef.value?.contentEl?.contains(next) ||
         (!next && performance.now() - mousedownInsideContentAt < 10)
-      ) {
-        isFocused.value = true
-      }
+      ) return
+      setFocused(false)
     }
     function getSelectedIndex () {
       return displayItems.value.findIndex(
@@ -426,19 +426,25 @@ export const VSelect = genericComponent<VSelectGeneric>()({
         focusFirstItem()
       }
     }
+    function setFocused (focused: boolean) {
+      if (isFocused.value === focused) return
+      isFocused.value = focused
+      emit('update:focused', focused)
+    }
+
     function onAfterLeave () {
       search.value = ''
 
       if (isFocused.value) {
         if (vMenuRef.value?.contentEl?._clickOutside?.lastMousedownWasOutside) {
-          isFocused.value = false
+          setFocused(false)
         } else {
           vTextFieldRef.value?.focus()
         }
       }
     }
     function onFocusin (e: FocusEvent) {
-      isFocused.value = true
+      setFocused(true)
     }
     function onFocusout (e: FocusEvent) {
       if (
@@ -446,7 +452,7 @@ export const VSelect = genericComponent<VSelectGeneric>()({
         !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)
       ) {
         if (repairOrphanedFocus(e)) return
-        isFocused.value = false
+        setFocused(false)
       }
     }
     let isAutofilling = false
@@ -497,7 +503,7 @@ export const VSelect = genericComponent<VSelectGeneric>()({
         slots['no-data']
       )
       const isDirty = model.value.length > 0
-      const textFieldProps = VTextField.filterProps(props)
+      const textFieldProps = omit(VTextField.filterProps(props), ['onUpdate:focused'])
 
       const placeholder = isDirty || (
         !isFocused.value &&
@@ -517,7 +523,8 @@ export const VSelect = genericComponent<VSelectGeneric>()({
           modelValue={ model.value.map(v => v.props.title).join(', ') }
           name={ undefined }
           onUpdate:modelValue={ onModelUpdate }
-          v-model:focused={ isFocused.value }
+          focused={ isFocused.value }
+          onUpdate:focused={ v => v && setFocused(true) }
           validationValue={ model.externalValue }
           counterValue={ counterValue.value }
           dirty={ isDirty }
@@ -599,7 +606,7 @@ export const VSelect = genericComponent<VSelectGeneric>()({
                         tabindex="-1"
                         selectable={ !!displayItems.value.length }
                         aria-live="polite"
-                        aria-labelledby={ `${id.value}-label` }
+                        aria-labelledby={ props.label || slots.label ? `${id.value}-label` : undefined }
                         aria-multiselectable={ props.multiple }
                         color={ props.itemColor ?? props.color }
                         { ...listEvents }

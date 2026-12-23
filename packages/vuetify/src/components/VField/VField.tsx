@@ -161,16 +161,16 @@ export const VField = genericComponent<new <T>(
           const x = targetRect.x - rect.x
           const y = targetRect.y - rect.y - (rect.height / 2 - targetRect.height / 2)
 
-          const targetWidth = targetRect.width / 0.75
-          const width = Math.abs(targetWidth - rect.width) > 1
-            ? { maxWidth: convertToUnit(targetWidth) }
-            : undefined
-
           const style = getComputedStyle(el)
           const targetStyle = getComputedStyle(targetEl)
           const duration = parseFloat(style.transitionDuration) * 1000 || 150
-          const scale = parseFloat(targetStyle.getPropertyValue('--v-field-label-scale'))
+          const scale = parseFloat(targetStyle.fontSize) / parseFloat(style.fontSize)
           const color = targetStyle.getPropertyValue('color')
+
+          const targetWidth = targetRect.width / scale
+          const width = Math.abs(targetWidth - rect.width) > 1
+            ? { maxWidth: convertToUnit(targetWidth) }
+            : undefined
 
           el.style.visibility = 'visible'
           targetEl.style.visibility = 'hidden'
