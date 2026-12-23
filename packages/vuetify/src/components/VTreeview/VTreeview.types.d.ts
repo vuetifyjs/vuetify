@@ -38,6 +38,7 @@ export interface VTreeviewProps {
   hideActions?: boolean
   hideNoData?: boolean
   hoverElevation?: string | number
+  hovered?: unknown
   ignoreAccents?: IgnoreAccents
   indent?: string | number
   indentLines?: boolean | IndentLinesVariant
@@ -102,6 +103,7 @@ type VTreeviewDefaultKeys =
   | 'fluid'
   | 'hideActions'
   | 'hideNoData'
+  | 'hovered'
   | 'indeterminateIcon'
   | 'itemChildren'
   | 'itemProps'
@@ -134,6 +136,7 @@ export type VTreeviewEmits = {
   'update:activated': (val: unknown) => true
   'update:selected': (val: unknown) => true
   'update:modelValue': (val: unknown) => true
+  'update:hovered': (val: unknown) => true
   'click:open': (value: { id: unknown, value: boolean, path: unknown[] }) => true
   'click:select': (value: { id: unknown, value: boolean, path: unknown[] }) => true
 }
@@ -142,17 +145,19 @@ export declare const VTreeview: VuetifyComponent<
   VTreeviewProps,
   VTreeviewDefaultKeys,
   VTreeviewEmits,
-  new <T, O, A, S, M>(
+  new <T, O, A, S, M, H = unknown>(
     props: {
       items?: T[]
       opened?: O
       activated?: A
       selected?: S
       modelValue?: M
+      hovered?: H
       'onUpdate:opened'?: (value: O) => void
       'onUpdate:activated'?: (value: A) => void
       'onUpdate:selected'?: (value: S) => void
       'onUpdate:modelValue'?: (value: M) => void
+      'onUpdate:hovered'?: (value: H) => void
     },
     slots: VTreeviewChildrenSlots<T> & {
       'no-data': never

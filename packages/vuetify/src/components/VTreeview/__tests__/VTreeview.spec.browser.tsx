@@ -1257,4 +1257,28 @@ describe('VTreeview with loading', () => {
     expect(screen.getByText(/file1.txt/)).toBeVisible()
     expect(screen.getByText(/file2.txt/)).toBeVisible()
   })
+
+  it('tracks hovered item via v-model:hovered', async () => {
+    const hovered = ref<number | null>(null)
+    render(() => (
+      <div>
+        <VTreeview
+          items={ items }
+          itemValue="id"
+          v-model:hovered={ hovered.value }
+          openAll
+        />
+        <button type="button">Outside</button>
+      </div>
+    ))
+
+    await userEvent.hover(screen.getByText('Vuetify Human Resources'))
+    expect(hovered.value).toBe(1)
+
+    await userEvent.hover(screen.getByText('John'))
+    expect(hovered.value).toBe(201)
+
+    await userEvent.hover(screen.getByText('Outside'))
+    expect(hovered.value).toBeNull()
+  })
 })
