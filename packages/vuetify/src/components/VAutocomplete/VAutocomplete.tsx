@@ -81,7 +81,7 @@ export const makeVAutocompleteProps = propsFactory({
   ...makeFilterProps({ filterKeys: ['title'] }),
   ...makeSelectProps(),
   ...omit(makeVTextFieldProps({
-    modelValue: null,
+    modelValue: undefined,
     role: 'combobox',
   }), ['validationValue', 'dirty', 'hideSpinButtons']),
 }, 'VAutocomplete')
