@@ -1,6 +1,7 @@
 {
   "description": "A specialized form input for selecting files.",
   "props": {
+    "autofocus": "Enables autofocus.",
     "chips": "Changes display of selections to chips.",
     "counter": "Displays the number of selected files.",
     "counterSizeString": "The text displayed when using the **counter** and **show-size** props. Can also be customized globally on the [internationalization page](/customization/internationalization).",

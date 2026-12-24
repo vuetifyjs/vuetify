@@ -1,5 +1,7 @@
 // Components
 import { VFileInput } from '../VFileInput'
+import { VBtn } from '@/components/VBtn'
+import { VDialog } from '@/components/VDialog'
 import { VForm } from '@/components/VForm'
 
 // Utilities
@@ -54,6 +56,23 @@ const stories = Object.fromEntries(Object.entries({
 )]))
 
 describe('VFileInput', () => {
+  it('should focus the input when opened inside a dialog with autofocus', async () => {
+    render(() => (
+      <VBtn>
+        Open
+        <VDialog activator="parent">
+          <div>
+            <VFileInput label="before" />
+            <VFileInput label="autofocus" autofocus data-testid="field" />
+          </div>
+        </VDialog>
+      </VBtn>
+    ))
+
+    await userEvent.click(screen.getByCSS('button'))
+    await expect.poll(() => screen.getByTestId('field').querySelector('input')).toHaveFocus()
+  })
+
   it('should add file', async () => {
     const model = ref()
     const { element } = render(() => (
