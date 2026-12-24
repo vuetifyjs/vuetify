@@ -1,5 +1,6 @@
 // Types
 import type { StyleValue } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 import type { Density } from '@/composables/density.types'
 import type { IconValue } from '@/composables/icons.types'
 import type { Variant } from '@/composables/variant.types'
@@ -25,6 +26,9 @@ export type ControlSlot = {
   icon: IconValue
   onClick: (e: Event) => void
   disabled: boolean
+  to?: RouteLocationRaw
+  href?: string
+  active?: boolean
   'aria-label': string
   'aria-disabled': boolean
 }
@@ -43,6 +47,7 @@ export interface VPaginationProps {
   firstAriaLabel?: string
   firstIcon?: IconValue
   hoverElevation?: string | number
+  href?: (page: number) => string
   lastAriaLabel?: string
   lastIcon?: IconValue
   length?: string | number
@@ -60,6 +65,7 @@ export interface VPaginationProps {
   tag?: string | JSXComponent
   theme?: string
   tile?: boolean
+  to?: (page: number) => RouteLocationRaw
   totalVisible?: string | number
   variant?: Variant
 }

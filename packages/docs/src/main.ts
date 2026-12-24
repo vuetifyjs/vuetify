@@ -107,6 +107,7 @@ const router = createRouter({
   ],
   async scrollBehavior (to, from, savedPosition) {
     if (appStore.scrolling) return
+    if (to.path === from.path && to.hash === from.hash) return false
 
     const initial = !IN_BROWSER || !document.querySelector('main')
     // For default & hash navigation

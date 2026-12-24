@@ -28,6 +28,7 @@ import { createRange, genericComponent, isString, keyValues, propsFactory, useRe
 
 // Types
 import type { ComponentPublicInstance, PropType } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 import type { VPaginationSlots } from './VPagination.types'
 
 export type { VPaginationSlots }
@@ -101,6 +102,8 @@ export const makeVPaginationProps = propsFactory({
     type: [Boolean, String] as PropType<boolean | 'only-first'>,
     default: false,
   },
+  href: Function as PropType<(page: number) => string>,
+  to: Function as PropType<(page: number) => RouteLocationRaw>,
 
   ...makeBorderProps(),
   ...makeComponentProps(),
@@ -244,9 +247,16 @@ export const VPagination = genericComponent<VPaginationSlots>()({
 
     // TODO: 'first' | 'prev' | 'next' | 'last' does not work here?
     function setValue (e: Event, value: number, event?: any) {
-      e.preventDefault()
-      page.value = value
+      if (!props.to && !props.href) {
+        e.preventDefault()
+        page.value = value
+      }
       event && emit(event, value)
+    }
+
+    function linkProps (value: number, disabled: boolean, isActive = false) {
+      if (disabled || (!props.to && !props.href)) return {}
+      return { to: props.to?.(value), href: props.href?.(value), active: isActive }
     }
 
     const { refs, updateRef } = useRefs<ComponentPublicInstance>()
@@ -281,6 +291,7 @@ export const VPagination = genericComponent<VPaginationSlots>()({
           }
         } else {
           const isActive = item === page.value
+          const disabled = !!props.disabled || Number(props.length) < 2
           return {
             isActive,
             key: item,
@@ -289,11 +300,12 @@ export const VPagination = genericComponent<VPaginationSlots>()({
               ref,
               ellipsis: false,
               icon: true,
-              disabled: !!props.disabled || Number(props.length) < 2,
+              disabled,
               color: isActive ? props.activeColor : props.color,
               'aria-current': isActive,
               'aria-label': t(isActive ? props.currentPageAriaLabel : props.pageAriaLabel, item),
               onClick: (e: Event) => setValue(e, item),
+              ...linkProps(item, disabled, isActive),
             },
           }
         }
@@ -309,6 +321,7 @@ export const VPagination = genericComponent<VPaginationSlots>()({
           icon: isRtl.value ? props.lastIcon : props.firstIcon,
           onClick: (e: Event) => setValue(e, start.value, 'first'),
           disabled: prevDisabled,
+          ...linkProps(start.value, prevDisabled),
           'aria-label': t(props.firstAriaLabel),
           'aria-disabled': prevDisabled,
         } : undefined,
@@ -316,6 +329,7 @@ export const VPagination = genericComponent<VPaginationSlots>()({
           icon: isRtl.value ? props.nextIcon : props.prevIcon,
           onClick: (e: Event) => setValue(e, page.value - 1, 'prev'),
           disabled: prevDisabled,
+          ...linkProps(page.value - 1, prevDisabled),
           'aria-label': t(props.previousAriaLabel),
           'aria-disabled': prevDisabled,
         },
@@ -323,6 +337,7 @@ export const VPagination = genericComponent<VPaginationSlots>()({
           icon: isRtl.value ? props.prevIcon : props.nextIcon,
           onClick: (e: Event) => setValue(e, page.value + 1, 'next'),
           disabled: nextDisabled,
+          ...linkProps(page.value + 1, nextDisabled),
           'aria-label': t(props.nextAriaLabel),
           'aria-disabled': nextDisabled,
         },
@@ -330,6 +345,7 @@ export const VPagination = genericComponent<VPaginationSlots>()({
           icon: isRtl.value ? props.firstIcon : props.lastIcon,
           onClick: (e: Event) => setValue(e, start.value + length.value - 1, 'last'),
           disabled: nextDisabled,
+          ...linkProps(start.value + length.value - 1, nextDisabled),
           'aria-label': t(props.lastAriaLabel),
           'aria-disabled': nextDisabled,
         } : undefined,
