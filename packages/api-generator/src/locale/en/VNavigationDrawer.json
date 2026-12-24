@@ -4,10 +4,10 @@
     "disableResizeWatcher": "Prevents the automatic opening or closing of the drawer when resized, based on whether the device is mobile or desktop.",
     "disableRouteWatcher": "Disables opening of navigation drawer when route changes.",
     "expanded": "Expands a **rail** drawer to its full **width**. The expanded drawer overlays the content instead of resizing the layout.",
-    "expandOnHover": "Collapses the drawer to a **rail-variant** until hovering with the mouse.",
+    "expandOnHover": "Expands a **rail** drawer while the mouse is over it.",
     "floating": "A floating drawer has no visible container (no border-right).",
     "image": "Apply a specific background image to the component.",
-    "mobileBreakpoint": "Sets the designated mobile breakpoint for the component. This will apply alternate styles for mobile devices such as the `temporary` prop, or activate the `bottom` prop when the breakpoint value is met. Setting the value to `0` will disable this functionality.",
+    "mobileBreakpoint": "Below this breakpoint, the drawer behaves as **temporary** unless it is **permanent**. Set to `0` to disable.",
     "modal": "Shows the scrim while a **rail** drawer is **expanded**.",
     "permanent": "The drawer remains visible regardless of screen size.",
     "rail": "Sets the component width to the **rail-width** value.",
@@ -21,7 +21,7 @@
   },
   "slots": {
     "append": "A slot at the bottom of the drawer.",
-    "image": "Used to modify `v-img` properties when using the **src** prop.",
+    "image": "Used to modify `v-img` properties when using the **image** prop.",
     "prepend": "A slot at the top of the drawer"
   },
   "events": {

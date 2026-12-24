@@ -50,11 +50,11 @@ The `v-input` component is used as a wrapper for all of the Vuetify form control
 
 #### Error
 
-As any validatable Vuetify component, `v-input` can be set to error state using **error** prop, messages can be added using **error-messages** prop. You can determine error messages count to show using **error-count** property.
+As any validatable Vuetify component, `v-input` can be set to error state using **error** prop, messages can be added using **error-messages** prop.
 
 #### Error count
 
-You can add multiple errors to `v-input` using **error-count** property.
+Use **max-errors** to show more than one error message at a time.
 
 <ExamplesExample file="v-input/prop-error-count" />
 

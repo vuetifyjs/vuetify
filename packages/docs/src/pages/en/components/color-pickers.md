@@ -46,8 +46,6 @@ There are a number of props available to help you customize the component by hid
 
 #### Elevation
 
-Adjust the elevation of the `v-color-picker` component using the **elevation** or **flat** prop. The **flat** is equivalent to setting **elevation** to 0.
-
 <ExamplesExample file="v-color-picker/prop-elevation" />
 
 #### Mode

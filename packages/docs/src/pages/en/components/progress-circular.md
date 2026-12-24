@@ -23,7 +23,7 @@ The `v-progress-circular` component is used to convey data circularly to users. 
 
 ## Usage
 
-In its simplest form, v-progress-circular displays a circular progress bar. Use the value prop to control the progress.
+In its simplest form, v-progress-circular displays a circular progress bar. Use the **model-value** prop to control the progress.
 
 <ExamplesUsage name="v-progress-circular" />
 

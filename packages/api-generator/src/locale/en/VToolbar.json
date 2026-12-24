@@ -8,13 +8,13 @@
     "extensionHeight": "Specify an explicit height for the `extension` slot.",
     "flat": "Removes the toolbar's box-shadow.",
     "floating": "Applies **display: inline-flex** to the component.",
-    "height": "Designates a specific height for the toolbar. Overrides the heights imposed by other props, e.g. **prominent**, **dense**, **extended**, etc.",
+    "height": "Sets the base height of the toolbar. The final height also depends on **density** and **extended**.",
     "image": "Specifies a [v-img](/components/images) as the component's background.",
     "location": "Specifies the component's location. Can combine by using a space separated string. Requires the **absolute** prop."
   },
   "slots": {
     "extension": "Slot positioned directly under the main content of the toolbar. Height of this slot can be set explicitly with the **extension-height** prop. If this slot has no content, the **extended** prop may be used instead.",
-    "image": "Expects the [v-img](/components/images) component. Scoped **props** should be applied with `v-bind=\"props\"`."
+    "image": "Expects the [v-img](/components/images) component."
   },
   "exposed": {
     "contentHeight": "The current height of the component's content.",
