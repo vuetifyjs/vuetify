@@ -69,7 +69,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   /** An element marking the top of the scrollable area,
    * used to add an offset if there's padding or other elements above the virtual list */
   const markerRef = ref<HTMLElement>()
-  /** markerRef's offsetTop, lazily evaluated */
+  /** markerRef's offset from the top of the scrollable content, lazily evaluated */
   let markerOffset = 0
   /** The initial window is a guess that scrolling alone never shrinks */
   let fitWindow = false
@@ -101,6 +101,17 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
   let lastScrollTop = 0
   let scrollVelocity = 0
   let lastScrollTime = 0
+
+  function getMarkerOffset () {
+    const container = containerRef.value!
+    let el = markerRef.value as HTMLElement | null
+    let offset = 0
+    while (el && el !== container && container.contains(el)) {
+      offset += el.offsetTop
+      el = el.offsetParent as HTMLElement | null
+    }
+    return el && el !== container ? offset - container.offsetTop - container.clientTop : offset
+  }
 
   function getSize (index: number) {
     return sizes[index] || (isFunction(props.itemHeight) ? props.itemHeight(items.value[index], index) : itemHeight.value)
@@ -134,7 +145,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
     // items in case our assumed item height was incorrect
 
     unwatch()
-    markerOffset = markerRef.value!.offsetTop
+    markerOffset = getMarkerOffset()
     fitWindow = true
     updateOffsets.immediate()
     calculateVisibleItems()
@@ -225,7 +236,7 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
 
       // Not super important, only update at the
       // start of a scroll sequence to avoid reflows
-      markerOffset = markerRef.value.offsetTop
+      markerOffset = getMarkerOffset()
     } else {
       scrollVelocity = scrollTop - lastScrollTop
     }
@@ -300,11 +311,9 @@ export function useVirtual <T> (props: VirtualProps, items: Ref<readonly T[]>) {
 
   function calculateScrollTop (index: number, position: ScrollToPosition) {
     const offset = calculateOffset(index)
-    if (position === 'center') return Math.max(0, offset - viewportHeight.value / 2 + getSize(index) / 2)
-    if (position === 'end') {
-      const scrollport = containerRef.value?.clientHeight || viewportHeight.value
-      return Math.max(0, offset + markerOffset - scrollport + getSize(index))
-    }
+    const scrollport = containerRef.value?.clientHeight || viewportHeight.value
+    if (position === 'center') return Math.max(0, offset + markerOffset - scrollport / 2 + getSize(index) / 2)
+    if (position === 'end') return Math.max(0, offset + markerOffset - scrollport + getSize(index))
     return offset
   }
 
