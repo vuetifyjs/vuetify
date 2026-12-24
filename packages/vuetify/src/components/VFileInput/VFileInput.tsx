@@ -23,7 +23,7 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 import vIntersect from '@/directives/intersect'
 
 // Utilities
-import { computed, nextTick, ref, shallowRef, toRef, watch, withDirectives } from 'vue'
+import { computed, nextTick, ref, shallowRef, toRef, watch } from 'vue'
 import {
   callEvent,
   filterInputAttrs,
@@ -343,32 +343,32 @@ export const VFileInput = genericComponent<VFileInputSlots>()({
                     controlRef,
                   }) => (
                     <>
-                      { withDirectives(
-                        <input
-                          ref={ val => inputRef.value = controlRef.value = val as HTMLInputElement }
-                          type="file"
-                          autofocus={ props.autofocus }
-                          accept={ inputAccept }
-                          readonly={ isReadonly.value }
-                          disabled={ isDisabled.value }
-                          multiple={ props.multiple }
-                          name={ props.name }
-                          onClick={ e => {
-                            e.stopPropagation()
+                      <input
+                        ref={ val => inputRef.value = controlRef.value = val as HTMLInputElement }
+                        type="file"
+                        v-intersect={[{
+                          handler: onIntersect,
+                        }, null, ['once']]}
+                        autofocus={ props.autofocus }
+                        accept={ inputAccept }
+                        readonly={ isReadonly.value }
+                        disabled={ isDisabled.value }
+                        multiple={ props.multiple }
+                        name={ props.name }
+                        onClick={ e => {
+                          e.stopPropagation()
 
-                            if (isReadonly.value) e.preventDefault()
+                          if (isReadonly.value) e.preventDefault()
 
-                            onFocus()
-                          }}
-                          onChange={ onFileSelection }
-                          onFocus={ onFocus }
-                          onBlur={ blur }
-                          onPaste={ onPaste }
-                          { ...slotProps }
-                          { ...inputAttrs }
-                        />,
-                        [[vIntersect, onIntersect, null, { once: true }]],
-                      )}
+                          onFocus()
+                        }}
+                        onChange={ onFileSelection }
+                        onFocus={ onFocus }
+                        onBlur={ blur }
+                        onPaste={ onPaste }
+                        { ...slotProps }
+                        { ...inputAttrs }
+                      />
 
                       { showPlaceholder
                         ? (
