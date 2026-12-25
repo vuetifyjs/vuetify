@@ -1,6 +1,7 @@
 // Components
 import { VAutocomplete } from '../VAutocomplete'
 import { VForm } from '@/components/VForm'
+import { VLocaleProvider } from '@/components/VLocaleProvider'
 
 // Utilities
 import { render, screen, showcase, userEvent, wait, waitAnimationFrame, waitIdle } from '@test'
@@ -1403,6 +1404,25 @@ describe('VAutocomplete', () => {
       await expect.poll(() => screen.getAllByRole('option')[0]?.textContent?.trim()).toBe('1')
       expect(checked()).toEqual(['1'])
     })
+  })
+
+  it.each([
+    { rtl: false, back: '{ArrowLeft}', forward: '{ArrowRight}' },
+    { rtl: true, back: '{ArrowRight}', forward: '{ArrowLeft}' },
+  ])('should move between selected items in the visual direction (rtl: $rtl)', async ({ rtl, back, forward }) => {
+    const model = ref(['California', 'Colorado', 'Florida'])
+    render(() => (
+      <VLocaleProvider rtl={ rtl }>
+        <VAutocomplete v-model={ model.value } items={ items } chips multiple />
+      </VLocaleProvider>
+    ))
+
+    await userEvent.tab()
+    await userEvent.keyboard(`${back}${back}${back}${forward}`)
+    expect(screen.getByCSS('.v-autocomplete__selection--selected')).toHaveTextContent('Colorado')
+
+    await userEvent.keyboard('{Backspace}')
+    expect(model.value).toEqual(['California', 'Florida'])
   })
 
   showcase({ stories })
