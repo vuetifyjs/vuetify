@@ -3,6 +3,7 @@ import { VColorPicker } from '../VColorPicker'
 // Utilities
 import { render, screen, showcase, userEvent } from '@test'
 import { within } from '@testing-library/vue'
+import { nextTick, ref } from 'vue'
 
 const stories = {
   'Without canvas': <VColorPicker hideCanvas />,
@@ -81,6 +82,68 @@ describe('VColorPicker', () => {
       b: expect.any(Number),
       a: expect.any(Number),
     }))
+  })
+
+  it('should change saturation and brightness on the canvas with the keyboard', async () => {
+    const model = ref({ h: 200, s: 0.5, v: 0.5, a: 1 })
+    render(() => <VColorPicker v-model={ model.value } />)
+
+    const canvas = screen.getByCSS('.v-color-picker-canvas')
+    expect(canvas).toHaveAttribute('role', 'slider')
+    expect(canvas).toHaveAccessibleName()
+    canvas.focus()
+
+    async function press (keys: string, s: number, v: number) {
+      await userEvent.keyboard(keys)
+      expect(model.value.h).toBeCloseTo(200, -1)
+      expect(model.value.s).toBeCloseTo(s)
+      expect(model.value.v).toBeCloseTo(v)
+      await expect.poll(() => canvas.getAttribute('aria-valuetext'))
+        .toBe(`${Math.round(s * 100)}%, ${Math.round(v * 100)}%`)
+    }
+
+    await press('{ArrowRight}', 0.51, 0.5)
+    await press('{ArrowUp}', 0.51, 0.51)
+    await press('{ArrowLeft}{ArrowLeft}', 0.49, 0.51)
+    await press('{ArrowDown}{ArrowDown}', 0.49, 0.49)
+    await press('{Shift>}{ArrowRight}{ArrowUp}{/Shift}', 0.59, 0.59)
+    await press('{PageDown}', 0.59, 0.49)
+    await press('{PageUp}', 0.59, 0.59)
+    await press('{Home}', 0, 0.59)
+    await press('{ArrowLeft}', 0, 0.59)
+    await press('{End}', 1, 0.59)
+  })
+
+  it('should ignore canvas keys when readonly and leave the tab order when disabled', async () => {
+    const update = vi.fn()
+    const disabled = ref(false)
+    render(() => (
+      <VColorPicker modelValue="#336699" readonly disabled={ disabled.value } onUpdate:modelValue={ update } />
+    ))
+
+    const canvas = screen.getByCSS('.v-color-picker-canvas')
+    await userEvent.tab()
+    expect(canvas).toHaveFocus()
+    await userEvent.keyboard('{ArrowRight}{Home}')
+    expect(update).not.toHaveBeenCalled()
+
+    disabled.value = true
+    await nextTick()
+    expect(canvas).toHaveAttribute('tabindex', '-1')
+  })
+
+  it('should follow external changes after canvas keys that round to the same color', async () => {
+    const model = ref('#000000')
+    render(() => <VColorPicker v-model={ model.value } />)
+
+    const canvas = screen.getByCSS('.v-color-picker-canvas')
+    canvas.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(model.value).toBe('#000000')
+
+    model.value = '#00FF00'
+    await expect.poll(() => canvas.getAttribute('aria-valuetext')).toBe('100%, 100%')
+    expect(screen.getByCSS('.v-color-picker-preview__hue [role="slider"]')).toHaveAttribute('aria-valuenow', '120')
   })
 
   it('should hide mode switch if only one mode is enabled', () => {

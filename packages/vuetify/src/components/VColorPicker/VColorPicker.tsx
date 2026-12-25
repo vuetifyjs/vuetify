@@ -14,7 +14,7 @@ import { provideDefaults } from '@/composables/defaults'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, onBeforeMount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeMount, ref, watch } from 'vue'
 import { extractColor, modes, nullColor } from './util'
 import { consoleWarn, defineComponent, HSVtoCSS, parseColor, pick, propsFactory, RGBtoHSV, useRender } from '@/util'
 
@@ -119,6 +119,8 @@ export const VColorPicker = defineComponent({
       externalChange = false
       hue.value = hsva.h
       model.value = hsva
+      // the watcher does not run when the color rounds to the current value
+      nextTick(() => externalChange = true)
     }
 
     onBeforeMount(() => {
