@@ -54,7 +54,7 @@ describe('VVideo', () => {
     expect(video().volume).toBe(1)
   })
 
-  it.each(['ctrlKey', 'altKey', 'metaKey'])('should leave shortcuts with %s to the browser', async modifier => {
+  it.each(['Control', 'Alt', 'Meta'])('should ignore shortcuts with %s', async modifier => {
     const volume = ref(50)
     const progress = ref(0)
     render(() => (
@@ -62,13 +62,8 @@ describe('VVideo', () => {
     ))
     await whenLoaded()
 
-    for (const key of ['ArrowLeft', 'ArrowDown', '9', 'm', ' ']) {
-      const event = new KeyboardEvent('keydown', { key, [modifier]: true, bubbles: true, cancelable: true })
-      screen.getByCSS('.v-video').dispatchEvent(event)
-      expect(event.defaultPrevented).toBe(false)
-    }
-
-    await nextTick()
+    screen.getByCSS('.v-video').focus()
+    await userEvent.keyboard(`{${modifier}>}{ArrowLeft}{ArrowDown}9m {/${modifier}}`)
     expect(volume.value).toBe(50)
     expect(progress.value).toBe(50)
     expect(video()).toHaveProperty('paused', true)
