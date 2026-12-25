@@ -54,6 +54,21 @@ describe('VVideo', () => {
     expect(video().volume).toBe(1)
   })
 
+  it.each(['Control', 'Alt', 'Meta'])('should ignore shortcuts with %s', async modifier => {
+    const volume = ref(50)
+    const progress = ref(0)
+    render(() => (
+      <VVideo src={ SILENT_WAV } eager startAt="0:02" v-model:volume={ volume.value } v-model:progress={ progress.value } />
+    ))
+    await whenLoaded()
+
+    screen.getByCSS('.v-video').focus()
+    await userEvent.keyboard(`{${modifier}>}{ArrowLeft}{ArrowDown}9m {/${modifier}}`)
+    expect(volume.value).toBe(50)
+    expect(progress.value).toBe(50)
+    expect(video()).toHaveProperty('paused', true)
+  })
+
   it('should change volume with up/down after clicking the video', async () => {
     const volume = ref(50)
     render(() => <VVideo src={ SILENT_WAV } eager v-model:volume={ volume.value } />)
