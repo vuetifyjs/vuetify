@@ -8,6 +8,26 @@ import { ref } from 'vue'
 
 describe('VCarousel', () => {
   describe('keyboard controls', () => {
+    it('should ignore arrow keys with a modifier', async () => {
+      const model = ref(1)
+
+      render(() => (
+        <VCarousel v-model={ model.value }>
+          <VCarouselItem value={ 1 }>1</VCarouselItem>
+          <VCarouselItem value={ 2 }>2</VCarouselItem>
+        </VCarousel>
+      ))
+
+      await commands.waitStable('.v-carousel')
+      screen.getAllByCSS('.v-carousel__controls__item')[0].focus()
+
+      await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}')
+      expect(model.value).toBe(1)
+
+      await userEvent.keyboard('{ArrowRight}')
+      expect(model.value).toBe(2)
+    })
+
     it('should support horizontal keyboard navigation on delimiters', async () => {
       const model = ref(1)
 

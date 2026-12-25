@@ -420,6 +420,26 @@ describe('VWindow', () => {
   })
 
   describe('keyboard controls', () => {
+    it('should ignore arrow keys with a modifier', async () => {
+      const model = ref(1)
+
+      render(() => (
+        <VWindow v-model={ model.value } showArrows continuous>
+          <VWindowItem value={ 1 }>1</VWindowItem>
+          <VWindowItem value={ 2 }>2</VWindowItem>
+        </VWindow>
+      ))
+
+      await commands.waitStable('.v-window')
+      screen.getAllByCSS('.v-window__controls > .v-btn')[0].focus()
+
+      await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}')
+      expect(model.value).toBe(1)
+
+      await userEvent.keyboard('{ArrowRight}')
+      expect(model.value).toBe(2)
+    })
+
     it('should support horizontal keyboard navigation', async () => {
       const model = ref(1)
 
