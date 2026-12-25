@@ -6,7 +6,7 @@ import { VBadge } from '@/components/VBadge'
 import { VBtn } from '@/components/VBtn'
 
 // Composables
-import { makeCalendarProps, useCalendar } from '@/composables/calendar'
+import { makeCalendarProps, useCalendar, useCalendarRange } from '@/composables/calendar'
 import { useBackgroundColor } from '@/composables/color'
 import { useDate } from '@/composables/date/date'
 import { useGridSelection } from '@/composables/gridSelection'
@@ -26,6 +26,7 @@ import {
   getPrefixedEventHandlers,
   IN_BROWSER,
   isFunction,
+  isNullOrUndefined,
   isObject,
   isString,
   omit,
@@ -106,6 +107,7 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
     const { isRtl } = useRtl()
 
     const { daysInMonth, model, weekNumbers, weekdayLabels } = useCalendar(props)
+    const { clampDate } = useCalendarRange(props)
     const adapter = useDate()
 
     const isReverse = shallowRef(false)
@@ -178,7 +180,7 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
       return (selected ?? daysInMonth.value.find(isVisible))?.isoDate
     }
 
-    const { containerProps, containerEl, selectItem, focusItem, clear } = useGridSelection<string>({
+    const { containerProps, containerEl, highlightedId, selectItem, focusItem, clear } = useGridSelection<string>({
       items: () => daysInMonth.value.map(d => ({
         value: d.isoDate,
         isDisabled: isDayDisabled(d),
@@ -262,6 +264,42 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
       emit('update:year', adapter.getYear(targetDate))
       nextTick(() => focusItem(targetIsoDate))
       return true
+    }
+
+    function focusClosestDay (date: unknown) {
+      const distance = (item: (typeof daysInMonth.value)[number]) => Math.abs(adapter.getDate(item.date) - adapter.getDate(date))
+      const closest = daysInMonth.value
+        .filter(item => !item.isAdjacent && !isDayDisabled(item))
+        .sort((a, b) => distance(a) - distance(b))[0]
+
+      if (closest) focusItem(closest.isoDate)
+      else focusGrid()
+    }
+
+    function onKeydown (e: KeyboardEvent) {
+      if (!['PageUp', 'PageDown'].includes(e.key) || e.ctrlKey || e.altKey || e.metaKey) return
+
+      const displayed = daysInMonth.value.find(item => !item.isAdjacent)?.date
+      if (!displayed) return
+
+      e.preventDefault()
+
+      const direction = e.key === 'PageUp' ? 'up' : 'down'
+      const amount = (direction === 'up' ? -1 : 1) * (e.shiftKey ? 12 : 1)
+      const day = isNullOrUndefined(highlightedId.value) ? 1 : adapter.getDate(adapter.date(highlightedId.value))
+      const targetMonth = adapter.addMonths(adapter.startOfMonth(displayed), amount)
+      const lastDay = adapter.getDate(adapter.endOfMonth(targetMonth))
+      const targetDate = clampDate(adapter.setDate(targetMonth, Math.min(day, lastDay)))
+      if (adapter.isSameMonth(targetDate, displayed)) return
+
+      if (props.noAutoNavigation) {
+        emit('boundary-navigate', { direction, targetIsoDate: adapter.toISO(targetDate) })
+        return
+      }
+
+      emit('update:month', adapter.getMonth(targetDate))
+      emit('update:year', adapter.getYear(targetDate))
+      nextTick(() => focusClosestDay(targetDate))
     }
 
     function onEscape () {
@@ -432,6 +470,7 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
             onWheel={ onWheel }
             v-touch={ touch }
             { ...containerProps.value }
+            onKeydown={ onKeydown }
             tabindex={ props.tabindex ?? containerProps.value.tabindex }
           >
             { !props.hideWeekdays && (

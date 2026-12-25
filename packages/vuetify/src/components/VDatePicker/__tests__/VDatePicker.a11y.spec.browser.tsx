@@ -260,6 +260,80 @@ describe('VDatePickerMonth — boundary crossing', () => {
   })
 })
 
+describe('VDatePickerMonth — Page Up and Page Down', () => {
+  const focusedDate = () => document.activeElement?.getAttribute('data-v-date')
+
+  function renderPicker (day: string, props: Record<string, unknown> = {}) {
+    const date = new Date(`${day}T00:00:00`)
+    const month = ref(date.getMonth())
+    const year = ref(date.getFullYear())
+    render(() => (
+      <VDatePicker modelValue={ day } v-model:month={ month.value } v-model:year={ year.value } { ...props } />
+    ))
+    return userEvent.click(screen.getByCSS(`[data-v-date="${day}"]`))
+  }
+
+  it('moves by month, or by year with Shift, and keeps the day', async () => {
+    await renderPicker('2026-01-15')
+
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(focusedDate).toBe('2026-02-15')
+    await userEvent.keyboard('{PageUp}{PageUp}')
+    await expect.poll(focusedDate).toBe('2025-12-15')
+    await userEvent.keyboard('{Shift>}{PageDown}{/Shift}')
+    await expect.poll(focusedDate).toBe('2026-12-15')
+    await userEvent.keyboard('{Shift>}{PageUp}{/Shift}')
+    await expect.poll(focusedDate).toBe('2025-12-15')
+    await userEvent.keyboard('{ArrowRight}')
+    await expect.poll(focusedDate).toBe('2025-12-16')
+  })
+
+  it('uses the last day when the target month is shorter', async () => {
+    await renderPicker('2026-01-31')
+
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(focusedDate).toBe('2026-02-28')
+  })
+
+  it('stays between min and max', async () => {
+    await renderPicker('2026-03-15', { min: '2026-02-20', max: '2026-04-10' })
+
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(focusedDate).toBe('2026-04-10')
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(focusedDate).toBe('2026-04-10')
+    await userEvent.keyboard('{PageUp}{PageUp}')
+    await expect.poll(focusedDate).toBe('2026-02-20')
+    await userEvent.keyboard('{Shift>}{PageUp}{/Shift}')
+    await expect.poll(focusedDate).toBe('2026-02-20')
+  })
+
+  it('focuses the closest enabled day and can leave a month without any', async () => {
+    const allowedDates = (date: any) => (
+      date.getMonth() !== 2 && !(date.getMonth() === 1 && date.getDate() < 21)
+    )
+    await renderPicker('2026-01-15', { allowedDates, showAdjacentMonths: true })
+
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(focusedDate).toBe('2026-02-21')
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(() => document.activeElement?.getAttribute('role')).toBe('grid')
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(focusedDate).toBe('2026-04-01')
+  })
+
+  it('emits boundary-navigate instead when noAutoNavigation is set', async () => {
+    const navigate = vi.fn()
+    await renderPicker('2026-01-15', { noAutoNavigation: true, 'onBoundary-navigate': navigate })
+
+    await userEvent.keyboard('{PageDown}')
+    expect(navigate).toHaveBeenLastCalledWith({ direction: 'down', targetIsoDate: '2026-02-15' })
+    await userEvent.keyboard('{Shift>}{PageUp}{/Shift}')
+    expect(navigate).toHaveBeenLastCalledWith({ direction: 'up', targetIsoDate: '2025-01-15' })
+    expect(focusedDate()).toBe('2026-01-15')
+  })
+})
+
 describe('VDatePickerMonth — Escape', () => {
   it('highlights the selected day when it is in the current month', async () => {
     render(() => <VDatePicker modelValue="2026-01-15" month={ 0 } year={ 2026 } />)
