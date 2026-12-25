@@ -62,6 +62,20 @@ describe('VStepper', () => {
     expect(model.value).toBe(1)
   })
 
+  it('should expose the current step to assistive technology', async () => {
+    const model = shallowRef(1)
+    render(() => (
+      <VStepper v-model={ model.value } editable hideActions items={['Step 1', 'Step 2', 'Step 3']} />
+    ))
+
+    const items = screen.getAllByCSS('.v-stepper-item')
+    const current = () => items.map(item => item.getAttribute('aria-current'))
+    expect(current()).toEqual(['step', null, null])
+
+    await userEvent.click(items[1])
+    expect(current()).toEqual([null, 'step', null])
+  })
+
   it('should keep disabled items disabled', () => {
     render(() => (
       <VStepper
