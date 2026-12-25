@@ -200,6 +200,21 @@ describe('VPagination', () => {
     expect(screen.getAllByCSS('.v-pagination__item').at(2)).toHaveClass('v-pagination__item--is-active')
   })
 
+  it('should keep focus on the active page when the range is truncated', async () => {
+    const model = ref(1)
+    render(() => (
+      <VPagination v-model={ model.value } length="20" totalVisible="5" />
+    ))
+
+    screen.getByCSS('.v-pagination__item--is-active button').focus()
+
+    for (let expected = 2; expected <= 20; expected++) {
+      await userEvent.keyboard('{ArrowRight}')
+      expect(model.value).toBe(expected)
+      expect(screen.getByCSS('.v-pagination__item--is-active button')).toHaveFocus()
+    }
+  })
+
   it('should render offset pages when using start prop', () => {
     render(() => (
       <VPagination length="3" start={ 3 } />
