@@ -200,6 +200,29 @@ describe('VPagination', () => {
     expect(screen.getAllByCSS('.v-pagination__item').at(2)).toHaveClass('v-pagination__item--is-active')
   })
 
+  it.each([
+    { rtl: false, increase: '{ArrowRight}', decrease: '{ArrowLeft}' },
+    { rtl: true, increase: '{ArrowLeft}', decrease: '{ArrowRight}' },
+  ])('should change page in the visual direction (rtl: $rtl)', async ({ rtl, increase, decrease }) => {
+    const model = ref(2)
+    render(() => (
+      <VLocaleProvider rtl={ rtl }>
+        <VPagination v-model={ model.value } length="3" />
+      </VLocaleProvider>
+    ))
+
+    const buttons = screen.getAllByCSS('.v-pagination__item .v-btn')
+
+    await userEvent.tab()
+    await userEvent.keyboard(increase)
+    expect(model.value).toBe(3)
+    expect(buttons[2]).toHaveFocus()
+
+    await userEvent.keyboard(`${decrease}${decrease}`)
+    expect(model.value).toBe(1)
+    expect(buttons[0]).toHaveFocus()
+  })
+
   it('should render offset pages when using start prop', () => {
     render(() => (
       <VPagination length="3" start={ 3 } />
