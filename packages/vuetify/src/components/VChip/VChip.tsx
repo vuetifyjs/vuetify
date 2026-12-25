@@ -173,6 +173,8 @@ export const VChip = genericComponent<VChipSlots>()({
     }
 
     function onKeyDown (e: KeyboardEvent) {
+      if (e.target !== e.currentTarget) return
+
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault()
         onClick(e as any as MouseEvent)

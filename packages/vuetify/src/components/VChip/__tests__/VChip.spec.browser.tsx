@@ -23,6 +23,26 @@ describe('VChip', () => {
     expect(update).toHaveBeenCalledTimes(1)
   })
 
+  it.each(['{Enter}', ' '])('should close a clickable chip with "%s" on the close button', async key => {
+    const click = vi.fn()
+    const close = vi.fn()
+
+    render(() => (
+      <VChip closable link onClick={ click } onClick:close={ close } text="Chip" />
+    ))
+
+    const chip = screen.getByCSS('.v-chip')
+    chip.focus()
+    await userEvent.keyboard(key)
+    expect(click).toHaveBeenCalledTimes(1)
+
+    screen.getByTestId('close-chip').focus()
+    await userEvent.keyboard(key)
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(click).toHaveBeenCalledTimes(1)
+    expect(chip).not.toBeInTheDocument()
+  })
+
   it('should have aria-label', async () => {
     const closeLabel = shallowRef<string | undefined>('Foo')
 
