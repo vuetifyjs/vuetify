@@ -157,6 +157,7 @@ export const VMenu = genericComponent<OverlaySlots>()({
 
     function onKeydown (e: KeyboardEvent) {
       if (props.disabled) return
+      if (['ArrowLeft', 'ArrowRight'].includes(e.key) && (e.altKey || e.ctrlKey || e.metaKey)) return
 
       if (e.key === 'Tab') {
         if (props.submenu && !props.retainFocus) {
@@ -208,6 +209,7 @@ export const VMenu = genericComponent<OverlaySlots>()({
 
     function onActivatorKeydown (e: KeyboardEvent) {
       if (props.disabled || props._disableKeys || e.isComposing) return
+      if (['ArrowLeft', 'ArrowRight'].includes(e.key) && (e.altKey || e.ctrlKey || e.metaKey)) return
 
       const el = overlay.value?.contentEl
       if (el && isActive.value) {

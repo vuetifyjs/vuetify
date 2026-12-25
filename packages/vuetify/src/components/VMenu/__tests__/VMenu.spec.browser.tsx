@@ -1523,6 +1523,9 @@ describe('VMenu', () => {
       await userEvent.keyboard('{ArrowRight}')
       await expect.poll(() => document.activeElement).toBe(screen.getByTestId('l3-item-1'))
 
+      await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}')
+      expect(screen.getByTestId('l3-item-1')).toHaveFocus()
+
       await userEvent.keyboard('{ArrowLeft}')
       await expect.poll(() => screen.queryByTestId('l3-item-1')).toBeNull()
       expect(screen.queryByTestId('l2-item-1')).toBeVisible()

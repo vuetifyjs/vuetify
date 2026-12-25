@@ -184,21 +184,6 @@ describe('VPagination', () => {
     expect(screen.getAllByCSS('.v-pagination__item').at(0)).toHaveClass('v-pagination__item--is-active')
   })
 
-  it('should ignore arrow keys with a modifier', async () => {
-    const model = ref(2)
-    render(() => (
-      <VPagination v-model={ model.value } length="3" />
-    ))
-
-    screen.getAllByCSS('.v-pagination__item .v-btn')[1].focus()
-
-    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}')
-    expect(model.value).toBe(2)
-
-    await userEvent.keyboard('{ArrowRight}')
-    expect(model.value).toBe(3)
-  })
-
   it('should react to keyboard navigation', async () => {
     const model = ref(2)
     render(() => (

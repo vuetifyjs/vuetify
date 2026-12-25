@@ -147,7 +147,7 @@ export const VRating = genericComponent<VRatingSlots>()({
 
     function onItemKeydown (event: KeyboardEvent) {
       if (props.disabled || props.readonly) return
-      if (event.ctrlKey || event.altKey) return
+      if (event.altKey || event.ctrlKey || event.metaKey) return
 
       const step = props.halfIncrements ? 0.5 : 1
 
