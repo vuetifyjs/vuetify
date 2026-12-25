@@ -149,6 +149,13 @@ export const VRating = genericComponent<VRatingSlots>()({
       if (props.disabled || props.readonly) return
       if (event.ctrlKey || event.altKey) return
 
+      if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault()
+        rating.value = event.key === 'Home' ? 0 : Number(props.length)
+        nextTick(() => moveCurrentFocus())
+        return
+      }
+
       const step = props.halfIncrements ? 0.5 : 1
 
       if (event.key === 'ArrowRight') {

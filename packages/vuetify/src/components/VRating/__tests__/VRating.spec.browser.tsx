@@ -139,6 +139,24 @@ describe('VRating', () => {
     expect(model.value).toBe(3.5)
   })
 
+  it.each([
+    { halfIncrements: false, before: 4 },
+    { halfIncrements: true, before: 4.5 },
+  ])('should support Home and End keys, halfIncrements=$halfIncrements', async ({ halfIncrements, before }) => {
+    const model = ref(2)
+    render(() => <VRating v-model={ model.value } halfIncrements={ halfIncrements } />)
+
+    await userEvent.tab()
+    await userEvent.keyboard('{End}')
+    expect(model.value).toBe(5)
+
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(model.value).toBe(before)
+
+    await userEvent.keyboard('{Home}')
+    expect(model.value).toBe(0)
+  })
+
   it('should support correct keyboard navigation', async () => {
     const model = ref<number | null>(null)
     render(() => (
