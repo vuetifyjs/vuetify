@@ -318,7 +318,7 @@ export const VVideo = genericComponent<VVideoSlots>()({
     }
 
     function onKeydown (e: KeyboardEvent) {
-      if (!videoRef.value || e.ctrlKey || e.defaultPrevented) return
+      if (!videoRef.value || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return
       if (e.key.startsWith('Arrow')) {
         e.preventDefault()
       }

@@ -54,6 +54,26 @@ describe('VVideo', () => {
     expect(video().volume).toBe(1)
   })
 
+  it.each(['ctrlKey', 'altKey', 'metaKey'])('should leave shortcuts with %s to the browser', async modifier => {
+    const volume = ref(50)
+    const progress = ref(0)
+    render(() => (
+      <VVideo src={ SILENT_WAV } eager startAt="0:02" v-model:volume={ volume.value } v-model:progress={ progress.value } />
+    ))
+    await whenLoaded()
+
+    for (const key of ['ArrowLeft', 'ArrowDown', '9', 'm', ' ']) {
+      const event = new KeyboardEvent('keydown', { key, [modifier]: true, bubbles: true, cancelable: true })
+      screen.getByCSS('.v-video').dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(false)
+    }
+
+    await nextTick()
+    expect(volume.value).toBe(50)
+    expect(progress.value).toBe(50)
+    expect(video()).toHaveProperty('paused', true)
+  })
+
   it('should change volume with up/down after clicking the video', async () => {
     const volume = ref(50)
     render(() => <VVideo src={ SILENT_WAV } eager v-model:volume={ volume.value } />)
