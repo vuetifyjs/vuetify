@@ -9,7 +9,7 @@ import { makeComponentProps } from '@/composables/component'
 import { provideDefaults } from '@/composables/defaults'
 import { makeDensityProps } from '@/composables/density'
 import { IconValue } from '@/composables/icons'
-import { useLocale } from '@/composables/locale'
+import { useLocale, useRtl } from '@/composables/locale'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { makeSizeProps, useSize } from '@/composables/size'
 import { makeTagProps } from '@/composables/tag'
@@ -82,6 +82,7 @@ export const VRating = genericComponent<VRatingSlots>()({
 
   setup (props, { slots }) {
     const { t } = useLocale()
+    const { isRtl } = useRtl()
     const { themeClasses } = provideTheme(props)
     const { sizeStyles } = useSize(props)
 
@@ -150,13 +151,14 @@ export const VRating = genericComponent<VRatingSlots>()({
       if (event.ctrlKey || event.altKey) return
 
       const step = props.halfIncrements ? 0.5 : 1
+      const [decreaseKey, increaseKey] = isRtl.value ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
 
-      if (event.key === 'ArrowRight') {
+      if (event.key === increaseKey) {
         const newValue = Math.min(Number(props.length), Number(rating.value ?? 0) + step)
         rating.value = newValue
         nextTick(() => moveCurrentFocus())
       }
-      if (event.key === 'ArrowLeft') {
+      if (event.key === decreaseKey) {
         const newValue = Math.max(0, Number(rating.value ?? 0) - step)
         rating.value = newValue
         nextTick(() => moveCurrentFocus())
