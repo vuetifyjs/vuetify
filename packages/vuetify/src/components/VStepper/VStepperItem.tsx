@@ -127,6 +127,7 @@ export const VStepperItem = genericComponent<VStepperItemSlots>()({
           ]}
           disabled={ props.disabled }
           tabindex={ isClickable.value ? undefined : -1 }
+          aria-current={ group?.isSelected.value ? 'step' : undefined }
           aria-disabled={ isClickable.value ? undefined : true }
           type="button"
           v-ripple={[
