@@ -182,6 +182,7 @@ export const VCarousel = genericComponent<new <T>(
                           const props = {
                             id: `carousel-item-${item.id}`,
                             'aria-label': t('$vuetify.carousel.ariaLabel.delimiter', index + 1, group.items.value.length),
+                            'aria-current': group.isSelected(item.id),
                             class: [
                               'v-carousel__controls__item',
                               group.isSelected(item.id) && 'v-btn--active',
