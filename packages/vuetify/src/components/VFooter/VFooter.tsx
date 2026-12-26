@@ -6,15 +6,14 @@ import { makeBorderProps, useBorder } from '@/composables/border'
 import { useBackgroundColor } from '@/composables/color'
 import { makeComponentProps } from '@/composables/component'
 import { makeElevationProps, useElevation } from '@/composables/elevation'
-import { makeLayoutItemProps, useLayoutItem } from '@/composables/layout'
+import { makeLayoutItemProps, useLayoutItem, VuetifyLayoutKey } from '@/composables/layout'
 import { useResizeObserver } from '@/composables/resizeObserver'
 import { makeRoundedProps, useRounded } from '@/composables/rounded'
 import { makeTagProps } from '@/composables/tag'
 import { makeThemeProps, provideTheme } from '@/composables/theme'
-import { useToggleScope } from '@/composables/toggleScope'
 
 // Utilities
-import { computed, ref, shallowRef, toRef, watchEffect } from 'vue'
+import { computed, inject, ref, shallowRef, toRef } from 'vue'
 import { convertToUnit, genericComponent, propsFactory, useRender } from '@/util'
 
 export const makeVFooterProps = propsFactory({
@@ -40,8 +39,6 @@ export const VFooter = genericComponent()({
   props: makeVFooterProps(),
 
   setup (props, { slots }) {
-    const layoutItemStyles = ref()
-
     const { themeClasses } = provideTheme(props)
     const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color)
     const { borderClasses } = useBorder(props)
@@ -56,8 +53,9 @@ export const VFooter = genericComponent()({
     })
     const height = computed(() => props.height === 'auto' ? autoHeight.value : props.height)
 
-    useToggleScope(() => props.app, () => {
-      const layout = useLayoutItem({
+    // Register during setup so app can be turned on later; without a layout, only app needs one
+    const { layoutItemStyles } = inject(VuetifyLayoutKey, null) || props.app
+      ? useLayoutItem({
         id: props.name,
         order: computed(() => parseInt(props.order, 10)),
         position: toRef(() => 'bottom'),
@@ -66,11 +64,7 @@ export const VFooter = genericComponent()({
         active: toRef(() => props.app),
         absolute: toRef(() => props.absolute),
       })
-
-      watchEffect(() => {
-        layoutItemStyles.value = layout.layoutItemStyles.value
-      })
-    })
+      : { layoutItemStyles: ref() }
 
     useRender(() => (
       <props.tag
