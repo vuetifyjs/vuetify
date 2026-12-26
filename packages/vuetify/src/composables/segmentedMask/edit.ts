@@ -156,7 +156,8 @@ export function createSegmentedEdit (
     const isInside = caret !== grows &&
       // an emptied section is typed into, only the digits around it are overwritten
       (!shaped.gaps || /\d/.test(value[caret])) &&
-      shaped.value === value &&
+      // a section the mask only caps still has all of its digits, e.g. 02/31 until the month is typed
+      shaped.value.replace(/\d/g, '0') === value.replace(/\d/g, '0') &&
       mask(value + '0').value !== value + '0'
 
     if (isInside) {

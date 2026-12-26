@@ -252,6 +252,7 @@ describe('dateFormat', () => {
       ['2/', 'dd/yyyy'],
       ['02', '/dd/yyyy'],
       ['02/04', '/yyyy'],
+      ['02/31', '/yyyy'],
       ['12/5/', 'yyyy'],
       // an emptied section is held open by the separators around it
       ['05//', 'yyyy'],
