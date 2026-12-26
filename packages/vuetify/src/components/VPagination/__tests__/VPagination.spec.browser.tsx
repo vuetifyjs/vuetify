@@ -233,6 +233,22 @@ describe('VPagination', () => {
     expect(screen.getAllByCSS('.v-pagination__item .v-btn').at(2)).toHaveTextContent('5')
   })
 
+  it.each([
+    [0, 0, ['0', '1', '2', '3', '...', '9']],
+    [0, 3, ['0', '...', '2', '3', '4', '...', '9']],
+    [0, 5, ['0', '...', '4', '5', '6', '...', '9']],
+    [0, 9, ['0', '...', '6', '7', '8', '9']],
+    [11, 11, ['11', '12', '13', '14', '...', '20']],
+    [11, 15, ['11', '...', '14', '15', '16', '...', '20']],
+    [11, 20, ['11', '...', '17', '18', '19', '20']],
+  ])('should truncate offset pages with start %i on page %i', (start, modelValue, expected) => {
+    render(() => (
+      <VPagination length="10" totalVisible="5" start={ start } modelValue={ modelValue } />
+    ))
+
+    expect(screen.getAllByCSS('.v-pagination__item').map(el => el.textContent)).toEqual(expected)
+  })
+
   it('should render disabled buttons when length is zero', () => {
     render(() => (
       <VPagination length="0" />
