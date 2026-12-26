@@ -55,7 +55,7 @@ export type RowPropsFunction<T> = (
   data: Pick<ItemSlot<T>, 'index' | 'item' | 'internalItem' | 'isExpanded' | 'isSelected'>
 ) => Record<string, any>
 
-export type DataTableHeader<T = Record<string, any>> = {
+export type DataTableHeader<T = any> = {
   key?: 'data-table-group' | 'data-table-select' | 'data-table-expand' | (string & {})
   value?: SelectItemKey<T>
   title?: string
@@ -75,7 +75,7 @@ export type DataTableHeader<T = Record<string, any>> = {
   sortable?: boolean
   initialSortOrder?: 'asc' | 'desc'
   sort?: DataTableCompareFunction
-  sortRaw?: DataTableCompareFunction
+  sortRaw?: DataTableCompareFunction<T>
   filter?: FilterFunction
 
   children?: DataTableHeader<T>[]
