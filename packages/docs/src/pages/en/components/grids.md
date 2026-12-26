@@ -141,6 +141,12 @@ In the example below, the first and second **v-col** components are a total of 1
 
 <ExamplesExample file="grid/misc-column-wrapping" />
 
+#### Vertical dividers between columns
+
+A vertical `v-divider` placed between two `v-col` components is another flex item in the row. If the columns already span all 12 grid columns, the extra gap can push the last column onto a new line. For two equal-width columns, omit the **cols** prop so the columns share the space left on either side of the divider.
+
+<ExamplesExample file="grid/misc-vertical-divider" />
+
 #### Equal width columns
 
 You can break equal width columns into multiple lines using **v-responsive**.
