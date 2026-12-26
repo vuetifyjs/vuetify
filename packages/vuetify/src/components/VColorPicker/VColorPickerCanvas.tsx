@@ -3,11 +3,12 @@ import './VColorPickerCanvas.sass'
 
 // Composables
 import { makeComponentProps } from '@/composables/component'
+import { useLocale } from '@/composables/locale'
 import { useResizeObserver } from '@/composables/resizeObserver'
 
 // Utilities
-import { computed, onMounted, ref, shallowRef, toRef, watch } from 'vue'
-import { clamp, convertToUnit, defineComponent, getEventCoordinates, propsFactory, useRender } from '@/util'
+import { computed, nextTick, onMounted, ref, shallowRef, toRef, watch } from 'vue'
+import { clamp, convertToUnit, defineComponent, getEventCoordinates, keyValues, propsFactory, useRender } from '@/util'
 import { getTargetBox } from '@/util/box'
 
 // Types
@@ -48,6 +49,8 @@ export const VColorPickerCanvas = defineComponent({
   },
 
   setup (props, { emit }) {
+    const { t } = useLocale()
+
     const isInteracting = shallowRef(false)
     const canvasRef = ref<HTMLCanvasElement | null>()
     const canvasWidth = shallowRef(parseFloat(props.width))
@@ -136,6 +139,36 @@ export const VColorPickerCanvas = defineComponent({
       window.removeEventListener('touchend', handleMouseUp)
     }
 
+    function onKeydown (e: KeyboardEvent) {
+      if (!isInteractive.value || e.altKey || e.metaKey) return
+
+      const { left, right, up, down, pageup, pagedown, home, end } = keyValues
+      const { x, y } = dotPosition.value
+      const step = e.shiftKey || e.ctrlKey ? 0.1 : 0.01
+
+      const target = {
+        [left]: { x: x - step * canvasWidth.value, y },
+        [right]: { x: x + step * canvasWidth.value, y },
+        [up]: { x, y: y - step * canvasHeight.value },
+        [down]: { x, y: y + step * canvasHeight.value },
+        [pageup]: { x, y: y - 0.1 * canvasHeight.value },
+        [pagedown]: { x, y: y + 0.1 * canvasHeight.value },
+        [home]: { x: x - 0.1 * canvasWidth.value, y },
+        [end]: { x: x + 0.1 * canvasWidth.value, y },
+      }[e.key]
+      if (!target) return
+
+      e.preventDefault()
+
+      isInteracting.value = true
+      dotPosition.value = {
+        x: clamp(target.x, 0, canvasWidth.value),
+        y: clamp(target.y, 0, canvasHeight.value),
+      }
+      // the watcher does not run when the color rounds to the current value
+      nextTick(() => isInteracting.value = false)
+    }
+
     function updateCanvas () {
       if (!canvasRef.value) return
 
@@ -180,14 +213,33 @@ export const VColorPickerCanvas = defineComponent({
 
     onMounted(() => updateCanvas())
 
+    const saturation = toRef(() => Math.round(dotPosition.value.x / canvasWidth.value * 100))
+    const brightness = toRef(() => Math.round(100 - dotPosition.value.y / canvasHeight.value * 100))
+
+    const saturationLabel = toRef(() => t('$vuetify.colorPicker.ariaLabel.canvasSaturation'))
+    const brightnessLabel = toRef(() => t('$vuetify.colorPicker.ariaLabel.canvasBrightness'))
+
     useRender(() => (
       <div
         ref={ el }
+        role="slider"
+        tabindex={ props.disabled ? -1 : 0 }
+        aria-label={ `${saturationLabel.value}, ${brightnessLabel.value}` }
+        aria-roledescription={ t('$vuetify.colorPicker.ariaLabel.canvasRole') }
+        aria-valuemin={ 0 }
+        aria-valuemax={ 100 }
+        aria-valuenow={ saturation.value }
+        aria-valuetext={ props.color
+          ? `${saturationLabel.value} ${saturation.value}%, ${brightnessLabel.value} ${brightness.value}%`
+          : undefined }
+        aria-disabled={ props.disabled || undefined }
+        aria-readonly={ props.readonly || undefined }
         class={[
           'v-color-picker-canvas',
           props.class,
         ]}
         style={ props.style }
+        onKeydown={ onKeydown }
         onMousedown={ handleMouseDown }
         onTouchstartPassive={ handleMouseDown }
       >
