@@ -186,6 +186,28 @@ describe('VAutocomplete', () => {
     expect(input.value).toBe('California')
   })
 
+  it('should clear the input when the model is cleared from outside after a selection', async () => {
+    const model = ref<string | null>(null)
+    render(() => (
+      <>
+        <VAutocomplete v-model={ model.value } items={ items } />
+        <button onClick={ () => { model.value = null } }>clear</button>
+      </>
+    ))
+
+    const input = screen.getByCSS('input[type="text"]') as HTMLInputElement
+    await userEvent.click(input)
+    await commands.waitStable('.v-list')
+    await userEvent.click(await screen.findByRole('option', { name: 'Colorado' }))
+    await expect.poll(() => model.value).toBe('Colorado')
+    expect(input.value).toBe('Colorado')
+
+    await userEvent.click(screen.getByRole('button', { name: 'clear' }))
+    await waitAnimationFrame()
+    expect(model.value).toBeNull()
+    expect(input.value).toBe('')
+  })
+
   it('should keep filtering when ArrowDown reopens the menu after Escape', async () => {
     render(() => <VAutocomplete items={ items } />)
 
