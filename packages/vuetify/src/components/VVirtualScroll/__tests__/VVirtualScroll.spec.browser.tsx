@@ -127,6 +127,35 @@ describe('VVirtualScroll', () => {
     await expect.poll(() => screen.getAllByText(/^\d+$/).length).toBeLessThan(20)
   })
 
+  it('measures the list offset from the scroller in renderless mode', async () => {
+    const scroller = ref<VVirtualScroll>()
+
+    render(() => (
+      <div class="scroller" style="height: 400px; overflow: auto">
+        <div style="height: 1000px" />
+        <div style="position: relative">
+          <VVirtualScroll ref={ scroller } items={ createRange(200) } overscan="2" renderless>
+            {{
+              default: ({ item, itemRef }) => (
+                <div ref={ itemRef } style="height: 50px">{ item }</div>
+              ),
+            }}
+          </VVirtualScroll>
+        </div>
+      </div>
+    ))
+
+    const root = screen.getByCSS('.scroller')
+    await waitIdle()
+
+    await scroll({ top: 2000 }, root)
+    await expect.poll(() => screen.getByText('20').getBoundingClientRect().top)
+      .toBeCloseTo(root.getBoundingClientRect().top, 0)
+
+    scroller.value!.scrollToIndex(100, 'center')
+    await expect.poll(() => root.scrollTop).toBe(5825)
+  })
+
   describe.each([
     ['default', false, 'auto'],
     ['renderless', true, 'auto'],
