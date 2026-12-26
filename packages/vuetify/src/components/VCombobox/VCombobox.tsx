@@ -413,7 +413,9 @@ export const VCombobox = genericComponent<new <
 
       if (!props.multiple) return
 
-      const [backKey, forwardKey] = isRtl.value ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
+      const [backKey, forwardKey] = isRtl.value !== props.reverse
+        ? ['ArrowRight', 'ArrowLeft']
+        : ['ArrowLeft', 'ArrowRight']
 
       if (e.key === backKey) {
         if (selectionIndex.value < 0 && (vTextFieldRef.value?.selectionStart ?? 0) > 0) return
