@@ -109,9 +109,13 @@ describe('VColorPicker', () => {
     await press('{Shift>}{ArrowRight}{ArrowUp}{/Shift}', 0.59, 0.59)
     await press('{PageDown}', 0.59, 0.49)
     await press('{PageUp}', 0.59, 0.59)
-    await press('{Home}', 0, 0.59)
+    await press('{Home}', 0.49, 0.59)
+    await press('{End}', 0.59, 0.59)
+    await press('{Control>}{ArrowLeft}{ArrowDown}{/Control}', 0.49, 0.49)
+    await press('{Control>}{Shift>}{ArrowRight}{ArrowUp}{/Shift}{/Control}', 0.59, 0.59)
+    await press('{Home>6/}', 0, 0.59)
     await press('{ArrowLeft}', 0, 0.59)
-    await press('{End}', 1, 0.59)
+    await press('{End>11/}', 1, 0.59)
   })
 
   it('should ignore canvas keys when readonly and leave the tab order when disabled', async () => {

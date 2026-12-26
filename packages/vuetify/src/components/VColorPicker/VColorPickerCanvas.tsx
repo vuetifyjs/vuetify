@@ -140,11 +140,11 @@ export const VColorPickerCanvas = defineComponent({
     }
 
     function onKeydown (e: KeyboardEvent) {
-      if (!isInteractive.value || e.ctrlKey || e.altKey || e.metaKey) return
+      if (!isInteractive.value || e.altKey || e.metaKey) return
 
       const { left, right, up, down, pageup, pagedown, home, end } = keyValues
       const { x, y } = dotPosition.value
-      const step = e.shiftKey ? 0.1 : 0.01
+      const step = e.shiftKey || e.ctrlKey ? 0.1 : 0.01
 
       const target = {
         [left]: { x: x - step * canvasWidth.value, y },
@@ -153,8 +153,8 @@ export const VColorPickerCanvas = defineComponent({
         [down]: { x, y: y + step * canvasHeight.value },
         [pageup]: { x, y: y - 0.1 * canvasHeight.value },
         [pagedown]: { x, y: y + 0.1 * canvasHeight.value },
-        [home]: { x: 0, y },
-        [end]: { x: canvasWidth.value, y },
+        [home]: { x: x - 0.1 * canvasWidth.value, y },
+        [end]: { x: x + 0.1 * canvasWidth.value, y },
       }[e.key]
       if (!target) return
 
