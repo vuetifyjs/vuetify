@@ -99,7 +99,7 @@ describe('VColorPicker', () => {
       expect(model.value.s).toBeCloseTo(s)
       expect(model.value.v).toBeCloseTo(v)
       await expect.poll(() => canvas.getAttribute('aria-valuetext'))
-        .toBe(`${Math.round(s * 100)}%, ${Math.round(v * 100)}%`)
+        .toBe(`Saturation ${Math.round(s * 100)}%, Brightness ${Math.round(v * 100)}%`)
     }
 
     await press('{ArrowRight}', 0.51, 0.5)
@@ -142,7 +142,7 @@ describe('VColorPicker', () => {
     expect(model.value).toBe('#000000')
 
     model.value = '#00FF00'
-    await expect.poll(() => canvas.getAttribute('aria-valuetext')).toBe('100%, 100%')
+    await expect.poll(() => canvas.getAttribute('aria-valuetext')).toBe('Saturation 100%, Brightness 100%')
     expect(screen.getByCSS('.v-color-picker-preview__hue [role="slider"]')).toHaveAttribute('aria-valuenow', '120')
   })
 

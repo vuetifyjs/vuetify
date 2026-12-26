@@ -216,16 +216,22 @@ export const VColorPickerCanvas = defineComponent({
     const saturation = toRef(() => Math.round(dotPosition.value.x / canvasWidth.value * 100))
     const brightness = toRef(() => Math.round(100 - dotPosition.value.y / canvasHeight.value * 100))
 
+    const saturationLabel = toRef(() => t('$vuetify.colorPicker.ariaLabel.canvasSaturation'))
+    const brightnessLabel = toRef(() => t('$vuetify.colorPicker.ariaLabel.canvasBrightness'))
+
     useRender(() => (
       <div
         ref={ el }
         role="slider"
         tabindex={ props.disabled ? -1 : 0 }
-        aria-label={ `${t('$vuetify.colorPicker.ariaLabel.saturationInput')}, ${t('$vuetify.colorPicker.ariaLabel.lightnessInput')}` }
+        aria-label={ `${saturationLabel.value}, ${brightnessLabel.value}` }
+        aria-roledescription={ t('$vuetify.colorPicker.ariaLabel.canvasRole') }
         aria-valuemin={ 0 }
         aria-valuemax={ 100 }
         aria-valuenow={ saturation.value }
-        aria-valuetext={ props.color ? `${saturation.value}%, ${brightness.value}%` : undefined }
+        aria-valuetext={ props.color
+          ? `${saturationLabel.value} ${saturation.value}%, ${brightnessLabel.value} ${brightness.value}%`
+          : undefined }
         aria-disabled={ props.disabled || undefined }
         aria-readonly={ props.readonly || undefined }
         class={[
