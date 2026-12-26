@@ -5,15 +5,14 @@ import './VFab.sass'
 import { makeVBtnProps, VBtn } from '@/components/VBtn/VBtn'
 
 // Composables
-import { makeLayoutItemProps, useLayoutItem } from '@/composables/layout'
+import { makeLayoutItemProps, useLayoutItem, VuetifyLayoutKey } from '@/composables/layout'
 import { makeLocationProps } from '@/composables/location'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { useResizeObserver } from '@/composables/resizeObserver'
-import { useToggleScope } from '@/composables/toggleScope'
 import { makeTransitionProps, MaybeTransition } from '@/composables/transition'
 
 // Utilities
-import { computed, ref, shallowRef, toRef, watchEffect } from 'vue'
+import { computed, inject, ref, shallowRef, toRef } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
@@ -49,7 +48,6 @@ export const VFab = genericComponent()({
   setup (props, { slots }) {
     const model = useProxiedModel(props, 'modelValue')
     const height = shallowRef(56)
-    const layoutItemStyles = ref()
 
     const el = shallowRef<HTMLElement>()
     useResizeObserver(el, entries => {
@@ -71,8 +69,9 @@ export const VFab = genericComponent()({
       return props.location?.split(' ')[1] ?? 'end'
     })
 
-    useToggleScope(() => props.app, () => {
-      const layout = useLayoutItem({
+    // Register during setup so app can be turned on later; without a layout, only app needs one
+    const { layoutItemStyles } = inject(VuetifyLayoutKey, null) || props.app
+      ? useLayoutItem({
         id: props.name,
         order: computed(() => parseInt(props.order, 10)),
         position,
@@ -81,11 +80,7 @@ export const VFab = genericComponent()({
         active: computed(() => props.app && model.value),
         absolute: toRef(() => props.absolute),
       })
-
-      watchEffect(() => {
-        layoutItemStyles.value = layout.layoutItemStyles.value
-      })
-    })
+      : { layoutItemStyles: ref() }
 
     const vFabRef = ref()
 
