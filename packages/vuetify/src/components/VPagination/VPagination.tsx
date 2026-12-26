@@ -337,17 +337,21 @@ export const VPagination = genericComponent<VPaginationSlots>()({
     })
 
     function updateFocus () {
-      const currentIndex = page.value - start.value
-      refs.value[currentIndex]?.$el.focus()
+      const activeIndex = items.value.findIndex(item => item.isActive)
+      refs.value[activeIndex]?.$el.focus()
     }
 
     function onKeydown (e: KeyboardEvent) {
       if (e.altKey || e.ctrlKey || e.metaKey) return
 
-      if (e.key === keyValues.left && !props.disabled && page.value > Number(props.start)) {
+      const [decreaseKey, increaseKey] = isRtl.value
+        ? [keyValues.right, keyValues.left]
+        : [keyValues.left, keyValues.right]
+
+      if (e.key === decreaseKey && !props.disabled && page.value > Number(props.start)) {
         page.value = page.value - 1
         nextTick(updateFocus)
-      } else if (e.key === keyValues.right && !props.disabled && page.value < start.value + length.value - 1) {
+      } else if (e.key === increaseKey && !props.disabled && page.value < start.value + length.value - 1) {
         page.value = page.value + 1
         nextTick(updateFocus)
       }

@@ -107,8 +107,8 @@ export default {
     browse: 'Fayllara baxın',
   },
   timePicker: {
-    am: 'Səhər',
-    pm: 'Axşam',
+    am: 'AM',
+    pm: 'PM',
     title: 'Vaxtı seçin',
     hour: 'Saat',
     minute: 'Dəqiqə',
