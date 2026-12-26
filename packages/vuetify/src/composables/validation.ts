@@ -211,8 +211,9 @@ export function useValidation (
       results.push(result || '')
     }
 
-    // a slow async rule can resolve after a newer run has started
-    if (run !== latestRun) return results
+    if (run !== latestRun) {
+      return results
+    }
 
     internalErrorMessages.value = results
     isValidating.value = false
