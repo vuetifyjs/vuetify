@@ -103,6 +103,23 @@ describe('VDialog', () => {
     await expect.poll(() => onAfterLeave).toHaveBeenCalledTimes(1)
   })
 
+  it('should emit keydown', async () => {
+    const model = ref(true)
+    const onKeydown = vi.fn()
+    render(() => (
+      <VDialog v-model={ model.value } onKeydown={ onKeydown }>
+        <button data-testid="button">Button</button>
+      </VDialog>
+    ))
+
+    const button = screen.getByTestId('button')
+    button.focus()
+    await userEvent.keyboard('a')
+
+    await expect.poll(() => onKeydown).toHaveBeenCalledTimes(1)
+    expect(onKeydown.mock.calls[0][0]).toBeInstanceOf(KeyboardEvent)
+  })
+
   it('should focus on the last element when shift + tab key is pressed on the first element', async () => {
     const model = ref(true)
     render(() => (
