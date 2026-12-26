@@ -302,6 +302,11 @@ function createFreeMove (el: HTMLElement, instance: DragInstance) {
     finish({ x: e.clientX, y: e.clientY }, 'pointer')
   }
 
+  // Native drag of images and links fires pointercancel and ends ours
+  function onDragstart (e: DragEvent) {
+    if (press) e.preventDefault()
+  }
+
   function onKeydown (e: KeyboardEvent) {
     const direction = ARROW_DIRECTIONS[e.key]
     if (!direction || instance.options.disabled) return
@@ -326,11 +331,13 @@ function createFreeMove (el: HTMLElement, instance: DragInstance) {
   }
 
   el.addEventListener('pointerdown', onPointerdown)
+  el.addEventListener('dragstart', onDragstart)
   el.addEventListener('keydown', onKeydown)
 
   return () => {
     stop()
     el.removeEventListener('pointerdown', onPointerdown)
+    el.removeEventListener('dragstart', onDragstart)
     el.removeEventListener('keydown', onKeydown)
   }
 }

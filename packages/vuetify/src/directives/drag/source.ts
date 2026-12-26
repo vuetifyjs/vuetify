@@ -207,7 +207,19 @@ export function registerSource (source: DragSource) {
     disabled: source.disabled,
   })
 
-  return () => context.draggables.unregister(ticket.id)
+  function onDragstart (e: DragEvent) {
+    if (source.disabled() || !pointerdownTarget || !source.canStart(pointerdownTarget)) return
+
+    e.preventDefault()
+  }
+
+  const el = source.el()
+  el.addEventListener('dragstart', onDragstart)
+
+  return () => {
+    el.removeEventListener('dragstart', onDragstart)
+    context.draggables.unregister(ticket.id)
+  }
 }
 
 export function registerZone (zone: DropZone) {
