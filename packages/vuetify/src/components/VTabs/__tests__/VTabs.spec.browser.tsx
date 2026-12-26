@@ -136,7 +136,7 @@ describe('VTabs', () => {
     const tabs = screen.getAllByRole('tab')
     tabs[0].focus()
 
-    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}')
+    await userEvent.keyboard('{Control>}{ArrowRight}{/Control}')
     expect(tabs[0]).toHaveFocus()
 
     await userEvent.keyboard('{ArrowRight}')

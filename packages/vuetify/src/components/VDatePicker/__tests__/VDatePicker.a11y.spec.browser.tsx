@@ -245,7 +245,7 @@ describe('VDatePickerMonth — boundary crossing', () => {
     ))
 
     await userEvent.click(await screen.findByText('1'))
-    await userEvent.keyboard('{Alt>}{ArrowLeft}{ArrowRight}{/Alt}')
+    await userEvent.keyboard('{Control>}{ArrowLeft}{ArrowRight}{/Control}')
 
     expect(onUpdateMonth).not.toHaveBeenCalled()
     expect(highlighted()?.textContent?.trim()).toBe('1')

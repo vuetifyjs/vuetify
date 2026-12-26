@@ -160,11 +160,11 @@ describe('VTreeview a11y', () => {
     await userEvent.keyboard('{ArrowDown}')
     expect(treeitem('Core team')).toHaveFocus()
 
-    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}')
+    await userEvent.keyboard('{Control>}{ArrowLeft}{/Control}')
     await waitIdle()
     expect(treeitem('Core team')).toHaveAttribute('aria-expanded', 'true')
 
-    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}')
+    await userEvent.keyboard('{Control>}{ArrowDown}{/Control}')
     expect(treeitem('Core team')).toHaveFocus()
   })
 
