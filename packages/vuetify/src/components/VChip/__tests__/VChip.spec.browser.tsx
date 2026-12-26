@@ -23,7 +23,10 @@ describe('VChip', () => {
     expect(update).toHaveBeenCalledTimes(1)
   })
 
-  it.each(['{Enter}', ' '])('should close a clickable chip with "%s" on the close button', async key => {
+  it.each([
+    ['Enter', '{Enter}'],
+    ['Space', ' '],
+  ])('should close a clickable chip with %s on the close button', async (_, key) => {
     const click = vi.fn()
     const close = vi.fn()
 
