@@ -226,6 +226,7 @@ export const VTextField = genericComponent<VTextFieldSlots>()({
             }) => (
               <VField
                 ref={ vFieldRef }
+                title={ inputAttrs.title as string | undefined }
                 onMousedown={ onControlMousedown }
                 onClick={ onControlClick }
                 onClick:clear={ (e: MouseEvent) => onClear(e, reset) }
