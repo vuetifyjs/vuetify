@@ -40,7 +40,7 @@ export default {
   },
   monthPicker: {
     title: '選擇月份',
-    itemsSelected: '已選擇 {0} 個日期',
+    itemsSelected: '已選擇 {0} 個月份',
     header: '輸入月份',
     range: {
       title: '選擇月份',
@@ -190,7 +190,7 @@ export default {
   media: {
     play: '播放',
     pause: '暫停',
-    seek: '搜尋',
+    seek: '調整播放進度',
     volume: '音量',
     mute: '靜音',
     unmute: '取消靜音',
