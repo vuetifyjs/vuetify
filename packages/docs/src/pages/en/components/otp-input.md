@@ -71,7 +71,7 @@ The `length` prop determines the number of `v-field` components that are rendere
 
 #### Focus-all
 
-The `autofocus` prop automatically focuses the first element in the `v-otp-input` component.
+Use the `focus-all` prop to show all fields as focused when any of them has focus.
 
 <ExamplesExample file="v-otp-input/prop-focus-all" />
 
@@ -95,7 +95,7 @@ Using `masked` prop you can hide the entered characters. It is similar to a `typ
 
 #### Loader
 
-The `loader` prop displays a loader when the `v-otp-input` component is in a loading state. When complete, emits a `finish` event.
+Use the `loading` prop to display a loader over the fields.
 
 <ExamplesExample file="v-otp-input/prop-loader" />
 

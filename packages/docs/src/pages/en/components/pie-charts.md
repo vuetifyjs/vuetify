@@ -47,7 +47,7 @@ There are some notable features that are not common in other Vuetify components:
 
 - each item is expected to have a `key` field (name can be changed with `item-key`)
 - `tooltip` accept object and lets you customize transition, offset and the text. Notably, the `titleFormat` and `subtitleFormat` can be functions or simple string templates that support `[title]` and `[value]` macros.
-- `animations` prop lets you control duration and easing
+- `animation` prop lets you control duration and easing
 
 ### Props
 
@@ -55,7 +55,7 @@ The `v-pie` supports various stylistic props to customize the appearance and hov
 
 #### Size
 
-Charts are more like drawings then regular HTML elements and their size needs to be controlled externally. `hover-scale` will reserve some space to enlarge segments on hover.
+Charts are more like drawings than regular HTML elements and their size needs to be controlled externally. `hover-scale` will reserve some space to enlarge segments on hover.
 
 <ExamplesExample file="v-pie/prop-size" />
 

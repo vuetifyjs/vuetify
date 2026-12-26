@@ -68,7 +68,7 @@ The recommended placement of elements inside of `v-app-bar` is:
 | Element / Area | Description |
 | - | - |
 | 1. Container | The App Bar container holds all `v-app-bar` components |
-| 2. App Bar Icon (optional) | A styled icon button component created that is often used to control the state of a `v-navigation drawer` |
+| 2. App Bar Icon (optional) | A styled icon button component created that is often used to control the state of a `v-navigation-drawer` |
 | 3. Title (optional) | A heading with increased **font-size** |
 | 4. Action items (optional) | Used to highlight certain actions not in the overflow menu |
 | 5. Overflow menu (optional) | Place less often used action items into a hidden menu |
