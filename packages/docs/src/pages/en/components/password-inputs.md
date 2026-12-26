@@ -43,9 +43,7 @@ This feature requires [v4.4.0](/getting-started/release-notes/?version=v4.4.0)
 
 ## Guide
 
-Without **strength-meter**, the input sets `autocomplete="current-password"`. With **strength-meter**, it sets `autocomplete="new-password"`. Pass **autocomplete** to override either value. Use `autocomplete="suppress"` for secrets that are not the user's login, such as API keys. It also asks password managers to ignore the field.
-
-The password is masked again when its form is submitted, and when the page is restored from the back/forward cache.
+The input is set up for login forms. With **strength-meter**, browsers treat it as a new password and may offer to generate one.
 
 ### Props
 
@@ -84,6 +82,12 @@ Use the **strength-meter** slot to replace the meter. It receives the `score` fr
 <ExamplesExample file="v-password-input/slot-strength-meter" />
 
 ### Misc
+
+#### Client credentials
+
+Use `autocomplete="suppress"` for secrets other than the user's password, to keep browsers from filling in the saved login. Screen readers may read the masked value aloud.
+
+<ExamplesExample file="v-password-input/misc-client-credentials" />
 
 #### Requirements checklist
 
