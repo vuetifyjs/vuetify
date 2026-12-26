@@ -136,11 +136,8 @@
       --v-swipe-bottom-radius: #{list.$list-segmented-item-active-border-radius}
 
 @include tools.layer('overrides')
-  .v-swipe__content[data-v-dragging]
-    box-shadow: none
-
-    > *
-      @include tools.elevation(drag.$drag-elevation)
+  .v-swipe__content[data-v-dragging] > *
+    @include tools.elevation(drag.$drag-elevation)
 
   .v-list:not(.v-list--segmented) > .v-swipe > .v-swipe__content > *
     box-shadow: none
