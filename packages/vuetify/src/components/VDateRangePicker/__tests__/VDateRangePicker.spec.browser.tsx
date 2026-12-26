@@ -80,6 +80,20 @@ describe('VDateRangePicker', () => {
     await expect.poll(() => cell('2026-04-15')).not.toBeNull()
   })
 
+  it('Page Down moves to the next panel, then shifts the months', async () => {
+    render(() => (
+      <VDateRangePicker modelValue={['2026-04-15']} />
+    ))
+
+    await userEvent.click(dayBtn('2026-04-15')!)
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(() => document.activeElement?.getAttribute('data-v-date')).toBe('2026-05-15')
+    expect(cell('2026-04-15')).not.toBeNull()
+
+    await userEvent.keyboard('{PageDown}')
+    await expect.poll(() => document.activeElement?.getAttribute('data-v-date')).toBe('2026-06-15')
+  })
+
   it('hover preview in one panel updates the preview band in the other', async () => {
     const model = ref<unknown[]>(['2026-04-10', '2026-04-11'])
     render(() => (
@@ -171,6 +185,24 @@ describe('VDateRangePicker', () => {
           new Date(2026, 3, 30),
           new Date(2026, 4, 1, 23, 59, 59, 999),
         ])
+      } finally {
+        await commands.releaseLock(lock)
+      }
+    })
+
+    it('Page Down and Shift+Page Down focus the same day in a later month', async () => {
+      const lock = await commands.getLock()
+
+      try {
+        render(() => <VDateRangePicker modelValue={['2026-04-15']} height={ 360 } scrollable />)
+
+        await expect.poll(() => dayBtn('2026-04-15')).not.toBeNull()
+        await userEvent.click(dayBtn('2026-04-15')!)
+        await userEvent.keyboard('{PageDown}')
+        await expect.poll(() => document.activeElement?.getAttribute('data-v-date')).toBe('2026-05-15')
+
+        await userEvent.keyboard('{Shift>}{PageDown}{/Shift}')
+        await expect.poll(() => document.activeElement?.getAttribute('data-v-date')).toBe('2027-05-15')
       } finally {
         await commands.releaseLock(lock)
       }
