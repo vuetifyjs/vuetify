@@ -2,7 +2,7 @@
 import { makeGroupItemProps, useGroupItem } from '@/composables/group'
 
 // Utilities
-import { VSlideGroupSymbol } from './VSlideGroup'
+import { VSlideGroupSymbol } from './shared'
 import { genericComponent } from '@/util'
 
 // Types
