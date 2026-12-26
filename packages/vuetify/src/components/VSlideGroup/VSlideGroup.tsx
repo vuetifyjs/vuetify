@@ -291,6 +291,7 @@ export const VSlideGroup = genericComponent<new <T>(
 
     function onKeydown (e: KeyboardEvent) {
       if (!contentRef.el) return
+      if (e.altKey || e.ctrlKey || e.metaKey) return
 
       function toFocus (location: Parameters<typeof focus>[0]) {
         e.preventDefault()

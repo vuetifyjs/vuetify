@@ -314,6 +314,8 @@ export const VInfiniteCarousel = genericComponent<VInfiniteCarouselSlots>()({
     let hasFocusableItems = false
 
     function onKeydown (e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
+
       const [previousKey, nextKey] = isVertical.value
         ? ['ArrowUp', 'ArrowDown']
         : isRtl.value

@@ -357,7 +357,7 @@ export const VTrendline = genericComponent<VTrendlineSlots>()({
     }
 
     function onSvgKeydown (e: KeyboardEvent) {
-      if (!points.value.length) return
+      if (!points.value.length || e.altKey || e.ctrlKey || e.metaKey) return
       const length = points.value.length
 
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {

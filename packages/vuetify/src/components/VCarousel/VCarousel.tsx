@@ -106,6 +106,8 @@ export const VCarousel = genericComponent<new <T>(
     }
 
     function onDelimiterKeyDown (e: KeyboardEvent, group: GroupProvide) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
+
       const [backKey, forwardKey] = isRtl.value ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
 
       if (

@@ -238,6 +238,19 @@ describe('VDatePickerMonth — boundary crossing', () => {
     expect(document.querySelector('[data-highlighted]')!.tagName.toLowerCase()).toBe('button')
   })
 
+  it('should ignore arrow keys with a modifier', async () => {
+    const onUpdateMonth = vi.fn()
+    render(() => (
+      <VDatePicker modelValue="2026-01-01" month={ 0 } year={ 2026 } onUpdate:month={ onUpdateMonth } />
+    ))
+
+    await userEvent.click(await screen.findByText('1'))
+    await userEvent.keyboard('{Control>}{ArrowLeft}{ArrowRight}{/Control}')
+
+    expect(onUpdateMonth).not.toHaveBeenCalled()
+    expect(highlighted()?.textContent?.trim()).toBe('1')
+  })
+
   it('emits update:month and update:year when crossing boundary', async () => {
     const onUpdateMonth = vi.fn()
     const onUpdateYear = vi.fn()

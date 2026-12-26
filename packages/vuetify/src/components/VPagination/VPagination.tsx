@@ -342,6 +342,8 @@ export const VPagination = genericComponent<VPaginationSlots>()({
     }
 
     function onKeydown (e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
+
       const [decreaseKey, increaseKey] = isRtl.value
         ? [keyValues.right, keyValues.left]
         : [keyValues.left, keyValues.right]

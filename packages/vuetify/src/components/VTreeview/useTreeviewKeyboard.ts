@@ -69,10 +69,11 @@ export function useTreeviewKeyboard (
 
     const el = e.currentTarget as HTMLElement
     const onItem = e.target === e.currentTarget
+    const hasModifier = e.altKey || e.ctrlKey || e.metaKey
 
     if (verticalKeys.includes(e.key)) {
       e.stopPropagation()
-      if (!onItem) return
+      if (!onItem || hasModifier) return
       e.preventDefault()
       if (e.key === 'ArrowDown') focusSibling(el, 1)
       else if (e.key === 'ArrowUp') focusSibling(el, -1)
@@ -97,6 +98,8 @@ export function useTreeviewKeyboard (
       }
       return
     }
+
+    if (hasModifier && ['ArrowLeft', 'ArrowRight'].includes(e.key)) return
 
     if (onItem) onItemActionKeydown(e, item, el, root)
   }

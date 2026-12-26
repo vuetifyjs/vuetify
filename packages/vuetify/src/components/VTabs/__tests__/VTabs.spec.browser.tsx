@@ -128,5 +128,20 @@ describe('VTabs', () => {
     expect(slider[edge]).toBe(tab[edge])
   })
 
+  it('should leave arrow keys with a modifier to the browser', async () => {
+    render(() => (
+      <VTabs modelValue={ 1 } items={ FAKE_ITEMS } />
+    ))
+
+    const tabs = screen.getAllByRole('tab')
+    tabs[0].focus()
+
+    await userEvent.keyboard('{Control>}{ArrowRight}{/Control}')
+    expect(tabs[0]).toHaveFocus()
+
+    await userEvent.keyboard('{ArrowRight}')
+    expect(tabs[1]).toHaveFocus()
+  })
+
   showcase({ stories })
 })
