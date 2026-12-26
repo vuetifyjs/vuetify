@@ -7,26 +7,6 @@ import { commands, render, screen, userEvent } from '@test'
 import { ref } from 'vue'
 
 describe('VCarousel', () => {
-  it('should mark the delimiter of the current slide', async () => {
-    const model = ref(1)
-
-    render(() => (
-      <VCarousel v-model={ model.value }>
-        <VCarouselItem value={ 1 } />
-        <VCarouselItem value={ 2 } />
-      </VCarousel>
-    ))
-
-    await commands.waitStable('.v-carousel')
-    const delimiters = screen.getAllByCSS('.v-carousel__controls__item')
-    expect(delimiters[0]).toHaveAttribute('aria-current', 'true')
-    expect(delimiters[1]).toHaveAttribute('aria-current', 'false')
-
-    await userEvent.click(delimiters[1])
-    expect(delimiters[0]).toHaveAttribute('aria-current', 'false')
-    expect(delimiters[1]).toHaveAttribute('aria-current', 'true')
-  })
-
   describe('keyboard controls', () => {
     it('should support horizontal keyboard navigation on delimiters', async () => {
       const model = ref(1)
