@@ -1,5 +1,8 @@
 import { VChip } from '../VChip'
 
+// Components
+import { VChipGroup } from '@/components/VChipGroup'
+
 // Utilities
 import { render, screen, userEvent } from '@test'
 import { nextTick, shallowRef } from 'vue'
@@ -68,5 +71,25 @@ describe('VChip', () => {
     closeLabel.value = undefined
     await nextTick()
     expect(button).toHaveAttribute('aria-label', 'Close')
+  })
+
+  it('should keep selecting the remaining chips after a closed chip is removed from a group', async () => {
+    const items = shallowRef(['one', 'two', 'three'])
+    const model = shallowRef<string>()
+
+    render(() => (
+      <VChipGroup v-model={ model.value }>
+        { items.value.map(item => (
+          <VChip key={ item } value={ item } text={ item } closable />
+        ))}
+      </VChipGroup>
+    ))
+
+    await userEvent.click(screen.getAllByTestId('close-chip')[0])
+    items.value = ['two', 'three']
+    await nextTick()
+
+    await userEvent.click(screen.getByText('three'))
+    expect(model.value).toBe('three')
   })
 })

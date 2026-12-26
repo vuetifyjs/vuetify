@@ -404,4 +404,53 @@ describe('group', () => {
       expect(wrapper.emitted()['update:modelValue']).toEqual([[1], [2], [3], [4]])
     })
   })
+
+  describe('unregistering an item twice', () => {
+    const GroupItemComponent = defineComponent({
+      props: {
+        value: String,
+      },
+      setup (props) {
+        // @ts-expect-error missing emit
+        const item = useGroupItem(props, Symbol.for('test'))
+        return () => h('div', {
+          class: {
+            selected: item.isSelected.value,
+          },
+          onClick: item.toggle,
+          onDblclick: item.unregister,
+        }, [props.value])
+      },
+    })
+
+    const GroupComponent = defineComponent({
+      props: makeGroupProps(),
+      setup (props) {
+        // @ts-expect-error missing emit
+        return useGroup(props, Symbol.for('test'))
+      },
+      render () {
+        return h('div', this.$slots.default?.())
+      },
+    })
+
+    it('should keep the other items registered when an unregistered item unmounts', async () => {
+      const values = reactive(['one', 'two', 'three'])
+      const wrapper = mount(GroupComponent, {
+        slots: {
+          default () {
+            return values.map(value => h(GroupItemComponent, { value, key: value }))
+          },
+        },
+      })
+
+      await wrapper.findAllComponents(GroupItemComponent)[0].trigger('dblclick')
+      values.splice(0, 1)
+      await nextTick()
+
+      await wrapper.findAllComponents(GroupItemComponent)[1].trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['three']])
+    })
+  })
 })
