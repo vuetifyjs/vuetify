@@ -42,6 +42,11 @@ yarn dlx @vuetify/cli@latest init --type=vuetify --css=tailwindcss
 bunx @vuetify/cli@latest init --type=vuetify --css=tailwindcss
 ```
 
+```bash [vlt]
+# generate working project for reference
+vlx @vuetify/cli@latest init --type=vuetify --css=tailwindcss
+```
+
 ::::
 
 ## Establish CSS layer order
@@ -94,6 +99,10 @@ npm i -D tailwindcss @tailwindcss/vite
 bun add -D tailwindcss @tailwindcss/vite
 ```
 
+```bash [vlt]
+vlt install -D tailwindcss @tailwindcss/vite
+```
+
 :::
 
 Register `tailwindcss()` as the **first** entry in `plugins` inside `vite.config.mts`:
@@ -133,6 +142,10 @@ npm i -D tailwindcss @tailwindcss/postcss
 
 ```bash [bun]
 bun add -D tailwindcss @tailwindcss/postcss
+```
+
+```bash [vlt]
+vlt install -D tailwindcss @tailwindcss/postcss
 ```
 
 :::

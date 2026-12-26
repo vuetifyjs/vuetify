@@ -162,7 +162,7 @@
     },
   ])
 
-  const packageManagers = ['npm', 'pnpm', 'yarn', 'bun']
+  const packageManagers = ['npm', 'pnpm', 'yarn', 'bun', 'vlt']
   const randomPackageManager = packageManagers[Math.floor(Math.random() * packageManagers.length)]
 
   const commands: Record<string, string> = {
@@ -170,6 +170,7 @@
     yarn: 'yarn create',
     npm: 'npm create',
     bun: 'bun create',
+    vlt: 'vlt create',
   }
 
   const isCopying = shallowRef(false)
