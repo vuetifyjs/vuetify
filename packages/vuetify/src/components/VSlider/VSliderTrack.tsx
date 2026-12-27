@@ -2,7 +2,7 @@
 import './VSliderTrack.sass'
 
 // Components
-import { VSliderSymbol } from './slider'
+import { toTrackPosition, VSliderSymbol } from './slider'
 
 // Composables
 import { useBackgroundColor, useTextColor } from '@/composables/color'
@@ -54,7 +54,6 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
       rounded,
       isReversed,
       showTicks,
-      tickSize,
       trackColor,
       trackFillColor,
       variant,
@@ -72,6 +71,11 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
     function getEdgeGap (thumb: SliderThumbState | undefined, position: number) {
       if (thumb) return thumb === 'active' ? 'var(--v-slider-pill-active-clearance)' : 'var(--v-slider-pill-idle-clearance)'
       return position > 0 && position < 100 ? 'var(--v-slider-pill-center-clearance)' : '0px'
+    }
+
+    function getEdgePosition (thumb: SliderThumbState | undefined, position: number, length?: number) {
+      if (thumb) return toTrackPosition(position, length)
+      return length == null ? convertToUnit(position, '%') : convertToUnit(position / 100 * length)
     }
 
     const rootEl = ref<HTMLElement>()
@@ -101,10 +105,6 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
       const ticks = vertical.value ? parsedTicks.value.slice().reverse() : parsedTicks.value
 
       return ticks.map((tick, index) => {
-        const directionValue = tick.value !== min.value && tick.value !== max.value
-          ? convertToUnit(isReversed.value ? 100 - tick.position : tick.position, '%')
-          : undefined
-
         return (
           <div
             key={ tick.value }
@@ -116,7 +116,7 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
                 'v-slider-track__tick--last': tick.value === (isReversed.value ? min.value : max.value),
               },
             ]}
-            style={{ '--v-slider-tick-position': directionValue }}
+            style={{ '--v-slider-tick-position': toTrackPosition(isReversed.value ? 100 - tick.position : tick.position) }}
           >
             {
               (tick.label || slots['tick-label']) && (
@@ -174,14 +174,13 @@ export const VSliderTrack = genericComponent<VSliderTrackSlots>()({
           ]}
           style={[
             {
-              '--v-slider-tick-size': convertToUnit(tickSize.value),
-              '--v-slider-value-start': convertToUnit(visualStart.value, '%'),
-              '--v-slider-value-stop': convertToUnit(visualStop.value, '%'),
+              '--v-slider-value-start': getEdgePosition(visualStartThumb.value, visualStart.value),
+              '--v-slider-value-stop': getEdgePosition(visualStopThumb.value, visualStop.value),
             },
             isPill.value && {
               '--v-slider-track-length': convertToUnit(length.value),
-              '--v-slider-value-start-offset': convertToUnit(visualStart.value / 100 * length.value),
-              '--v-slider-value-stop-offset': convertToUnit(visualStop.value / 100 * length.value),
+              '--v-slider-value-start-offset': getEdgePosition(visualStartThumb.value, visualStart.value, length.value),
+              '--v-slider-value-stop-offset': getEdgePosition(visualStopThumb.value, visualStop.value, length.value),
               '--v-slider-pill-start-gap': getEdgeGap(visualStartThumb.value, visualStart.value),
               '--v-slider-pill-stop-gap': getEdgeGap(visualStopThumb.value, visualStop.value),
             },

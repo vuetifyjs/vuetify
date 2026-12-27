@@ -99,6 +99,8 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
       position,
       trackContainerRef,
       trackSize,
+      tickSize,
+      showTicks,
       disabled,
       readonly,
       getThumbState,
@@ -170,6 +172,7 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
             'v-range-slider',
             {
               'v-slider--has-labels': !!slots['tick-label'] || hasLabels.value,
+              'v-slider--show-ticks': !!showTicks.value,
               'v-slider--focused': isFocused.value,
               'v-slider--pressed': mousePressed.value,
               'v-slider--disabled': disabled.value,
@@ -209,6 +212,7 @@ export const VRangeSlider = genericComponent<VSliderSlots>()({
                 style={{
                   '--v-slider-track-size': convertToUnit(trackSize.value),
                   '--v-slider-thumb-gap': convertToUnit(props.thumbGap),
+                  '--v-slider-tick-size': convertToUnit(tickSize.value),
                 }}
                 role="group"
                 aria-label={ inputAttrs['aria-label'] as string | undefined }

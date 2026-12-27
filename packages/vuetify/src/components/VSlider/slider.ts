@@ -70,6 +70,11 @@ export function getOffset (e: MouseEvent | TouchEvent, el: HTMLElement, directio
     : touch.clientX - (rect.left + rect.width / 2)
 }
 
+export function toTrackPosition (percent: number, length?: number) {
+  const base = length == null ? `${percent}%` : `${percent / 100 * length}px`
+  return `calc(${base} + ${1 - percent / 50} * var(--v-slider-track-inset))`
+}
+
 function getPosition (e: MouseEvent | TouchEvent, position: 'clientX' | 'clientY'): number {
   if ('touches' in e && e.touches.length) return e.touches[0][position]
   else if ('changedTouches' in e && e.changedTouches.length) return e.changedTouches[0][position]
@@ -241,9 +246,10 @@ export const useSlider = ({
       [length]: trackLength,
     } = el.getBoundingClientRect()
     const clickOffset = getPosition(e, position)
+    const inset = parseFloat(getComputedStyle(el).getPropertyValue('--v-slider-track-inset')) || 0
 
     // It is possible for left to be NaN, force to number
-    let clickPos = clamp((clickOffset - trackStart - startOffset.value) / trackLength) || 0
+    let clickPos = clamp((clickOffset - trackStart - inset - startOffset.value) / (trackLength - 2 * inset)) || 0
 
     if (vertical ? indexFromEnd.value : indexFromEnd.value !== isRtl.value) clickPos = 1 - clickPos
 

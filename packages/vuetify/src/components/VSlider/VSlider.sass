@@ -6,7 +6,21 @@
 @use './variables' as *
 @use '../VInput/variables' as *
 
+@property --v-slider-track-inset
+  syntax: '<length>'
+  inherits: true
+  initial-value: 0px
+
 @include tools.layer('components')
+  .v-slider--show-ticks .v-slider__container
+    --v-slider-track-inset: calc(var(--v-slider-tick-size) + 1px)
+
+  .v-slider--variant-pill .v-slider__container
+    --v-slider-pill-stop-indicator-inset: clamp(0px, #{$slider-pill-stop-indicator-offset}, (var(--v-slider-track-size) - #{$slider-pill-stop-indicator-size}) / 2)
+
+  .v-slider--variant-pill.v-slider--show-ticks .v-slider__container
+    --v-slider-track-inset: calc(var(--v-slider-pill-stop-indicator-inset) + #{$slider-pill-stop-indicator-size} / 2)
+
   // Block
   .v-slider
     .v-slider__container
