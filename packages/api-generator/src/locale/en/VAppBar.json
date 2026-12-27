@@ -8,7 +8,8 @@
     "location": "Aligns the component towards the top or bottom.",
     "scrollBehavior": "Specify an action to take when the scroll position of **scroll-target** reaches **scroll-threshold**. Accepts any combination of hide, inverted, collapse, elevate, and fade-image. Multiple values can be used, separated by a space.",
     "scrollTarget": "The element to target for scrolling events. Uses `window` by default.",
-    "scrollThreshold": "The amount of scroll distance down before **scroll-behavior** activates."
+    "scrollThreshold": "The amount of scroll distance down before **scroll-behavior** activates.",
+    "scrolledColor": "Applies this color instead of **color** once **scroll-target** is scrolled past **scroll-threshold**."
   },
   "slots": {
     "extension": "Slot positioned directly under the main content of the toolbar. Height of this slot can be set explicitly with the **extension-height** prop.",

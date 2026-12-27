@@ -15,7 +15,8 @@
   },
   "VAppBar": {
     "props": {
-      "scrollBehavior": "3.2.0"
+      "scrollBehavior": "3.2.0",
+      "scrolledColor": "4.5.0"
     }
   },
   "VAutocomplete": {
