@@ -302,7 +302,11 @@
     "inactiveIcon": "mdi-beaker-outline",
     "activeIcon": "mdi-beaker",
     "items": [
-      "introduction"
+      "introduction",
+      {
+        "title": "fab-menus",
+        "subfolder": "components"
+      }
     ]
   },
   {

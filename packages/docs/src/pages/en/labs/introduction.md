@@ -72,7 +72,11 @@ export default createVuetify({
 
 ## Available Components
 
-No components are in Labs right now. See the [roadmap](/introduction/roadmap/) for what is coming next.
+The following is a list of available and up-and-coming components for use with Labs:
+
+| Component                            | Description                                           | Min Version                                              |
+|--------------------------------------|-------------------------------------------------------|----------------------------------------------------------|
+| [v-fab-menu](/components/fab-menus/) | Actions that open from a floating action button       | [v4.5.0](/getting-started/release-notes/?version=v4.5.0) |
 
 ::: warning
 Lab component APIs are **NOT** finalized and can and will change. You should **EXPECT** for things to break during the course of development.

@@ -13,12 +13,20 @@ import { useToggleScope } from '@/composables/toggleScope'
 import { makeTransitionProps, MaybeTransition } from '@/composables/transition'
 
 // Utilities
-import { computed, ref, shallowRef, toRef, watchEffect } from 'vue'
+import { computed, provide, ref, shallowRef, toRef, watchEffect } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
-import type { ComputedRef } from 'vue'
+import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { Position } from '@/composables/layout'
+
+export interface FabProvide {
+  activatorEl: () => HTMLElement | undefined
+  containerEl: Ref<HTMLElement | undefined>
+  position: Ref<Position | false>
+}
+
+export const VFabSymbol: InjectionKey<FabProvide> = Symbol.for('vuetify:v-fab')
 
 export const makeVFabProps = propsFactory({
   app: Boolean,
@@ -88,6 +96,13 @@ export const VFab = genericComponent()({
     })
 
     const vFabRef = ref()
+    const containerEl = shallowRef<HTMLElement>()
+
+    provide(VFabSymbol, {
+      activatorEl: () => containerEl.value?.firstElementChild as HTMLElement | undefined,
+      containerEl,
+      position,
+    })
 
     useRender(() => {
       const btnProps = VBtn.filterProps(props)
@@ -118,7 +133,7 @@ export const VFab = genericComponent()({
             props.style,
           ]}
         >
-          <div class="v-fab__container">
+          <div ref={ containerEl } class="v-fab__container">
             <MaybeTransition
               appear={ props.appear }
               transition={ props.transition }

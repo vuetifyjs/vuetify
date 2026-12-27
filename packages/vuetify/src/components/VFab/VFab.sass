@@ -31,7 +31,9 @@
 
     &--absolute
       position: absolute
-      inset: 0
+
+      &:not(.v-fab--app)
+        inset: 0
 
     &--start,
     &--left

@@ -1,0 +1,7 @@
+{
+  "description": "A list of related actions opened by the parent [v-fab](/api/v-fab/).",
+  "props": {
+    "color": "Color of the items. Each [v-fab-menu-item](/api/v-fab-menu-item/) can override it.",
+    "modelValue": "Controls whether the menu is open."
+  }
+}

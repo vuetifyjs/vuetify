@@ -1,0 +1,18 @@
+@use 'sass:map';
+@use '../../styles/settings';
+@use '../../components/VFab/variables' as fab;
+
+$fab-menu-activator-gap: 8px !default;
+$fab-menu-enter-timing-function: settings.$decelerated-easing !default;
+$fab-menu-item-elevation: fab.$fab-elevation !default;
+$fab-menu-item-font-size: map.get(settings.$typography, 'title-medium', 'size') !default;
+$fab-menu-item-font-weight: map.get(settings.$typography, 'title-medium', 'weight') !default;
+$fab-menu-item-gap: 4px !default;
+$fab-menu-item-height: 56px !default;
+$fab-menu-item-hover-elevation: fab.$fab-hover-elevation !default;
+$fab-menu-item-icon-gap: 8px !default;
+$fab-menu-item-letter-spacing: map.get(settings.$typography, 'title-medium', 'letter-spacing') !default;
+$fab-menu-item-padding-inline: 24px !default;
+$fab-menu-leave-timing-function: settings.$accelerated-easing !default;
+$fab-menu-stagger: 30ms !default;
+$fab-menu-transition-duration: 150ms !default;
