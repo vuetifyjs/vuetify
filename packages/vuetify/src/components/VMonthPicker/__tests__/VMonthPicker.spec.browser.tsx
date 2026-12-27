@@ -159,4 +159,27 @@ describe('VMonthPicker', () => {
     await userEvent.click(screen.getByCSS('.v-month-picker__controls').querySelectorAll('.v-btn')[2])
     await expect.poll(enabled).toEqual(['0'])
   })
+
+  it.each(['readonly', 'disabled'] as const)('should keep the value on Enter and Space when %s', async state => {
+    const lock = await commands.getLock()
+
+    try {
+      const onUpdate = vi.fn()
+      render(() => (
+        <>
+          <VMonthPicker modelValue="2026-03" { ...{ [state]: true } } onUpdate:modelValue={ onUpdate } />
+          <button data-testid="after">After</button>
+        </>
+      ))
+
+      await userEvent.click(screen.getByTestId('after'))
+      await userEvent.tab({ shift: true })
+      expect(screen.getByCSS('.v-month-picker__months-content')).toContainElement(document.activeElement as HTMLElement)
+
+      await userEvent.keyboard('{ArrowRight}{Enter} ')
+      expect(onUpdate).not.toHaveBeenCalled()
+    } finally {
+      await commands.releaseLock(lock)
+    }
+  })
 })
