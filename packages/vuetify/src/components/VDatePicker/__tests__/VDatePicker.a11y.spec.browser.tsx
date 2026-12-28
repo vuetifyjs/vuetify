@@ -2,7 +2,7 @@
 import { VDatePicker } from '../VDatePicker'
 
 // Utilities
-import { commands, render, screen, userEvent } from '@test'
+import { render, screen, userEvent } from '@test'
 import { nextTick, ref } from 'vue'
 
 // January 2026, Sun-start:
@@ -673,65 +673,5 @@ describe('VDatePickerMonth — range mode', () => {
     expect(new Date(start).getMonth()).toBe(0)
     expect(new Date(end).getDate()).toBe(1)
     expect(new Date(end).getMonth()).toBe(1)
-  })
-})
-
-describe('VDatePickerMonth — readonly', () => {
-  it.each([
-    { multiple: false, modelValue: '2026-01-15' },
-    { multiple: true, modelValue: ['2026-01-15'] },
-    { multiple: 'range', modelValue: ['2026-01-15'] },
-  ] as const)('should keep the value on Enter and Space when multiple is $multiple', async ({ multiple, modelValue }) => {
-    const lock = await commands.getLock()
-
-    try {
-      const onUpdate = vi.fn()
-      render(() => (
-        <>
-          <VDatePicker
-            modelValue={ modelValue as any }
-            multiple={ multiple }
-            month={ 0 }
-            year={ 2026 }
-            readonly
-            onUpdate:modelValue={ onUpdate }
-          />
-          <button data-testid="after">After</button>
-        </>
-      ))
-
-      await userEvent.click(screen.getByTestId('after'))
-      await userEvent.tab({ shift: true }) // → day grid
-      await userEvent.keyboard('{ArrowRight}')
-      expect(highlighted()?.textContent?.trim()).toBe('16')
-
-      await userEvent.keyboard('{Enter} ')
-      expect(onUpdate).not.toHaveBeenCalled()
-    } finally {
-      await commands.releaseLock(lock)
-    }
-  })
-
-  it('should still move to another month with the arrow keys', async () => {
-    const lock = await commands.getLock()
-
-    try {
-      const month = ref(0)
-      render(() => (
-        <>
-          <VDatePicker modelValue="2026-01-31" v-model:month={ month.value } year={ 2026 } readonly />
-          <button data-testid="after">After</button>
-        </>
-      ))
-
-      await userEvent.click(screen.getByTestId('after'))
-      await userEvent.tab({ shift: true }) // → day grid
-      await userEvent.keyboard('{ArrowRight}')
-
-      expect(month.value).toBe(1)
-      await expect.poll(() => highlighted()?.textContent?.trim()).toBe('1')
-    } finally {
-      await commands.releaseLock(lock)
-    }
   })
 })

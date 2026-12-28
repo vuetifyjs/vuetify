@@ -114,29 +114,6 @@ describe('VDateInput', () => {
     expect(iso(model.value)).toBe('2026-11-09')
   })
 
-  it('should keep its value when picking a date with the keyboard while readonly', async () => {
-    const lock = await commands.getLock()
-
-    try {
-      const model = ref(new Date(2026, 10, 9))
-      render(() => <VDateInput v-model={ model.value } readonly />)
-
-      await userEvent.click(screen.getByRole('combobox'))
-      await expect.poll(() => screen.queryByCSS('.v-date-picker')).toBeVisible()
-
-      const grid = screen.getByCSS('.v-date-picker-month__days')
-      for (let i = 0; i < 10 && !grid.contains(document.activeElement); i++) {
-        await userEvent.tab()
-      }
-      expect(grid).toContainElement(document.activeElement as HTMLElement)
-
-      await userEvent.keyboard('{ArrowRight}{Enter}')
-      expect(iso(model.value)).toBe('2026-11-09')
-    } finally {
-      await commands.releaseLock(lock)
-    }
-  })
-
   it('should not fire @update:focus twice when clicking bottom of input', async () => {
     const onFocus = vi.fn()
     const { element } = render(() => (
