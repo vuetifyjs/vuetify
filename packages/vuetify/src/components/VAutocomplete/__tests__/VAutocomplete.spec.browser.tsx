@@ -186,6 +186,20 @@ describe('VAutocomplete', () => {
     expect(input.value).toBe('California')
   })
 
+  it('should sync the input when the model changes from outside', async () => {
+    const model = ref<string | null>('California')
+    render(() => <VAutocomplete v-model={ model.value } items={ items } />)
+
+    const input = screen.getByCSS('input[type="text"]')
+    expect(input).toHaveValue('California')
+
+    model.value = 'Colorado'
+    await expect.poll(() => input).toHaveValue('Colorado')
+
+    model.value = null
+    await expect.poll(() => input).toHaveValue('')
+  })
+
   it('should keep filtering when ArrowDown reopens the menu after Escape', async () => {
     render(() => <VAutocomplete items={ items } />)
 
