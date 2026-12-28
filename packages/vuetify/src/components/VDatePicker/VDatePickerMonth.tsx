@@ -192,6 +192,8 @@ export const VDatePickerMonth = genericComponent<new <TModel>(
     })
 
     function onDaySelect (isoDate: string) {
+      if (props.readonly) return
+
       const item = daysInMonth.value.find(d => d.isoDate === isoDate)
       if (!item || isDayDisabled(item)) return
 
