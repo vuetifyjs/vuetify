@@ -2,7 +2,7 @@
   "description": "Typically used to show application sidebar with navigation.",
   "props": {
     "disableResizeWatcher": "Prevents the automatic opening or closing of the drawer when resized, based on whether the device is mobile or desktop.",
-    "disableRouteWatcher": "Disables opening of navigation drawer when route changes.",
+    "disableRouteWatcher": "Prevents a **temporary** drawer from closing when the route changes.",
     "expanded": "Expands a **rail** drawer to its full **width**. The expanded drawer overlays the content instead of resizing the layout.",
     "expandOnHover": "Expands a **rail** drawer while the mouse is over it.",
     "floating": "A floating drawer has no visible container (no border-right).",

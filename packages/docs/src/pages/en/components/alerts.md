@@ -63,7 +63,7 @@ The `v-alert` component is a callout element designed to attract the attention o
 
 ### Props
 
-In addition to the standard [v-sheet](/components/sheets/) properties such as elevation, dimension, and border-radius, the `v-alert` component supports **v-model**, **variants**, and **density**.
+In addition to the standard [v-sheet](/components/sheets/) properties such as elevation, dimension, and border-radius, the `v-alert` component supports **v-model**, **variant**, and **density**.
 
 #### Content
 
