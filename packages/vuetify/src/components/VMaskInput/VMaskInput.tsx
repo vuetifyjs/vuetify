@@ -109,6 +109,9 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       // Chromium fires beforeinput on readonly inputs too
       if (!mask.value || !e.cancelable || inputElement.readOnly) return
 
+      // Chromium does not submit the form when the line break of Enter is prevented
+      if (e.inputType === 'insertLineBreak') return
+
       const { value } = inputElement
       const start = inputElement.selectionStart ?? 0
       const end = inputElement.selectionEnd ?? 0
