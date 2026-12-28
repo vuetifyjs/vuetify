@@ -154,6 +154,6 @@ Easily filter your treeview by using the **search** prop. You can easily apply y
 
 ### Selectable icons
 
-Customize the **on**, **off** and **indeterminate** icons for your selectable tree. Combine with other advanced functionality like API loaded items.
+Customize the icons of your selectable tree with **true-icon**, **false-icon** and **indeterminate-icon**. Combine with other advanced functionality like API loaded items.
 
 <ExamplesExample file="v-treeview/misc-selectable-icons" />

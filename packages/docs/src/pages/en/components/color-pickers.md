@@ -44,12 +44,6 @@ There are a number of props available to help you customize the component by hid
 
 <ExamplesExample file="v-color-picker/prop-canvas" />
 
-#### Elevation
-
-Adjust the elevation of the `v-color-picker` component using the **elevation** or **flat** prop. The **flat** is equivalent to setting **elevation** to 0.
-
-<ExamplesExample file="v-color-picker/prop-elevation" />
-
 #### Mode
 
 You can specify which input modes are available to your users with the `modes` prop. If you only set a single mode, then the mode toggle will automatically be hidden. You can also control the current mode with the `mode` v-model.

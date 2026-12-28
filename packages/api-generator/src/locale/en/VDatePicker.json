@@ -11,7 +11,7 @@
     "landscapeHeaderWidth": "Sets header width when in landscape mode.",
     "month": "Sets the month.",
     "year": "Sets the year.",
-    "header": "Text shown when no **display-date** is set.",
+    "header": "Text shown when no date is selected.",
     "headerDateFormat": "Allows you to customize the format of the date selection text that appears in the header of the calendar.",
     "max": "Maximum allowed date/month (ISO 8601 format).",
     "min": "Minimum allowed date/month (ISO 8601 format).",

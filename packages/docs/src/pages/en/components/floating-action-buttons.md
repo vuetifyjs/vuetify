@@ -23,7 +23,7 @@ The `v-fab` component can be used as a floating action button. This provides an 
 
 ## Usage
 
-Floating action buttons can be attached to material to signify a promoted action in your application. The default size will be used in most cases, whereas the `small` variant can be used to maintain continuity with similar sized elements.
+Floating action buttons can be attached to material to signify a promoted action in your application. The default size will be used in most cases, whereas `size="small"` can be used to maintain continuity with similar sized elements.
 
 <ExamplesUsage name="v-fab" />
 

@@ -49,7 +49,7 @@ Use the **side** property to force all items to one side of the timeline.
 
 #### Alignment
 
-By default, `v-timeline-item` content is vertically aligned `center`. The **align** prop also supports `top` alignment.
+By default, `v-timeline-item` content is vertically aligned `center`. The **align** prop also supports `start` alignment.
 
 <ExamplesExample file="v-timeline/prop-align" />
 
