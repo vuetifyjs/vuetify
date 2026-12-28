@@ -55,10 +55,10 @@ export function createRules (options: RulesOptions | undefined, locale: LocaleIn
       return (v: string) => !v || !isNaN(Number(v)) || t(err || '$vuetify.rules.number')
     },
     integer: (err?: string) => {
-      return (v: string) => (/^[\d]*$/.test(v)) || t(err || '$vuetify.rules.integer')
+      return (v: string) => !v || /^[\d]*$/.test(v) || t(err || '$vuetify.rules.integer')
     },
     capital: (err?: string) => {
-      return (v: string) => (/^[A-Z]*$/.test(v)) || t(err || '$vuetify.rules.capital')
+      return (v: string) => !v || /^[A-Z]*$/.test(v) || t(err || '$vuetify.rules.capital')
     },
     maxLength: (len: number, err?: string) => {
       return (v: any) => (!v || v.length <= len) || t(err || '$vuetify.rules.maxLength', len)
@@ -73,7 +73,7 @@ export function createRules (options: RulesOptions | undefined, locale: LocaleIn
       return (v: string) => {
         let error: string | true = true
         for (const character of forbiddenCharacters) {
-          if (v.includes(character)) error = err || t('$vuetify.rules.exclude', character)
+          if (v?.includes(character)) error = err || t('$vuetify.rules.exclude', character)
         }
         return error
       }
