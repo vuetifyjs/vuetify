@@ -202,17 +202,19 @@ export const VPagination = genericComponent<VPaginationSlots>()({
       const middle = even ? visible / 2 : Math.floor(visible / 2)
       const left = even ? middle : middle + 1
       const right = length.value - middle
+      const position = page.value - start.value + 1
+      const lastPage = start.value + length.value - 1
 
-      if (left - page.value >= 0) {
-        return [...createRange(Math.max(1, visible - 1), start.value), props.ellipsis, length.value]
-      } else if (page.value - right >= (even ? 1 : 0)) {
+      if (left - position >= 0) {
+        return [...createRange(Math.max(1, visible - 1), start.value), props.ellipsis, lastPage]
+      } else if (position - right >= (even ? 1 : 0)) {
         const rangeLength = visible - 1
         const rangeStart = length.value - rangeLength + start.value
         return [start.value, props.ellipsis, ...createRange(rangeLength, rangeStart)]
       } else {
         const rangeLength = Math.max(1, visible - 2)
-        const rangeStart = rangeLength === 1 ? page.value : page.value - Math.ceil(rangeLength / 2) + start.value
-        return [start.value, props.ellipsis, ...createRange(rangeLength, rangeStart), props.ellipsis, length.value]
+        const rangeStart = page.value - Math.ceil(rangeLength / 2) + 1
+        return [start.value, props.ellipsis, ...createRange(rangeLength, rangeStart), props.ellipsis, lastPage]
       }
     }
 
