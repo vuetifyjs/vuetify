@@ -4,7 +4,7 @@ import { VWindowItem } from '../VWindowItem'
 
 // Utilities
 import { commands, page, render, screen, showcase, userEvent, wait } from '@test'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 function wheel (element: Element, options: WheelEventInit) {
   const event = new WheelEvent('wheel', { bubbles: true, cancelable: true, ...options })
@@ -266,15 +266,18 @@ describe('VWindow', () => {
     ))
 
     await commands.waitStable('.v-window')
-    await userEvent.click(screen.getByCSS('.v-window__left'))
+    // enter-active lasts only a few frames with reduced motion, too short for polling
+    screen.getByCSS('.v-window__left').click()
+    await nextTick()
     expect(model.value).toBe(3)
-    await expect.poll(() => document.querySelector('.v-window-x-reverse-transition-enter-active')).toBeTruthy()
+    expect(document.querySelector('.v-window-x-reverse-transition-enter-active')).toBeTruthy()
 
     await commands.waitStable('.v-window')
     model.value = 1
     await commands.waitStable('.v-window')
     model.value = 3
-    await expect.poll(() => document.querySelector('.v-window-x-transition-enter-active')).toBeTruthy()
+    await nextTick()
+    expect(document.querySelector('.v-window-x-transition-enter-active')).toBeTruthy()
   })
 
   it('should navigate once per wheel gesture', async () => {
