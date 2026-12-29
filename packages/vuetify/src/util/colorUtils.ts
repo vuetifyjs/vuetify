@@ -50,6 +50,9 @@ export function parseColor (color: Color): RGB {
     const { fn, values } = groups as { fn: keyof typeof mappers, values: string }
     const realValues = values.split(/,\s*|\s*\/\s*|\s+/)
       .map((v, i) => {
+        if (i < 3 && fn.startsWith('rgb') && v.endsWith('%')) {
+          return Math.round(parseFloat(v) * 255 / 100)
+        }
         if (
           v.endsWith('%') ||
           // unitless slv are %

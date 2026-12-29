@@ -40,6 +40,11 @@ describe('isCssColor', () => {
 })
 
 describe('parseColor', () => {
+  it('scales RGB percentages to bytes and keeps alpha fractional', () => {
+    expect(parseColor('rgb(100% 0% 50% / 50%)')).toEqual({ r: 255, g: 0, b: 128, a: 0.5 })
+    expect(parseColor('rgba(0%, 100%, 0%, 0.25)')).toEqual({ r: 0, g: 255, b: 0, a: 0.25 })
+  })
+
   it('should convert a hex string to a number', () => {
     expect(parseColor('#123456')).toEqual({ r: 0x12, g: 0x34, b: 0x56, a: undefined })
     expect(parseColor('#abc')).toEqual({ r: 0xaa, g: 0xbb, b: 0xcc, a: undefined })
