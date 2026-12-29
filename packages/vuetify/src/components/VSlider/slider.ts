@@ -157,29 +157,31 @@ type SliderData = {
   value: number
 }
 
+// 4.9 / 0.7 is 7.000000000000001, without rounding it would count as a partial step
+export function countSteps (range: number, step: number) {
+  return Number((range / step).toFixed(8))
+}
+
 export const useSteps = (props: SliderProps) => {
   const min = computed(() => parseFloat(props.min))
   const max = computed(() => parseFloat(props.max))
   const step = computed(() => Number(props.step) > 0 ? parseFloat(props.step) : 0)
   const decimals = computed(() => Math.max(getDecimals(step.value), getDecimals(min.value)))
+  const numTicks = computed(() => Math.floor(countSteps(max.value - min.value, step.value)))
 
   function roundValue (value: string | number) {
     value = parseFloat(value)
 
     if (step.value <= 0) return value
 
-    const clamped = clamp(value, min.value, max.value)
-    const offset = min.value % step.value
-    let newValue = Math.round((clamped - offset) / step.value) * step.value + offset
+    const steps = countSteps(clamp(value, min.value, max.value) - min.value, step.value)
 
-    if (clamped > newValue && newValue + step.value > max.value) {
-      newValue = max.value
-    }
+    if (steps > numTicks.value) return max.value
 
-    return parseFloat(Math.min(newValue, max.value).toFixed(decimals.value))
+    return parseFloat((min.value + Math.round(steps) * step.value).toFixed(decimals.value))
   }
 
-  return { min, max, step, decimals, roundValue }
+  return { min, max, step, decimals, numTicks, roundValue }
 }
 
 export const useSlider = ({
@@ -203,12 +205,11 @@ export const useSlider = ({
   const vertical = computed(() => props.direction === 'vertical')
   const indexFromEnd = computed(() => vertical.value !== isReversed.value)
 
-  const { min, max, step, decimals, roundValue } = steps
+  const { min, max, step, decimals, numTicks, roundValue } = steps
 
   const thumbSize = toRef(() => props.thumbSize)
   const tickSize = computed(() => parseInt(props.tickSize, 10))
   const trackSize = toRef(() => props.trackSize)
-  const numTicks = computed(() => Math.floor(Number(((max.value - min.value) / step.value).toFixed(8))))
 
   const thumbColor = computed(() => props.error || form.isDisabled.value ? undefined : props.thumbColor ?? props.color)
   const thumbLabelColor = computed(() => props.error || form.isDisabled.value ? undefined : props.thumbColor)

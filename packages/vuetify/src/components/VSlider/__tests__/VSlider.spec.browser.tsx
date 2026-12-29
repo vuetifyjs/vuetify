@@ -149,6 +149,47 @@ describe('VSlider', () => {
     expect(model.value).toBe(2)
   })
 
+  it.each([
+    [{ max: 1, step: 0.1 }, '{ArrowRight}{ArrowRight}{ArrowRight}', [0.1, 0.2, 0.3]],
+    [{ max: 255, step: 1 }, '{PageUp}{PageUp}', [26, 52]],
+    [{ max: 104, step: 10 }, '{End}{ArrowLeft}{End}{Control>}{ArrowLeft}{/Control}', [104, 100, 104, 80]],
+    [{ max: 1249.5, step: 10 }, '{End}{ArrowLeft}', [1249.5, 1240]],
+    [{ max: 4.9, step: 0.7 }, '{End}{ArrowLeft}', [4.9, 4.2]],
+  ])('should keep keyboard values on the step, props: %o', async (sliderProps, keys, expected) => {
+    const values: number[] = []
+
+    render(() => (
+      <VSlider
+        { ...sliderProps }
+        onUpdate:modelValue={ (v: number) => values.push(v) }
+      />
+    ))
+
+    await userEvent.tab()
+    await userEvent.keyboard(keys)
+
+    expect(values).toEqual(expected)
+  })
+
+  it('should not go above max when it has more decimals than step', async () => {
+    await page.viewport(500, 500)
+
+    const model = ref(0)
+
+    render(() => (
+      <VSlider
+        max="99.99"
+        step="1"
+        v-model={ model.value }
+      />
+    ))
+
+    await commands.drag([8, 16], [495, 16])
+
+    expect(model.value).toBe(99.99)
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '99.99')
+  })
+
   it('should render icons with actions', async () => {
     const onClickPrepend = vi.fn()
     const onClickAppend = vi.fn()
