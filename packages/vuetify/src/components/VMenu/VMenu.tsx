@@ -88,6 +88,7 @@ export const VMenu = genericComponent<OverlaySlots>()({
 
     const parent = inject(VMenuSymbol, null)
     const openChildren = shallowRef(new Map<string, () => void>())
+    let skipFocusRestore = false
     provide(VMenuSymbol, {
       register (childUid, close) {
         // Only one submenu open per level: close any already-open sibling first.
@@ -101,6 +102,7 @@ export const VMenu = genericComponent<OverlaySlots>()({
       },
       closeParents (e) {
         const clickedOutside = !e || overlay.value?.contentEl?._clickOutside?.lastMousedownWasOutside
+        skipFocusRestore = !!parent
 
         setTimeout(() => {
           if (!openChildren.value.size &&
@@ -109,12 +111,15 @@ export const VMenu = genericComponent<OverlaySlots>()({
           ) {
             isActive.value = false
             parent?.closeParents(e)
+          } else {
+            skipFocusRestore = false
           }
         }, 40)
       },
       rootOpenedByHover: props.submenu && parent
         ? parent.rootOpenedByHover
         : () => overlay.value?.openedByHover ?? false,
+      skipFocusRestore: () => skipFocusRestore,
     })
 
     onBeforeUnmount(() => parent?.unregister(uid))
@@ -122,7 +127,11 @@ export const VMenu = genericComponent<OverlaySlots>()({
 
     watch(isActive, val => {
       if (val) {
-        parent?.register(uid, () => { isActive.value = false })
+        skipFocusRestore = false
+        parent?.register(uid, () => {
+          skipFocusRestore = true
+          isActive.value = false
+        })
       } else {
         parent?.unregister(uid)
 
@@ -249,7 +258,6 @@ export const VMenu = genericComponent<OverlaySlots>()({
         'aria-haspopup': 'menu',
         'aria-expanded': String(isActive.value),
         'aria-controls': id.value,
-        'aria-owns': id.value,
         onKeydown: onActivatorKeydown,
       }, props.activatorProps)
     )

@@ -2,7 +2,7 @@
 import { makeDataTableProps } from './VDataTable'
 import { VDataTableHeaders } from './VDataTableHeaders'
 import { VDataTableRow } from './VDataTableRow'
-import { VDataTableRows } from './VDataTableRows'
+import { expansionNodes, getStripeClass, VDataTableRows } from './VDataTableRows'
 import { VTable } from '@/components/VTable'
 import { VVirtualScrollItem } from '@/components/VVirtualScroll/VVirtualScrollItem'
 
@@ -20,11 +20,11 @@ import { MaybeTransition } from '@/composables/transition'
 import { makeVirtualProps, useVirtual } from '@/composables/virtual'
 
 // Utilities
-import { cloneVNode, computed, Fragment, isVNode, nextTick, shallowRef, toRaw, toRef, toRefs, watch } from 'vue'
+import { cloneVNode, computed, nextTick, shallowRef, toRaw, toRef, toRefs, watch } from 'vue'
 import { convertToUnit, genericComponent, omit, pickWithRest, propsFactory, useRender } from '@/util'
 
 // Types
-import type { DeepReadonly, VNode, VNodeArrayChildren } from 'vue'
+import type { DeepReadonly } from 'vue'
 import type { VDataTableVirtualSlotProps, VDataTableVirtualSlots } from './VDataTableVirtual.types'
 import type { CellProps, DataTableHeader, RowProps } from '@/components/VDataTable/types'
 import type { GenericProps, SelectItemKey } from '@/util'
@@ -38,16 +38,6 @@ export const makeVDataTableVirtualProps = propsFactory({
   ...makeVirtualProps(),
   ...makeFilterProps(),
 }, 'VDataTableVirtual')
-
-function elementNodes (nodes?: VNodeArrayChildren): VNode[] {
-  return (nodes ?? []).flatMap(node =>
-    Array.isArray(node) ? elementNodes(node)
-    : !isVNode(node) ? []
-    : node.type === Fragment ? elementNodes(node.children as VNodeArrayChildren)
-    : typeof node.type === 'symbol' ? []
-    : [node]
-  )
-}
 
 export const VDataTableVirtual = genericComponent<new <T extends readonly any[], V>(
   props: {
@@ -149,11 +139,17 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
       itemKey: getRowKey as SelectItemKey,
     }, flatItems)
 
+    const rowIndexes = computed(() => {
+      let rowIndex = 0
+      return flatItems.value.map(item => item.type === 'item' ? rowIndex++ : -1)
+    })
+
     const displayItems = computed(() =>
       computedItems.value
         .map(item => ({
           ...item.raw,
           virtualIndex: item.index,
+          rowIndex: rowIndexes.value[item.index],
         }))
     )
 
@@ -315,8 +311,9 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
                             const { props: rowProps, ...itemSlot } = itemSlotProps
                             const index = itemSlotProps.internalItem.virtualIndex ?? itemSlotProps.internalItem.index
                             const itemExpanded = isExpanded(itemSlotProps.internalItem)
+                            const stripe = getStripeClass(itemSlotProps.internalItem.rowIndex!)
                             const expandedRows = itemExpanded && slots['expanded-row']
-                              ? elementNodes(slots['expanded-row'](itemSlot))
+                              ? expansionNodes(slots['expanded-row'](itemSlot), stripe)
                               : []
 
                             // rows that stay never resize, so a shrunk slot reports nothing
@@ -361,7 +358,7 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
                                       onUpdate:height={ height => setExpandedHeight(index, 0, height) }
                                     >
                                       { ({ itemRef }) => (
-                                        <tr class="v-data-table__tr--expanded" ref={ itemRef }>
+                                        <tr class={['v-data-table__tr--expanded', stripe]} ref={ itemRef }>
                                           <td colspan={ columns.value.length }>
                                             { props.expandTransition
                                               ? (

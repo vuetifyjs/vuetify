@@ -29,6 +29,8 @@
 </template>
 
 <script setup>
+  import { computed, shallowRef } from 'vue'
+
   const ignoreAccents = shallowRef('target')
 
   const hints = {

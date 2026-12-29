@@ -1,9 +1,14 @@
 // Components
 import { VSelect } from '../VSelect'
+import { VAutocomplete } from '@/components/VAutocomplete'
+import { VBtn } from '@/components/VBtn'
+import { VCard } from '@/components/VCard'
+import { VCombobox } from '@/components/VCombobox'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VDialog } from '@/components/VDialog'
 import { VForm } from '@/components/VForm'
 import { VListItem } from '@/components/VList'
+import { VMenu } from '@/components/VMenu'
 import { VTextField } from '@/components/VTextField'
 
 // Utilities
@@ -1017,6 +1022,33 @@ describe('VSelect', () => {
 
       expect(onFocus).toHaveBeenCalledTimes(1)
     })
+
+    it.each([
+      ['VSelect', VSelect],
+      ['VAutocomplete', VAutocomplete],
+      ['VCombobox', VCombobox],
+    ])('%s should only emit focus changes when entering or leaving the field', async (_, Component: any) => {
+      const onFocus = vi.fn()
+      render(() => (
+        <div>
+          <Component items={ items } onUpdate:focused={ onFocus } />
+          <button>Next</button>
+        </div>
+      ))
+
+      await userEvent.click(screen.getByCSS('.v-field'))
+      await expect.poll(() => screen.queryByRole('listbox')).toBeVisible()
+
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => screen.getAllByRole('option')[0]).toHaveFocus()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => screen.getByRole('combobox')).toHaveFocus()
+      expect(onFocus.mock.calls).toEqual([[true]])
+
+      await userEvent.keyboard('{Tab}')
+      await expect.poll(() => screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+      expect(onFocus.mock.calls).toEqual([[true], [false]])
+    })
   })
 
   it('should have reactive accessibility attributes', async () => {
@@ -1025,13 +1057,20 @@ describe('VSelect', () => {
     ))
 
     const inputField = getByRole('combobox', { expanded: false })
+    const field = inputField.closest('.v-field')!
+    expect(screen.getAllByRole('combobox')).toHaveLength(1)
     expect(inputField).toHaveAttribute('aria-expanded', 'false')
     expect(inputField.getAttribute('aria-controls')).toMatch(/^menu-v-\d+/)
+    expect(field).not.toHaveAttribute('aria-owns')
 
     await userEvent.click(inputField, { force: true })
     await commands.waitStable('.v-list')
 
     expect(inputField).toHaveAttribute('aria-expanded', 'true')
+    expect(field).toHaveAttribute('aria-owns', inputField.getAttribute('aria-controls'))
+    for (const attribute of ['role', 'aria-expanded', 'aria-haspopup', 'aria-controls']) {
+      expect(field).not.toHaveAttribute(attribute)
+    }
 
     await commands.waitStable('.v-list')
     await userEvent.click(screen.getAllByRole('option')[0])
@@ -1337,6 +1376,27 @@ describe('VSelect', () => {
 
     expect(textfield.querySelector('input')).toHaveFocus()
     expect(screen.getByCSS('.v-select .v-field')).not.toHaveClass('v-field--focused')
+  })
+
+  it('should reference the label from input and listbox only when it is rendered', async () => {
+    render(() => (
+      <div>
+        <VSelect items={ items } aria-label="Unlabeled" menu />
+        <VSelect items={ items } label="Labeled" menu />
+      </div>
+    ))
+
+    await expect.poll(() => screen.queryAllByRole('listbox')).toHaveLength(2)
+
+    const [unlabeled, labeled] = screen.getAllByRole('combobox')
+    expect(unlabeled).not.toHaveAttribute('aria-labelledby')
+    expect(labeled).toHaveAttribute('aria-labelledby')
+
+    const references = [...document.querySelectorAll('[aria-labelledby]')]
+    expect(references).toHaveLength(2)
+    for (const element of references) {
+      expect(document.getElementById(element.getAttribute('aria-labelledby')!)).toHaveTextContent('Labeled')
+    }
   })
 
   it('should release focus on a single click outside on a non-focusable area', async () => {
@@ -1728,6 +1788,39 @@ describe('VSelect', () => {
 
     await userEvent.click(screen.getByTestId('other-field'))
     await expect.poll(() => select).not.toHaveClass('v-select--active-menu')
+  })
+
+  it('should stay focused after selecting an item inside a dialog or a menu', async () => {
+    render(() => (
+      <VDialog modelValue>
+        <VCard>
+          <VSelect data-testid="dialog-select" items={ items } />
+          <VBtn data-testid="filter-btn">
+            Filter
+            <VMenu activator="parent" closeOnContentClick={ false }>
+              <VCard>
+                <VSelect data-testid="menu-select" items={ items } />
+              </VCard>
+            </VMenu>
+          </VBtn>
+        </VCard>
+      </VDialog>
+    ))
+
+    async function selectAndExpectFocus (select: HTMLElement) {
+      await userEvent.click(select)
+      await expect.poll(() => screen.queryAllByRole('option')[2]).toBeVisible()
+      await userEvent.click(screen.getAllByRole('option')[2])
+
+      await expect.poll(() => screen.queryByRole('listbox')).toBeNull()
+      await expect.poll(() => select.querySelector('input[type="text"]')).toHaveFocus()
+      await expect.poll(() => select).toHaveClass('v-input--focused')
+    }
+
+    await selectAndExpectFocus(screen.getByTestId('dialog-select'))
+
+    await userEvent.click(screen.getByTestId('filter-btn'))
+    await selectAndExpectFocus(await screen.findByTestId('menu-select'))
   })
 
   describe('item:added / item:removed', () => {

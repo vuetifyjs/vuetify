@@ -446,7 +446,7 @@ function generateDefinition (node: Node<ts.Node>, recursed: string[], project: P
   const tc = project.getTypeChecker()
   type = type ?? node.getType()
 
-  if (type.getAliasSymbol()?.getName() === 'NonNullable') {
+  if (['NonNullable', 'WithListeners'].includes(type.getAliasSymbol()?.getName() ?? '')) {
     const typeArguments = type.getAliasTypeArguments()
     if (typeArguments.length) {
       type = typeArguments[0]

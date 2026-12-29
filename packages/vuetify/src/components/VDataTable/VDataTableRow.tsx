@@ -15,7 +15,7 @@ import { IconValue } from '@/composables/icons'
 import { useLocale } from '@/composables/locale'
 
 // Utilities
-import { toDisplayString, withModifiers } from 'vue'
+import { computed, toDisplayString, withModifiers } from 'vue'
 import { EventProp, genericComponent, getObjectValueByPath, isFunction, propsFactory, useRender } from '@/util'
 
 // Types
@@ -74,6 +74,9 @@ export const VDataTableRow = genericComponent<new <T>(
     const { toggleSort, sortBy, isSorted } = useSort()
     const { columns } = useHeaders()
 
+    const isRowSelected = computed(() => !!props.item && isSelected([props.item]))
+    const isRowExpanded = computed(() => !!props.item && isExpanded(props.item))
+
     useRender(() => (
       <tr
         class={[
@@ -83,8 +86,8 @@ export const VDataTableRow = genericComponent<new <T>(
           },
           displayClasses.value,
         ]}
-        data-selected={ (props.item && isSelected([props.item])) || undefined }
-        data-expanded={ (props.item && isExpanded(props.item)) || undefined }
+        data-selected={ isRowSelected.value || undefined }
+        data-expanded={ isRowExpanded.value || undefined }
         onClick={ props.onClick as any }
         onContextmenu={ props.onContextmenu as any }
         onDblclick={ props.onDblclick as any }
@@ -104,17 +107,6 @@ export const VDataTableRow = genericComponent<new <T>(
             isExpanded,
             toggleExpand,
           } satisfies ItemKeySlot<any>
-
-          const columnSlotProps: VDataTableHeaderCellColumnSlotProps = {
-            column,
-            selectAll,
-            isSorted,
-            toggleSort,
-            sortBy: sortBy.value,
-            someSelected: someSelected.value,
-            allSelected: allSelected.value,
-            getSortIcon: () => '',
-          }
 
           const cellProps = isFunction(props.cellProps)
             ? props.cellProps({
@@ -167,7 +159,7 @@ export const VDataTableRow = genericComponent<new <T>(
                       props: {
                         color: props.color,
                         disabled: !item.selectable,
-                        modelValue: isSelected([item]),
+                        modelValue: isRowSelected.value,
                         onClick: withModifiers(() => toggleSelect(item), ['stop']),
                       },
                     }) ?? (
@@ -176,7 +168,7 @@ export const VDataTableRow = genericComponent<new <T>(
                         color={ props.color }
                         disabled={ !item.selectable }
                         density={ props.density }
-                        modelValue={ isSelected([item]) }
+                        modelValue={ isRowSelected.value }
                         onClick={ withModifiers(
                           (event: Event) => toggleSelect(item, props.index, event as PointerEvent),
                           ['stop']
@@ -189,14 +181,14 @@ export const VDataTableRow = genericComponent<new <T>(
                     return slots['item.data-table-expand']?.({
                       ...slotProps,
                       props: {
-                        icon: isExpanded(item) ? props.collapseIcon : props.expandIcon,
+                        icon: isRowExpanded.value ? props.collapseIcon : props.expandIcon,
                         size: 'small',
                         variant: 'text',
                         onClick: withModifiers(() => toggleExpand(item), ['stop']),
                       },
                     }) ?? (
                       <VBtn
-                        icon={ isExpanded(item) ? props.collapseIcon : props.expandIcon }
+                        icon={ isRowExpanded.value ? props.collapseIcon : props.expandIcon }
                         size="small"
                         variant="text"
                         onClick={ withModifiers(() => toggleExpand(item), ['stop']) }
@@ -215,7 +207,16 @@ export const VDataTableRow = genericComponent<new <T>(
                   return !mobile.value ? displayValue : (
                     <>
                       <div class="v-data-table__td-title">
-                        { slots[headerSlotName]?.(columnSlotProps) ?? column.title }
+                        { slots[headerSlotName]?.({
+                          column,
+                          selectAll,
+                          isSorted,
+                          toggleSort,
+                          sortBy: sortBy.value,
+                          someSelected: someSelected.value,
+                          allSelected: allSelected.value,
+                          getSortIcon: () => '',
+                        } satisfies VDataTableHeaderCellColumnSlotProps) ?? column.title }
                       </div>
 
                       <div class="v-data-table__td-value">

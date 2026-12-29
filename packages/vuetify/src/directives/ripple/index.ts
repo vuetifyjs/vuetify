@@ -224,9 +224,10 @@ function rippleHide (e: Event) {
     element._ripple.showTimerCommit()
     element._ripple.showTimerCommit = null
 
-    // re-queue ripple hiding
+    // e.currentTarget is null once dispatch ends
     element._ripple.showTimer = window.setTimeout(() => {
-      rippleHide(e)
+      if (element._ripple) element._ripple.touched = false
+      ripples.hide(element)
     })
     return
   }

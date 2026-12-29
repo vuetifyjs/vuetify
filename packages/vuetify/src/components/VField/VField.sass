@@ -3,6 +3,7 @@
 @use 'sass:selector'
 @use '../../styles/settings'
 @use '../../styles/tools'
+@use '../VLabel/variables' as label
 @use './variables' as *
 
 @include tools.layer('components')
@@ -287,7 +288,7 @@
       color: rgb(var(--v-theme-error))
 
     &--floating
-      --v-field-label-scale: #{$field-label-floating-scale}em
+      --v-field-label-scale: #{calc(label.$label-font-size * $field-label-floating-scale)}
       font-size: var(--v-field-label-scale)
       visibility: hidden
 

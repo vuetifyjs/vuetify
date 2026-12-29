@@ -1,5 +1,6 @@
 // Utilities
 import { toRaw } from 'vue'
+import { isNullOrUndefined } from '@/util'
 
 // Types
 import type { SelectStrategy } from '@/composables/nested/selectStrategies.types'
@@ -136,7 +137,7 @@ export const classicSelectStrategy = (mandatory?: boolean): SelectStrategy => {
 
       let parent = toRaw(parents.get(id))
 
-      while (parent) {
+      while (!isNullOrUndefined(parent)) {
         let everySelected = true
         let noneSelected = true
 

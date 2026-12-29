@@ -166,6 +166,24 @@ export function useSortedItems<T extends InternalItem> (
   return { sortedItems }
 }
 
+type SortText = { text: unknown, empty: boolean, number: number }
+type SortKey = { value: unknown, text?: SortText, time?: SortText }
+
+function getSortKey (row: { transformed: unknown, keys: SortKey[] }, index: number, path: string) {
+  return row.keys[index] ??= { value: getObjectValueByPath(row.transformed, path) }
+}
+
+function toSortText (value: any): SortText {
+  const text = value != null ? value.toString().toLocaleLowerCase() : value
+  return { text, empty: isEmpty(text), number: Number(text) }
+}
+
+function getSortText (key: SortKey, asTime: boolean) {
+  return asTime
+    ? key.time ??= toSortText((key.value as Date).getTime())
+    : key.text ??= toSortText(key.value)
+}
+
 export function sortItems<T extends InternalItem> (
   items: T[],
   sortByItems: readonly SortItem[],
@@ -177,39 +195,38 @@ export function sortItems<T extends InternalItem> (
   },
 ): T[] {
   const stringCollator = new Intl.Collator(locale, { sensitivity: 'accent', usage: 'sort' })
+  // sortByItems can be a reactive proxy, read it once instead of on every comparison
+  const sortBy = sortByItems.map(({ key, order }) => ({ key, order: order ?? 'asc' }))
 
-  const transformedItems = items.map(item => (
-    [item, options?.transform ? options.transform(item) : item as never] as const)
-  )
+  const decoratedItems = items.map(item => ({
+    item,
+    transformed: options?.transform ? options.transform(item) : item,
+    keys: [] as SortKey[],
+  }))
 
-  return transformedItems.sort((a, b) => {
-    for (let i = 0; i < sortByItems.length; i++) {
+  return decoratedItems.sort((a, b) => {
+    for (let i = 0; i < sortBy.length; i++) {
       let hasCustomResult = false
-      const sortKey = sortByItems[i].key
-      const sortOrder = sortByItems[i].order ?? 'asc'
+      const { key, order } = sortBy[i]
 
-      if (sortOrder === false) continue
+      if (order === false) continue
 
-      let sortA = getObjectValueByPath(a[1], sortKey)
-      let sortB = getObjectValueByPath(b[1], sortKey)
-      let sortARaw = a[0].raw
-      let sortBRaw = b[0].raw
+      const first = order === 'desc' ? b : a
+      const second = order === 'desc' ? a : b
 
-      if (sortOrder === 'desc') {
-        [sortA, sortB] = [sortB, sortA]
-        ;[sortARaw, sortBRaw] = [sortBRaw, sortARaw]
-      }
-
-      if (options?.sortRawFunctions?.[sortKey]) {
-        const customResult = options.sortRawFunctions[sortKey](sortARaw, sortBRaw)
+      if (options?.sortRawFunctions?.[key]) {
+        const customResult = options.sortRawFunctions[key](first.item.raw, second.item.raw)
 
         if (customResult == null) continue
         hasCustomResult = true
         if (customResult) return customResult
       }
 
-      if (options?.sortFunctions?.[sortKey]) {
-        const customResult = options.sortFunctions[sortKey](sortA, sortB)
+      const keyA = getSortKey(first, i, key)
+      const keyB = getSortKey(second, i, key)
+
+      if (options?.sortFunctions?.[key]) {
+        const customResult = options.sortFunctions[key](keyA.value, keyB.value)
 
         if (customResult == null) continue
         hasCustomResult = true
@@ -219,22 +236,19 @@ export function sortItems<T extends InternalItem> (
       if (hasCustomResult) continue
 
       // Dates should be compared numerically
-      if (sortA instanceof Date && sortB instanceof Date) {
-        sortA = sortA.getTime()
-        sortB = sortB.getTime()
-      }
+      const asTime = keyA.value instanceof Date && keyB.value instanceof Date
+      const sortA = getSortText(keyA, asTime)
+      const sortB = getSortText(keyB, asTime)
 
-      [sortA, sortB] = [sortA, sortB].map(s => s != null ? s.toString().toLocaleLowerCase() : s)
-
-      if (sortA !== sortB) {
-        if (isEmpty(sortA) && isEmpty(sortB)) return 0
-        if (isEmpty(sortA)) return -1
-        if (isEmpty(sortB)) return 1
-        if (!isNaN(sortA) && !isNaN(sortB)) return Number(sortA) - Number(sortB)
-        return stringCollator.compare(sortA, sortB)
+      if (sortA.text !== sortB.text) {
+        if (sortA.empty && sortB.empty) return 0
+        if (sortA.empty) return -1
+        if (sortB.empty) return 1
+        if (!isNaN(sortA.number) && !isNaN(sortB.number)) return sortA.number - sortB.number
+        return stringCollator.compare(sortA.text as string, sortB.text as string)
       }
     }
 
     return 0
-  }).map(([item]) => item)
+  }).map(({ item }) => item)
 }

@@ -185,6 +185,38 @@ describe('VAutocomplete', () => {
     expect(input.value).toBe('California')
   })
 
+  it('should keep filtering when ArrowDown reopens the menu after Escape', async () => {
+    render(() => <VAutocomplete items={ items } />)
+
+    const input = screen.getByCSS('input[type="text"]')
+    const options = () => screen.queryAllByRole('option').map(option => option.textContent)
+
+    await userEvent.click(input)
+    await userEvent.keyboard('Colo')
+    await expect.poll(options).toEqual(['Colorado'])
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => screen.queryByRole('listbox')).toBeNull()
+    expect(input).toHaveValue('Colo')
+
+    await userEvent.keyboard('{ArrowDown}')
+    await expect.poll(options).toEqual(['Colorado'])
+  })
+
+  it('should reopen on refocus after a search with no matches hides the menu', async () => {
+    render(() => <VAutocomplete items={ items } hideNoData />)
+
+    const input = screen.getByCSS('input[type="text"]')
+    await userEvent.click(input)
+    await screen.findByRole('listbox')
+    await userEvent.keyboard('xyz')
+    await expect.poll(() => screen.queryByRole('listbox')).toBeNull()
+
+    await userEvent.click(document.body)
+    await userEvent.click(input)
+    await expect.poll(() => screen.queryAllByRole('option')).toHaveLength(items.length)
+  })
+
   it('should show the full list when reopened after an abandoned search', async () => {
     render(() => (
       <>
@@ -908,6 +940,15 @@ describe('VAutocomplete', () => {
       await userEvent.keyboard('{Tab}')
       await expect.poll(getItems).toHaveLength(0)
       expect(selectedItems.value).toStrictEqual(['California'])
+    })
+
+    it.each(['Tab', 'Enter'])('should not select a suggestion on %s after Escape', async key => {
+      const { selectedItems, getItems } = await setup()
+
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(getItems).toHaveLength(0)
+      await userEvent.keyboard(`{${key}}`)
+      expect(selectedItems.value).toBeUndefined()
     })
 
     it('should not auto-select-first item when blur', async () => {

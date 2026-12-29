@@ -1,11 +1,11 @@
 // Types
 import type { Ref } from 'vue'
-import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VIconBtnEmits, VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { VMediaProgressBarChapter } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume.types'
 import type { Density } from '@/composables/density.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media.types'
-import type { VuetifyComponent } from '@/util/defineComponent.types'
+import type { VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 
 export type VVideoAction =
   | 'play' | 'progress' | 'time' | 'elapsed' | 'remaining' | 'volume' | 'fullscreen'
@@ -71,7 +71,7 @@ export interface VVideoControlsProps {
   pictureInPicture?: boolean
   pills?: boolean
   playing?: boolean
-  playProps?: VIconBtnProps
+  playProps?: WithListeners<VIconBtnProps, VIconBtnEmits>
   progress?: number
   progressColor?: string
   progressVariant?: 'default' | 'pill' | 'wavy'

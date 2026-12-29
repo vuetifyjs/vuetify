@@ -29,7 +29,8 @@ export const VDialogTransition = genericComponent()({
   setup (props, { slots }) {
     const functions = {
       onBeforeEnter (el: Element) {
-        (el as HTMLElement).style.pointerEvents = 'none'
+        (el as HTMLElement).style.removeProperty('pointer-events')
+        blockPointer(el.children, true)
         ;(el as HTMLElement).style.visibility = 'hidden'
       },
       async onEnter (el: Element, done: () => void) {
@@ -71,7 +72,7 @@ export const VDialogTransition = genericComponent()({
         }
       },
       onAfterEnter (el: Element) {
-        (el as HTMLElement).style.removeProperty('pointer-events')
+        blockPointer(el.children, false)
       },
       onBeforeLeave (el: Element) {
         (el as HTMLElement).style.pointerEvents = 'none'
@@ -123,6 +124,7 @@ export const VDialogTransition = genericComponent()({
       },
       onAfterLeave (el: Element) {
         (el as HTMLElement).style.removeProperty('pointer-events')
+        blockPointer(el.children, false)
       },
     }
 
@@ -140,6 +142,12 @@ export const VDialogTransition = genericComponent()({
     }
   },
 })
+
+function blockPointer (elements: HTMLCollection, blocked: boolean) {
+  for (const element of elements) {
+    (element as HTMLElement).style.pointerEvents = blocked ? 'none' : ''
+  }
+}
 
 /** Animatable children (card, sheet, list) */
 function getChildren (el: Element) {

@@ -199,6 +199,7 @@ type MaybePick<
 > = Record<string, unknown> extends T ? Partial<Pick<T, U>> : Pick<T, U>
 
 // Array of keys
+/* #__NO_SIDE_EFFECTS__ */
 export function pick<
   T extends object,
   U extends Extract<keyof T, string>
@@ -250,6 +251,7 @@ export function pickWithRest<
   return [found, rest]
 }
 
+/* #__NO_SIDE_EFFECTS__ */
 export function omit<
   T extends object,
   U extends Extract<keyof T, string>
@@ -608,7 +610,10 @@ export function eventName (propName: string) {
 
 // TODO: this should be an array but vue's types don't accept arrays: vuejs/core#8025
 export type EventProp<T extends any[] = any[], F = (...args: T) => void> = F
-export const EventProp = <T extends any[] = any[]>() => [Function, Array] as PropType<EventProp<T>>
+/* #__NO_SIDE_EFFECTS__ */
+export function EventProp<T extends any[] = any[]> () {
+  return [Function, Array] as PropType<EventProp<T>>
+}
 
 export function hasEvent (props: Record<string, any>, name: string) {
   name = 'on' + capitalize(name)

@@ -21,7 +21,7 @@ The `v-month-picker` component is a standalone picker that allows users to selec
 
 ::: warning
 
-This feature was introduced in [v4.1.0](/getting-started/release-notes/?version=v4.1.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.5** may require import from `vuetify/labs/VMonthPicker` (labs).
+This feature was introduced in [v4.1.0](/getting-started/release-notes/?version=v4.1.0). Released from labs in [v4.4.0](/getting-started/release-notes/?version=v4.4.0).<br>Versions until **v4.3.7** may require import from `vuetify/labs/VMonthPicker` (labs).
 
 :::
 

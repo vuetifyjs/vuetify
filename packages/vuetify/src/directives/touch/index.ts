@@ -1,5 +1,5 @@
 // Utilities
-import { keys } from '@/util'
+import { isUndefined, keys } from '@/util'
 
 // Types
 import type {
@@ -128,10 +128,10 @@ function mounted (el: HTMLElement, binding: TouchDirectiveBinding) {
 
   if (!value || !target || uid === undefined) return
 
-  const handlers = createHandlers(binding.value)
+  const handlers = createHandlers(value)
 
-  target._touchHandlers = target._touchHandlers ?? Object.create(null)
-  target._touchHandlers![uid] = handlers
+  el._touch = el._touch ?? Object.create(null)
+  el._touch![uid] = { handlers, target, options }
 
   keys(handlers).forEach(eventName => {
     target.addEventListener(eventName, handlers[eventName], options)
@@ -139,32 +139,28 @@ function mounted (el: HTMLElement, binding: TouchDirectiveBinding) {
 }
 
 function unmounted (el: HTMLElement, binding: TouchDirectiveBinding) {
-  const target = binding.value?.parent ? el.parentElement : el
   const uid = binding.instance?.$.uid
 
-  if (!target?._touchHandlers || uid === undefined) return
+  if (isUndefined(uid)) return
 
-  const handlers = target._touchHandlers[uid]
+  const touch = el._touch?.[uid]
 
   // guard against double teardown: e.g. router & suspence racing
-  if (!handlers) return
+  if (!touch) return
+
+  const { handlers, target, options } = touch
 
   keys(handlers).forEach(eventName => {
-    target.removeEventListener(eventName, handlers[eventName])
+    target.removeEventListener(eventName, handlers[eventName], options)
   })
 
-  delete target._touchHandlers[uid]
-
-  if (!keys(target._touchHandlers).length) {
-    // only relevant if we keep `parent: boolean`
-    delete target._touchHandlers
-  }
+  delete el._touch![uid]
 }
 
 function updated (el: HTMLElement, binding: TouchDirectiveBinding) {
   if (binding.value === binding.oldValue) return
 
-  unmounted(el, { ...binding, value: binding.oldValue } as TouchDirectiveBinding)
+  unmounted(el, binding)
   mounted(el, binding)
 }
 

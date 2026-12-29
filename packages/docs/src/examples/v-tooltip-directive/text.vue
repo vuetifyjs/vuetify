@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex flex-wrap justify-center ga-4 py-8">
-    <v-btn v-tooltip>
+    <v-btn v-tooltip="true">
       From activator
     </v-btn>
 

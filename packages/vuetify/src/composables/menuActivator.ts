@@ -23,16 +23,25 @@ export const makeMenuActivatorProps = propsFactory({
   },
 }, 'autocomplete')
 
-export function useMenuActivator (props: MenuActivatorProps, isOpen: MaybeRefOrGetter<boolean>) {
+export function useMenuActivator (isOpen: MaybeRefOrGetter<boolean>) {
   const uid = useId()
   const menuId = computed(() => `menu-${uid}`)
 
   const ariaExpanded = toRef(() => toValue(isOpen))
   const ariaControls = toRef(() => menuId.value)
 
+  // the field only owns the teleported menu for mobile swipe order; combobox ARIA belongs on the input alone
+  const fieldActivatorProps = toRef(() => ({
+    'aria-owns': toValue(isOpen) ? menuId.value : null,
+    'aria-haspopup': null,
+    'aria-expanded': null,
+    'aria-controls': null,
+  }))
+
   return {
     menuId,
     ariaExpanded,
     ariaControls,
+    fieldActivatorProps,
   }
 }

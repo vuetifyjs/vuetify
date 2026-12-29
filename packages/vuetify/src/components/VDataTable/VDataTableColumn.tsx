@@ -53,8 +53,8 @@ export const VDataTableColumn = defineFunctionalComponent({
         height: convertToUnit(props.height),
         width: convertToUnit(props.width),
         maxWidth: convertToUnit(props.maxWidth),
-        left: fixedSide === 'start' ? convertToUnit(props.fixedOffset || null) : undefined,
-        right: fixedSide === 'end' ? convertToUnit(props.fixedEndOffset || null) : undefined,
+        insetInlineStart: fixedSide === 'start' ? convertToUnit(props.fixedOffset || null) : undefined,
+        insetInlineEnd: fixedSide === 'end' ? convertToUnit(props.fixedEndOffset || null) : undefined,
         paddingInlineStart: props.indent ? convertToUnit(props.indent) : undefined,
       }}
     >

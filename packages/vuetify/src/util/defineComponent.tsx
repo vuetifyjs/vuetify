@@ -104,6 +104,7 @@ export function defineComponent<
 ): DefineComponent<PropsOptions, RawBindings, D, C, M, Mixin, Extends, E, EE> & FilterPropsOptions<PropsOptions>
 
 // Implementation
+/* #__NO_SIDE_EFFECTS__ */
 export function defineComponent (options: ComponentOptions) {
   options._setup = options._setup ?? options.setup
 
@@ -230,10 +231,12 @@ export function genericComponent<
 > (exposeDefaults?: boolean): DefineComponentWithSlots<Slots>
 
 // Implementation
+/* #__NO_SIDE_EFFECTS__ */
 export function genericComponent (exposeDefaults = true) {
   return (options: any) => ((exposeDefaults ? defineComponent : _defineComponent) as any)(options)
 }
 
+/* #__NO_SIDE_EFFECTS__ */
 export function defineFunctionalComponent<
   T extends FunctionalComponent<Props>,
   PropsOptions = ComponentObjectPropsOptions,

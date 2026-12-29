@@ -1,10 +1,10 @@
 // Types
 import type { Ref, StyleValue } from 'vue'
-import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
-import type { VMediaProgressBarChapter, VMediaProgressBarProps } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+import type { VIconBtnEmits, VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VMediaProgressBarChapter, VMediaProgressBarEmits, VMediaProgressBarProps } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media.types'
-import type { VuetifyComponent } from '@/util/defineComponent.types'
+import type { VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 
 export type VAudioAction = 'play' | 'progress' | 'time' | 'elapsed' | 'remaining' | 'volume' | '-' | (string & {})
 
@@ -61,9 +61,9 @@ export interface VAudioControlsProps {
   muted?: boolean
   playbackRate?: number
   playing?: boolean
-  playProps?: VIconBtnProps
+  playProps?: WithListeners<VIconBtnProps, VIconBtnEmits>
   progress?: number
-  progressProps?: VMediaProgressBarProps
+  progressProps?: WithListeners<VMediaProgressBarProps, VMediaProgressBarEmits>
   progressVariant?: 'default' | 'pill' | 'wavy'
   readonly?: boolean
   seekStep?: MediaSeekStep

@@ -101,8 +101,9 @@ export const VSwitch = genericComponent<new <T>(
     })
 
     function onChange (value: any) {
+      if (!indeterminate.value) return
       nextTick(() => {
-        if (indeterminate.value && deepEqual(model.value, value)) {
+        if (deepEqual(model.value, value)) {
           indeterminate.value = false
         }
       })

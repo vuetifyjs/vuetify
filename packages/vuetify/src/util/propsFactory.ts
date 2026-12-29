@@ -29,6 +29,7 @@ import { isObject } from './v0'
  * }
  */
 
+/* #__NO_SIDE_EFFECTS__ */
 export function propsFactory<
   PropsOptions extends ComponentObjectPropsOptions
 > (props: PropsOptions, source: string) {

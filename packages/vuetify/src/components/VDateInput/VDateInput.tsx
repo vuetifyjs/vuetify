@@ -17,6 +17,7 @@ import { makeFocusProps } from '@/composables/focus'
 import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { useLocale } from '@/composables/locale'
+import { useMenuActivator } from '@/composables/menuActivator'
 import { closeWhenFocusLeaves, useOpenOnFocus } from '@/composables/openOnFocus'
 import { useProxiedModel } from '@/composables/proxiedModel'
 import { createSegmentedEdit } from '@/composables/segmentedMask'
@@ -28,10 +29,11 @@ import { genericComponent, isFunction, omit, pick, propsFactory, useRender, wrap
 // Types
 import type { PropType } from 'vue'
 import type { VDateInputActionsSlot, VDateInputSlots } from './VDateInput.types'
-import type { VDatePickerProps } from '@/components/VDatePicker/VDatePicker.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VDatePickerEmits, VDatePickerProps } from '@/components/VDatePicker/VDatePicker.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
 import type { StrategyProps } from '@/components/VOverlay/locationStrategies'
 import type { GenericProps } from '@/util'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VDateInputActionsSlot, VDateInputSlots }
 
@@ -45,13 +47,13 @@ export const makeVDateInputProps = propsFactory({
     default: 'bottom start',
   },
   menu: Boolean,
-  menuProps: Object as PropType<VMenuProps>,
+  menuProps: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   openOnFocus: Boolean,
   updateOn: {
     type: Array as PropType<('blur' | 'enter')[]>,
     default: () => ['blur', 'enter'],
   },
-  pickerProps: Object as PropType<VDatePickerProps>,
+  pickerProps: Object as PropType<WithListeners<VDatePickerProps, VDatePickerEmits>>,
 
   ...makeDateFormatProps(),
   ...makeDisplayProps({
@@ -143,6 +145,7 @@ export const VDateInput = genericComponent<new <
     )
 
     const menu = useProxiedModel(props, 'menu')
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
     const form = useForm(props)
     const isEditingInput = shallowRef(false)
     const isFocused = shallowRef(props.focused)
@@ -352,10 +355,14 @@ export const VDateInput = genericComponent<new <
           onClick:control={ onClick }
           onUpdate:modelValue={ onUpdateDisplayModel }
           onUpdate:focused={ event => isFocused.value = event }
+          role={ props.role ?? 'combobox' }
+          aria-haspopup="dialog"
+          aria-expanded={ ariaExpanded.value }
+          aria-controls={ ariaControls.value }
         >
           {{
             ...slots,
-            default: () => (
+            default: ({ id }) => (
               <>
                 { isFocused.value && !isReadonly.value && !!text.value && (
                   <div class="v-date-input__format-hint" aria-hidden="true">
@@ -367,6 +374,7 @@ export const VDateInput = genericComponent<new <
                 )}
 
                 <VMenu
+                  id={ menuId.value }
                   ref={ vMenuRef }
                   v-model={ menu.value }
                   activator="parent"
@@ -376,6 +384,8 @@ export const VDateInput = genericComponent<new <
                   closeOnContentClick={ false }
                   openOnClick={ false }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
+                  contentProps={{ role: 'dialog', 'aria-labelledby': props.label || slots.label ? `${id.value}-label` : undefined, ...props.menuProps?.contentProps }}
                 >
                   <VConfirmEdit
                     { ...confirmEditProps }

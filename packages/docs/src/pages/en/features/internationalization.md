@@ -241,6 +241,7 @@ Currently Vuetify provides translations in the following languages:
 - **en** - English
 - **es** - Spanish (Español)
 - **et** - Estonian (eesti)
+- **eu** - Basque (euskara)
 - **fa** - Persian (فارسی)
 - **fi** - Finnish (suomi)
 - **fr** - French (Français)
@@ -269,6 +270,7 @@ Currently Vuetify provides translations in the following languages:
 - **th** - Thai (ไทย)
 - **tr** - Turkish (Türkçe)
 - **uk** - Ukrainian (Українська)
+- **ur** - Urdu (اردو)
 - **uz** - Uzbek (Oʻzbekcha)
 - **vi** - Vietnamese (Tiếng Việt)
 - **zhHans** - Chinese (中文)

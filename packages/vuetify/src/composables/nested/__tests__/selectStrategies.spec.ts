@@ -564,6 +564,41 @@ describe('selectStrategies', () => {
   })
 
   describe('classic', () => {
+    it.each([0, ''])('should update a parent whose id is %j', rootId => {
+      const strategy = classicSelectStrategy(false)
+
+      const children = new Map<unknown, unknown[]>([
+        [rootId, ['1', '2']],
+      ])
+
+      const parents = new Map<unknown, unknown>([
+        ['1', rootId],
+        ['2', rootId],
+      ])
+
+      let selected = strategy.select({
+        id: '1',
+        value: true,
+        children,
+        parents,
+        disabled: new Set(),
+        selected: new Map(),
+      })
+
+      expect(selected.get(rootId)).toBe('indeterminate')
+
+      selected = strategy.select({
+        id: '2',
+        value: true,
+        children,
+        parents,
+        disabled: new Set(),
+        selected,
+      })
+
+      expect(selected.get(rootId)).toBe('on')
+    })
+
     it('should update parents of selected leaf', () => {
       const strategy = classicSelectStrategy(false)
 

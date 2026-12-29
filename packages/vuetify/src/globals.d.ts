@@ -49,9 +49,11 @@ declare global {
       options: AddEventListenerOptions
       target?: EventTarget
     } | undefined>
-    _touchHandlers?: {
-      [_uid: number]: TouchStoredHandlers
-    }
+    _touch?: Record<number, {
+      handlers: TouchStoredHandlers
+      target: HTMLElement
+      options: AddEventListenerOptions
+    } | undefined>
     _touchHold?: Record<number, TouchHoldState | undefined>
     _transitionInitialStyles?: {
       position: string

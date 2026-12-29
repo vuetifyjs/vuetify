@@ -89,7 +89,7 @@ export const VSnackbarQueue = genericComponent<new <T extends readonly SnackbarM
     const visibleItems = ref<SnackbarQueueItem[]>([])
     const limit = toRef(() => Number(props.totalVisible))
 
-    watch(() => props.modelValue.length, showNext)
+    watch(() => props.modelValue.length, showNext, { flush: 'post' })
 
     function removeItem (id: number) {
       visibleItems.value = visibleItems.value.filter(x => x.id !== id)

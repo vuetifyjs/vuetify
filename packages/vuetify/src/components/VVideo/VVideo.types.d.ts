@@ -1,13 +1,13 @@
 // Types
 import type { AllowedComponentProps, ComponentInternalInstance, ShallowRef, StyleValue, TransitionProps } from 'vue'
-import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VIconBtnEmits, VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
 import type { VMediaProgressBarChapter } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume.types'
-import type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsProps, VVideoControlsPropsSlot } from '@/components/VVideo/VVideoControls.types'
+import type { VVideoAction, VVideoControlsActionsSlot, VVideoControlsEmits, VVideoControlsProps, VVideoControlsPropsSlot } from '@/components/VVideo/VVideoControls.types'
 import type { Density } from '@/composables/density.types'
 import type { LoaderSlotProps } from '@/composables/loader.types'
 import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media.types'
-import type { VuetifyComponent } from '@/util/defineComponent.types'
+import type { VuetifyComponent, WithListeners } from '@/util/defineComponent.types'
 
 export type VVideoSlots = {
   [key: `action.${string}`]: VVideoControlsActionsSlot
@@ -36,7 +36,7 @@ export interface VVideoProps {
   class?: any
   color?: string
   controlsHideDelay?: number
-  controlsProps?: VVideoControlsProps & AllowedComponentProps
+  controlsProps?: WithListeners<VVideoControlsProps & AllowedComponentProps, VVideoControlsEmits>
   controlsTransition?: string | boolean | (TransitionProps & { component?: any }) | null
   controlsVariant?: 'default' | 'hidden' | 'tube' | 'mini'
   density?: Density
@@ -65,7 +65,7 @@ export interface VVideoProps {
   noFullscreen?: boolean
   pills?: boolean
   playing?: boolean
-  playProps?: VIconBtnProps
+  playProps?: WithListeners<VIconBtnProps, VIconBtnEmits>
   progress?: number
   progressColor?: string
   progressVariant?: 'default' | 'pill' | 'wavy'

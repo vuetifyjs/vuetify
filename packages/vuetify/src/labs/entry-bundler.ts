@@ -1,4 +1,7 @@
 /* eslint-disable local/sort-imports */
+// Styles
+import '@/styles/main.sass' // declares the layer order
+
 // Components
 import * as components from './allComponents'
 import * as directives from '@/directives'

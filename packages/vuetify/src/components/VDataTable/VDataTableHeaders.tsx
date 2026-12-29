@@ -86,8 +86,8 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
 
       return {
         position: 'sticky',
-        left: fixedSide === 'start' ? convertToUnit(column.fixedOffset) : undefined,
-        right: fixedSide === 'end' ? convertToUnit(column.fixedEndOffset) : undefined,
+        insetInlineStart: fixedSide === 'start' ? convertToUnit(column.fixedOffset) : undefined,
+        insetInlineEnd: fixedSide === 'end' ? convertToUnit(column.fixedEndOffset) : undefined,
         top: (props.sticky || props.fixedHeader) ? `calc(var(--v-table-header-height) * ${y})` : undefined,
       }
     }

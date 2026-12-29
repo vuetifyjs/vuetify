@@ -4,6 +4,16 @@
 @use '../../styles/tools'
 @use './variables' as *
 
+@property --v-slider-pill-tick-gap-start
+  syntax: '<length-percentage>'
+  inherits: true
+  initial-value: 0%
+
+@property --v-slider-pill-tick-gap-stop
+  syntax: '<length-percentage>'
+  inherits: true
+  initial-value: 0%
+
 // Masks the end on $side with the full track radius; border-radius would scale it down on segments narrower than the radius
 @mixin slider-pill-end ($side)
   $radius: min(var(--v-slider-pill-track-radius), var(--v-slider-track-size) / 2)
@@ -84,6 +94,8 @@
 
   .v-slider-track__tick-label
     position: absolute
+    top: 50%
+    inset-inline-start: 50%
     user-select: none
     white-space: nowrap
 
@@ -197,7 +209,17 @@
       --v-slider-pill-after-start: max(var(--v-slider-value-stop) + var(--v-slider-pill-stop-gap), var(--v-slider-value-start) + var(--v-slider-pill-start-gap))
       --v-slider-pill-after-start-offset: max(var(--v-slider-value-stop-offset) + var(--v-slider-pill-stop-gap), var(--v-slider-value-start-offset) + var(--v-slider-pill-start-gap))
       --v-slider-pill-stop-indicator-inset: clamp(0px, #{$slider-pill-stop-indicator-offset}, (var(--v-slider-track-size) - #{$slider-pill-stop-indicator-size}) / 2)
+      --v-slider-pill-tick-gap-start: var(--v-slider-value-start)
+      --v-slider-pill-tick-gap-stop: var(--v-slider-value-stop)
       border-radius: var(--v-slider-pill-track-radius)
+      transition: --v-slider-pill-tick-gap-start $slider-transition, --v-slider-pill-tick-gap-stop $slider-transition
+
+    &.v-slider--pressed
+      .v-slider-track
+        transition: none
+
+      .v-slider-track__tick
+        transition: opacity 0.2s settings.$standard-easing
 
     .v-slider-track__background,
     .v-slider-track__fill
@@ -233,11 +255,13 @@
     .v-slider-track__stop
       position: absolute
 
-      &--start
-        --v-slider-tick-position: calc(var(--v-slider-pill-stop-indicator-inset) + #{$slider-pill-stop-indicator-size} / 2)
+    .v-slider-track__stop--start,
+    .v-slider-track__tick--first
+      --v-slider-tick-position: calc(var(--v-slider-pill-stop-indicator-inset) + #{$slider-pill-stop-indicator-size} / 2)
 
-      &--end
-        --v-slider-tick-position: calc(100% - var(--v-slider-pill-stop-indicator-inset) - #{$slider-pill-stop-indicator-size} / 2)
+    .v-slider-track__stop--end,
+    .v-slider-track__tick--last
+      --v-slider-tick-position: calc(100% - var(--v-slider-pill-stop-indicator-inset) - #{$slider-pill-stop-indicator-size} / 2)
 
     &.v-input--horizontal
       .v-slider-track
@@ -276,21 +300,26 @@
     .v-slider-track__tick,
     .v-slider-track__stop
       // Collapses to 0 when the dot is inside a thumb gap
-      --v-slider-pill-tick-size: clamp(0px, 1000 * min(max(var(--v-slider-tick-position) - var(--v-slider-value-start), var(--v-slider-value-start) - var(--v-slider-tick-position)) - var(--v-slider-pill-start-gap), max(var(--v-slider-tick-position) - var(--v-slider-value-stop), var(--v-slider-value-stop) - var(--v-slider-tick-position)) - var(--v-slider-pill-stop-gap)), #{$slider-pill-stop-indicator-size})
+      --v-slider-pill-tick-size: clamp(0px, 1000 * min(max(var(--v-slider-tick-position) - var(--v-slider-pill-tick-gap-start), var(--v-slider-pill-tick-gap-start) - var(--v-slider-tick-position)) - var(--v-slider-pill-start-gap), max(var(--v-slider-tick-position) - var(--v-slider-pill-tick-gap-stop), var(--v-slider-pill-tick-gap-stop) - var(--v-slider-tick-position)) - var(--v-slider-pill-stop-gap)), #{$slider-pill-stop-indicator-size})
       width: $slider-pill-stop-indicator-size
       height: $slider-pill-stop-indicator-size
       border-radius: $slider-pill-stop-indicator-border-radius
       background-color: currentColor
+      transition: opacity 0.2s settings.$standard-easing, background-color $slider-transition
 
       &--filled
         background-color: $slider-pill-tick-filled-background
 
-      &--first, &--last
+      &--first:not(.v-slider-track__tick--filled), &--last:not(.v-slider-track__tick--filled)
         background-color: transparent
 
     &.v-input--horizontal
       .v-slider-track__stop
         inset-inline-start: var(--v-slider-tick-position)
+
+      .v-slider-track__tick--first,
+      .v-slider-track__tick--last
+        margin-inline-start: 0
 
       .v-slider-track__tick,
       .v-slider-track__stop
@@ -303,6 +332,8 @@
           transform: translate(50%, -50%)
 
     &.v-input--vertical
+      .v-slider-track__tick--first,
+      .v-slider-track__tick--last,
       .v-slider-track__stop
         bottom: var(--v-slider-tick-position)
 

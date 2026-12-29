@@ -30,11 +30,12 @@ import type {
   VAudioControlsSlots,
   VAudioControlsTime,
 } from './VAudioControls.types'
-import type { VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
-import type { VMediaProgressBarProps } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
+import type { VIconBtnEmits, VIconBtnProps } from '@/components/VIconBtn/VIconBtn.types'
+import type { VMediaProgressBarEmits, VMediaProgressBarProps } from '@/components/VMediaProgressBar/VMediaProgressBar.types'
 import type { VMediaVolumeOptions, VMediaVolumeSlider } from '@/components/VMediaVolume/VMediaVolume'
 import type { VSlider } from '@/components/VSlider'
 import type { MediaSeekStep, MediaSeekTarget } from '@/composables/media'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VAudioAction, VAudioControlsActionsSlot, VAudioControlsPropsSlot, VAudioControlsSlots, VAudioControlsTime }
 
@@ -65,9 +66,9 @@ export const makeVAudioControlsProps = propsFactory({
     default: () => ['play'],
   },
   gap: [Number, String, Array] as PropType<number | string | readonly [number | string, number | string]>,
-  playProps: Object as PropType<VIconBtnProps>,
+  playProps: Object as PropType<WithListeners<VIconBtnProps, VIconBtnEmits>>,
   progressVariant: String as PropType<VMediaProgressBar['$props']['variant']>,
-  progressProps: Object as PropType<VMediaProgressBarProps>,
+  progressProps: Object as PropType<WithListeners<VMediaProgressBarProps, VMediaProgressBarEmits>>,
   volumeProps: Object as PropType<VMediaVolumeOptions>,
   seekStep: {
     type: [Number, Array] as PropType<MediaSeekStep>,

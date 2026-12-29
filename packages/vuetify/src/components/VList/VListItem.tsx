@@ -162,7 +162,7 @@ export const VListItem = genericComponent<VListItemSlots>()({
       handleActiveLink()
     })
     watch(isActivated, val => {
-      if (!val || !scrollToActive) return
+      if (!val || !scrollToActive.value) return
       rootEl.value?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     })
     watch(isTracked, val => {

@@ -12,6 +12,7 @@ import { makeVTextFieldProps, VTextField } from '@/components/VTextField/VTextFi
 import { makeFocusProps } from '@/composables/focus'
 import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
+import { useMenuActivator } from '@/composables/menuActivator'
 import { closeWhenFocusLeaves, useOpenOnFocus } from '@/composables/openOnFocus'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
@@ -22,8 +23,9 @@ import { genericComponent, omit, propsFactory, useRender } from '@/util'
 // Types
 import type { PropType } from 'vue'
 import type { VColorInputActionsSlot, VColorInputSlots } from './VColorInput.types'
-import type { VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
-import type { VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { VColorPickerEmits, VColorPickerProps } from '@/components/VColorPicker/VColorPicker.types'
+import type { VMenuEmits, VMenuProps } from '@/components/VMenu/VMenu.types'
+import type { WithListeners } from '@/util/defineComponent.types'
 
 export type { VColorInputActionsSlot, VColorInputSlots }
 
@@ -33,7 +35,7 @@ export type PipLocation = typeof availablePipLocations[number]
 export const makeVColorInputProps = propsFactory({
   hidePip: Boolean,
   colorPip: Boolean,
-  menuProps: Object as PropType<VMenuProps>,
+  menuProps: Object as PropType<WithListeners<VMenuProps, VMenuEmits>>,
   openOnFocus: Boolean,
   pipIcon: {
     type: String,
@@ -48,7 +50,7 @@ export const makeVColorInputProps = propsFactory({
     type: String as PropType<VAvatar['$props']['variant']>,
     default: 'text',
   },
-  pickerProps: Object as PropType<VColorPickerProps>,
+  pickerProps: Object as PropType<WithListeners<VColorPickerProps, VColorPickerEmits>>,
 
   ...makeFocusProps(),
   ...makeVConfirmEditProps(),
@@ -75,6 +77,7 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
   setup (props, { slots }) {
     const model = useProxiedModel(props, 'modelValue')
     const menu = shallowRef(false)
+    const { menuId, ariaExpanded, ariaControls, fieldActivatorProps } = useMenuActivator(menu)
     const form = useForm(props)
     const vMenuRef = shallowRef<VMenu>()
     const vTextFieldRef = shallowRef<VTextField>()
@@ -175,13 +178,18 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
           onUpdate:modelValue={ val => {
             model.value = val
           }}
+          role={ props.role ?? 'combobox' }
+          aria-haspopup="dialog"
+          aria-expanded={ ariaExpanded.value }
+          aria-controls={ ariaControls.value }
         >
           {{
             ...slots,
             ...slotWithPip,
-            default: () => (
+            default: ({ id }) => (
               <>
                 <VMenu
+                  id={ menuId.value }
                   ref={ vMenuRef }
                   v-model={ menu.value }
                   activator="parent"
@@ -189,6 +197,8 @@ export const VColorInput = genericComponent<VColorInputSlots>()({
                   closeOnContentClick={ false }
                   openOnClick={ false }
                   { ...props.menuProps }
+                  activatorProps={{ ...fieldActivatorProps.value, ...props.menuProps?.activatorProps }}
+                  contentProps={{ role: 'dialog', 'aria-labelledby': props.label || slots.label ? `${id.value}-label` : undefined, ...props.menuProps?.contentProps }}
                 >
                   <VConfirmEdit
                     { ...confirmEditProps }

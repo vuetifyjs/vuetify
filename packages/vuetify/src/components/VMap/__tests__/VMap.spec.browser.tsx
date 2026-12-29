@@ -213,7 +213,7 @@ describe('VMap', () => {
     expect(west).toHaveAttribute('fill', '#123456')
     await userEvent.hover(west)
     await expect.poll(() => screen.queryByText('Western: 3 offices')).toBeTruthy()
-    expect(west).toHaveAttribute('aria-describedby', screen.getByRole('tooltip').id)
+    expect(document.getElementById(west.getAttribute('aria-describedby')!)).toContainElement(screen.getByRole('tooltip'))
     await userEvent.click(west)
     expect(onClick).toHaveBeenCalledWith(expect.any(MouseEvent), {
       region: expect.objectContaining({ id: 'west', offices: 3 }),

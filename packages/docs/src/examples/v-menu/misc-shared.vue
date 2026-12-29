@@ -1,7 +1,7 @@
 <template>
   <v-container max-width="300">
     <div
-      v-for="n in 10"
+      v-for="n in 4"
       :key="n"
       class="py-2 border-b d-flex align-center ga-2"
     >

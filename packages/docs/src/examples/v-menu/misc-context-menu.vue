@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex justify-center flex-wrap ga-6">
+  <v-container class="d-flex justify-center flex-wrap ga-6">
     <div>
       <div class="text-body-small opacity-70 mb-2">Menu with submenu</div>
 
@@ -122,7 +122,7 @@
         ></v-list-item>
       </v-list>
     </v-menu>
-  </div>
+  </v-container>
 </template>
 
 <script setup>
