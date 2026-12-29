@@ -211,16 +211,18 @@ describe('VPagination', () => {
   })
 
   it.each([
-    [0, 0, '0 1 2 3 ... 9'],
-    [0, 3, '0 ... 2 3 4 ... 9'],
-    [0, 5, '0 ... 4 5 6 ... 9'],
-    [0, 9, '0 ... 6 7 8 9'],
-    [11, 11, '11 12 13 14 ... 20'],
-    [11, 15, '11 ... 14 15 16 ... 20'],
-    [11, 20, '11 ... 17 18 19 20'],
-  ])('should truncate offset pages with start %i on page %i', (start, modelValue, expected) => {
+    [5, 0, 0, '0 1 2 3 ... 9'],
+    [5, 0, 3, '0 ... 2 3 4 ... 9'],
+    [5, 0, 5, '0 ... 4 5 6 ... 9'],
+    [5, 0, 9, '0 ... 6 7 8 9'],
+    [5, 11, 11, '11 12 13 14 ... 20'],
+    [5, 11, 15, '11 ... 14 15 16 ... 20'],
+    [5, 11, 20, '11 ... 17 18 19 20'],
+    [4, 11, 13, '11 ... 13 14 ... 20'],
+    [4, 11, 18, '11 ... 18 19 ... 20'],
+  ])('should truncate to %i visible pages with start %i on page %i', (totalVisible, start, modelValue, expected) => {
     render(() => (
-      <VPagination length="10" totalVisible="5" start={ start } modelValue={ modelValue } />
+      <VPagination length="10" totalVisible={ totalVisible } start={ start } modelValue={ modelValue } />
     ))
 
     expect(screen.getAllByCSS('.v-pagination__item').map(el => el.textContent).join(' ')).toBe(expected)
