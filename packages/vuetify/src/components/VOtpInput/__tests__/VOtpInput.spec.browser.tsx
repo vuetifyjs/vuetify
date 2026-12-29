@@ -531,6 +531,25 @@ describe('VOtpInput', () => {
       expect(onFinish).not.toHaveBeenCalled()
     })
 
+    it.each([
+      ['latin letters', ['a', 'ab', 'abc', 'abcd'], 'abcd'],
+      ['kana', ['に', 'にほ', 'にほん'], '日本語版'],
+    ])('emits again for the same value after clearing during composition: %s', async (_, words, result) => {
+      const model = ref('')
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } v-model={ model.value } onFinish={ onFinish } />))
+
+      await focusInput()
+      const input = getInput()
+      await compose(input, words, result)
+      expect(onFinish).toHaveBeenCalledTimes(1)
+
+      input.addEventListener('compositionstart', () => { model.value = '' }, { once: true })
+      await compose(input, words, result)
+      expect(onFinish).toHaveBeenCalledTimes(2)
+      expect(onFinish).toHaveBeenLastCalledWith(result)
+    })
+
     it('does not emit again when a complete value is not changed', async () => {
       const onFinish = vi.fn()
       render(() => (<VOtpInput type="text" length={ 4 } modelValue="abcd" onFinish={ onFinish } />))
