@@ -55,13 +55,18 @@ function traverseFileTree (item: FileSystemEntry, path = ''): Promise<FileSelect
       fileEntry.file((file: File) => resolve([{ file, path }]), reject)
     } else if (item.isDirectory) {
       const directoryReader = (item as FileSystemDirectoryEntry).createReader()
-      directoryReader.readEntries(async entries => {
-        const files = [] as FileSelection[]
+      const files = [] as FileSelection[]
+      // Chromium returns at most 100 entries per call, an empty batch marks the end
+      directoryReader.readEntries(async function onEntries (entries) {
+        if (!entries.length) {
+          resolve(files)
+          return
+        }
         for (const entry of entries) {
           files.push(...(await traverseFileTree(entry, appendIfDirectory(path, entry))))
         }
-        resolve(files)
-      })
+        directoryReader.readEntries(onEntries, reject)
+      }, reject)
     }
   })
 }
