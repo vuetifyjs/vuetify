@@ -93,4 +93,26 @@ describe('VChip', () => {
     expect(chip.querySelector('.v-chip__append')).not.toBeNull()
     expect(chip.querySelectorAll('div')).toHaveLength(0)
   })
+
+  it('should render inner wrappers as div when tag is div', () => {
+    const { container } = render(() => (
+      <VChipGroup>
+        <VChip
+          appendIcon="$next"
+          filter
+          prependIcon="$prev"
+          tag="div"
+        >
+          <div>Chip</div>
+        </VChip>
+      </VChipGroup>
+    ))
+
+    const chip = container.querySelector('.v-chip')!
+
+    expect(chip.tagName).toBe('DIV')
+    for (const name of ['filter', 'prepend', 'content', 'append']) {
+      expect(chip.querySelector(`.v-chip__${name}`)!.tagName).toBe('DIV')
+    }
+  })
 })

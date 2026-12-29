@@ -183,6 +183,8 @@ export const VChip = genericComponent<VChipSlots>()({
 
     return () => {
       const Tag = (link.isLink.value) ? 'a' : props.tag
+      // allows block elements in slots with tag="div"
+      const InnerTag = props.tag === 'div' ? 'div' : 'span'
       const hasAppendMedia = !!(props.appendIcon || props.appendAvatar)
       const hasAppend = !!(hasAppendMedia || slots.append)
       const hasClose = !!(slots.close || props.closable)
@@ -230,7 +232,7 @@ export const VChip = genericComponent<VChipSlots>()({
 
           { hasFilter && (
             <VExpandXTransition key="filter">
-              <span
+              <InnerTag
                 class="v-chip__filter"
                 v-show={ group.isSelected.value }
               >
@@ -249,12 +251,12 @@ export const VChip = genericComponent<VChipSlots>()({
                     v-slots:default={ slots.filter }
                   />
                 )}
-              </span>
+              </InnerTag>
             </VExpandXTransition>
           )}
 
           { hasPrepend && (
-            <span key="prepend" class="v-chip__prepend">
+            <InnerTag key="prepend" class="v-chip__prepend">
               { !slots.prepend ? (
                 <>
                   { props.prependIcon && (
@@ -290,10 +292,10 @@ export const VChip = genericComponent<VChipSlots>()({
                   v-slots:default={ slots.prepend }
                 />
               )}
-            </span>
+            </InnerTag>
           )}
 
-          <span class="v-chip__content" data-no-activator="">
+          <InnerTag class="v-chip__content" data-no-activator="">
             { slots.default?.({
               isSelected: group?.isSelected.value,
               selectedClass: group?.selectedClass.value,
@@ -302,10 +304,10 @@ export const VChip = genericComponent<VChipSlots>()({
               value: group?.value.value,
               disabled: props.disabled,
             }) ?? toDisplayString(props.text)}
-          </span>
+          </InnerTag>
 
           { hasAppend && (
-            <span key="append" class="v-chip__append">
+            <InnerTag key="append" class="v-chip__append">
               { !slots.append ? (
                 <>
                   { props.appendIcon && (
@@ -341,7 +343,7 @@ export const VChip = genericComponent<VChipSlots>()({
                   v-slots:default={ slots.append }
                 />
               )}
-            </span>
+            </InnerTag>
           )}
 
           { hasClose && (
