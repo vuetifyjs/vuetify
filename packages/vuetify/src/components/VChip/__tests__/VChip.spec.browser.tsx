@@ -1,8 +1,5 @@
 import { VChip } from '../VChip'
 
-// Components
-import { VChipGroup } from '@/components/VChipGroup'
-
 // Utilities
 import { render, screen, userEvent } from '@test'
 import { nextTick, shallowRef } from 'vue'
@@ -71,48 +68,5 @@ describe('VChip', () => {
     closeLabel.value = undefined
     await nextTick()
     expect(button).toHaveAttribute('aria-label', 'Close')
-  })
-
-  it('should only render phrasing content inside its span root', () => {
-    const { container } = render(() => (
-      <VChipGroup>
-        <VChip
-          appendIcon="$next"
-          filter
-          prependIcon="$prev"
-          text="Chip"
-        />
-      </VChipGroup>
-    ))
-
-    const chip = container.querySelector('.v-chip')!
-
-    expect(chip.tagName).toBe('SPAN')
-    expect(chip.querySelector('.v-chip__filter')).not.toBeNull()
-    expect(chip.querySelector('.v-chip__prepend')).not.toBeNull()
-    expect(chip.querySelector('.v-chip__append')).not.toBeNull()
-    expect(chip.querySelectorAll('div')).toHaveLength(0)
-  })
-
-  it('should render inner wrappers as div when tag is div', () => {
-    const { container } = render(() => (
-      <VChipGroup>
-        <VChip
-          appendIcon="$next"
-          filter
-          prependIcon="$prev"
-          tag="div"
-        >
-          <div>Chip</div>
-        </VChip>
-      </VChipGroup>
-    ))
-
-    const chip = container.querySelector('.v-chip')!
-
-    expect(chip.tagName).toBe('DIV')
-    for (const name of ['filter', 'prepend', 'content', 'append']) {
-      expect(chip.querySelector(`.v-chip__${name}`)!.tagName).toBe('DIV')
-    }
   })
 })

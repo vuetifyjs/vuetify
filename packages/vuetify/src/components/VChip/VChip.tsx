@@ -183,7 +183,6 @@ export const VChip = genericComponent<VChipSlots>()({
 
     return () => {
       const Tag = (link.isLink.value) ? 'a' : props.tag
-      // allows block elements in slots with tag="div"
       const InnerTag = props.tag === 'div' ? 'div' : 'span'
       const hasAppendMedia = !!(props.appendIcon || props.appendAvatar)
       const hasAppend = !!(hasAppendMedia || slots.append)
