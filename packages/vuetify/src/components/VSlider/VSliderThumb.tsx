@@ -114,7 +114,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
       e.preventDefault()
 
       const _step = step.value || 0.1
-      const steps = countSteps(max.value - min.value, _step)
+      const steps = countSteps(max.value, min.value, _step)
       if ([left, right, down, up].includes(e.key)) {
         const increase = vertical.value
           ? [isRtl.value ? left : right, isReversed.value ? down : up]

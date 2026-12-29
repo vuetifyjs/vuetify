@@ -157,9 +157,11 @@ type SliderData = {
   value: number
 }
 
-// 4.9 / 0.7 is 7.000000000000001, without rounding it would count as a partial step
-export function countSteps (range: number, step: number) {
-  return Number((range / step).toFixed(8))
+export function countSteps (value: number, min: number, step: number) {
+  const count = (value - min) / step
+  const nearest = Math.round(count)
+  const tolerance = Math.max(1e-8, 4 * Number.EPSILON * (Math.abs(value) + Math.abs(min)) / step)
+  return Math.abs(count - nearest) < tolerance ? nearest : count
 }
 
 export const useSteps = (props: SliderProps) => {
@@ -167,14 +169,14 @@ export const useSteps = (props: SliderProps) => {
   const max = computed(() => parseFloat(props.max))
   const step = computed(() => Number(props.step) > 0 ? parseFloat(props.step) : 0)
   const decimals = computed(() => Math.max(getDecimals(step.value), getDecimals(min.value)))
-  const numTicks = computed(() => Math.floor(countSteps(max.value - min.value, step.value)))
+  const numTicks = computed(() => Math.floor(countSteps(max.value, min.value, step.value)))
 
   function roundValue (value: string | number) {
     value = parseFloat(value)
 
     if (step.value <= 0) return value
 
-    const steps = countSteps(clamp(value, min.value, max.value) - min.value, step.value)
+    const steps = countSteps(clamp(value, min.value, max.value), min.value, step.value)
 
     if (steps > numTicks.value) return max.value
 

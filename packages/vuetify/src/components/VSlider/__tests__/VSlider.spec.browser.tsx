@@ -155,6 +155,9 @@ describe('VSlider', () => {
     [{ max: 104, step: 10 }, '{End}{ArrowLeft}{End}{Control>}{ArrowLeft}{/Control}', [104, 100, 104, 80]],
     [{ max: 1249.5, step: 10 }, '{End}{ArrowLeft}', [1249.5, 1240]],
     [{ max: 4.9, step: 0.7 }, '{End}{ArrowLeft}', [4.9, 4.2]],
+    [{ min: -74.1, max: -74.09, step: 1e-6 }, '{Home}{End}{ArrowLeft}', [-74.1, -74.09, -74.090001]],
+    [{ min: 51.4, max: 53.59, step: 1e-6 }, '{End}{ArrowLeft}', [53.59, 53.589999]],
+    [{ max: 0.556, step: 1e-8 }, '{End}{ArrowLeft}', [0.556, 0.55599999]],
   ])('should keep keyboard values on the step, props: %o', async (sliderProps, keys, expected) => {
     const values: number[] = []
 
