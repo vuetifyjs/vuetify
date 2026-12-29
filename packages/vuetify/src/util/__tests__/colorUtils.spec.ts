@@ -45,6 +45,11 @@ describe('parseColor', () => {
     expect(parseColor('rgba(0%, 100%, 0%, 0.25)')).toEqual({ r: 0, g: 255, b: 0, a: 0.25 })
   })
 
+  it('clamps out-of-range RGB percentages', () => {
+    expect(parseColor('rgb(120% -20% 50%)')).toEqual({ r: 255, g: 0, b: 128, a: undefined })
+    expect(parseColor('rgba(100.5%, -0.5%, 0%, 50%)')).toEqual({ r: 255, g: 0, b: 0, a: 0.5 })
+  })
+
   it('should convert a hex string to a number', () => {
     expect(parseColor('#123456')).toEqual({ r: 0x12, g: 0x34, b: 0x56, a: undefined })
     expect(parseColor('#abc')).toEqual({ r: 0xaa, g: 0xbb, b: 0xcc, a: undefined })
