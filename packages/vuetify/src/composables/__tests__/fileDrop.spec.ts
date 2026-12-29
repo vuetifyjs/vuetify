@@ -33,4 +33,20 @@ describe('fileDrop', () => {
 
     expect(files.map(file => file.name)).toEqual([...names, ...names])
   })
+
+  it.each([
+    ['file', { isFile: true, name: 'a.txt', file: (_: unknown, reject: (error: Error) => void) => reject(new Error('unreadable')) }],
+    ['folder', {
+      isDirectory: true,
+      name: 'nested',
+      createReader: () => ({
+        readEntries: (_: unknown, reject: (error: Error) => void) => reject(new Error('unreadable')),
+      }),
+    }],
+  ])('should reject when a %s inside a folder cannot be read', async (_, entry) => {
+    const items = [{ kind: 'file', webkitGetAsEntry: () => createFolder('folder', [entry]) }]
+
+    await expect(useFileDrop().handleDrop({ dataTransfer: { items } } as unknown as DragEvent))
+      .rejects.toThrow('unreadable')
+  })
 })
