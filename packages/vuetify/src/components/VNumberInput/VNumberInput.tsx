@@ -360,8 +360,8 @@ export const VNumberInput = genericComponent<VNumberInputSlots>()({
     }
 
     function formatInputValue () {
-      if (controlsDisabled.value) return
-      inputText.value = model.value !== null && !isNaN(model.value)
+      const target = controlsDisabled.value ? _inputText : inputText
+      target.value = model.value !== null && !isNaN(model.value)
         ? correctPrecision(model.value, props.precision, false)
         : null
     }
