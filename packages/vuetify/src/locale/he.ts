@@ -23,6 +23,7 @@ export default {
       selectRow: 'בחר שורה',
       selectAll: 'בחר הכל',
       selectGroup: 'בחר קבוצה',
+      resizeColumn: 'שנה גודל עמודה {0}',
     },
     sortBy: 'סדר לפי',
   },

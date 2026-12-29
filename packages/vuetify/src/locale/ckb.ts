@@ -23,6 +23,7 @@ export default {
       selectRow: 'ڕیز هەڵبژێرە',
       selectAll: 'هەمووی هەڵبژێرە',
       selectGroup: 'گرووپ هەڵبژێرە',
+      resizeColumn: 'گۆڕینی قەبارەی ستوونی {0}',
     },
     sortBy: 'ڕیزکردن بەپێی',
   },

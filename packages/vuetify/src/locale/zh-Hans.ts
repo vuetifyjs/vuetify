@@ -23,6 +23,7 @@ export default {
       selectRow: '选择行',
       selectAll: '选择全部',
       selectGroup: '选择分组',
+      resizeColumn: '调整 {0} 列宽',
     },
     sortBy: '排序方式',
   },

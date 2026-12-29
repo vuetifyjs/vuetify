@@ -23,6 +23,7 @@ export default {
       selectRow: 'Qatorni tanlash',
       selectAll: 'Barchasini tanlash',
       selectGroup: 'Guruhni tanlash',
+      resizeColumn: '{0} ustuni o\'lchamini o\'zgartirish',
     },
     sortBy: 'Saralash',
   },

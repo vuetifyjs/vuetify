@@ -23,6 +23,7 @@ export default {
       selectRow: 'انتخاب ردیف',
       selectAll: 'انتخاب همه',
       selectGroup: 'انتخاب گروه',
+      resizeColumn: 'تغییر اندازه ستون {0}',
     },
     sortBy: 'مرتب‌سازی براساس',
   },

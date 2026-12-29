@@ -23,6 +23,7 @@ export default {
       selectRow: 'Вибрати рядок',
       selectAll: 'Вибрати всі',
       selectGroup: 'Вибрати групу',
+      resizeColumn: 'Змінити розмір стовпця {0}',
     },
     sortBy: 'Сортувати за',
   },

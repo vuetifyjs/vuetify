@@ -23,6 +23,7 @@ export default {
       selectRow: 'Satırı seç',
       selectAll: 'Tümünü seç',
       selectGroup: 'Grubu seç',
+      resizeColumn: '{0} sütununu yeniden boyutlandır',
     },
     sortBy: 'Sıralama ölçütü',
   },

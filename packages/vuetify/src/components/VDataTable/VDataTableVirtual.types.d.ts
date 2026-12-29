@@ -48,6 +48,7 @@ export interface VDataTableVirtualProps {
   class?: any
   collapseIcon?: IconValue
   color?: string
+  columnWidths?: Record<string, number>
   customFilter?: FilterFunction
   customKeyFilter?: FilterKeyFunctions
   customKeySort?: Record<string, DataTableCompareFunction>
@@ -94,6 +95,7 @@ export interface VDataTableVirtualProps {
   openAll?: boolean
   opened?: readonly string[]
   overscan?: string | number
+  resizableColumns?: boolean
   returnObject?: boolean
   rowProps?: RowProps<any>
   search?: string
@@ -116,6 +118,7 @@ export interface VDataTableVirtualProps {
 
 type VDataTableVirtualDefaultKeys =
   | 'collapseIcon'
+  | 'columnWidths'
   | 'density'
   | 'disableSort'
   | 'expanded'
@@ -150,6 +153,7 @@ type VDataTableVirtualDefaultKeys =
   | 'openAll'
   | 'opened'
   | 'overscan'
+  | 'resizableColumns'
   | 'returnObject'
   | 'selectAllLabel'
   | 'selectStrategy'
@@ -170,6 +174,7 @@ export type VDataTableVirtualEmits = {
   'update:groupBy': (value: any) => true
   'update:expanded': (value: any) => true
   'update:opened': (value: string[]) => true
+  'update:columnWidths': (value: Record<string, number>) => true
 }
 
 export declare const VDataTableVirtual: VuetifyComponent<

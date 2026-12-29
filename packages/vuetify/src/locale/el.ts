@@ -23,6 +23,7 @@ export default {
       selectRow: 'Επιλογή σειράς',
       selectAll: 'Επιλογή όλων',
       selectGroup: 'Επιλογή ομάδας',
+      resizeColumn: 'Αλλαγή μεγέθους στήλης {0}',
     },
     sortBy: 'Ταξινόμηση κατά',
   },

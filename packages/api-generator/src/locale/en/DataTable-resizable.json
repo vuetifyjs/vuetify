@@ -1,0 +1,6 @@
+{
+  "props": {
+    "columnWidths": "Maps column keys to explicit pixel widths. Can be bound with **v-model:column-widths** to persist or control resized column widths.",
+    "resizableColumns": "Enables interactive column resizing via pointer dragging or keyboard controls on header separators."
+  }
+}

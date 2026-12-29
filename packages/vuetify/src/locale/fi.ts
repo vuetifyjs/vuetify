@@ -23,6 +23,7 @@ export default {
       selectRow: 'Valitse rivi',
       selectAll: 'Valitse kaikki',
       selectGroup: 'Valitse ryhmä',
+      resizeColumn: 'Muuta sarakkeen {0} kokoa',
     },
     sortBy: 'Järjestä',
   },

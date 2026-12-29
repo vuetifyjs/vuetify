@@ -17,6 +17,7 @@ export interface VDataTableServerProps {
   class?: any
   collapseIcon?: IconValue
   color?: string
+  columnWidths?: Record<string, number>
   customKeySort?: Record<string, DataTableCompareFunction>
   density?: Density
   disableSort?: boolean
@@ -70,6 +71,7 @@ export interface VDataTableServerProps {
   pageText?: string
   prevIcon?: IconValue
   prevPageLabel?: string
+  resizableColumns?: boolean
   returnObject?: boolean
   rowProps?: RowProps<any>
   search?: string
@@ -94,6 +96,7 @@ export interface VDataTableServerProps {
 
 type VDataTableServerDefaultKeys =
   | 'collapseIcon'
+  | 'columnWidths'
   | 'density'
   | 'disableSort'
   | 'expanded'
@@ -138,6 +141,7 @@ type VDataTableServerDefaultKeys =
   | 'pageText'
   | 'prevIcon'
   | 'prevPageLabel'
+  | 'resizableColumns'
   | 'returnObject'
   | 'selectAllLabel'
   | 'selectStrategy'
@@ -162,6 +166,7 @@ export type VDataTableServerEmits = {
   'update:expanded': (options: any) => true
   'update:groupBy': (value: any) => true
   'update:opened': (value: string[]) => true
+  'update:columnWidths': (value: Record<string, number>) => true
 }
 
 export declare const VDataTableServer: VuetifyComponent<

@@ -8,6 +8,13 @@ import { VSelect } from '@/components/VSelect'
 // Composables
 import { useHeaders } from './composables/headers'
 import { useLoadingConfig } from './composables/loading'
+import {
+  DEFAULT_MIN_COLUMN_WIDTH,
+  KEYBOARD_RESIZE_LARGE_STEP,
+  KEYBOARD_RESIZE_STEP,
+  parseColumnWidth,
+  useResizable,
+} from './composables/resizable'
 import { useSelection } from './composables/select'
 import { useSort } from './composables/sort'
 import { useBackgroundColor } from '@/composables/color'
@@ -74,6 +81,15 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
     const { toggleSort, sortBy, isSorted } = useSort()
     const { someSelected, allSelected, selectAll, showSelectAll } = useSelection()
     const { columns, headers } = useHeaders()
+    const {
+      activeColumn,
+      getColumnWidth,
+      isColumnResizable,
+      startResize,
+      resizeColumnBy,
+      resetColumnWidth,
+      shouldSuppressClick,
+    } = useResizable()
     const { loaderClasses } = useLoader(props)
     const selectDefaults = injectNestedDefaults<VSelect['$props']>('VSelect')
 
@@ -92,9 +108,62 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
       }
     }
     function handleEnterKeyPress (event: KeyboardEvent, column: InternalDataTableHeader) {
+      if (event.target !== event.currentTarget) return
       if (event.key === 'Enter' && !props.disableSort) {
         toggleSort(column, event)
       }
+    }
+    function handleResizerKeydown (event: KeyboardEvent, column: InternalDataTableHeader) {
+      const step = event.shiftKey ? KEYBOARD_RESIZE_LARGE_STEP : KEYBOARD_RESIZE_STEP
+      const headerElement = (event.currentTarget as HTMLElement | null)?.closest('th') ?? null
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        event.stopPropagation()
+        resizeColumnBy(column, step, headerElement)
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        event.stopPropagation()
+        resizeColumnBy(column, -step, headerElement)
+      } else if (event.key === 'Home' || event.key === 'Enter') {
+        event.preventDefault()
+        event.stopPropagation()
+        resetColumnWidth(column)
+      }
+    }
+    function renderResizer (column: InternalDataTableHeader, resolvedWidth: number | string | undefined) {
+      const minWidth = parseColumnWidth(column.minWidth) ?? DEFAULT_MIN_COLUMN_WIDTH
+      const maxWidth = parseColumnWidth(column.maxWidth)
+      const currentWidth = parseColumnWidth(resolvedWidth)
+
+      return (
+        <div
+          class={[
+            'v-data-table__resizer',
+            {
+              'v-data-table__resizer--active': activeColumn.value === column.key,
+            },
+          ]}
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={ t('$vuetify.dataTable.ariaLabel.resizeColumn', column.title ?? column.key ?? '') }
+          aria-valuemin={ minWidth }
+          aria-valuemax={ maxWidth }
+          aria-valuenow={ currentWidth != null ? Math.round(currentWidth) : undefined }
+          tabindex={ 0 }
+          onClick={ (event: MouseEvent) => event.stopPropagation() }
+          onMousedown={ (event: MouseEvent) => event.stopPropagation() }
+          onPointerdown={ (event: PointerEvent) => {
+            const headerElement = (event.currentTarget as HTMLElement | null)?.closest('th') ?? null
+            startResize(event, column, headerElement)
+          }}
+          onDblclick={ (event: MouseEvent) => {
+            event.stopPropagation()
+            resetColumnWidth(column)
+          }}
+          onKeydown={ (event: KeyboardEvent) => handleResizerKeydown(event, column) }
+        />
+      )
     }
     function getSortIcon (column: InternalDataTableHeader) {
       const item = sortBy.value.find(item => item.key === column.key)
@@ -143,6 +212,8 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
       const isEmpty = column.key === 'data-table-group' && column.width === 0 && !column.title
       const headerProps = mergeProps(props.headerProps ?? {}, column.headerProps ?? {})
       const isSortable = column.sortable && !props.disableSort
+      const isResizable = isColumnResizable(column)
+      const resolvedWidth = getColumnWidth(column)
       const sortItem = isSortable ? sortBy.value.find(item => item.key === column.key) : undefined
       const ariaSort = sortItem?.order === 'asc'
         ? 'ascending'
@@ -160,11 +231,12 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
               'v-data-table__th--sortable': isSortable,
               'v-data-table__th--sorted': isSorted(column),
               'v-data-table__th--fixed': column.fixed,
+              'v-data-table__th--resizable': isResizable,
             },
             ...headerCellClasses.value,
           ]}
           style={{
-            width: convertToUnit(column.width),
+            width: convertToUnit(resolvedWidth),
             minWidth: convertToUnit(column.minWidth),
             maxWidth: convertToUnit(column.maxWidth),
             ...getFixedStyles(column, y),
@@ -178,7 +250,10 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
           noPadding={ noPadding }
           empty={ isEmpty }
           tabindex={ isSortable ? 0 : undefined }
-          onClick={ isSortable ? (event: PointerEvent) => toggleSort(column, event) : undefined }
+          onClick={ isSortable ? (event: PointerEvent) => {
+            if (shouldSuppressClick()) return
+            toggleSort(column, event)
+          } : undefined }
           onKeydown={ isSortable ? (event: KeyboardEvent) => handleEnterKeyPress(event, column) : undefined }
           { ...headerProps }
         >
@@ -196,12 +271,13 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
                 getSortIcon,
               }
 
-              if (slots[columnSlotName]) return slots[columnSlotName]!(columnSlotProps)
-
-              if (isEmpty) return ''
-
-              if (column.key === 'data-table-select') {
-                return slots['header.data-table-select']?.(columnSlotProps) ?? (showSelectAll.value && (
+              let content
+              if (slots[columnSlotName]) {
+                content = slots[columnSlotName]!(columnSlotProps)
+              } else if (isEmpty) {
+                content = ''
+              } else if (column.key === 'data-table-select') {
+                content = slots['header.data-table-select']?.(columnSlotProps) ?? (showSelectAll.value && (
                   <VCheckboxBtn
                     aria-label={ t(props.selectAllLabel) }
                     color={ props.color }
@@ -211,32 +287,39 @@ export const VDataTableHeaders = genericComponent<VDataTableHeadersSlots>()({
                     onUpdate:modelValue={ selectAll }
                   />
                 ))
+              } else {
+                content = (
+                  <div class="v-data-table-header__content">
+                    <span>{ column.title }</span>
+                    { column.sortable && !props.disableSort && (
+                      <VIcon
+                        key="icon"
+                        class="v-data-table-header__sort-icon"
+                        icon={ getSortIcon(column) }
+                      />
+                    )}
+                    { props.multiSort && isSorted(column) && (
+                      <div
+                        key="badge"
+                        class={[
+                          'v-data-table-header__sort-badge',
+                          ...backgroundColorClasses.value,
+                        ]}
+                        style={ backgroundColorStyles.value }
+                      >
+                        { sortBy.value.findIndex(x => x.key === column.key) + 1 }
+                      </div>
+                    )}
+                  </div>
+                )
               }
 
-              return (
-                <div class="v-data-table-header__content">
-                  <span>{ column.title }</span>
-                  { column.sortable && !props.disableSort && (
-                    <VIcon
-                      key="icon"
-                      class="v-data-table-header__sort-icon"
-                      icon={ getSortIcon(column) }
-                    />
-                  )}
-                  { props.multiSort && isSorted(column) && (
-                    <div
-                      key="badge"
-                      class={[
-                        'v-data-table-header__sort-badge',
-                        ...backgroundColorClasses.value,
-                      ]}
-                      style={ backgroundColorStyles.value }
-                    >
-                      { sortBy.value.findIndex(x => x.key === column.key) + 1 }
-                    </div>
-                  )}
-                </div>
-              )
+              return isResizable ? (
+                <>
+                  { content }
+                  { renderResizer(column, resolvedWidth) }
+                </>
+              ) : content
             },
           }}
         </VDataTableColumn>

@@ -23,6 +23,7 @@ export default {
       selectRow: 'Избор на ред',
       selectAll: 'Избор на всички',
       selectGroup: 'Избор на група',
+      resizeColumn: 'Преоразмеряване на колона {0}',
     },
     sortBy: 'Сортирай по',
   },

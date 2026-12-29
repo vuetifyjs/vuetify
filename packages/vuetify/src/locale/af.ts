@@ -23,6 +23,7 @@ export default {
       selectRow: 'Kies ry',
       selectAll: 'Kies alles',
       selectGroup: 'Kies groep',
+      resizeColumn: 'Verander grootte van {0}-kolom',
     },
     sortBy: 'Sorteer volgens',
   },

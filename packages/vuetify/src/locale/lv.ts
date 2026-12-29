@@ -23,6 +23,7 @@ export default {
       selectRow: 'Atlasīt rindu',
       selectAll: 'Atlasīt visu',
       selectGroup: 'Atlasīt grupu',
+      resizeColumn: 'Mainīt kolonnas {0} platumu',
     },
     sortBy: 'Kārtot pēc',
   },

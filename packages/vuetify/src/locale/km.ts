@@ -23,6 +23,7 @@ export default {
       selectRow: 'ជ្រើសរើសជួរ',
       selectAll: 'ជ្រើសរើសទាំងអស់',
       selectGroup: 'ជ្រើសរើសក្រុម',
+      resizeColumn: 'ប្តូរទំហំជួរឈរ {0}',
     },
     sortBy: 'តម្រៀបតាម',
   },

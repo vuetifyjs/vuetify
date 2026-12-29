@@ -23,6 +23,7 @@ export default {
       selectRow: 'Pasirinkti eilutę',
       selectAll: 'Pasirinkti viską',
       selectGroup: 'Pasirinkti grupę',
+      resizeColumn: 'Keisti stulpelio {0} plotį',
     },
     sortBy: 'Rikiuoti pagal',
   },

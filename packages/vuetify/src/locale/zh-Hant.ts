@@ -23,6 +23,7 @@ export default {
       selectRow: '選擇行',
       selectAll: '選擇全部',
       selectGroup: '選擇分組',
+      resizeColumn: '調整 {0} 欄寬',
     },
     sortBy: '排序方式',
   },

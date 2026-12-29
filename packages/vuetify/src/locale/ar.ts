@@ -23,6 +23,7 @@ export default {
       selectRow: 'تحديد الصف',
       selectAll: 'تحديد الكل',
       selectGroup: 'تحديد المجموعة',
+      resizeColumn: 'تغيير حجم عمود {0}',
     },
     sortBy: 'رتب حسب',
   },

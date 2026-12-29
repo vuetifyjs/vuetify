@@ -7,6 +7,7 @@ import { VHighlight } from '@/components/VHighlight'
 // Composables
 import { useExpanded } from './composables/expand'
 import { useHeaders } from './composables/headers'
+import { useResizable } from './composables/resizable'
 import { useSelection } from './composables/select'
 import { useSort } from './composables/sort'
 import { makeDensityProps } from '@/composables/density'
@@ -73,6 +74,7 @@ export const VDataTableRow = genericComponent<new <T>(
     const { isExpanded, toggleExpand } = useExpanded()
     const { toggleSort, sortBy, isSorted } = useSort()
     const { columns } = useHeaders()
+    const { getColumnWidth } = useResizable()
 
     const isRowSelected = computed(() => !!props.item && isSelected([props.item]))
     const isRowExpanded = computed(() => !!props.item && isExpanded(props.item))
@@ -147,7 +149,7 @@ export const VDataTableRow = genericComponent<new <T>(
               noPadding={ noPadding }
               empty={ isEmpty }
               nowrap={ column.nowrap }
-              width={ !mobile.value ? column.width : undefined }
+              width={ !mobile.value ? getColumnWidth(column) : undefined }
               { ...cellProps }
               { ...columnCellProps }
             >

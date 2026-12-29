@@ -62,7 +62,10 @@ function getDepth (item: InternalDataTableHeader, depth = 0): number {
   return Math.max(depth, ...item.children.map(child => getDepth(child, depth + 1)))
 }
 
-function parseFixedColumns (items: InternalDataTableHeader[]) {
+function parseFixedColumns (
+  items: InternalDataTableHeader[],
+  getWidth?: (item: InternalDataTableHeader) => number | string | undefined
+) {
   let seenFixed = false
 
   function setFixed (
@@ -131,42 +134,52 @@ function parseFixedColumns (items: InternalDataTableHeader[]) {
 
   let fixedOffset = 0
   for (let i = 0; i < items.length; i++) {
-    fixedOffset = setFixedOffset(items[i], fixedOffset)
+    fixedOffset = setFixedOffset(items[i], fixedOffset, getWidth)
   }
 
   let fixedEndOffset = 0
   for (let i = items.length - 1; i >= 0; i--) {
-    fixedEndOffset = setFixedEndOffset(items[i], fixedEndOffset)
+    fixedEndOffset = setFixedEndOffset(items[i], fixedEndOffset, getWidth)
   }
 }
 
-function setFixedOffset (item: InternalDataTableHeader, offset = 0) {
+function setFixedOffset (
+  item: InternalDataTableHeader,
+  offset = 0,
+  getWidth?: (item: InternalDataTableHeader) => number | string | undefined
+) {
   if (!item) return offset
 
   if (item.children) {
     item.fixedOffset = offset
     for (const child of item.children) {
-      offset = setFixedOffset(child, offset)
+      offset = setFixedOffset(child, offset, getWidth)
     }
   } else if (item.fixed && item.fixed !== 'end') {
     item.fixedOffset = offset
-    offset += parseFloat(item.width || '0') || 0
+    const width = getWidth ? getWidth(item) : item.width
+    offset += parseFloat(String(width || '0')) || 0
   }
 
   return offset
 }
 
-function setFixedEndOffset (item: InternalDataTableHeader, offset = 0) {
+function setFixedEndOffset (
+  item: InternalDataTableHeader,
+  offset = 0,
+  getWidth?: (item: InternalDataTableHeader) => number | string | undefined
+) {
   if (!item) return offset
 
   if (item.children) {
     item.fixedEndOffset = offset
     for (const child of item.children) {
-      offset = setFixedEndOffset(child, offset)
+      offset = setFixedEndOffset(child, offset, getWidth)
     }
   } else if (item.fixed === 'end') {
     item.fixedEndOffset = offset
-    offset += parseFloat(item.width || '0') || 0
+    const width = getWidth ? getWidth(item) : item.width
+    offset += parseFloat(String(width || '0')) || 0
   }
 
   return offset
@@ -220,6 +233,7 @@ export function createHeaders (
     groupBy?: Ref<readonly SortItem[]>
     showSelect?: Ref<boolean>
     showExpand?: Ref<boolean>
+    columnWidths?: Ref<Record<string, number>>
   }
 ) {
   const headers: Ref<InternalDataTableHeader[][]> = ref([])
@@ -249,7 +263,16 @@ export function createHeaders (
 
     const internalHeaders = convertToInternalHeaders(items)
 
-    parseFixedColumns(internalHeaders)
+    const getFixedColumnWidth = options?.columnWidths
+      ? (item: InternalDataTableHeader) => {
+        if (item.key && Object.hasOwn(options.columnWidths!.value, item.key)) {
+          return options.columnWidths!.value[item.key]
+        }
+        return item.width
+      }
+      : undefined
+
+    parseFixedColumns(internalHeaders, getFixedColumnWidth)
 
     const maxDepth = Math.max(...internalHeaders.map(item => getDepth(item))) + 1
     const parsed = parse(internalHeaders, maxDepth)

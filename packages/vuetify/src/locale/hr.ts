@@ -23,6 +23,7 @@ export default {
       selectRow: 'Odaberi redak',
       selectAll: 'Odaberi sve',
       selectGroup: 'Odaberi grupu',
+      resizeColumn: 'Promijeni veličinu stupca {0}',
     },
     sortBy: 'Sortirajte po',
   },

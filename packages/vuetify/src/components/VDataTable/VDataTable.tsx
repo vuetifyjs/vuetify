@@ -22,6 +22,7 @@ import {
   usePaginatedGroups,
   usePaginatedItems,
 } from './composables/paginate'
+import { makeDataTableResizableProps, provideResizable } from './composables/resizable'
 import { makeDataTableSelectProps, provideSelection } from './composables/select'
 import { createSort, makeDataTableSortProps, provideSort, useSortedItems } from './composables/sort'
 import { provideDefaults } from '@/composables/defaults'
@@ -54,6 +55,7 @@ export const makeDataTableProps = propsFactory({
   ...makeDataTableGroupProps(),
   ...makeDataTableHeaderProps(),
   ...makeDataTableItemsProps(),
+  ...makeDataTableResizableProps(),
   ...makeDataTableSelectProps(),
   ...makeDataTableSortProps(),
   ...omit(makeVDataTableHeadersProps(), ['multiSort', 'initialSortOrder']),
@@ -94,6 +96,7 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
     'update:expanded': (value: any) => true,
     'update:opened': (value: string[]) => true,
     'update:currentItems': (value: any) => true,
+    'update:columnWidths': (value: Record<string, number>) => true,
   },
 
   setup (props, { attrs, slots }) {
@@ -101,6 +104,8 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
     const { initialSortOrder, sortBy, multiSort, mustSort } = createSort(props)
     const { page, itemsPerPage } = createPagination(props)
     const { disableSort } = toRefs(props)
+
+    const { columnWidths, isResizing } = provideResizable(props)
 
     const {
       columns,
@@ -112,6 +117,7 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
       groupBy,
       showSelect: toRef(() => props.showSelect),
       showExpand: toRef(() => props.showExpand),
+      columnWidths,
     })
 
     const { items } = useDataTableItems(props, columns)
@@ -239,6 +245,8 @@ export const VDataTable = genericComponent<new <T extends readonly any[], V>(
             {
               'v-data-table--show-select': props.showSelect,
               'v-data-table--loading': props.loading,
+              'v-data-table--resizable': props.resizableColumns,
+              'v-data-table--resizing': isResizing.value,
             },
             props.class,
           ]}

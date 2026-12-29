@@ -13,6 +13,7 @@ import { createHeaders } from './composables/headers'
 import { useDataTableItems } from './composables/items'
 import { useOptions } from './composables/options'
 import { createPagination, makeDataTablePaginateProps, providePagination } from './composables/paginate'
+import { provideResizable } from './composables/resizable'
 import { provideSelection } from './composables/select'
 import { createSort, provideSort } from './composables/sort'
 import { provideDefaults } from '@/composables/defaults'
@@ -65,6 +66,7 @@ export const VDataTableServer = genericComponent<new <T extends readonly any[], 
     'update:expanded': (options: any) => true,
     'update:groupBy': (value: any) => true,
     'update:opened': (value: string[]) => true,
+    'update:columnWidths': (value: Record<string, number>) => true,
   },
 
   setup (props, { attrs, slots }) {
@@ -74,10 +76,13 @@ export const VDataTableServer = genericComponent<new <T extends readonly any[], 
     const { disableSort } = toRefs(props)
     const itemsLength = computed(() => parseInt(props.itemsLength, 10))
 
+    const { columnWidths, isResizing } = provideResizable(props)
+
     const { columns, headers } = createHeaders(props, {
       groupBy,
       showSelect: toRef(() => props.showSelect),
       showExpand: toRef(() => props.showExpand),
+      columnWidths,
     })
 
     const { items } = useDataTableItems(props, columns)
@@ -167,6 +172,8 @@ export const VDataTableServer = genericComponent<new <T extends readonly any[], 
             'v-data-table',
             {
               'v-data-table--loading': props.loading,
+              'v-data-table--resizable': props.resizableColumns,
+              'v-data-table--resizing': isResizing.value,
             },
             props.class,
           ]}

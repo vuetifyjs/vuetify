@@ -12,6 +12,7 @@ import { createGroupBy, makeDataTableGroupProps, provideGroupBy, useGroupedItems
 import { createHeaders } from './composables/headers'
 import { useDataTableItems } from './composables/items'
 import { useOptions } from './composables/options'
+import { provideResizable } from './composables/resizable'
 import { provideSelection } from './composables/select'
 import { createSort, provideSort, useSortedItems } from './composables/sort'
 import { provideDefaults } from '@/composables/defaults'
@@ -63,12 +64,15 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
     'update:groupBy': (value: any) => true,
     'update:expanded': (value: any) => true,
     'update:opened': (value: string[]) => true,
+    'update:columnWidths': (value: Record<string, number>) => true,
   },
 
   setup (props, { attrs, slots }) {
     const { groupBy, opened, openAll, groupKey } = createGroupBy(props)
     const { initialSortOrder, sortBy, multiSort, mustSort } = createSort(props)
     const { disableSort } = toRefs(props)
+
+    const { columnWidths, isResizing } = provideResizable(props)
 
     const {
       columns,
@@ -80,6 +84,7 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
       groupBy,
       showSelect: toRef(() => props.showSelect),
       showExpand: toRef(() => props.showExpand),
+      columnWidths,
     })
     const { items } = useDataTableItems(props, columns)
 
@@ -259,6 +264,8 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
             'v-data-table',
             {
               'v-data-table--loading': props.loading,
+              'v-data-table--resizable': props.resizableColumns,
+              'v-data-table--resizing': isResizing.value,
             },
             props.class,
           ]}

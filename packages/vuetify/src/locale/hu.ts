@@ -23,6 +23,7 @@ export default {
       selectRow: 'Sor kijelölése',
       selectAll: 'Összes kijelölése',
       selectGroup: 'Csoport kijelölése',
+      resizeColumn: '{0} oszlop átméretezése',
     },
     sortBy: 'Rendezés',
   },
