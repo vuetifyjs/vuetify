@@ -1,7 +1,7 @@
 // Utilities
 import { APCAcontrast } from './color/APCA'
 import { consoleWarn } from './console'
-import { chunk, has, padEnd } from './helpers'
+import { chunk, clamp, has, padEnd } from './helpers'
 import { isNullOrUndefined, isNumber, isObject, isString } from './v0'
 import * as CIELAB from '@/util/color/transformCIELAB'
 import * as sRGB from '@/util/color/transformSRGB'
@@ -51,7 +51,7 @@ export function parseColor (color: Color): RGB {
     const realValues = values.split(/,\s*|\s*\/\s*|\s+/)
       .map((v, i) => {
         if (i < 3 && fn.startsWith('rgb') && v.endsWith('%')) {
-          return Math.round(parseFloat(v) * 255 / 100)
+          return Math.round(clamp(parseFloat(v), 0, 100) * 255 / 100)
         }
         if (
           v.endsWith('%') ||
