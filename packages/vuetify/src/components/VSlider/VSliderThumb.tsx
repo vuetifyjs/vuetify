@@ -16,7 +16,7 @@ import vRipple from '@/directives/ripple'
 
 // Utilities
 import { computed, inject, shallowRef, watch } from 'vue'
-import { convertToUnit, genericComponent, keyValues, propsFactory, useRender } from '@/util'
+import { convertToUnit, genericComponent, getDecimals, keyValues, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
@@ -229,7 +229,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
                 <div>
                   { slots['thumb-label']?.({ modelValue: props.modelValue }) ??
                     valueText ??
-                    props.modelValue.toFixed(step.value ? decimals.value : 1)}
+                    props.modelValue.toFixed(step.value ? Math.max(decimals.value, getDecimals(props.modelValue)) : 1)}
                 </div>
                 <div class="v-slider-thumb__label-wedge" />
               </div>

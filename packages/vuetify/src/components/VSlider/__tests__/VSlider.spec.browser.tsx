@@ -193,6 +193,17 @@ describe('VSlider', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '99.99')
   })
 
+  it.each([
+    [{ max: 99.99, step: 1 }, 99.99, '99.99'],
+    [{ max: 99.99, step: 1 }, 99, '99'],
+    [{ max: 10, step: 0.1 }, 10, '10.0'],
+    [{ max: 10 }, 2.345, '2.3'],
+  ])('should show the actual value in thumb label, props: %o value: %s', (sliderProps, value, expected) => {
+    render(() => <VSlider { ...sliderProps } modelValue={ value } thumbLabel="always" />)
+
+    expect(screen.getByCSS('.v-slider-thumb__label')).toHaveTextContent(new RegExp(`^${expected}$`))
+  })
+
   it('should render icons with actions', async () => {
     const onClickPrepend = vi.fn()
     const onClickAppend = vi.fn()
