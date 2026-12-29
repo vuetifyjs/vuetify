@@ -495,46 +495,50 @@ describe('VOtpInput', () => {
     expect(getActiveSlotIndex()).toBe(4)
   })
 
-  it('emits finish once when the last slot is filled during a latin composition', async () => {
-    const onFinish = vi.fn()
-    render(() => (<VOtpInput type="text" length={ 4 } onFinish={ onFinish } />))
-    const input = getInput()
+  describe('finish with composition', () => {
+    async function compose (input: HTMLInputElement, words: string[], result: string) {
+      input.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
+      for (const word of words) {
+        input.dispatchEvent(new CompositionEvent('compositionupdate', { data: word }))
+        input.value = word
+        input.dispatchEvent(new InputEvent('input', { data: word, inputType: 'insertCompositionText', isComposing: true }))
+        await nextTick()
+      }
+      input.value = result
+      input.dispatchEvent(new CompositionEvent('compositionend', { data: result }))
+      await nextTick()
+    }
 
-    await focusInput()
-    input.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
-    for (const word of ['a', 'ab', 'abc', 'abcd']) {
+    it.each([
+      ['latin letters', ['a', 'ab', 'abc', 'abcd'], 'abcd'],
+      ['kana', ['に', 'にほ', 'にほん', 'にほんご'], '日本語版'],
+      ['pinyin', ['z', 'zh', 'zho', 'zhon'], '中文输入'],
+    ])('emits once with the final value: %s', async (_, words, result) => {
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } onFinish={ onFinish } />))
+
+      await focusInput()
+      await compose(getInput(), words, result)
+      expect(onFinish).toHaveBeenCalledExactlyOnceWith(result)
+    })
+
+    it('does not emit when the final value is incomplete', async () => {
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } onFinish={ onFinish } />))
+
+      await focusInput()
+      await compose(getInput(), ['z', 'zh', 'zho', 'zhon'], '中')
       expect(onFinish).not.toHaveBeenCalled()
-      input.dispatchEvent(new CompositionEvent('compositionupdate', { data: word }))
-      input.value = word
-      input.dispatchEvent(new InputEvent('input', { data: word, inputType: 'insertCompositionText', isComposing: true }))
-      await nextTick()
-    }
-    expect(onFinish).toHaveBeenCalledExactlyOnceWith('abcd')
+    })
 
-    input.dispatchEvent(new CompositionEvent('compositionend', { data: 'abcd' }))
-    await nextTick()
-    expect(onFinish).toHaveBeenCalledTimes(1)
-  })
+    it('does not emit again when a complete value is not changed', async () => {
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } modelValue="abcd" onFinish={ onFinish } />))
 
-  it('emits finish after an IME composition ends', async () => {
-    const onFinish = vi.fn()
-    render(() => (<VOtpInput type="text" length={ 2 } onFinish={ onFinish } />))
-    const input = getInput()
-
-    await focusInput()
-    input.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
-    for (const word of ['に', 'にほ']) {
-      input.dispatchEvent(new CompositionEvent('compositionupdate', { data: word }))
-      input.value = word
-      input.dispatchEvent(new InputEvent('input', { data: word, inputType: 'insertCompositionText', isComposing: true }))
-      await nextTick()
-    }
-    expect(onFinish).not.toHaveBeenCalled()
-
-    input.value = '日本'
-    input.dispatchEvent(new CompositionEvent('compositionend', { data: '日本' }))
-    await nextTick()
-    expect(onFinish).toHaveBeenCalledExactlyOnceWith('日本')
+      await focusInput()
+      await compose(getInput(), ['abcd'], 'abcd')
+      expect(onFinish).not.toHaveBeenCalled()
+    })
   })
 
   it('selects correct slot when clicking a filled slot', async () => {

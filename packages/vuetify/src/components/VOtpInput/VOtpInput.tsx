@@ -303,7 +303,11 @@ export const VOtpInput = genericComponent<VOtpInputSlots>()({
       })
     })
 
-    watch(model, val => {
+    // Text can still change while composing (e.g. pinyin), so wait until it ends
+    let settledValue = model.value
+    watch([model, otp.isComposing], ([val, isComposing]) => {
+      if (isComposing || val === settledValue) return
+      settledValue = val
       if (val.length === length.value) emit('finish', val)
     })
 
