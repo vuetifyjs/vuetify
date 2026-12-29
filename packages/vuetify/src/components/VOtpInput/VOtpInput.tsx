@@ -304,7 +304,6 @@ export const VOtpInput = genericComponent<VOtpInputSlots>()({
     })
 
     watch(model, val => {
-      if (otp.isComposing.value) return
       if (val.length === length.value) emit('finish', val)
     })
 

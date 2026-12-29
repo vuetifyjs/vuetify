@@ -5,7 +5,7 @@ import { VOtpSeparator } from '../VOtpSeparator'
 
 // Utilities
 import { commands, render, screen, showcase, userEvent, waitAnimationFrame } from '@test'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 const stories = {
   'Default OTP input': <VOtpInput />,
@@ -493,6 +493,48 @@ describe('VOtpInput', () => {
 
     expect(input.value).toBe('abcd')
     expect(getActiveSlotIndex()).toBe(4)
+  })
+
+  it('emits finish once when the last slot is filled during a latin composition', async () => {
+    const onFinish = vi.fn()
+    render(() => (<VOtpInput type="text" length={ 4 } onFinish={ onFinish } />))
+    const input = getInput()
+
+    await focusInput()
+    input.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
+    for (const word of ['a', 'ab', 'abc', 'abcd']) {
+      expect(onFinish).not.toHaveBeenCalled()
+      input.dispatchEvent(new CompositionEvent('compositionupdate', { data: word }))
+      input.value = word
+      input.dispatchEvent(new InputEvent('input', { data: word, inputType: 'insertCompositionText', isComposing: true }))
+      await nextTick()
+    }
+    expect(onFinish).toHaveBeenCalledExactlyOnceWith('abcd')
+
+    input.dispatchEvent(new CompositionEvent('compositionend', { data: 'abcd' }))
+    await nextTick()
+    expect(onFinish).toHaveBeenCalledTimes(1)
+  })
+
+  it('emits finish after an IME composition ends', async () => {
+    const onFinish = vi.fn()
+    render(() => (<VOtpInput type="text" length={ 2 } onFinish={ onFinish } />))
+    const input = getInput()
+
+    await focusInput()
+    input.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
+    for (const word of ['に', 'にほ']) {
+      input.dispatchEvent(new CompositionEvent('compositionupdate', { data: word }))
+      input.value = word
+      input.dispatchEvent(new InputEvent('input', { data: word, inputType: 'insertCompositionText', isComposing: true }))
+      await nextTick()
+    }
+    expect(onFinish).not.toHaveBeenCalled()
+
+    input.value = '日本'
+    input.dispatchEvent(new CompositionEvent('compositionend', { data: '日本' }))
+    await nextTick()
+    expect(onFinish).toHaveBeenCalledExactlyOnceWith('日本')
   })
 
   it('selects correct slot when clicking a filled slot', async () => {
