@@ -204,8 +204,7 @@
     team: [
       { text: 'Everything in Solo, for up to 25 members' },
       { text: 'Centralized team billing and member management' },
-      { text: 'Shared playgrounds and code snippets', new: false },
-      { text: 'Team shared Private Bins and Playgrounds', soon: true },
+      { text: 'Team shared private bins and playgrounds', new: true },
       { text: 'Usage analytics dashboard', soon: true },
     ],
   }
