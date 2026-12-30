@@ -304,7 +304,7 @@ Text field label can be defined in `label` slot - that will allow to use HTML co
 
 #### Progress
 
-You can display a progress bar instead of the bottom line. You can use the default indeterminate progress having same color as the text field or designate a custom one using the `progress` slot
+You can display a progress bar instead of the bottom line. You can use the default indeterminate progress having same color as the text field or designate a custom one using the `loader` slot
 
 <ExamplesExample file="v-text-field/slot-progress" />
 

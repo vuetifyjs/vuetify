@@ -63,7 +63,7 @@ To customize the default footer, use its props directly on `v-data-table`.
 
 ### External pagination
 
-Pagination can be controlled externally by using the individual props, or by using the **options** prop. Remember to use **v-model**, so you fully control the state.
+Pagination can be controlled externally by using the **page** and **items-per-page** props. Remember to use **v-model**, so you fully control the state.
 
 <ExamplesExample file="v-data-table/misc-external-paginate" />
 

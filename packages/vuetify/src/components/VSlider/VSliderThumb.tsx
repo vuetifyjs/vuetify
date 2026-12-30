@@ -2,7 +2,7 @@
 import './VSliderThumb.sass'
 
 // Components
-import { VSliderSymbol } from './slider'
+import { countSteps, VSliderSymbol } from './slider'
 import { VScaleTransition } from '../transitions'
 
 // Composables
@@ -16,7 +16,7 @@ import vRipple from '@/directives/ripple'
 
 // Utilities
 import { computed, inject, shallowRef, watch } from 'vue'
-import { convertToUnit, genericComponent, keyValues, propsFactory, useRender } from '@/util'
+import { convertToUnit, genericComponent, getDecimals, keyValues, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
@@ -88,6 +88,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
       decimals,
       indexFromEnd,
       getValueText,
+      roundValue,
     } = slider
 
     const isHovered = shallowRef(false)
@@ -113,7 +114,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
       e.preventDefault()
 
       const _step = step.value || 0.1
-      const steps = (max.value - min.value) / _step
+      const steps = countSteps(max.value, min.value, _step)
       if ([left, right, down, up].includes(e.key)) {
         const increase = vertical.value
           ? [isRtl.value ? left : right, isReversed.value ? down : up]
@@ -135,7 +136,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
         value = value - (direction * _step * (steps > 100 ? steps / 10 : 10))
       }
 
-      return Math.max(props.min, Math.min(props.max, value))
+      return roundValue(Math.max(props.min, Math.min(props.max, value)))
     }
 
     function onKeydown (e: KeyboardEvent) {
@@ -228,7 +229,7 @@ export const VSliderThumb = genericComponent<VSliderThumbSlots>()({
                 <div>
                   { slots['thumb-label']?.({ modelValue: props.modelValue }) ??
                     valueText ??
-                    props.modelValue.toFixed(step.value ? decimals.value : 1)}
+                    props.modelValue.toFixed(step.value ? Math.max(decimals.value, getDecimals(props.modelValue)) : 1)}
                 </div>
                 <div class="v-slider-thumb__label-wedge" />
               </div>

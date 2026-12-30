@@ -200,6 +200,29 @@ describe('VPagination', () => {
     expect(screen.getAllByCSS('.v-pagination__item').at(2)).toHaveClass('v-pagination__item--is-active')
   })
 
+  it.each([
+    { rtl: false, increase: '{ArrowRight}', decrease: '{ArrowLeft}' },
+    { rtl: true, increase: '{ArrowLeft}', decrease: '{ArrowRight}' },
+  ])('should change page in the visual direction (rtl: $rtl)', async ({ rtl, increase, decrease }) => {
+    const model = ref(2)
+    render(() => (
+      <VLocaleProvider rtl={ rtl }>
+        <VPagination v-model={ model.value } length="3" />
+      </VLocaleProvider>
+    ))
+
+    const buttons = screen.getAllByCSS('.v-pagination__item .v-btn')
+
+    await userEvent.tab()
+    await userEvent.keyboard(increase)
+    expect(model.value).toBe(3)
+    expect(buttons[2]).toHaveFocus()
+
+    await userEvent.keyboard(`${decrease}${decrease}`)
+    expect(model.value).toBe(1)
+    expect(buttons[0]).toHaveFocus()
+  })
+
   it('should render offset pages when using start prop', () => {
     render(() => (
       <VPagination length="3" start={ 3 } />
@@ -208,6 +231,24 @@ describe('VPagination', () => {
     expect(screen.getAllByCSS('.v-pagination__item .v-btn').at(0)).toHaveTextContent('3')
     expect(screen.getAllByCSS('.v-pagination__item .v-btn').at(1)).toHaveTextContent('4')
     expect(screen.getAllByCSS('.v-pagination__item .v-btn').at(2)).toHaveTextContent('5')
+  })
+
+  it.each([
+    [5, 0, 0, '0 1 2 3 ... 9'],
+    [5, 0, 3, '0 ... 2 3 4 ... 9'],
+    [5, 0, 5, '0 ... 4 5 6 ... 9'],
+    [5, 0, 9, '0 ... 6 7 8 9'],
+    [5, 11, 11, '11 12 13 14 ... 20'],
+    [5, 11, 15, '11 ... 14 15 16 ... 20'],
+    [5, 11, 20, '11 ... 17 18 19 20'],
+    [4, 11, 13, '11 ... 13 14 ... 20'],
+    [4, 11, 18, '11 ... 18 19 ... 20'],
+  ])('should truncate to %i visible pages with start %i on page %i', (totalVisible, start, modelValue, expected) => {
+    render(() => (
+      <VPagination length="10" totalVisible={ totalVisible } start={ start } modelValue={ modelValue } />
+    ))
+
+    expect(screen.getAllByCSS('.v-pagination__item').map(el => el.textContent).join(' ')).toBe(expected)
   })
 
   it('should render disabled buttons when length is zero', () => {

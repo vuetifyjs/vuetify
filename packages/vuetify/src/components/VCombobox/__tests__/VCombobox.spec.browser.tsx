@@ -1,6 +1,7 @@
 // Components
 import { VCombobox } from '../VCombobox'
 import { VForm } from '@/components/VForm'
+import { VLocaleProvider } from '@/components/VLocaleProvider'
 
 // Utilities
 import { render, screen, showcase, userEvent, wait, waitAnimationFrame, waitIdle } from '@test'
@@ -1201,6 +1202,25 @@ describe('VCombobox', () => {
       await expect.poll(() => model.value).toBe('a a')
       await expect.poll(() => (input as HTMLInputElement).value).toBe('a a')
     })
+  })
+
+  it.each([
+    { rtl: false, back: '{ArrowLeft}', forward: '{ArrowRight}' },
+    { rtl: true, back: '{ArrowRight}', forward: '{ArrowLeft}' },
+  ])('should move between selected items in the visual direction (rtl: $rtl)', async ({ rtl, back, forward }) => {
+    const model = ref(['California', 'Colorado', 'Florida'])
+    render(() => (
+      <VLocaleProvider rtl={ rtl }>
+        <VCombobox v-model={ model.value } items={ items } chips multiple />
+      </VLocaleProvider>
+    ))
+
+    await userEvent.tab()
+    await userEvent.keyboard(`${back}${back}${back}${forward}`)
+    expect(screen.getByCSS('.v-combobox__selection--selected')).toHaveTextContent('Colorado')
+
+    await userEvent.keyboard('{Backspace}')
+    expect(model.value).toEqual(['California', 'Florida'])
   })
 
   showcase({ stories })

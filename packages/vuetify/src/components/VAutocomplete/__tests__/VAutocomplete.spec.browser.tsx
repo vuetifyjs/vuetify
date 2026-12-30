@@ -1,6 +1,7 @@
 // Components
 import { VAutocomplete } from '../VAutocomplete'
 import { VForm } from '@/components/VForm'
+import { VLocaleProvider } from '@/components/VLocaleProvider'
 
 // Utilities
 import { render, screen, showcase, userEvent, wait, waitAnimationFrame, waitIdle } from '@test'
@@ -183,6 +184,20 @@ describe('VAutocomplete', () => {
     screen.getByTestId('before').focus()
     await waitAnimationFrame()
     expect(input.value).toBe('California')
+  })
+
+  it('should sync the input when the model changes from outside', async () => {
+    const model = ref<string | null>('California')
+    render(() => <VAutocomplete v-model={ model.value } items={ items } />)
+
+    const input = screen.getByCSS('input[type="text"]')
+    expect(input).toHaveValue('California')
+
+    model.value = 'Colorado'
+    await expect.poll(() => input).toHaveValue('Colorado')
+
+    model.value = null
+    await expect.poll(() => input).toHaveValue('')
   })
 
   it('should keep filtering when ArrowDown reopens the menu after Escape', async () => {
@@ -1403,6 +1418,25 @@ describe('VAutocomplete', () => {
       await expect.poll(() => screen.getAllByRole('option')[0]?.textContent?.trim()).toBe('1')
       expect(checked()).toEqual(['1'])
     })
+  })
+
+  it.each([
+    { rtl: false, back: '{ArrowLeft}', forward: '{ArrowRight}' },
+    { rtl: true, back: '{ArrowRight}', forward: '{ArrowLeft}' },
+  ])('should move between selected items in the visual direction (rtl: $rtl)', async ({ rtl, back, forward }) => {
+    const model = ref(['California', 'Colorado', 'Florida'])
+    render(() => (
+      <VLocaleProvider rtl={ rtl }>
+        <VAutocomplete v-model={ model.value } items={ items } chips multiple />
+      </VLocaleProvider>
+    ))
+
+    await userEvent.tab()
+    await userEvent.keyboard(`${back}${back}${back}${forward}`)
+    expect(screen.getByCSS('.v-autocomplete__selection--selected')).toHaveTextContent('Colorado')
+
+    await userEvent.keyboard('{Backspace}')
+    expect(model.value).toEqual(['California', 'Florida'])
   })
 
   showcase({ stories })
