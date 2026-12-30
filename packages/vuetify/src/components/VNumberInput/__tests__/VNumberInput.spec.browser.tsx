@@ -160,6 +160,35 @@ describe('VNumberInput', () => {
   })
 
   describe('readonly', () => {
+    it.each(['readonly', 'disabled'] as const)('reformats without updating the model when %s', async state => {
+      const locale = ref('en')
+      const locked = ref(true)
+      const onUpdate = vi.fn()
+      render(() => (
+        <VLocaleProvider locale={ locale.value }>
+          <VNumberInput
+            { ...{ [state]: locked.value } }
+            modelValue={ 1234.567 }
+            grouping="auto"
+            precision={ 2 }
+            onUpdate:modelValue={ onUpdate }
+          />
+        </VLocaleProvider>
+      ))
+
+      const input = screen.getByCSS('input')
+      expect(input).toHaveValue('1,234.57')
+      locale.value = 'de'
+      await nextTick()
+      expect(input).toHaveValue('1.234,57')
+      expect(onUpdate).not.toHaveBeenCalled()
+
+      locked.value = false
+      await nextTick()
+      await userEvent.click(screen.getByTestId('increment'))
+      expect(onUpdate).toHaveBeenCalledWith(1235.57)
+    })
+
     it('prevents mutation when readonly', async () => {
       const model = ref(1)
 
