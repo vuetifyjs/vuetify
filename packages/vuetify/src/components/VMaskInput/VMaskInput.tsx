@@ -58,10 +58,15 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     )
 
     // what the last edit left in the field, a segment is not padded while it is typed
-    const edited = shallowRef('')
-    const text = toRef(() => {
+    const edited = shallowRef<{ value: string, template: string }>()
+    const text = computed(() => {
       const value = String(model.value ?? '')
-      return mask.value?.format(edited.value) === value ? edited.value : value
+      if (!mask.value || !edited.value) return value
+
+      const current = mask.value.resolve(edited.value.value)
+      return current.template === edited.value.template && current.format(edited.value.value) === value
+        ? edited.value.value
+        : value
     })
     const engine = computed(() => mask.value?.resolve(text.value))
     const validationValue = toRef(() => !mask.value || returnMaskedValue.value
@@ -78,9 +83,11 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     const hint = computed(() => {
       if (!engine.value) return ''
 
+      const rest = engine.value.hint(text.value)
+
       return props.placeholder?.length === engine.value.template.length
-        ? props.placeholder.slice(text.value.length)
-        : engine.value.hint(text.value)
+        ? props.placeholder.slice(props.placeholder.length - rest.length)
+        : rest
     })
 
     // a value the new mask holds differently is emitted again, the caret stays after the same places
@@ -98,7 +105,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     })
 
     watch(isFocused, value => {
-      if (!value) edited.value = ''
+      if (!value) edited.value = undefined
     })
 
     onBeforeMount(() => {
@@ -110,7 +117,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     function apply (inputElement: HTMLInputElement, next: MaskEditResult) {
       inputElement.value = next.value
       inputElement.setSelectionRange(next.caret, next.caret)
-      edited.value = next.value
+      edited.value = { value: next.value, template: mask.value!.resolve(next.value).template }
       model.value = next.value
     }
 
@@ -120,7 +127,12 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       if (!mask.value || !e.cancelable || inputElement.readOnly) return
 
       // Chromium does not submit the form when the line break of Enter is prevented
-      if (e.inputType === 'insertLineBreak') return
+      if (e.inputType === 'insertLineBreak') {
+        // a native submit reads the field before the next render
+        edited.value = undefined
+        if (inputElement.value !== text.value) inputElement.value = text.value
+        return
+      }
 
       const { value } = inputElement
       const start = inputElement.selectionStart ?? 0
@@ -180,7 +192,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       return (
         <VTextField
           { ...textFieldProps }
-          modelValue={ text.value }
+          modelValue={ mask.value ? text.value : model.value }
           onUpdate:modelValue={ (value: string) => model.value = value }
           focused={ isFocused.value }
           onUpdate:focused={ (value: boolean) => isFocused.value = value }
