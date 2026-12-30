@@ -116,6 +116,7 @@ export function useValidation (
   })
   const isValidating = shallowRef(false)
   let isResetting = false
+  let latestRun = 0
   const validationClasses = computed(() => {
     return {
       [`${name}--error`]: isValid.value === false,
@@ -178,12 +179,15 @@ export function useValidation (
     if (!validateOn.value.lazy) {
       await validate(!validateOn.value.eager)
     } else {
+      latestRun++
+      isValidating.value = false
       internalErrorMessages.value = []
     }
   }
 
   async function validate (silent = false) {
     const results = []
+    const run = ++latestRun
 
     isValidating.value = true
 
@@ -205,6 +209,10 @@ export function useValidation (
       }
 
       results.push(result || '')
+    }
+
+    if (run !== latestRun) {
+      return results
     }
 
     internalErrorMessages.value = results

@@ -162,6 +162,50 @@ describe('validation', () => {
     expect(wrapper.vm.isValid).toBe(false)
   })
 
+  function createAsyncRule () {
+    const pending: Record<string, () => void> = {}
+    const rule = (v: any) => new Promise<boolean | string>(resolve => {
+      pending[v] = () => resolve(v === 'free' || `${v} is taken`)
+    })
+
+    return { pending, rule }
+  }
+
+  it.each([
+    [['first', 'free']],
+    [['free', 'first']],
+  ])('should keep the result of the latest async validation when resolved as %s', async order => {
+    const { pending, rule } = createAsyncRule()
+    const wrapper = mountFunction({ rules: [rule], modelValue: '', validateOn: 'input lazy' })
+
+    await wrapper.setProps({ modelValue: 'first' })
+    await wrapper.setProps({ modelValue: 'free' })
+
+    pending[order[0]]()
+    await nextTick()
+    expect(wrapper.vm.isValidating).toBe(order[0] === 'first')
+
+    pending[order[1]]()
+    await nextTick()
+    expect(wrapper.vm.errorMessages).toEqual([])
+    expect(wrapper.vm.isValid).toBe(true)
+    expect(wrapper.vm.isValidating).toBe(false)
+  })
+
+  it('should discard a pending async validation on resetValidation', async () => {
+    const { pending, rule } = createAsyncRule()
+    const wrapper = mountFunction({ rules: [rule], modelValue: '', validateOn: 'input lazy' })
+
+    await wrapper.setProps({ modelValue: 'first' })
+    await wrapper.vm.resetValidation()
+    pending.first()
+    await nextTick()
+
+    expect(wrapper.vm.errorMessages).toEqual([])
+    expect(wrapper.vm.isValid).toBeNull()
+    expect(wrapper.vm.isValidating).toBe(false)
+  })
+
   it('should return valid if no rules are set', async () => {
     const wrapper = mountFunction()
 
