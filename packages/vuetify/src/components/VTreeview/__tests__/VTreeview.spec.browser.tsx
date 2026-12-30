@@ -438,6 +438,78 @@ describe.each([
 
   describe('return-object', () => {
     describe('open', () => {
+      it('keeps groups open when a getter recreates their items', async () => {
+        interface Item {
+          id: number
+          name: string
+          children?: Item[]
+        }
+
+        const items = [{
+          id: 1,
+          name: 'Root',
+          get children (): Item[] {
+            return [{
+              id: 2,
+              name: 'Branch',
+              children: [{ id: 3, name: 'Leaf' }],
+            }]
+          },
+        }]
+        const opened = ref<Item[]>([])
+
+        render(() => (
+          <VTreeview
+            v-model:opened={ opened.value }
+            items={ items }
+            itemTitle={ item => item.name }
+            itemValue="id"
+            itemsRegistration={ itemsRegistration }
+            returnObject
+          />
+        ))
+
+        await userEvent.click(screen.getByText('Root').parentElement!.previousElementSibling!)
+        await expect.element(screen.getByText('Branch')).toBeVisible()
+        await userEvent.click(screen.getByText('Branch').parentElement!.previousElementSibling!)
+        await expect.element(screen.getByText('Leaf')).toBeVisible()
+        expect(opened.value).toMatchObject([{ id: 1, name: 'Root' }, { id: 2, name: 'Branch' }])
+
+        await userEvent.click(screen.getByText('Branch').parentElement!.previousElementSibling!)
+        expect(screen.getByText('Branch').closest('[role="treeitem"]')).toHaveAttribute('aria-expanded', 'false')
+        expect(opened.value).toMatchObject([{ id: 1, name: 'Root' }])
+      })
+
+      it('matches opened groups by item-value when item-props override value', async () => {
+        const items = [{
+          id: 1,
+          name: 'Root',
+          value: 2,
+          children: [{
+            id: 2,
+            name: 'Branch',
+            value: 7,
+            children: [{ id: 3, name: 'Leaf', value: 1 }],
+          }],
+        }]
+
+        render(() => (
+          <VTreeview
+            items={ items }
+            itemTitle="name"
+            itemValue="id"
+            itemProps
+            itemsRegistration={ itemsRegistration }
+            returnObject
+          />
+        ))
+
+        await userEvent.click(screen.getByText('Root').parentElement!.previousElementSibling!)
+        await expect.element(screen.getByText('Branch')).toBeVisible()
+        await userEvent.click(screen.getByText('Branch').parentElement!.previousElementSibling!)
+        await expect.element(screen.getByText('Leaf')).toBeVisible()
+      })
+
       it('open and collapse should both work', async () => {
         render(() => (
           <VTreeview
@@ -983,6 +1055,64 @@ describe.each([
         await waitIdle()
         expect(opened.value).toEqual(expect.arrayContaining([1, 2, 21])) // whole chain kept
         expect(screen.getByText(/Alice/)).toBeVisible()
+      })
+
+      describe('when items are replaced while search is active', () => {
+        const createItems = () => [
+          { id: 1, title: 'Fruit', children: [{ id: 2, title: 'Apple' }] },
+          { id: 3, title: 'Vegetables', children: [{ id: 4, title: 'Carrot' }] },
+        ]
+
+        async function searchAndReplaceItems () {
+          const items = shallowRef(createItems())
+          const opened = shallowRef<any[]>([])
+          const search = shallowRef('')
+          render(() => (
+            <VTreeview
+              v-model:opened={ opened.value }
+              // inline function, matches are recalculated on every render
+              customFilter={ () => true }
+              search={ search.value }
+              items={ items.value }
+              itemValue="id"
+              itemsRegistration={ itemsRegistration }
+              returnObject
+            />
+          ))
+
+          await nextTick()
+          search.value = 'a'
+          await expect.poll(() => screen.queryByText('Apple')).toBeVisible()
+
+          items.value = createItems()
+          await wait(300)
+          expect(screen.getByText('Apple')).toBeVisible()
+          expect(screen.getByText('Carrot')).toBeVisible()
+
+          return { items, opened, search }
+        }
+
+        it('should close revealed groups when search is cleared', async () => {
+          const { opened, search } = await searchAndReplaceItems()
+
+          search.value = ''
+          await expect.poll(() => opened.value).toEqual([])
+          await expect.poll(() => screen.queryByText('Apple')?.checkVisibility()).toBeFalsy()
+        })
+
+        it('should keep manually collapsed groups closed', async () => {
+          const { items } = await searchAndReplaceItems()
+
+          await userEvent.click(screen.getByText('Fruit').parentElement!.previousElementSibling!)
+          await wait(300)
+          expect(screen.queryByText('Apple')?.checkVisibility()).toBeFalsy()
+          expect(screen.getByText('Carrot')).toBeVisible()
+
+          items.value = createItems()
+          await wait(300)
+          expect(screen.queryByText('Apple')?.checkVisibility()).toBeFalsy()
+          expect(screen.getByText('Carrot')).toBeVisible()
+        })
       })
     })
   })

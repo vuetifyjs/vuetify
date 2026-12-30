@@ -3,11 +3,12 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, toRaw, toValue, watch } from 'vue'
+import { getPropertyFromItem, isNullOrUndefined, isObject } from '@/util'
 
 // Types
 import type { MaybeRefOrGetter, Ref } from 'vue'
 import type { ListItem } from '@/composables/list-items'
-import type { EventProp } from '@/util'
+import type { EventProp, SelectItemKey, ValueComparator } from '@/util'
 
 type GetPath = (id: unknown) => unknown[]
 
@@ -16,6 +17,8 @@ interface OpenProps {
   'onUpdate:opened': EventProp | undefined
   openAll: boolean
   returnObject: boolean
+  itemValue: SelectItemKey
+  valueComparator: ValueComparator | undefined
   search: string | undefined
 }
 
@@ -25,11 +28,37 @@ export function useOpened (
   filteredItems: Ref<ListItem[]>,
   getPath: MaybeRefOrGetter<GetPath | undefined>,
 ) {
+  const groupsByValue = computed(() => {
+    const groups = new Map<unknown, unknown>()
+    const queue = [...items.value]
+    for (const item of queue) {
+      if (!item.children) continue
+      for (const child of item.children) queue.push(child)
+
+      const key = toRaw(getPropertyFromItem(item.raw, props.itemValue))
+      if (isNullOrUndefined(key)) continue
+
+      // Only a unique item value can identify a recreated group.
+      groups.set(key, groups.has(key) ? undefined : toRaw(item.raw))
+    }
+    return groups
+  })
+
+  function currentGroup (item: unknown) {
+    if (!props.returnObject || props.valueComparator) return item
+    if (!isObject(item) && !Array.isArray(item)) return item
+    const key = toRaw(getPropertyFromItem(item, props.itemValue))
+    return groupsByValue.value.get(key) ?? item
+  }
+
   const opened = useProxiedModel(
     props,
     'opened',
     props.opened,
-    (v): unknown[] => Array.isArray(v) ? v : [],
+    (value): unknown[] => {
+      if (!Array.isArray(value)) return []
+      return value.map(currentGroup)
+    },
   )
 
   const revealedBySearch = new Set<unknown>()
@@ -81,14 +110,15 @@ export function useOpened (
 
   watch(opened, val => {
     const open = new Set(val.map(toRaw))
-    revealedBySearch.forEach(id => open.has(id) || collapsedByUser.add(id))
+    revealedBySearch.forEach(id => open.has(currentGroup(id)) || collapsedByUser.add(id))
   })
 
   watch(() => props.search, () => collapsedByUser.clear())
 
   watch(groupsRevealingMatches, groups => {
     const open = new Set(opened.value.map(toRaw))
-    const toOpen = groups.filter(id => !open.has(id) && !collapsedByUser.has(id))
+    const collapsed = new Set([...collapsedByUser].map(currentGroup))
+    const toOpen = groups.filter(id => !open.has(id) && !collapsed.has(id))
 
     if (!toOpen.length) return
 
@@ -102,17 +132,18 @@ export function useOpened (
 
     const getPathTo = toValue(getPath)
 
+    const revealed = new Set([...revealedBySearch].map(currentGroup))
     const stillNeeded = new Set(
       opened.value
         .map(toRaw)
-        .filter(id => !revealedBySearch.has(id))
+        .filter(id => !revealed.has(id))
         .flatMap(id => (getPathTo?.(id) ?? [id]))
         .map(toRaw)
     )
 
     opened.value = opened.value
       .map(toRaw)
-      .filter(val => !revealedBySearch.has(val) || stillNeeded.has(val))
+      .filter(val => !revealed.has(val) || stillNeeded.has(val))
 
     revealedBySearch.clear()
   })
