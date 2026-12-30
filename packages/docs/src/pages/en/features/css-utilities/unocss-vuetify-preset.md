@@ -44,6 +44,11 @@ yarn dlx @vuetify/cli@latest init --type=vuetify --css=unocss-vuetify
 bunx @vuetify/cli@latest init --type=vuetify --css=unocss-vuetify
 ```
 
+```bash [vlt]
+# generate working project for reference
+vlx @vuetify/cli@latest init --type=vuetify --css=unocss-vuetify
+```
+
 ::::
 
 ## Establish CSS layer order
@@ -89,6 +94,10 @@ npm i -D unocss unocss-preset-vuetify
 
 ```bash [bun]
 bun add -D unocss unocss-preset-vuetify
+```
+
+```bash [vlt]
+vlt install -D unocss unocss-preset-vuetify
 ```
 
 :::
@@ -151,6 +160,10 @@ npm i -D unocss unocss-preset-vuetify @unocss/nuxt
 
 ```bash [bun]
 bun add -D unocss unocss-preset-vuetify @unocss/nuxt
+```
+
+```bash [vlt]
+vlt install -D unocss unocss-preset-vuetify @unocss/nuxt
 ```
 
 :::

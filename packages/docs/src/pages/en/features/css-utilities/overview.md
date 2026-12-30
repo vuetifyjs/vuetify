@@ -66,6 +66,11 @@ bun add -g @vuetify/cli
 vuetify init
 ```
 
+```bash [vlt]
+vlt install -g @vuetify/cli@latest
+vuetify init
+```
+
 :::
 
 The wizard will walk you through selecting a project name, base framework (Vite or Nuxt), desired Vuetify version, and optional integrations including TailwindCSS or UnoCSS. You end up with a ready-to-run project.

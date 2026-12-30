@@ -164,6 +164,10 @@ npm install @date-io/date-fns date-fns
 bun install @date-io/date-fns date-fns
 ```
 
+```bash [vlt]
+vlt install @date-io/date-fns date-fns
+```
+
 :::
 
 Then configure Vuetify to use DateFns:
@@ -201,6 +205,10 @@ npm install @date-io/dayjs dayjs
 
 ```bash [bun]
 bun add @date-io/dayjs dayjs
+```
+
+```bash [vlt]
+vlt install @date-io/dayjs dayjs
 ```
 
 :::
@@ -244,6 +252,10 @@ npm install @date-io/luxon luxon
 bun add @date-io/luxon luxon
 ```
 
+```bash [vlt]
+vlt install @date-io/luxon luxon
+```
+
 :::
 
 Then configure Vuetify to use Luxon:
@@ -281,6 +293,10 @@ npm install @date-io/moment moment
 
 ```bash [bun]
 bun add @date-io/moment moment
+```
+
+```bash [vlt]
+vlt install @date-io/moment moment
 ```
 
 :::

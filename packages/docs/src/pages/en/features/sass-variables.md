@@ -50,6 +50,10 @@ To begin modifying Vuetify's internal variables, install the [sass](https://sass
   bun add -D sass-loader sass
 ```
 
+```bash [vlt]
+  vlt install -D sass-loader sass
+```
+
 :::
 
 For additional details about css-pre-processors, please refer to the official vite page at: <https://vite.dev/guide/features.html#css-pre-processors> or official vue-cli-page at: <https://cli.vuejs.org/guide/css.html#pre-processors>
