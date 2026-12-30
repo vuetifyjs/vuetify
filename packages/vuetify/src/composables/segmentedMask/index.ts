@@ -18,4 +18,4 @@ export { remainingHint } from './formatHint'
 
 export { createSegmentedEdit, overtype } from './edit'
 
-export { dateSegments, timeSegments } from './presets'
+export { dateSegments, lastDayInMonth, timeSegments } from './presets'

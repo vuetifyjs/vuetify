@@ -40,6 +40,16 @@ describe('segmentedMask', () => {
       expect(typing(dateSegments('ymd', '-'), '2025012')).toBe('2025-01-2')
     })
 
+    it('should not limit the day by a section the caret is still inside of', () => {
+      expect(maskSegmentsFrom(dateSegments('mdy', '/'), '02/31/2027', 0, 1).value).toBe('02/31/2027')
+      expect(maskSegmentsFrom(dateSegments('dmy', '.'), '31.02.2027', 0, 4).value).toBe('31.02.2027')
+      expect(maskSegmentsFrom(dateSegments('mdy', '/'), '02/29/1994', 0, 9).value).toBe('02/29/1994')
+
+      expect(maskSegmentsFrom(dateSegments('mdy', '/'), '02/31/2027', 0, 2).value).toBe('02/28/2027')
+      expect(maskSegmentsFrom(dateSegments('dmy', '.'), '31.02.2027', 0, 6).value).toBe('28.02.2027')
+      expect(maskSegmentsFrom(dateSegments('mdy', '/'), '02/31/2027').value).toBe('02/28/2027')
+    })
+
     it('should drop input past the last section', () => {
       expect(typing(dateSegments('mdy', '/'), '1225202599')).toBe('12/25/2025')
     })

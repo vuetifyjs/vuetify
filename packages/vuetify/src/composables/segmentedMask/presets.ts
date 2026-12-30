@@ -1,7 +1,7 @@
 // Types
 import type { Segment, SegmentParts, ValueSegment } from './types'
 
-function lastDayInMonth (parts: SegmentParts) {
+export function lastDayInMonth (parts: SegmentParts) {
   let days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][Number(parts.m) - 1] ?? 31
   const year = Number(parts.y)
   const isLeapYear = !(year % 4) && (year % 100 || !(year % 400))

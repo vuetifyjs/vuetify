@@ -6,10 +6,14 @@ export function remainingHint (masked: string, hint: string, shown: string) {
   let read = 0
 
   while (at < masked.length && read < shown.length) {
-    if (masked[at] === shown[read]) {
+    const maskedLeft = digitsLeft(masked, at)
+    const shownLeft = digitsLeft(shown, read)
+
+    // the mask can cap a section without changing its width, e.g. 02/31 is read as 02/29
+    if (masked[at] === shown[read] || (maskedLeft && maskedLeft === shownLeft)) {
       at++
       read++
-    } else if (digitsLeft(masked, at) > digitsLeft(shown, read)) {
+    } else if (maskedLeft > shownLeft) {
       at++
     } else {
       return ''
