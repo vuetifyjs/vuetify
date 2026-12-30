@@ -154,7 +154,7 @@ export const VFileUploadDropzone = genericComponent<VFileUploadDropzoneSlots>()(
     }
 
     function onKeydown (e: KeyboardEvent) {
-      if (!isInteractive.value) return
+      if (!isInteractive.value || e.target !== e.currentTarget) return
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault()
         onClickBrowse()
