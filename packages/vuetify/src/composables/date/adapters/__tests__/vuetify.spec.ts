@@ -95,6 +95,41 @@ describe('vuetify date adapter', () => {
     })
   })
 
+  describe('addMonths', () => {
+    const dateUtils = new VuetifyDateAdapter({ locale: 'en-us' })
+
+    it.each([
+      [new Date('2024-03-07T17:06'), 3, new Date('2024-06-07T17:06')],
+      [new Date('2024-11-15T00:00'), 2, new Date('2025-01-15T00:00')],
+      [new Date('2024-02-15T00:00'), -3, new Date('2023-11-15T00:00')],
+      [new Date('2024-05-31T00:00'), 0, new Date('2024-05-31T00:00')],
+    ])('keeps the day and time of %s when adding %s months', (date, amount, expected) => {
+      expect(dateUtils.addMonths(date, amount)).toEqual(expected)
+    })
+
+    it.each([
+      [new Date('2024-01-31T00:00'), 1, new Date('2024-02-29T00:00')],
+      [new Date('2025-01-31T00:00'), 1, new Date('2025-02-28T00:00')],
+      [new Date('2024-12-31T00:00'), -1, new Date('2024-11-30T00:00')],
+      [new Date('2024-01-31T00:00'), -2, new Date('2023-11-30T00:00')],
+    ])('uses the last day of a shorter month for %s and %s months', (date, amount, expected) => {
+      expect(dateUtils.addMonths(date, amount)).toEqual(expected)
+    })
+  })
+
+  describe('setMonth', () => {
+    const dateUtils = new VuetifyDateAdapter({ locale: 'en-us' })
+
+    it.each([
+      [new Date('2024-03-07T17:06'), 5, new Date('2024-06-07T17:06')],
+      [new Date('2024-01-31T00:00'), 1, new Date('2024-02-29T00:00')],
+      [new Date('2025-01-31T00:00'), 1, new Date('2025-02-28T00:00')],
+      [new Date('2023-07-31T00:00'), 8, new Date('2023-09-30T00:00')],
+    ])('stays in the requested month for %s and month %s', (date, month, expected) => {
+      expect(dateUtils.setMonth(date, month)).toEqual(expected)
+    })
+  })
+
   describe('isSameYear', () => {
     const dateUtils = new VuetifyDateAdapter({ locale: 'en-us' })
 
