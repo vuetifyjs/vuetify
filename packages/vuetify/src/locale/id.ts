@@ -23,6 +23,7 @@ export default {
       selectRow: 'Pilih baris',
       selectAll: 'Pilih semua',
       selectGroup: 'Pilih grup',
+      resizeColumn: 'Ubah ukuran kolom {0}',
     },
     sortBy: 'Urutkan berdasar',
   },

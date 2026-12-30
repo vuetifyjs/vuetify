@@ -23,6 +23,7 @@ export default {
       selectRow: 'Välj rad',
       selectAll: 'Välj alla',
       selectGroup: 'Välj grupp',
+      resizeColumn: 'Ändra storlek på kolumnen {0}',
     },
     sortBy: 'Sortera efter',
   },

@@ -23,6 +23,7 @@ export default {
       selectRow: 'قطار منتخب کریں',
       selectAll: 'سب منتخب کریں',
       selectGroup: 'گروپ منتخب کریں',
+      resizeColumn: '{0} کالم کا سائز تبدیل کریں',
     },
     sortBy: 'ترتیب بلحاظ',
   },

@@ -23,6 +23,7 @@ export default {
       selectRow: 'Rij selecteren',
       selectAll: 'Alles selecteren',
       selectGroup: 'Groep selecteren',
+      resizeColumn: 'Formaat van kolom {0} wijzigen',
     },
     sortBy: 'Sorteer op',
   },

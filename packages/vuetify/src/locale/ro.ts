@@ -23,6 +23,7 @@ export default {
       selectRow: 'Selectează rând',
       selectAll: 'Selectează tot',
       selectGroup: 'Selectează grup',
+      resizeColumn: 'Redimensionați coloana {0}',
     },
     sortBy: 'Sortați după',
   },

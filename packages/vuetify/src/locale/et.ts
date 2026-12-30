@@ -23,6 +23,7 @@ export default {
       selectRow: 'Vali rida',
       selectAll: 'Vali kõik',
       selectGroup: 'Vali rühm',
+      resizeColumn: 'Muuda veeru {0} laiust',
     },
     sortBy: 'Sorteerimise alus',
   },

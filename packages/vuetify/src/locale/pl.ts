@@ -23,6 +23,7 @@ export default {
       selectRow: 'Wybierz wiersz',
       selectAll: 'Wybierz wszystkie',
       selectGroup: 'Wybierz grupę',
+      resizeColumn: 'Zmień rozmiar kolumny {0}',
     },
     sortBy: 'Sortuj według',
   },

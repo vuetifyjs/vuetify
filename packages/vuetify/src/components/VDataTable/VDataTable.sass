@@ -224,3 +224,75 @@
 
       &-active
         color: $data-table-header-mobile-chip-icon-color-active
+
+  .v-data-table--resizable
+    > .v-table__wrapper
+      > table
+        table-layout: fixed
+
+        > thead > tr > th.v-data-table__th--resizable
+          position: relative
+
+          .v-data-table-header__content > span
+            overflow: hidden
+            text-overflow: ellipsis
+
+          &:hover
+            > .v-data-table__resizer::after
+              background-color: $data-table-resizer-color
+
+        > tbody > tr > td
+          overflow: hidden
+          text-overflow: ellipsis
+
+  .v-data-table--resizing
+    cursor: col-resize
+    user-select: none
+
+  .v-data-table__resizer
+    position: absolute
+    inset-block: 0
+    inset-inline-end: 0
+    width: $data-table-resizer-width
+    cursor: col-resize
+    touch-action: none
+    user-select: none
+    z-index: 1
+    display: flex
+    justify-content: flex-end
+
+    &::after
+      content: ''
+      width: $data-table-resizer-line-width
+      height: 100%
+      background-color: transparent
+      transition-property: background-color
+      transition-duration: $data-table-resizer-transition-duration
+      transition-timing-function: $data-table-resizer-transition-timing-function
+
+    &:hover::after,
+    &:focus-visible::after,
+    &--active::after
+      background-color: $data-table-resizer-active-color
+
+    &:focus-visible
+      outline: 2px solid $data-table-resizer-active-color
+      outline-offset: -2px
+
+  @media (forced-colors: active)
+    .v-data-table--resizable
+      > .v-table__wrapper
+        > table
+          > thead > tr > th.v-data-table__th--resizable:hover
+            > .v-data-table__resizer::after
+              background-color: CanvasText
+
+    .v-data-table__resizer
+      &:hover::after,
+      &:focus-visible::after,
+      &--active::after
+        background-color: Highlight
+
+  @media (prefers-reduced-motion: reduce)
+    .v-data-table__resizer::after
+      transition-duration: 0s

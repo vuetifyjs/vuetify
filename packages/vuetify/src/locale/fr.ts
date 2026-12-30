@@ -23,6 +23,7 @@ export default {
       selectRow: 'Sélectionner la ligne',
       selectAll: 'Tout sélectionner',
       selectGroup: 'Sélectionner le groupe',
+      resizeColumn: 'Redimensionner la colonne {0}',
     },
     sortBy: 'Trier par',
   },

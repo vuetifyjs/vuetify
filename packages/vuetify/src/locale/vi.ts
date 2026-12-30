@@ -23,6 +23,7 @@ export default {
       selectRow: 'Chọn hàng',
       selectAll: 'Chọn tất cả',
       selectGroup: 'Chọn nhóm',
+      resizeColumn: 'Thay đổi kích thước cột {0}',
     },
     sortBy: 'Sắp xếp theo',
   },

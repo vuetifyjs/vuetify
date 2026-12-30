@@ -23,6 +23,7 @@ export default {
       selectRow: '행 선택',
       selectAll: '모두 선택',
       selectGroup: '그룹 선택',
+      resizeColumn: '{0} 열 크기 조정',
     },
     sortBy: '정렬 기준',
   },

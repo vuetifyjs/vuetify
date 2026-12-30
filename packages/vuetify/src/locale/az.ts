@@ -23,6 +23,7 @@ export default {
       selectRow: 'Sıra seç',
       selectAll: 'Hamısını seç',
       selectGroup: 'Qrupu seç',
+      resizeColumn: '{0} sütununun ölçüsünü dəyiş',
     },
     sortBy: 'Sırala',
   },

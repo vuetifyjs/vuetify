@@ -23,6 +23,7 @@ export default {
       selectRow: 'Select row',
       selectAll: 'Select all',
       selectGroup: 'Select group',
+      resizeColumn: 'Resize {0} column',
     },
     sortBy: 'Sort by',
   },

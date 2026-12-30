@@ -19,3 +19,10 @@ $data-table-footer-items-per-page-padding: 8px !default;
 
 $data-table-header-mobile-chip-icon-color: tools.theme-color('on-surface', var(--v-disabled-opacity)) !default;
 $data-table-header-mobile-chip-icon-color-active: rgba(var(--v-theme-on-surface)) !default;
+
+$data-table-resizer-width: 8px !default;
+$data-table-resizer-line-width: 2px !default;
+$data-table-resizer-color: rgba(var(--v-border-color), var(--v-border-opacity)) !default;
+$data-table-resizer-active-color: rgb(var(--v-theme-primary)) !default;
+$data-table-resizer-transition-duration: 0.15s !default;
+$data-table-resizer-transition-timing-function: settings.$standard-easing !default;

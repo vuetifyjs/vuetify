@@ -23,6 +23,7 @@ export default {
       selectRow: 'Vybrat řádek',
       selectAll: 'Vybrat vše',
       selectGroup: 'Vybrat skupinu',
+      resizeColumn: 'Změnit velikost sloupce {0}',
     },
     sortBy: 'Řadit dle',
   },

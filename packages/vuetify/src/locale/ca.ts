@@ -23,6 +23,7 @@ export default {
       selectRow: 'Seleccionar fila',
       selectAll: 'Seleccionar tot',
       selectGroup: 'Seleccionar grup',
+      resizeColumn: 'Redimensiona la columna {0}',
     },
     sortBy: 'Ordenat per',
   },

@@ -23,6 +23,7 @@ export default {
       selectRow: 'Hautatu errenkada',
       selectAll: 'Hautatu guztiak',
       selectGroup: 'Hautatu taldea',
+      resizeColumn: 'Aldatu {0} zutabearen tamaina',
     },
     sortBy: 'Ordenatu honen arabera',
   },

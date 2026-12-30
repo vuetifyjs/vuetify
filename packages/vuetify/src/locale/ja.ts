@@ -23,6 +23,7 @@ export default {
       selectRow: '行を選択',
       selectAll: 'すべて選択',
       selectGroup: 'グループを選択',
+      resizeColumn: '{0}列の幅を変更',
     },
     sortBy: 'ソート方式',
   },

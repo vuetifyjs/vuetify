@@ -69,6 +69,7 @@ export type DataTableHeader<T = any> = {
   maxWidth?: number | string
   nowrap?: boolean
   indent?: number
+  resizable?: boolean
 
   headerProps?: Record<string, any>
   cellProps?: HeaderCellProps

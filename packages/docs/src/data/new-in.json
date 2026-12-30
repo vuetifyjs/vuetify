@@ -269,6 +269,7 @@
   },
   "VDataTable": {
     "props": {
+      "columnWidths": "4.4.0",
       "ignoreAccents": "4.2.0",
       "collapseIcon": "3.10.0",
       "expandIcon": "3.10.0",
@@ -283,10 +284,12 @@
       "openAll": "4.1.0",
       "opened": "4.1.0",
       "pageBy": "3.12.0",
+      "resizableColumns": "4.4.0",
       "showFirstLastPage": "4.1.0",
       "sortIcon": "3.12.0"
     },
     "events": {
+      "update:columnWidths": "4.4.0",
       "update:opened": "4.1.0"
     },
     "slots": {
@@ -298,6 +301,7 @@
       "misc-row-navigation": "4.4.0",
       "prop-grouping": "4.1.0",
       "prop-initial-sort-order": "4.4.0",
+      "prop-resizable-columns": "4.4.0",
       "prop-sort-icon": "3.12.0",
       "slot-expanded": "4.1.0",
       "slot-group-summary": "3.10.0"
@@ -308,6 +312,7 @@
   },
   "VDataTableServer": {
     "props": {
+      "columnWidths": "4.4.0",
       "collapseIcon": "3.10.0",
       "expandIcon": "3.10.0",
       "expandStrategy": "4.1.0",
@@ -320,10 +325,12 @@
       "openAll": "4.1.0",
       "opened": "4.1.0",
       "pageBy": "3.12.0",
+      "resizableColumns": "4.4.0",
       "showFirstLastPage": "4.1.0",
       "sortIcon": "3.12.0"
     },
     "events": {
+      "update:columnWidths": "4.4.0",
       "update:opened": "4.1.0"
     },
     "slots": {
@@ -334,6 +341,7 @@
   },
   "VDataTableVirtual": {
     "props": {
+      "columnWidths": "4.4.0",
       "overscan": "4.4.0",
       "ignoreAccents": "4.2.0",
       "collapseIcon": "3.10.0",
@@ -347,9 +355,11 @@
       "initialSortOrder": "3.11.0",
       "openAll": "4.1.0",
       "opened": "4.1.0",
+      "resizableColumns": "4.4.0",
       "sortIcon": "3.12.0"
     },
     "events": {
+      "update:columnWidths": "4.4.0",
       "update:opened": "4.1.0"
     },
     "slots": {
