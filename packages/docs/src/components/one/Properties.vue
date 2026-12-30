@@ -78,7 +78,7 @@
       color: 'blue',
       url: 'https://play.vuetifyjs.com',
       description: 'Interactive playground for prototyping and sharing Vuetify code.',
-      features: ['Private playgrounds', 'Cloud sync', 'Version history'],
+      features: ['Private playgrounds', 'Team sharing', 'Cloud sync', 'Version history'],
     },
     {
       name: 'Vuetify Bin',
@@ -86,7 +86,7 @@
       color: 'green',
       url: 'https://bin.vuetifyjs.com',
       description: 'Code snippet sharing with syntax highlighting and live collaboration.',
-      features: ['Private bins', 'Embeds', 'Real-time editing'],
+      features: ['Private bins', 'Team sharing', 'Embeds', 'Real-time editing'],
     },
     {
       name: 'Vuetify Studio',

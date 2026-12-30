@@ -9,7 +9,7 @@
     </p>
 
     <v-row>
-      <v-col v-for="item in roadmap" :key="item.title" cols="12" md="4">
+      <v-col v-for="item in roadmap" :key="item.title" cols="12" md="6">
         <v-card class="pa-4 h-100 pb-6" elevation="0" rounded="xl" border>
           <v-icon :icon="item.icon" class="mb-4" color="primary" size="40" />
 
@@ -32,11 +32,6 @@
       icon: 'mdi-application-brackets-outline',
       title: 'Embeddable Playgrounds',
       description: 'Embed playgrounds directly in your own documentation. Share interactive examples anywhere.',
-    },
-    {
-      icon: 'mdi-account-multiple',
-      title: 'Team Shared Workspaces',
-      description: 'Share private bins and playgrounds with your team. Centralized collaboration and usage analytics.',
     },
     {
       icon: 'mdi-lightning-bolt',
