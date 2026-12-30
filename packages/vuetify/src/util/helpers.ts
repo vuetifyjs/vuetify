@@ -30,7 +30,7 @@ import type {
   VNodeArrayChildren,
   VNodeChild,
 } from 'vue'
-import { isBoolean, isFunction, isNull, isNullOrUndefined, isNumber, isString, isUndefined } from './v0'
+import { isBoolean, isFunction, isNull, isNullOrUndefined, isNumber, isString, isSymbol, isUndefined } from './v0'
 import type { SelectItemKey, TemplateRef, UnionToIntersection, ValueFormat } from '@/util/shared.types'
 
 export function getNestedValue (obj: any, path: readonly (string | number)[], fallback?: any): any {
@@ -796,7 +796,7 @@ export function checkPrintable (e: KeyboardEvent) {
 
 export type Primitive = string | number | boolean | symbol | bigint
 export function isPrimitive (value: unknown): value is Primitive {
-  return isString(value) || isNumber(value) || isBoolean(value) || typeof value === 'bigint'
+  return isString(value) || isNumber(value) || isBoolean(value) || isSymbol(value) || typeof value === 'bigint'
 }
 
 export function escapeForRegex (sign: string) {

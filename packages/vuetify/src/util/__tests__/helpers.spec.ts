@@ -13,6 +13,7 @@ import {
   getPropertyFromItem,
   humanReadableFileSize,
   isEmpty,
+  isPrimitive,
   mergeDeep,
 } from '../helpers'
 
@@ -256,6 +257,24 @@ describe('helpers', () => {
       expect(isEmpty(' ')).toBe(true)
       expect(isEmpty('sample text')).toBe(false)
       expect(isEmpty(12345)).toBe(false)
+    })
+  })
+
+  describe('isPrimitive', () => {
+    it('should return true for primitive values', () => {
+      expect(isPrimitive('sample text')).toBe(true)
+      expect(isPrimitive(12345)).toBe(true)
+      expect(isPrimitive(true)).toBe(true)
+      expect(isPrimitive(Symbol('symbol'))).toBe(true)
+      expect(isPrimitive(12345n)).toBe(true)
+    })
+
+    it('should return false for non-primitive values', () => {
+      expect(isPrimitive(null)).toBe(false)
+      expect(isPrimitive(undefined)).toBe(false)
+      expect(isPrimitive({})).toBe(false)
+      expect(isPrimitive([])).toBe(false)
+      expect(isPrimitive(() => {})).toBe(false)
     })
   })
 
