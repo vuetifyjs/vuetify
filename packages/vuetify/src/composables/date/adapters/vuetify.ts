@@ -281,10 +281,7 @@ function addWeeks (date: Date, amount: number) {
 }
 
 function addMonths (date: Date, amount: number) {
-  const d = new Date(date)
-  d.setDate(1)
-  d.setMonth(d.getMonth() + amount)
-  return d
+  return setMonth(date, date.getMonth() + amount)
 }
 
 function getYear (date: Date) {
@@ -464,7 +461,8 @@ function setMinutes (date: Date, count: number) {
 
 function setMonth (date: Date, count: number) {
   const d = new Date(date)
-  d.setMonth(count)
+  const daysInMonth = new Date(d.getFullYear(), count + 1, 0).getDate()
+  d.setMonth(count, Math.min(d.getDate(), daysInMonth))
   return d
 }
 
