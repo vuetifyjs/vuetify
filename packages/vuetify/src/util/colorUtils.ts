@@ -21,10 +21,10 @@ export function isCssColor (color?: string | null | false): boolean {
 }
 
 export function isParsableColor (color: string): boolean {
-  return /^(#|(rgb|hsl)a?\((?!var\(--))/.test(color)
+  return /^(#|(rgb|hsl)a?\((?!var\(--))/i.test(color)
 }
 
-const cssColorRe = /^(?<fn>(?:rgb|hsl)a?)\((?<values>.+)\)/
+const cssColorRe = /^(?<fn>(?:rgb|hsl)a?)\((?<values>.+)\)/i
 const mappers = {
   rgb: (r: number, g: number, b: number, a?: number) => ({ r, g, b, a }),
   rgba: (r: number, g: number, b: number, a?: number) => ({ r, g, b, a }),
@@ -47,13 +47,17 @@ export function parseColor (color: Color): RGB {
     }
   } else if (isString(color) && cssColorRe.test(color)) {
     const { groups } = color.match(cssColorRe)!
-    const { fn, values } = groups as { fn: keyof typeof mappers, values: string }
+    const fn = groups.fn.toLowerCase() as keyof typeof mappers
+    const { values } = groups as { values: string }
     const realValues = values.split(/,\s*|\s*\/\s*|\s+/)
       .map((v, i) => {
-        if (
-          v.endsWith('%') ||
+        if (v.endsWith('%')) {
+          // rgb channels are percentages of 255, the rest are fractions
+          const scale = i < 3 && ['rgb', 'rgba'].includes(fn) ? 255 : 1
+          return parseFloat(v) / 100 * scale
+        } else if (
           // unitless slv are %
-          (i > 0 && i < 3 && ['hsl', 'hsla', 'hsv', 'hsva'].includes(fn))
+          i > 0 && i < 3 && ['hsl', 'hsla', 'hsv', 'hsva'].includes(fn)
         ) {
           return parseFloat(v) / 100
         } else {
