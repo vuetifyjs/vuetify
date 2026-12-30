@@ -31,15 +31,14 @@ export function getIndentLines ({
 }: IndentLinesOptions): IndentLines {
   const isLastLeaf = isLast && (!isLastGroup || separateRoots || depth > 1)
 
-  if (!parentIndentLines || !depth) {
-    return {
-      leaf: undefined,
-      node: undefined,
-      children: parentIndentLines,
-      footer: parentIndentLines && (!isLastLeaf || variant === 'simple')
-        ? [...parentIndentLines, separateRoots ? 'none' : 'line']
-        : ['none'],
-    }
+  if (!parentIndentLines || (!depth && isLastLeaf && variant !== 'simple')) {
+    return { leaf: undefined, node: undefined, children: parentIndentLines, footer: ['none'] }
+  }
+
+  if (!depth) {
+    let footerLine: IndentLineType = 'line'
+    if (separateRoots) footerLine = 'none'
+    return { leaf: undefined, node: undefined, children: parentIndentLines, footer: [...parentIndentLines, footerLine] }
   }
 
   if (variant === 'simple') {
@@ -51,23 +50,20 @@ export function getIndentLines ({
     }
   }
 
+  let nodeLine: IndentLineType = 'leaf'
+  let branchLine: IndentLineType = 'line'
+  if (isLastLeaf) {
+    nodeLine = 'last-leaf'
+    branchLine = 'none'
+  }
+
+  const leaf: IndentLineType[] = [...parentIndentLines, nodeLine]
+  if (leafLinks) leaf.push('leaf-link')
+
   return {
-    leaf: [
-      ...parentIndentLines,
-      isLastLeaf ? 'last-leaf' : 'leaf',
-      ...leafLinks ? ['leaf-link'] as IndentLineType[] : [],
-    ],
-    node: [
-      ...parentIndentLines,
-      isLastLeaf ? 'last-leaf' : 'leaf',
-    ],
-    children: [
-      ...parentIndentLines,
-      isLastLeaf ? 'none' : 'line',
-    ],
-    footer: [
-      ...parentIndentLines,
-      isLastLeaf ? 'none' : 'line',
-    ],
+    leaf,
+    node: [...parentIndentLines, nodeLine],
+    children: [...parentIndentLines, branchLine],
+    footer: [...parentIndentLines, branchLine],
   }
 }
