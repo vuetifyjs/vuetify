@@ -148,6 +148,7 @@ export function useGridSelection<T extends string | number> ({
   return {
     containerProps,
     containerEl,
+    highlightedId: virtualFocus.highlightedId,
     selectItem,
     focusItem,
     clear: virtualFocus.clear,
