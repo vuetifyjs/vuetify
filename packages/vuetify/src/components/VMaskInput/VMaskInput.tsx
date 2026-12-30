@@ -12,7 +12,7 @@ import { createMask, remask, toMaskOptions } from '@/composables/mask'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, nextTick, onBeforeMount, ref, toRef, watch } from 'vue'
+import { computed, nextTick, onBeforeMount, ref, shallowRef, toRef, watch } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
@@ -57,7 +57,12 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       },
     )
 
-    const text = toRef(() => String(model.value ?? ''))
+    // what the last edit left in the field, a segment is not padded while it is typed
+    const edited = shallowRef('')
+    const text = toRef(() => {
+      const value = String(model.value ?? '')
+      return mask.value?.format(edited.value) === value ? edited.value : value
+    })
     const engine = computed(() => mask.value?.resolve(text.value))
     const validationValue = toRef(() => !mask.value || returnMaskedValue.value
       ? model.value
@@ -92,6 +97,10 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       nextTick(() => inputElement.setSelectionRange(caret, caret))
     })
 
+    watch(isFocused, value => {
+      if (!value) edited.value = ''
+    })
+
     onBeforeMount(() => {
       if (props.returnMaskedValue) {
         emit('update:modelValue', model.value)
@@ -101,6 +110,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     function apply (inputElement: HTMLInputElement, next: MaskEditResult) {
       inputElement.value = next.value
       inputElement.setSelectionRange(next.caret, next.caret)
+      edited.value = next.value
       model.value = next.value
     }
 
@@ -170,7 +180,8 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       return (
         <VTextField
           { ...textFieldProps }
-          v-model={ model.value }
+          modelValue={ text.value }
+          onUpdate:modelValue={ (value: string) => model.value = value }
           focused={ isFocused.value }
           onUpdate:focused={ (value: boolean) => isFocused.value = value }
           ref={ vTextFieldRef }
