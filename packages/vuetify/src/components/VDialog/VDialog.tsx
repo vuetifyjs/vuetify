@@ -44,6 +44,7 @@ export const VDialog = genericComponent<OverlaySlots>()({
   emits: {
     'update:modelValue': (value: boolean) => true,
     'click:outside': (e: MouseEvent) => true,
+    keydown: (e: KeyboardEvent) => true,
     afterEnter: () => true,
     afterLeave: () => true,
   },
@@ -117,6 +118,7 @@ export const VDialog = genericComponent<OverlaySlots>()({
           onAfterEnter={ onAfterEnter }
           onAfterLeave={ onAfterLeave }
           onClick:outside={ e => emit('click:outside', e) }
+          onKeydown={ e => emit('keydown', e) }
           { ...scopeId }
         >
           {{
