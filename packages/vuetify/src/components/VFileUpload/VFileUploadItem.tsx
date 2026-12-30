@@ -6,6 +6,7 @@ import { makeVListItemProps, VListItem } from '@/components/VList/VListItem'
 
 // Composables
 import { injectNestedDefaults } from '@/composables/defaults'
+import { useLocale } from '@/composables/locale'
 
 // Utilities
 import { computed, ref, watchEffect } from 'vue'
@@ -48,6 +49,7 @@ export const VFileUploadItem = genericComponent<VFileUploadItemSlots>()({
   },
 
   setup (props, { emit, slots }) {
+    const { t } = useLocale()
     const btnDefaults = injectNestedDefaults<VBtn['$props']>('VBtn')
     const preview = ref()
     const base = computed(() => !isBoolean(props.showSize) ? props.showSize : undefined)
@@ -108,6 +110,7 @@ export const VFileUploadItem = genericComponent<VFileUploadItemSlots>()({
                   <>
                     { !slots.clear ? (
                       <VBtn
+                        aria-label={ t('$vuetify.input.clear', props.title ?? props.file?.name ?? '') }
                         icon="$clear"
                         density="comfortable"
                         variant={ btnDefaults.value?.variant ?? 'text' }
