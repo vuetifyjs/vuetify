@@ -5,6 +5,7 @@ import {
   copyTimestamp,
   createDayList,
   createIntervalList,
+  diffMinutes,
   findWeekday,
   getDayIdentifier,
   getEndOfMonth,
@@ -504,5 +505,16 @@ describe('VCalendar/util/timestamp', () => {
       expect(validateNumber(NaN)).toBe(false)
       expect(validateNumber('bad')).toBe(false)
     })
+  })
+
+  it.each([
+    ['2026-01-15 22:00', '2026-01-16 06:00', 8 * 60],
+    ['2026-01-31 22:00', '2026-02-01 06:00', 8 * 60],
+    ['2026-02-28 23:45', '2026-03-01 00:15', 30],
+    ['2026-04-30 23:45', '2026-05-01 00:15', 30],
+    ['2026-12-31 22:00', '2027-01-01 06:00', 8 * 60],
+    ['2026-03-01 00:00', '2027-03-01 00:00', 365 * 24 * 60],
+  ])('should count minutes from %s to %s', (start, end, expected) => {
+    expect(diffMinutes(parseTimestamp(start), parseTimestamp(end))).toBe(expected)
   })
 })

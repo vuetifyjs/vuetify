@@ -33,4 +33,23 @@ describe('VCalendar', () => {
     expect(calendar.value.scrollToTime('12:00')).toBe(true)
     expect(root.scrollTop).toBeGreaterThan(0)
   })
+
+  it('should keep the time of overnight events on its own line at the end of a month', () => {
+    render(() => (
+      <VCalendar
+        type="4day"
+        modelValue="2026-01-30"
+        events={[
+          { name: 'Night shift', start: '2026-01-30 22:00', end: '2026-01-31 06:00', timed: true },
+          { name: 'Night shift', start: '2026-01-31 22:00', end: '2026-02-01 06:00', timed: true },
+        ]}
+      />
+    ))
+
+    const summaries = screen.getAllByCSS('.v-event-timed .v-event-summary')
+    expect(summaries).toHaveLength(4)
+    for (const summary of summaries) {
+      expect(summary.querySelector('br')).not.toBeNull()
+    }
+  })
 })

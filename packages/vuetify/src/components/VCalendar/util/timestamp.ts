@@ -378,13 +378,9 @@ export function relativeDays (
 }
 
 export function diffMinutes (min: CalendarTimestamp, max: CalendarTimestamp) {
-  const Y = (max.year - min.year) * 525600
-  const M = (max.month - min.month) * 43800
-  const D = (max.day - min.day) * 1440
-  const h = (max.hour - min.hour) * 60
-  const m = (max.minute - min.minute)
+  const [start, end] = [min, max].map(({ year, month, day, hour, minute }) => Date.UTC(year, month - 1, day, hour, minute))
 
-  return Y + M + D + h + m
+  return (end - start) / 60000
 }
 
 export function findWeekday (timestamp: CalendarTimestamp, weekday: number,
