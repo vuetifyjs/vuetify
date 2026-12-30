@@ -166,6 +166,32 @@ describe('VDataTable', () => {
     expect(bodyRows.map(x => x.textContent)).toEqual(['hello'])
   })
 
+  it('should expose name and state of the expand buttons', async () => {
+    render(() => (
+      <VDataTable items={ DESSERT_ITEMS } headers={ DESSERT_HEADERS } itemValue="name" itemsPerPage={ 2 } showExpand />
+    ))
+
+    const buttons = screen.getAllByRole('button', { name: 'Open' })
+    expect(buttons).toHaveLength(2)
+    expect(buttons[0]).toHaveAttribute('aria-expanded', 'false')
+
+    await userEvent.click(buttons[0])
+    expect(buttons[0]).toHaveAttribute('aria-expanded', 'true')
+    expect(buttons[1]).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('should name group buttons after their group', async () => {
+    render(() => (
+      <VDataTable items={ DESSERT_ITEMS } headers={ DESSERT_HEADERS } groupBy={[{ key: 'group', order: 'asc' }]} />
+    ))
+
+    const button = screen.getByRole('button', { name: '2' })
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+
+    await userEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+  })
+
   it('should not emit click:row event when clicking select or expand', async () => {
     const onClick = vi.fn()
     render(() => (

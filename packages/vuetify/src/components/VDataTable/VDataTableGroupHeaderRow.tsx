@@ -12,7 +12,7 @@ import { IconValue } from '@/composables/icons'
 import { useLocale } from '@/composables/locale'
 
 // Utilities
-import { computed, toRef } from 'vue'
+import { computed, toDisplayString, toRef } from 'vue'
 import { genericComponent, propsFactory } from '@/util'
 
 // Types
@@ -68,10 +68,14 @@ export const VDataTableGroupHeaderRow = genericComponent<VDataTableGroupHeaderRo
       >
         { columns.value.map(column => {
           if (column.key === 'data-table-group') {
-            const icon = isGroupOpen(props.item) ? props.groupCollapseIcon : props.groupExpandIcon
-            const onClick = () => toggleGroup(props.item)
+            const isOpen = isGroupOpen(props.item)
+            const buttonProps = {
+              icon: isOpen ? props.groupCollapseIcon : props.groupExpandIcon,
+              onClick: () => toggleGroup(props.item),
+              'aria-expanded': isOpen,
+            }
 
-            return slots['data-table-group']?.({ item: props.item, count: rows.value.length, props: { icon, onClick } }) ?? (
+            return slots['data-table-group']?.({ item: props.item, count: rows.value.length, props: buttonProps }) ?? (
               <VDataTableColumn
                 class="v-data-table-group-header-row__column"
                 colspan={ colspan.value }
@@ -79,8 +83,8 @@ export const VDataTableGroupHeaderRow = genericComponent<VDataTableGroupHeaderRo
                 <VBtn
                   size="small"
                   variant="text"
-                  icon={ icon }
-                  onClick={ onClick }
+                  aria-label={ toDisplayString(props.item.value) }
+                  { ...buttonProps }
                 />
                 <span>{ props.item.value }</span>
                 <span>({ rows.value.length })</span>

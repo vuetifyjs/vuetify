@@ -182,6 +182,7 @@ export const VDataTableRow = genericComponent<new <T>(
                       ...slotProps,
                       props: {
                         icon: isRowExpanded.value ? props.collapseIcon : props.expandIcon,
+                        'aria-expanded': isRowExpanded.value,
                         size: 'small',
                         variant: 'text',
                         onClick: withModifiers(() => toggleExpand(item), ['stop']),
@@ -189,6 +190,8 @@ export const VDataTableRow = genericComponent<new <T>(
                     }) ?? (
                       <VBtn
                         icon={ isRowExpanded.value ? props.collapseIcon : props.expandIcon }
+                        aria-label={ t('$vuetify.open') }
+                        aria-expanded={ isRowExpanded.value }
                         size="small"
                         variant="text"
                         onClick={ withModifiers(() => toggleExpand(item), ['stop']) }
