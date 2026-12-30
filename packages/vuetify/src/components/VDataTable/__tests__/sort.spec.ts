@@ -241,6 +241,24 @@ describe('VDataTable - sorting', () => {
     ])
   })
 
+  it.each([
+    ['empty values', null, ''],
+    ['numeric strings', '1.5', '1.50'],
+    ['unicode forms', 'Caf\u00e9', 'Cafe\u0301'],
+  ])('should sort by the next column when %s are equal', (_, first, second) => {
+    const items = transformItems([
+      { value: first, number: 3 },
+      { value: second, number: 1 },
+      { value: first, number: 2 },
+    ])
+
+    const ascending = sortItems(items, [{ key: 'value', order: 'asc' }, { key: 'number', order: 'asc' }])
+    const descending = sortItems(items, [{ key: 'value', order: 'asc' }, { key: 'number', order: 'desc' }])
+
+    expect(ascending.map(i => i.raw.number)).toStrictEqual([1, 2, 3])
+    expect(descending.map(i => i.raw.number)).toStrictEqual([3, 2, 1])
+  })
+
   it('should sort dates, numeric strings and raw values', () => {
     const items = transformItems([
       { date: new Date(2024, 0, 10), number: '10', string: 'low' },
