@@ -17,7 +17,7 @@ import { LoaderSlot, makeLoaderProps, useLoader } from '@/composables/loader'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { provide, ref, shallowRef, toRef, watch } from 'vue'
+import { nextTick, provide, ref, shallowRef, toRef, watch } from 'vue'
 import { filterInputAttrs, genericComponent, isBoolean, isObject, isString, omit, propsFactory, useRender, wrapInArray } from '@/util'
 
 // Types
@@ -167,14 +167,23 @@ export const VFileUpload = genericComponent<VFileUploadSlots>()({
       inputRef.value?.click()
     }
 
-    function onClickRemove (index: number) {
+    async function onClickRemove (index: number) {
       if (!isInteractive.value) return
-      const newValue = model.value.filter((_, i) => i !== index)
-      model.value = newValue
+      model.value = model.value.filter((_, i) => i !== index)
 
-      if (newValue.length > 0 || !inputRef.value) return
+      await nextTick()
+      if (!inputRef.value) return
 
-      inputRef.value.value = ''
+      if (!model.value.length) {
+        inputRef.value.value = ''
+      } else if (typeof DataTransfer !== 'undefined' && model.value.every(file => file instanceof File)) {
+        // browsers skip the change event when a file that is still selected gets picked again
+        const dataTransfer = new DataTransfer()
+        for (const file of model.value) {
+          dataTransfer.items.add(file)
+        }
+        inputRef.value.files = dataTransfer.files
+      }
     }
 
     useRender(() => {
