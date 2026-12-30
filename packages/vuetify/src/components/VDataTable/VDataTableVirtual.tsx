@@ -121,6 +121,7 @@ export const VDataTableVirtual = genericComponent<new <T extends readonly any[],
     const { isSelected, select, selectAll, toggleSelect, someSelected, allSelected } = provideSelection(props, {
       allItems,
       currentPage: allItems,
+      displayedItems: flatItems,
     })
     const { expanded, isExpanded, toggleExpand } = provideExpanded(props)
 

@@ -136,7 +136,12 @@ export const VDataIterator = genericComponent<new <T> (
       select,
       selectAll,
       toggleSelect,
-    } = provideSelection(props, { allItems: items, filteredItems, currentPage: currentItemsWithoutGroups })
+    } = provideSelection(props, {
+      allItems: items,
+      filteredItems,
+      currentPage: currentItemsWithoutGroups,
+      displayedItems: currentItems,
+    })
     const { isExpanded, toggleExpand } = provideExpanded(props)
 
     useOptions({

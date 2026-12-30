@@ -284,6 +284,174 @@ describe('VDataTable', () => {
     expect(selectedRows()).toEqual([true, false, true])
   })
 
+  describe('selecting a range with shift + click', () => {
+    function renderTable (props: Record<string, unknown>) {
+      const selected = ref<string[]>([])
+      render(() => (
+        <VDataTable
+          v-model={ selected.value }
+          headers={ DESSERT_HEADERS }
+          items={ DESSERT_ITEMS }
+          itemValue="name"
+          showSelect
+          { ...props }
+        />
+      ))
+
+      async function clickRow (name: string, modifiers?: 'Shift'[]) {
+        const row = screen.getAllByCSS('tbody tr').find(row => row.textContent?.includes(name))!
+        await userEvent.click(row.querySelector('.v-selection-control input')!, { modifiers })
+      }
+
+      return { selected, clickRow }
+    }
+
+    it('should select the rows between the clicked ones in a grouped table', async () => {
+      const { selected, clickRow } = renderTable({ groupBy: [{ key: 'group', order: 'asc' }], openAll: true })
+
+      await clickRow('Cupcake')
+      await clickRow('Ice cream sandwich', ['Shift'])
+
+      expect(selected.value).toEqual(['Cupcake', 'Lollipop', 'Ice cream sandwich'])
+    })
+
+    it('should start from the same row after sorting', async () => {
+      const { selected, clickRow } = renderTable({ itemsPerPage: 5 })
+
+      await clickRow('Eclair')
+      await userEvent.click(screen.getByText('Fat (g)'))
+      await clickRow('Lollipop', ['Shift'])
+
+      expect(selected.value).toEqual(['Eclair', 'Lollipop'])
+    })
+
+    it('should select a single row when the first one is on another page', async () => {
+      const { selected, clickRow } = renderTable({ itemsPerPage: 5 })
+
+      await clickRow('Frozen Yogurt')
+      await userEvent.click(screen.getByCSS('.v-btn[aria-label="Next page"]'))
+      await clickRow('Honeycomb', ['Shift'])
+      expect(selected.value).toEqual(['Frozen Yogurt', 'Honeycomb'])
+
+      await clickRow('KitKat', ['Shift'])
+      expect(selected.value).toEqual(['Frozen Yogurt', 'Honeycomb', 'Donut', 'KitKat'])
+    })
+
+    it('should not reach rows of the same group on another page', async () => {
+      const { selected, clickRow } = renderTable({
+        groupBy: [{ key: 'group', order: 'asc' }],
+        itemsPerPage: 7,
+        openAll: true,
+        pageBy: 'any',
+      })
+
+      await clickRow('Eclair')
+      await userEvent.click(screen.getByCSS('.v-btn[aria-label="Next page"]'))
+      await clickRow('Lollipop')
+      await userEvent.click(screen.getByCSS('.v-btn[aria-label="Previous page"]'))
+      await clickRow('Frozen Yogurt', ['Shift'])
+
+      expect(selected.value).toEqual(['Eclair', 'Lollipop', 'Frozen Yogurt'])
+    })
+
+    it('should skip rows inside a collapsed group', async () => {
+      const { selected, clickRow } = renderTable({
+        groupBy: [{ key: 'group', order: 'asc' }],
+        openAll: true,
+      })
+
+      await clickRow('KitKat')
+      await userEvent.click(screen.getAllByCSS('.v-data-table-group-header-row .v-btn')[1])
+      await clickRow('Ice cream sandwich', ['Shift'])
+
+      expect(selected.value).toEqual(['KitKat', 'Ice cream sandwich'])
+    })
+
+    it('should select upwards and skip rows that are not selectable', async () => {
+      const { selected, clickRow } = renderTable({ itemSelectable: (item: any) => item.name !== 'Cupcake' })
+
+      await clickRow('Gingerbread')
+      await clickRow('Ice cream sandwich', ['Shift'])
+
+      expect(selected.value).toEqual(['Gingerbread', 'Ice cream sandwich', 'Eclair'])
+    })
+
+    it('should keep the first row when return-object items are recreated', async () => {
+      const items = shallowRef(DESSERT_ITEMS)
+      const selected = shallowRef<any[]>([])
+      render(() => (
+        <VDataTable
+          v-model={ selected.value }
+          headers={ DESSERT_HEADERS }
+          items={ items.value }
+          returnObject
+          showSelect
+        />
+      ))
+      const checkboxes = () => screen.getAllByCSS('tbody .v-selection-control input')
+
+      await userEvent.click(checkboxes()[1])
+      items.value = DESSERT_ITEMS.map(item => ({ ...item }))
+      await nextTick()
+      await userEvent.click(checkboxes()[3], { modifiers: ['Shift'] })
+
+      expect(selected.value).toEqual(DESSERT_ITEMS.slice(1, 4))
+    })
+
+    it('should not select a clicked row that is not selectable', async () => {
+      const { selected } = renderTable({
+        itemSelectable: (item: any) => item.name !== 'Cupcake',
+        'onClick:row': (e: MouseEvent, { internalItem, index, toggleSelect }: any) => toggleSelect(internalItem, index, e),
+      })
+
+      await userEvent.click(screen.getByText('Ice cream sandwich'))
+      await userEvent.click(screen.getByText('Cupcake'), { modifiers: ['Shift'] })
+      expect(selected.value).toEqual(['Ice cream sandwich', 'Eclair'])
+
+      await userEvent.click(screen.getByText('Gingerbread'), { modifiers: ['Shift'] })
+      expect(selected.value).toEqual(['Ice cream sandwich', 'Eclair', 'Gingerbread'])
+    })
+
+    it('should ignore summary rows with the same value as an item', async () => {
+      const selected = ref<number[]>([])
+      render(() => (
+        <VDataTable
+          v-model={ selected.value }
+          headers={[{ title: 'Name', key: 'name' }]}
+          items={[10, 11, 1, 2, 3].map(id => ({ id, name: `Item ${id}`, group: id >= 10 ? 1 : 2 }))}
+          groupBy={[{ key: 'group' }]}
+          openAll
+          showSelect
+        >
+          {{ 'group-summary': () => <tr class="summary"><td colspan={ 2 }>Summary</td></tr> }}
+        </VDataTable>
+      ))
+      const checkboxes = screen.getAllByCSS('tbody .v-data-table__tr .v-selection-control input')
+
+      await userEvent.click(checkboxes[2])
+      await userEvent.click(checkboxes[4], { modifiers: ['Shift'] })
+      expect(selected.value).toEqual([1, 2, 3])
+
+      await userEvent.click(checkboxes[0], { modifiers: ['Shift'] })
+      expect(selected.value).toEqual([1, 2, 3, 10, 11])
+    })
+
+    it('should deselect the range when the clicked row is selected', async () => {
+      const { selected, clickRow } = renderTable({
+        groupBy: [{ key: 'group', order: 'asc' }],
+        openAll: true,
+      })
+      selected.value = DESSERT_ITEMS.map(item => item.name)
+      await nextTick()
+
+      await clickRow('Eclair')
+      await clickRow('Lollipop', ['Shift'])
+
+      expect(selected.value).toHaveLength(7)
+      expect(selected.value).not.toContain('Cupcake')
+    })
+  })
+
   it('should re-render only the rows whose selection or expansion changed', async () => {
     const renders: Record<string, number> = {}
     render(() => (

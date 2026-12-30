@@ -99,6 +99,7 @@ export const VDataTableServer = genericComponent<new <T extends readonly any[], 
     const { isSelected, select, selectAll, toggleSelect, someSelected, allSelected } = provideSelection(props, {
       allItems: items,
       currentPage: items,
+      displayedItems: flatItems,
     })
 
     const { isExpanded, toggleExpand } = provideExpanded(props)

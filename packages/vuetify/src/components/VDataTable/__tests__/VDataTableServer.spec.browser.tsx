@@ -279,4 +279,26 @@ describe('VDataTableServer', () => {
       { page: 1, itemsPerPage: 2, sortBy: [], groupBy: [], search: 'frozen' },
     ])
   })
+
+  it('should select a range in the displayed order of a grouped table', async () => {
+    const selected = ref<string[]>([])
+    render(() => (
+      <VDataTableServer
+        v-model={ selected.value }
+        headers={ DESSERT_HEADERS }
+        items={ DESSERT_ITEMS.slice(0, 6).map((item, index) => ({ ...item, group: index % 2 })) }
+        itemsLength={ 6 }
+        itemValue="name"
+        groupBy={[{ key: 'group' }]}
+        openAll
+        showSelect
+      />
+    ))
+
+    const checkboxes = screen.getAllByCSS('tbody .v-data-table__tr .v-selection-control input')
+    await userEvent.click(checkboxes[1])
+    await userEvent.click(checkboxes[3], { modifiers: ['Shift'] })
+
+    expect(selected.value).toEqual(['Eclair', 'Gingerbread', 'Ice cream sandwich'])
+  })
 })
