@@ -23,8 +23,13 @@
       visibility: hidden
 
 @include tools.layer('overrides')
-  [data-v-dragging]
-    @include tools.elevation($drag-elevation)
+  .v-card,
+  .v-chip,
+  .v-list-item,
+  .v-sheet,
+  .v-toolbar
+    &[data-v-dragging]
+      @include tools.elevation($drag-elevation)
 
 @media (forced-colors: active)
   [data-v-dragging]

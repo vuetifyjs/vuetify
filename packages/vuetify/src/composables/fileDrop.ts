@@ -48,22 +48,25 @@ export function useFileDrop () {
   }
 }
 
-function traverseFileTree (item: FileSystemEntry, path = ''): Promise<FileSelection[]> {
-  return new Promise<FileSelection[]>((resolve, reject) => {
-    if (item.isFile) {
-      const fileEntry = item as FileSystemFileEntry
-      fileEntry.file((file: File) => resolve([{ file, path }]), reject)
-    } else if (item.isDirectory) {
-      const directoryReader = (item as FileSystemDirectoryEntry).createReader()
-      directoryReader.readEntries(async entries => {
-        const files = [] as FileSelection[]
-        for (const entry of entries) {
-          files.push(...(await traverseFileTree(entry, appendIfDirectory(path, entry))))
-        }
-        resolve(files)
-      })
-    }
-  })
+async function traverseFileTree (item: FileSystemEntry, path = ''): Promise<FileSelection[]> {
+  const files = [] as FileSelection[]
+  if (item.isFile) {
+    const file = await new Promise<File>((resolve, reject) => {
+      (item as FileSystemFileEntry).file(resolve, reject)
+    })
+    files.push({ file, path })
+  } else if (item.isDirectory) {
+    const directoryReader = (item as FileSystemDirectoryEntry).createReader()
+    let entries: FileSystemEntry[]
+    do {
+      // Chromium returns at most 100 entries per call, an empty batch marks the end
+      entries = await new Promise((resolve, reject) => directoryReader.readEntries(resolve, reject))
+      for (const entry of entries) {
+        files.push(...(await traverseFileTree(entry, appendIfDirectory(path, entry))))
+      }
+    } while (entries.length)
+  }
+  return files
 }
 
 function appendIfDirectory (path: string, item: FileSystemEntry) {

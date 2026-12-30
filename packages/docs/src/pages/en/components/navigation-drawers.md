@@ -65,13 +65,13 @@ The **expand-on-hover** prop does not alter the content area of **v-main**. To h
 
 #### Bottom drawer
 
-Using the **bottom** prop, we are able to relocate our drawer on mobile devices to come from the bottom of the screen. This is an alternative style and only activates once the **mobile-breakpoint** is met.
+Switch **location** on mobile devices to open the drawer from the bottom of the screen.
 
 <ExamplesExample file="v-navigation-drawer/prop-bottom-drawer" />
 
 #### Expand on hover
 
-Places the component in **rail** mode and expands once hovered. This **does not** alter the content area of **v-main**. The width can be controlled with the **rail-width** property.
+Expands a **rail** drawer once hovered. This **does not** alter the content area of **v-main**. The collapsed width can be controlled with the **rail-width** property.
 
 <ExamplesExample file="v-navigation-drawer/prop-expand-on-hover" />
 
@@ -89,7 +89,7 @@ When using the **rail** prop, the drawer will shrink (default 56px) and hide eve
 
 #### Floating
 
-By default, a navigation drawer has a 1px right border that separates it from content. In this example we want to detach the drawer from the left side and let it float on its own. The **floating** property removes the right border (or left if using **position** prop).
+By default, a navigation drawer has a 1px right border that separates it from content. In this example we want to detach the drawer from the left side and let it float on its own. The **floating** property removes the right border (or the left one with **location** set to `end`).
 
 <ExamplesExample file="v-navigation-drawer/prop-permanent-and-floating" />
 

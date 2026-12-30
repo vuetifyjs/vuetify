@@ -171,6 +171,9 @@ export function useVirtualFocus (
 
   function onKeydown (e: KeyboardEvent) {
     const cols = toValue(_columns)
+    if (e.altKey || e.metaKey) return
+    if (e.ctrlKey && !(cols && ['Home', 'End'].includes(e.key))) return
+
     const rtl = isRtl(e)
 
     if (cols) {

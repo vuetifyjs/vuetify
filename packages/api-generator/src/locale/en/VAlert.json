@@ -21,7 +21,7 @@
   },
   "slots": {
     "append": "Slot for icon at end of alert.",
-    "close": "Slot for icon used in **dismissible** prop.",
+    "close": "Slot for icon used in **closable** prop.",
     "prepend": "Slot for icon at beginning of alert."
   }
 }

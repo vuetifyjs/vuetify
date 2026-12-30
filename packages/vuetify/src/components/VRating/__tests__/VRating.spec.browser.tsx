@@ -1,6 +1,7 @@
 // Components
 import { VRating } from '../VRating'
 import { VBtn } from '@/components/VBtn'
+import { VLocaleProvider } from '@/components/VLocaleProvider'
 
 // Utilities
 import { click, render, screen, showcase, userEvent } from '@test'
@@ -167,6 +168,29 @@ describe('VRating', () => {
 
     await userEvent.keyboard('{ArrowLeft}')
     expect(model.value).toBe(2)
+  })
+
+  it.each([
+    { rtl: false, increase: '{ArrowRight}', decrease: '{ArrowLeft}' },
+    { rtl: true, increase: '{ArrowLeft}', decrease: '{ArrowRight}' },
+  ])('should change value in the visual direction (rtl: $rtl)', async ({ rtl, increase, decrease }) => {
+    const model = ref(2)
+    render(() => (
+      <VLocaleProvider rtl={ rtl }>
+        <VRating v-model={ model.value } />
+      </VLocaleProvider>
+    ))
+
+    const buttons = screen.getAllByCSS('.v-rating__item .v-btn')
+
+    await userEvent.tab()
+    await userEvent.keyboard(increase)
+    expect(model.value).toBe(3)
+    expect(buttons[2]).toHaveFocus()
+
+    await userEvent.keyboard(`${decrease}${decrease}`)
+    expect(model.value).toBe(1)
+    expect(buttons[0]).toHaveFocus()
   })
 
   showcase({ stories })

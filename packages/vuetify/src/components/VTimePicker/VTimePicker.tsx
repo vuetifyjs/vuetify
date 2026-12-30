@@ -175,7 +175,7 @@ export const VTimePicker = genericComponent<VTimePickerSlots>()({
     }
 
     function onClockKeydown (e: KeyboardEvent) {
-      if (props.disabled) return
+      if (props.disabled || e.altKey || e.ctrlKey || e.metaKey) return
       if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault()
         const modes: VTimePickerViewMode[] = ['hour', 'minute', ...(props.useSeconds ? ['second' as const] : [])]

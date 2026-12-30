@@ -320,7 +320,8 @@ export const VList = genericComponent<new <S, A, O, T extends readonly any[]>(
       const target = e.target as HTMLElement
 
       if (!contentRef.value ||
-        (target.tagName === 'INPUT' && ['Home', 'End'].includes(e.key)) ||
+        e.altKey || e.ctrlKey || e.metaKey ||
+        (target.tagName === 'INPUT' && (e.shiftKey || ['Home', 'End'].includes(e.key))) ||
         target.tagName === 'TEXTAREA') {
         return
       }

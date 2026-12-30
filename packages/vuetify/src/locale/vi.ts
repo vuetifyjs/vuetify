@@ -24,7 +24,7 @@ export default {
       selectAll: 'Chọn tất cả',
       selectGroup: 'Chọn nhóm',
     },
-    sortBy: 'Sắp xếp',
+    sortBy: 'Sắp xếp theo',
   },
   dataFooter: {
     itemsPerPageText: 'Số mục mỗi trang:',
@@ -80,7 +80,7 @@ export default {
     prev: 'Ảnh trước',
     next: 'Ảnh tiếp theo',
     ariaLabel: {
-      delimiter: 'Carousel slide {0} trên {1}',
+      delimiter: 'Ảnh {0} trên {1}',
     },
   },
   calendar: {
@@ -190,7 +190,7 @@ export default {
   media: {
     play: 'Phát',
     pause: 'Tạm dừng',
-    seek: 'Tìm kiếm',
+    seek: 'Tua',
     volume: 'Âm lượng',
     mute: 'Tắt tiếng',
     unmute: 'Bật tiếng',

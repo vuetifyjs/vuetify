@@ -147,18 +147,6 @@
     "team": "core",
     "joined": "Nov 2024"
   },
-  "Spatlani": {
-    "name": "Shubham Patlani",
-    "team": "core",
-    "discord": "spatlani",
-    "focus": ["[vuetifyjs/*](https://github.com/vuetifyjs)"],
-    "languages": ["English", "Hindi", "Punjabi"],
-    "linkedin": "spatlani",
-    "github": "spatlani",
-    "avatar": "https://avatars.githubusercontent.com/u/11574195",
-    "location": "Delhi, India",
-    "joined": "March 2025"
-  },
   "Haviles04": {
     "name": "Henry Aviles",
     "team": "core",
@@ -168,22 +156,6 @@
     "languages": ["English"],
     "joined": "March 2025",
     "location": "Huntington, NY, USA"
-  },
-  "ikushum": {
-    "name": "Ishan Subedi",
-    "team": "core",
-    "focus": [
-      "[vuetifyjs/*](https://github.com/vuetifyjs)"
-    ],
-    "languages": [
-      "Nepali",
-      "English"
-    ],
-    "discord": "ikushum",
-    "linkedin": "ikushum",
-    "joined": "March 2025",
-    "location": "Kathmandu, Nepal",
-    "avatar": "https://avatars.githubusercontent.com/u/17315781"
   },
   "AndreyYolkin": {
     "name": "Andrei Elkin",
@@ -202,39 +174,6 @@
     "location": "Kraków, Poland",
     "linkedin": "yolkin",
     "joined": "March 2025"
-  },
-  "jcjp": {
-    "name": "JC Puno",
-    "team": "core",
-    "discord": "psi#8085",
-    "focus": [
-      "[vuetifyjs](https://github.com/vuetifyjs)",
-      "[Nuxt](https://github.com/vuetifyjs/nuxt-module)"
-    ],
-    "languages": [
-      "Tagalog / Filipino",
-      "English"
-    ],
-    "location": "Manila, Philipines",
-    "joined": "March 2025"
-  },
-  "oumoussa98": {
-    "name": "Abdelouahed Oumoussa",
-    "team": "core",
-    "discord": "oumoussa",
-    "twitter": "oumoussa_",
-    "github": "oumoussa98",
-    "linkedin": "aoumoussa",
-    "avatar": "https://gravatar.com/avatar/7d1a8ba680ab9d49bd9cdaeff05d0e76",
-    "focus": [
-      "[vuetifyjs/*](https://github.com/vuetifyjs)"
-    ],
-    "languages": [
-      "Arabic",
-      "English"
-    ],
-    "joined": "March 2025",
-    "location": "Casablanca, Morocco"
   },
   "yuwu9145": {
     "discord": "yuwu9145",

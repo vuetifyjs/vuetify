@@ -130,6 +130,7 @@ export function useGridSelection<T extends string | number> ({
     }
 
     const direction = keyToDirection(e.key)
+    if (direction && (e.altKey || e.ctrlKey || e.metaKey)) return
     if (direction && onNavigation?.(direction, e, virtualFocus.highlightedId.value as T | undefined)) return
 
     virtualFocus.onKeydown(e)
