@@ -258,8 +258,12 @@ export function useGroupedItems <T extends GroupableItem> (
 
   const flatItems = computed(() => {
     if (!groupBy.value.length) return toValue(items)
-    return flattenItems(groups.value, isOpen, toValue(hasSummary))
+    return flattenGroups(groups.value)
   })
 
-  return { groups, flatItems }
+  function flattenGroups (groups: readonly Group<T>[]) {
+    return flattenItems(groups, isOpen, toValue(hasSummary))
+  }
+
+  return { groups, flatItems, flattenGroups }
 }

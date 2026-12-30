@@ -217,4 +217,40 @@ describe('VDataTable group-by', () => {
 
     await expect.poll(() => opened.value).toStrictEqual(['category:Dairy'])
   })
+
+  it.each([
+    ['first', [{ name: 'Water' }, { name: 'Ice' }, ...DESSERT_ITEMS], [
+      ['Water', 'Ice', 'Dairy(2)'],
+      ['Pastry(2)', 'Cookie(1)'],
+      ['Candy(1)'],
+    ]],
+    ['second', [...DESSERT_ITEMS.slice(0, 2), { name: 'Water' }, { name: 'Ice' }, ...DESSERT_ITEMS.slice(2)], [
+      ['Dairy(2)', 'Water', 'Ice'],
+      ['Pastry(2)', 'Cookie(1)'],
+      ['Candy(1)'],
+    ]],
+    ['last', [...DESSERT_ITEMS, { name: 'Water' }, { name: 'Ice' }], [
+      ['Dairy(2)', 'Pastry(2)'],
+      ['Cookie(1)', 'Candy(1)'],
+      ['Water', 'Ice'],
+    ]],
+  ])('should paginate by group when items without a group come %s', async (_, items, pages) => {
+    const page = ref(1)
+
+    render(() => (
+      <VDataTable
+        items={ items }
+        headers={ DESSERT_HEADERS }
+        groupBy={[{ key: 'category' }]}
+        pageBy="auto"
+        itemsPerPage={ 2 }
+        page={ page.value }
+      />
+    ))
+
+    for (const [index, rows] of pages.entries()) {
+      page.value = index + 1
+      await expect.poll(() => screen.queryAllByCSS('tbody tr').map(row => row.textContent)).toStrictEqual(rows)
+    }
+  })
 })

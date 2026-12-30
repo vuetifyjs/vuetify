@@ -154,6 +154,7 @@ export function usePaginatedGroups <T extends GroupableItem> (options: {
   group: (items: MaybeRefOrGetter<readonly T[]>) => {
     flatItems: ComputedRef<readonly (T | Group<T> | GroupSummary<T>)[]>
     groups: ComputedRef<readonly Group<T>[]>
+    flattenGroups: (groups: readonly Group<T>[]) => readonly (T | Group<T> | GroupSummary<T>)[]
   }
 }) {
   const { sortedItems, paginate, group } = options
@@ -174,17 +175,9 @@ export function usePaginatedGroups <T extends GroupableItem> (options: {
   }
 
   if (pageBy === 'group') {
-    const { flatItems, groups } = group(sortedItems)
+    const { groups, flattenGroups } = group(sortedItems)
     const { paginatedItems: paginatedGroups, pageCount, setItemsPerPage, prevPage, nextPage, setPage } = paginate(groups)
-    const paginatedItemsWithGroups = computed(() => {
-      if (!paginatedGroups.value.length) return []
-      const firstGroupId = paginatedGroups.value.at(0)!.id
-      const lastGroupId = paginatedGroups.value.at(-1)!.id
-      const start = flatItems.value.findIndex(item => item.type === 'group' && item.id === firstGroupId)
-      const lastGroupIndex = flatItems.value.findIndex(item => item.type === 'group' && item.id === lastGroupId)
-      const stop = flatItems.value.findIndex((item, i) => i > lastGroupIndex && item.type === 'group' && item.depth === 0)
-      return flatItems.value.slice(start, stop === -1 ? undefined : stop)
-    })
+    const paginatedItemsWithGroups = computed(() => flattenGroups(paginatedGroups.value))
 
     return {
       pageCount,
