@@ -213,6 +213,7 @@ export const VAutocomplete = genericComponent<new <
 
     const {
       listEvents,
+      listStyles,
       onActivatorKeydown,
       setPendingFocus,
       flushPendingFocus,
@@ -662,6 +663,7 @@ export const VAutocomplete = genericComponent<new <
                         key="autocomplete-list"
                         ref={ listRef }
                         class="v-list--navigable"
+                        style={ listStyles.value }
                         segmented={ false }
                         filterable
                         selected={ selectedValues.value }

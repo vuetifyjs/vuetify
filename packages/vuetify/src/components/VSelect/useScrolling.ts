@@ -1,5 +1,8 @@
+// Composables
+import { useResizeObserver } from '@/composables/resizeObserver'
+
 // Utilities
-import { shallowRef, toValue, watch } from 'vue'
+import { shallowRef, toRef, toValue, watch } from 'vue'
 import { focusableChildren, getActiveElement } from '@/util'
 
 // Types
@@ -39,9 +42,19 @@ export function useScrolling (
   } = {},
 ) {
   const isScrolling = shallowRef(false)
+  const hasOverflow = shallowRef(false)
   let scrollTimeout: number
   let focusToken = 0
   let pendingOpenStep: 1 | -1 | null = null
+
+  useResizeObserver(getListEl, ([{ target }]) => {
+    hasOverflow.value = target.scrollHeight > target.clientHeight
+  })
+
+  // Without the check, Chrome would also stop the page over lists that have nothing to scroll
+  const listStyles = toRef(() => ({
+    overscrollBehaviorY: hasOverflow.value ? 'contain' as const : undefined,
+  }))
 
   function onListScroll (e: Event) {
     cancelAnimationFrame(scrollTimeout)
@@ -272,6 +285,7 @@ export function useScrolling (
       onKeydownCapture: onListKeydownCapture,
       onKeydown: onListKeydown,
     } as Record<string, Function>, // typescript doesn't know about vue's event merging
+    listStyles,
     focusItem,
     focusFirstItem,
     focusLastItem,
