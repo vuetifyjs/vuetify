@@ -103,7 +103,7 @@ export const VInfiniteScroll = genericComponent<VInfiniteScrollSlots>()({
     const startStatus = shallowRef<InfiniteScrollStatus>('ok')
     const endStatus = shallowRef<InfiniteScrollStatus>('ok')
     const margin = computed(() => convertToUnit(props.margin))
-    const isIntersecting = shallowRef(false)
+    const isIntersecting = { start: false, end: false, both: false }
 
     function setScrollAmount (amount: number) {
       if (!rootEl.value) return
@@ -160,14 +160,14 @@ export const VInfiniteScroll = genericComponent<VInfiniteScrollSlots>()({
 
     let previousScrollSize = 0
     function handleIntersect (side: InfiniteScrollSide, _isIntersecting: boolean) {
-      isIntersecting.value = _isIntersecting
-      if (isIntersecting.value) {
+      isIntersecting[side] = _isIntersecting
+      if (_isIntersecting) {
         intersecting(side)
       }
     }
 
     function intersecting (side: InfiniteScrollSide) {
-      if (props.mode !== 'manual' && !isIntersecting.value) return
+      if (props.mode !== 'manual' && !isIntersecting[side]) return
 
       const status = getStatus(side)
       if (!rootEl.value || ['empty', 'loading'].includes(status)) return
@@ -179,6 +179,9 @@ export const VInfiniteScroll = genericComponent<VInfiniteScrollSlots>()({
         setStatus(side, status)
 
         nextTick(() => {
+          // Items added at the end must not count as growth of a start that is still loading
+          if (side === 'end') previousScrollSize = getScrollSize()
+
           if (status === 'empty' || status === 'error') return
 
           if (status === 'ok' && side === 'start') {
