@@ -82,7 +82,7 @@ export function createRules (options: RulesOptions | undefined, locale: LocaleIn
       return (v: any) => (v && v.length > 0) || t(err || '$vuetify.rules.notEmpty')
     },
     pattern: (pattern: RegExp, err?: string) => {
-      return (v: any) => (!v || pattern.test(v) || t(err || '$vuetify.rules.pattern'))
+      return (v: any) => (!v || new RegExp(pattern).test(v) || t(err || '$vuetify.rules.pattern'))
     },
 
     ...options?.aliases,
