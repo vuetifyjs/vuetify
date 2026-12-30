@@ -253,4 +253,33 @@ describe('VDataTableVirtual', () => {
     window.removeEventListener('unhandledrejection', onError)
     expect(errors).toEqual([])
   })
+
+  it('should select a range across groups after scrolling', async () => {
+    const items = Array.from({ length: 60 }, (_, i) => ({ id: i, name: `Item ${i}`, group: Math.floor(i / 10) }))
+    const selected = ref<number[]>([])
+    render(() => (
+      <VDataTableVirtual
+        v-model={ selected.value }
+        items={ items }
+        headers={ VIRTUAL_HEADERS }
+        groupBy={[{ key: 'group' }]}
+        openAll
+        height={ 400 }
+        itemHeight={ 48 }
+        showSelect
+      />
+    ))
+
+    async function clickRow (name: string, modifiers?: 'Shift'[]) {
+      const row = () => screen.queryAllByCSS('tbody tr').find(row => row.textContent?.trim().endsWith(name))
+      await expect.poll(row).toBeTruthy()
+      await userEvent.click(row()!.querySelector('.v-selection-control input')!, { modifiers })
+    }
+
+    await clickRow('Item 2')
+    await scroll({ top: 19 * 48 }, screen.getByCSS('.v-table__wrapper'))
+    await clickRow('Item 21', ['Shift'])
+
+    expect(selected.value).toEqual(Array.from({ length: 20 }, (_, i) => i + 2))
+  })
 })

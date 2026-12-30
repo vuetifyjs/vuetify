@@ -1,5 +1,6 @@
 // Utilities
-import { render, screen } from '@test'
+import { render, screen, userEvent } from '@test'
+import { ref } from 'vue'
 import { VDataIterator } from '../VDataIterator'
 
 const DESSERT_ITEMS = [
@@ -38,5 +39,31 @@ describe('VDataIterator', () => {
     expect(listItems).toHaveLength(5)
     await expect.element(listItems[0]).toHaveTextContent('Frozen Yogurt - 159 calories')
     await expect.element(listItems[4]).toHaveTextContent('Gingerbread - 356 calories')
+  })
+
+  it('should select a range with shift + click on the displayed page only', async () => {
+    const page = ref(1)
+    const selected = ref<string[]>([])
+    render(() => (
+      <VDataIterator
+        v-model={ selected.value }
+        page={ page.value }
+        items={ DESSERT_ITEMS }
+        itemValue="name"
+        itemsPerPage={ 5 }
+      >
+        { ({ groupedItems, toggleSelect }) => groupedItems.map((item: any) => (
+          <button onClick={ (e: MouseEvent) => toggleSelect(item, undefined, e) }>{ item.value }</button>
+        ))}
+      </VDataIterator>
+    ))
+
+    await userEvent.click(screen.getByText('Ice cream sandwich'))
+    await userEvent.click(screen.getByText('Cupcake'), { modifiers: ['Shift'] })
+    expect(selected.value).toEqual(['Ice cream sandwich', 'Eclair', 'Cupcake'])
+
+    page.value = 2
+    await userEvent.click(await screen.findByText('Honeycomb'), { modifiers: ['Shift'] })
+    expect(selected.value).toEqual(['Ice cream sandwich', 'Eclair', 'Cupcake', 'Honeycomb'])
   })
 })

@@ -7,6 +7,7 @@ import { deepEqual, isObject, isPrimitive, propsFactory, wrapInArray } from '@/u
 
 // Types
 import type { InjectionKey, MaybeRefOrGetter, PropType, Ref } from 'vue'
+import type { Group, GroupSummary } from './group.types'
 import type { DataTableItemProps } from './items'
 import type { SelectableItem } from './select.types'
 import type { EventProp, ValueComparator } from '@/util'
@@ -104,10 +105,11 @@ export const VDataTableSelectionSymbol: InjectionKey<ReturnType<typeof provideSe
 
 export function provideSelection (
   props: SelectionProps,
-  { allItems, filteredItems = allItems, currentPage }: {
+  { allItems, filteredItems = allItems, currentPage, displayedItems }: {
     allItems: Ref<SelectableItem[]>
     filteredItems?: MaybeRefOrGetter<readonly SelectableItem[]>
     currentPage: MaybeRefOrGetter<readonly SelectableItem[]>
+    displayedItems: MaybeRefOrGetter<readonly (SelectableItem & { type: 'item' } | Group | GroupSummary)[]>
   }
 ) {
   const selected = useProxiedModel(props, 'modelValue', props.modelValue, v => {
@@ -160,7 +162,7 @@ export function provideSelection (
     }
   })
 
-  const lastSelectedIndex = shallowRef<number | null>(null)
+  const lastSelected = shallowRef<SelectableItem | null>(null)
 
   function isSelected (items: SelectableItem | SelectableItem[]) {
     return wrapInArray(items).every(item => selected.value.has(item.value))
@@ -180,21 +182,29 @@ export function provideSelection (
     selected.value = newSelected
   }
 
-  function toggleSelect (item: SelectableItem, index?: number, event?: MouseEvent) {
-    const items = []
-    const pageItems = toValue(currentPage)
-    index = index ?? pageItems.findIndex(i => i.value === item.value)
+  function findRow (rows: SelectableItem[], { value }: SelectableItem) {
+    const index = rows.findIndex(row => row.value === value)
+    if (index >= 0) return index
 
-    if (props.selectStrategy !== 'single' && event?.shiftKey && lastSelectedIndex.value !== null) {
-      const [start, end] = [lastSelectedIndex.value, index].sort((a, b) => a - b)
+    const isSame = props.valueComparator ?? deepEqual
+    return rows.findIndex(row => isSame(value, row.value))
+  }
 
-      items.push(...pageItems.slice(start, end + 1).filter(item => item.selectable))
-    } else {
-      items.push(item)
-      lastSelectedIndex.value = index
+  function toggleSelect (item: SelectableItem, _index?: number, event?: MouseEvent) {
+    const value = !isSelected([item])
+
+    if (props.selectStrategy !== 'single' && event?.shiftKey && lastSelected.value) {
+      const rows = toValue(displayedItems).filter(row => row.type === 'item')
+      const [start, end] = [findRow(rows, lastSelected.value), findRow(rows, item)].sort((a, b) => a - b)
+
+      if (start >= 0) {
+        select(rows.slice(start, end + 1).filter(row => row.selectable), value)
+        return
+      }
     }
 
-    select(items, !isSelected([item]))
+    lastSelected.value = item
+    select([item], value)
   }
 
   function selectAll (value: boolean) {
@@ -229,7 +239,6 @@ export function provideSelection (
     someSelected,
     allSelected,
     showSelectAll,
-    lastSelectedIndex,
     selectStrategy,
   }
 
