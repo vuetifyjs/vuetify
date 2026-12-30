@@ -12,7 +12,7 @@ import { VMenu } from '@/components/VMenu'
 import { VTextField } from '@/components/VTextField'
 
 // Utilities
-import { commands, render, screen, showcase, userEvent, wait, waitForClickable } from '@test'
+import { commands, page, render, screen, showcase, userEvent, wait, waitForClickable } from '@test'
 import { getAllByRole, waitFor } from '@testing-library/vue'
 import { cloneVNode, computed, nextTick, ref } from 'vue'
 
@@ -1874,6 +1874,44 @@ describe('VSelect', () => {
 
       await userEvent.click(screen.getByCSS('.v-field__clearable'))
       expect(removed).toHaveBeenCalledTimes(2)
+    })
+  })
+
+  describe.each([
+    ['VSelect', VSelect],
+    ['VAutocomplete', VAutocomplete],
+    ['VCombobox', VCombobox],
+  ])('%s list scrolling', (_, Component: any) => {
+    async function openList (length: number) {
+      render(() => (
+        <div style="height: 3000px">
+          <Component items={ Array.from({ length }, (_, index) => `Item ${index}`) } />
+        </div>
+      ))
+
+      await userEvent.click(screen.getByCSS('.v-field'))
+      await commands.waitStable('.v-list')
+      return page.getByRole('listbox')
+    }
+
+    it('should not scroll the page when the list reaches its end', async () => {
+      const list = await openList(30)
+      list.element().scrollTo(0, list.element().scrollHeight)
+      await userEvent.hover(list)
+      const pageTop = window.scrollY
+
+      await userEvent.wheel(list, { delta: { y: 300 } })
+      await wait(300)
+      expect(window.scrollY).toBe(pageTop)
+    })
+
+    it('should scroll the page when the list has nothing to scroll', async () => {
+      const list = await openList(3)
+      await userEvent.hover(list)
+      const pageTop = window.scrollY
+
+      await userEvent.wheel(list, { delta: { y: 50 } })
+      await expect.poll(() => window.scrollY).toBeGreaterThan(pageTop)
     })
   })
 

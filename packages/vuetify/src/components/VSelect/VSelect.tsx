@@ -192,6 +192,7 @@ export const VSelect = genericComponent<VSelectGeneric>()({
 
     const {
       listEvents,
+      listStyles,
       focusItem,
       focusFirstItem,
       focusLastItem,
@@ -600,6 +601,7 @@ export const VSelect = genericComponent<VSelectGeneric>()({
                         key="select-list"
                         ref={ listRef }
                         class="v-list--navigable"
+                        style={ listStyles.value }
                         segmented={ false }
                         selected={ selectedValues.value }
                         selectStrategy={ props.multiple ? 'independent' : 'single-independent' }
