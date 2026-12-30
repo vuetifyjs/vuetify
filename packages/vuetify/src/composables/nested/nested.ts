@@ -8,6 +8,7 @@ import {
   nextTick,
   onBeforeMount,
   onBeforeUnmount,
+  onMounted,
   provide,
   ref,
   shallowRef,
@@ -468,6 +469,49 @@ export const useNested = (
       getPath,
     },
   }
+
+  function openSelected () {
+    if (
+      isUnmounted ||
+      openStrategy.value === singleOpenStrategy ||
+      openStrategy.value === multipleOpenStrategy ||
+      !nested.root.selectedValues.value.length
+    ) return
+
+    const currentSelected = new Map(selected.value)
+    const newOpened = new Set(currentOpened())
+    let changed = false
+
+    for (const id of nested.root.selectedValues.value) {
+      const result = openStrategy.value.select({
+        id,
+        value: true,
+        selected: currentSelected,
+        opened: new Set(newOpened),
+        children: children.value,
+        parents: parents.value,
+      })
+      if (result) {
+        for (const item of result) {
+          if (!newOpened.has(item)) {
+            newOpened.add(item)
+            changed = true
+          }
+        }
+      }
+    }
+
+    if (changed) setOpened(newOpened)
+  }
+
+  onMounted(() => {
+    if (props.itemsRegistration === 'props') {
+      openSelected()
+    } else {
+      // wait for child registration and map propagation
+      nextTick(() => nextTick(openSelected))
+    }
+  })
 
   provide(VNestedSymbol, nested)
 
