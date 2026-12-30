@@ -167,6 +167,10 @@ export const VFileUpload = genericComponent<VFileUploadSlots>()({
       inputRef.value?.click()
     }
 
+    function onInputClick (e: MouseEvent) {
+      if (form.isReadonly.value) e.preventDefault()
+    }
+
     function onClickRemove (index: number) {
       if (!isInteractive.value) return
       const newValue = model.value.filter((_, i) => i !== index)
@@ -214,12 +218,13 @@ export const VFileUpload = genericComponent<VFileUploadSlots>()({
                   id={ id.value }
                   type="file"
                   accept={ inputAccept }
-                  disabled={ props.disabled ?? undefined }
+                  disabled={ form.isDisabled.value }
                   multiple={ props.multiple }
                   name={ props.name }
                   aria-describedby={ messagesId.value }
                   style={ slots.default ? 'display: none;' : undefined }
                   onChange={ onFileSelection }
+                  onClick={ onInputClick }
                   { ...inputAttrs }
                 />
               )
