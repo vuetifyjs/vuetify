@@ -12,7 +12,7 @@ import { createMask, remask, toMaskOptions } from '@/composables/mask'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
-import { computed, nextTick, onBeforeMount, ref, toRef, watch } from 'vue'
+import { computed, nextTick, onBeforeMount, ref, shallowRef, toRef, watch } from 'vue'
 import { genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
@@ -57,7 +57,17 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       },
     )
 
-    const text = toRef(() => String(model.value ?? ''))
+    // what the last edit left in the field, a segment is not padded while it is typed
+    const edited = shallowRef<{ value: string, template: string }>()
+    const text = computed(() => {
+      const value = String(model.value ?? '')
+      if (!mask.value || !edited.value) return value
+
+      const current = mask.value.resolve(edited.value.value)
+      return current.template === edited.value.template && current.format(edited.value.value) === value
+        ? edited.value.value
+        : value
+    })
     const engine = computed(() => mask.value?.resolve(text.value))
     const validationValue = toRef(() => !mask.value || returnMaskedValue.value
       ? model.value
@@ -73,9 +83,11 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     const hint = computed(() => {
       if (!engine.value) return ''
 
+      const rest = engine.value.hint(text.value)
+
       return props.placeholder?.length === engine.value.template.length
-        ? props.placeholder.slice(text.value.length)
-        : engine.value.hint(text.value)
+        ? props.placeholder.slice(props.placeholder.length - rest.length)
+        : rest
     })
 
     // a value the new mask holds differently is emitted again, the caret stays after the same places
@@ -92,6 +104,10 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       nextTick(() => inputElement.setSelectionRange(caret, caret))
     })
 
+    watch(isFocused, value => {
+      if (!value) edited.value = undefined
+    })
+
     onBeforeMount(() => {
       if (props.returnMaskedValue) {
         emit('update:modelValue', model.value)
@@ -101,6 +117,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     function apply (inputElement: HTMLInputElement, next: MaskEditResult) {
       inputElement.value = next.value
       inputElement.setSelectionRange(next.caret, next.caret)
+      edited.value = { value: next.value, template: mask.value!.resolve(next.value).template }
       model.value = next.value
     }
 
@@ -129,6 +146,19 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
         // word and line deletes take one place, a range would need the browser's idea of a word
         apply(inputElement, mask.value.erase(value, start, end, e.inputType.includes('Forward')))
       }
+    }
+
+    // WebKit submits the form without a beforeinput event
+    function onKeydown (e: KeyboardEvent) {
+      if (e.key !== 'Enter' || e.isComposing || !edited.value) return
+
+      const inputElement = e.target as HTMLInputElement
+      // keys of the slots bubble up to the text field
+      if (inputElement !== vTextFieldRef.value?.$el.querySelector('input')) return
+
+      // a native submit reads the field before the next render
+      edited.value = undefined
+      if (inputElement.value !== text.value) inputElement.value = text.value
     }
 
     function onCut (e: ClipboardEvent) {
@@ -170,7 +200,8 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       return (
         <VTextField
           { ...textFieldProps }
-          v-model={ model.value }
+          modelValue={ mask.value ? text.value : model.value }
+          onUpdate:modelValue={ (value: string) => model.value = value }
           focused={ isFocused.value }
           onUpdate:focused={ (value: boolean) => isFocused.value = value }
           ref={ vTextFieldRef }
@@ -181,6 +212,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
           onCut={ onCut }
           onPaste={ onPaste }
           onBeforeinput={ onBeforeinput }
+          onKeydown={ onKeydown }
         >
           {{
             ...slots,

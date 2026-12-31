@@ -279,6 +279,41 @@ describe('VMaskInput', () => {
 
       await expect.poll(() => model.value).toBe('12345678')
     })
+
+    it('should reformat a typed value when the mask changes', async () => {
+      const model = ref('')
+      render(() => (
+        <VMaskInput v-model={ model.value } mask={ model.value.startsWith('37') ? '#### ###### #####' : '## ## ## ##' } />
+      ))
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      await userEvent.keyboard('37')
+      await expect.element(input).toHaveValue('37')
+      await userEvent.keyboard('828224')
+
+      await expect.element(input).toHaveValue('3782 8224')
+      expect(input.selectionStart).toBe(9)
+    })
+
+    it('should reformat a typed value when the mask is replaced', async () => {
+      const mask = ref('##/##')
+      render(() => <VMaskInput mask={ mask.value } />)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      await userEvent.keyboard('1234')
+      mask.value = '##-##'
+
+      await expect.element(input).toHaveValue('12-34')
+    })
+  })
+
+  it('should keep the type of the model without a mask', () => {
+    const counterValue = vi.fn(() => 0)
+    render(() => <VMaskInput modelValue={ 5 as any } counter counterValue={ counterValue } />)
+
+    expect(counterValue).toHaveBeenLastCalledWith(5)
   })
 
   describe('Segments', () => {
@@ -295,6 +330,71 @@ describe('VMaskInput', () => {
       await userEvent.keyboard(type)
 
       expect(model.value).toBe(to)
+    })
+
+    it.each([
+      { selection: [2, 2], keys: '{Backspace}1' },
+      { selection: [1, 1], keys: '{Delete}1' },
+      { selection: [0, 2], keys: '11' },
+    ])('should retype the month of 12/26 with $keys', async ({ selection, keys }) => {
+      const model = ref('12/26')
+      render(() => <VMaskInput v-model={ model.value } mask={ expiry } />)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      input.setSelectionRange(selection[0], selection[1])
+      await userEvent.keyboard(keys)
+
+      expect(model.value).toBe('11/26')
+    })
+
+    it('should pad a half-typed segment on blur', async () => {
+      render(() => <VMaskInput modelValue="12/26" mask={ expiry } />)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      input.setSelectionRange(2, 2)
+      await userEvent.keyboard('{Backspace}')
+      await expect.element(input).toHaveValue('1/26')
+      expect(input.selectionStart).toBe(1)
+
+      await userEvent.tab()
+      await expect.element(input).toHaveValue('01/26')
+    })
+
+    it('should not show leftovers of the placeholder after a half-typed segment', async () => {
+      render(() => <VMaskInput modelValue="12/2" mask={ expiry } placeholder="MM/YY" />)
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      expect(screen.getByCSS('.v-mask-input__hint')).toHaveTextContent('12/2Y')
+
+      input.setSelectionRange(2, 2)
+      await userEvent.keyboard('{Backspace}')
+      await expect.element(screen.getByCSS('.v-mask-input__hint')).toHaveTextContent(/^1\/2Y$/)
+    })
+
+    it('should submit the padded value on Enter', async () => {
+      const submitted = vi.fn()
+      render(() => (
+        <form
+          onSubmit={ (e: Event) => {
+            e.preventDefault()
+            submitted(new FormData(e.target as HTMLFormElement).get('expiry'))
+          }}
+        >
+          <VMaskInput modelValue="12/26" mask={ expiry } name="expiry" />
+        </form>
+      ))
+      const input = screen.getByCSS('input') as HTMLInputElement
+
+      await userEvent.click(input)
+      input.setSelectionRange(2, 2)
+      await userEvent.keyboard('{Backspace}')
+      await expect.element(input).toHaveValue('1/26')
+      await userEvent.keyboard('{Enter}')
+
+      expect(submitted).toHaveBeenCalledWith('01/26')
     })
   })
 })
