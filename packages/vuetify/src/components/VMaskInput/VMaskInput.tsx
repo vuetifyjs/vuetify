@@ -127,12 +127,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       if (!mask.value || !e.cancelable || inputElement.readOnly) return
 
       // Chromium does not submit the form when the line break of Enter is prevented
-      if (e.inputType === 'insertLineBreak') {
-        // a native submit reads the field before the next render
-        edited.value = undefined
-        if (inputElement.value !== text.value) inputElement.value = text.value
-        return
-      }
+      if (e.inputType === 'insertLineBreak') return
 
       const { value } = inputElement
       const start = inputElement.selectionStart ?? 0
@@ -151,6 +146,19 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
         // word and line deletes take one place, a range would need the browser's idea of a word
         apply(inputElement, mask.value.erase(value, start, end, e.inputType.includes('Forward')))
       }
+    }
+
+    // WebKit submits the form without a beforeinput event
+    function onKeydown (e: KeyboardEvent) {
+      if (e.key !== 'Enter' || e.isComposing || !edited.value) return
+
+      const inputElement = e.target as HTMLInputElement
+      // keys of the slots bubble up to the text field
+      if (inputElement !== vTextFieldRef.value?.$el.querySelector('input')) return
+
+      // a native submit reads the field before the next render
+      edited.value = undefined
+      if (inputElement.value !== text.value) inputElement.value = text.value
     }
 
     function onCut (e: ClipboardEvent) {
@@ -204,6 +212,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
           onCut={ onCut }
           onPaste={ onPaste }
           onBeforeinput={ onBeforeinput }
+          onKeydown={ onKeydown }
         >
           {{
             ...slots,
