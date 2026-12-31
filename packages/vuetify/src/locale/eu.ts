@@ -8,18 +8,10 @@ export default {
     cancel: 'Utzi',
   },
   dataIterator: {
-    noResultsText: 'Ez da bat datorren erregistrorik aurkitu',
     loadingText: 'Elementuak kargatzen...',
   },
   dataTable: {
-    itemsPerPageText: 'Errenkadak orriko:',
     ariaLabel: {
-      sortDescending: 'Beheranzko ordenan.',
-      sortAscending: 'Goranzko ordenan.',
-      sortNone: 'Ordenatu gabe.',
-      activateNone: 'Aktibatu ordenazioa kentzeko.',
-      activateDescending: 'Aktibatu beheranzko ordenan jartzeko.',
-      activateAscending: 'Aktibatu goranzko ordenan jartzeko.',
       selectRow: 'Hautatu errenkada',
       selectAll: 'Hautatu guztiak',
       selectGroup: 'Hautatu taldea',
@@ -34,9 +26,6 @@ export default {
     firstPage: 'Lehen orria',
     lastPage: 'Azken orria',
     pageText: '{0}-{1} / {2}',
-  },
-  dateRangeInput: {
-    divider: '–',
   },
   monthPicker: {
     title: 'Hautatu hilabetea',
@@ -85,7 +74,6 @@ export default {
   },
   calendar: {
     moreEvents: '{0} gehiago',
-    today: 'Gaur',
   },
   heatmap: {
     less: 'Gutxiago',
@@ -174,7 +162,6 @@ export default {
     command: 'Command',
     space: 'Zuriunea',
     shift: 'Shift',
-    alt: 'Alt',
     enter: 'Enter',
     escape: 'Escape',
     upArrow: 'Gora gezia',

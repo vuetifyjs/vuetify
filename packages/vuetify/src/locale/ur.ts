@@ -8,18 +8,10 @@ export default {
     cancel: 'منسوخ کریں',
   },
   dataIterator: {
-    noResultsText: 'کوئی مماثل ریکارڈ نہیں ملا',
     loadingText: 'آئٹمز لوڈ ہو رہے ہیں...',
   },
   dataTable: {
-    itemsPerPageText: 'فی صفحہ قطاریں:',
     ariaLabel: {
-      sortDescending: 'نزولی ترتیب میں۔',
-      sortAscending: 'صعودی ترتیب میں۔',
-      sortNone: 'ترتیب نہیں دی گئی۔',
-      activateNone: 'ترتیب ہٹانے کے لیے فعال کریں۔',
-      activateDescending: 'نزولی ترتیب کے لیے فعال کریں۔',
-      activateAscending: 'صعودی ترتیب کے لیے فعال کریں۔',
       selectRow: 'قطار منتخب کریں',
       selectAll: 'سب منتخب کریں',
       selectGroup: 'گروپ منتخب کریں',
@@ -34,9 +26,6 @@ export default {
     firstPage: 'پہلا صفحہ',
     lastPage: 'آخری صفحہ',
     pageText: '{2} میں سے {0}-{1}',
-  },
-  dateRangeInput: {
-    divider: 'تا',
   },
   monthPicker: {
     title: 'مہینہ منتخب کریں',
@@ -85,7 +74,6 @@ export default {
   },
   calendar: {
     moreEvents: '{0} مزید',
-    today: 'آج',
   },
   heatmap: {
     less: 'کم',
@@ -174,7 +162,6 @@ export default {
     command: 'Command',
     space: 'Space',
     shift: 'Shift',
-    alt: 'Alt',
     enter: 'Enter',
     escape: 'Escape',
     upArrow: 'اوپر والا تیر',
