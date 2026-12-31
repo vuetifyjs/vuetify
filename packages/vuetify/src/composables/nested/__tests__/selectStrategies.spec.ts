@@ -957,4 +957,55 @@ describe('selectStrategies', () => {
       expect(strategy.out(value, children, parents)).toEqual(['1', '3', '4', '5'])
     })
   })
+
+  describe.each([
+    ['classic', classicSelectStrategy, { enabled: ['2', '4'], locked: ['5'], all: ['5', '2', '4'] }],
+    ['trunk', trunkSelectStrategy, { enabled: ['2', '4'], locked: ['5'], all: ['1'] }],
+    ['branch', branchSelectStrategy, { enabled: ['1', '2', '3', '4'], locked: ['5', '3', '1'], all: ['5', '3', '1', '2', '4'] }],
+  ] as const)('%s with disabled items', (_, createStrategy, { enabled, locked, all }) => {
+    const strategy = createStrategy(false)
+
+    const children = new Map([
+      ['1', ['2', '3']],
+      ['3', ['4', '5']],
+    ])
+
+    const parents = new Map([
+      ['2', '1'],
+      ['3', '1'],
+      ['4', '3'],
+      ['5', '3'],
+    ])
+
+    const disabled = new Set(['5'])
+
+    function toggle (ids: readonly unknown[], id: string) {
+      const selected = strategy.in(ids, children, parents, disabled)
+      const value = selected.get(id) !== 'on'
+      return strategy.out(strategy.select({ id, value, selected, children, parents, disabled }), children, parents)
+    }
+
+    it('should select and deselect only enabled items with their parent', () => {
+      expect(toggle([], '1')).toEqual(enabled)
+      expect(toggle(enabled, '1')).toEqual([])
+    })
+
+    it('should keep disabled item selected', () => {
+      expect(strategy.in(locked, children, parents, disabled)).toEqual(new Map([
+        ['1', 'indeterminate'],
+        ['3', 'indeterminate'],
+        ['5', 'on'],
+      ]))
+      expect(toggle(locked, '1')).toEqual(all)
+      expect(toggle(all, '1')).toEqual(locked)
+    })
+
+    it('should show partial selection when there is nothing to toggle', () => {
+      expect(strategy.in(locked, children, parents, new Set(['1', '2', '3', '4', '5']))).toEqual(new Map([
+        ['1', 'indeterminate'],
+        ['3', 'indeterminate'],
+        ['5', 'on'],
+      ]))
+    })
+  })
 })
