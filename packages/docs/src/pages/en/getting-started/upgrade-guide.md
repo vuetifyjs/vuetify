@@ -20,7 +20,7 @@ This page contains a detailed list of breaking changes and the steps required to
 
 ### VSelect/VCombobox/VAutocomplete
 
-When **items** are strings or numbers and **item-title** is a function, the model now contains the original item and not the formatted title. To keep the old values, pass the same function to **item-value**:
+When **items** are strings, numbers or `null`, **item-title** is a function and **return-object** is off, the model now contains the original item and not the formatted title. A `null` model now selects the `null` item, except in VCombobox, where `null` means empty. To keep the old behavior, pass the same function to **item-value**:
 
 ```diff
   <VSelect

@@ -14,7 +14,7 @@ import { VTextField } from '@/components/VTextField'
 // Utilities
 import { commands, render, screen, showcase, userEvent, wait, waitForClickable } from '@test'
 import { getAllByRole, waitFor } from '@testing-library/vue'
-import { cloneVNode, computed, nextTick, ref } from 'vue'
+import { cloneVNode, computed, nextTick, ref, shallowRef } from 'vue'
 
 const variants = ['underlined', 'outlined', 'filled', 'solo', 'plain'] as const
 const densities = ['default', 'comfortable', 'compact'] as const
@@ -628,7 +628,7 @@ describe('VSelect', () => {
   })
 
   it('should keep primitive items as value when item-title is a function', async () => {
-    const model = ref(1)
+    const model = shallowRef(1)
 
     const { element } = render(() => (
       <VSelect
