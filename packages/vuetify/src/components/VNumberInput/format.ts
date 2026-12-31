@@ -1,3 +1,6 @@
+// Utilities
+import { normalizeMinusSign } from '@/util'
+
 const NUMERAL_ZEROS = [
   0x0660, // Arabic-Indic
   0x06F0, // Extended Arabic-Indic — Persian, Dari
@@ -29,6 +32,10 @@ function normalizeDigits (str: string): string {
     }
     return char
   })
+}
+
+export function normalizeInput (text: string, decimalSeparator: string): string {
+  return normalizeDigits(normalizeMinusSign(text)).replaceAll('٫', decimalSeparator)
 }
 
 interface FormatNumberOptions {
