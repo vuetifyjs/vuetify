@@ -105,9 +105,13 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     }
 
     function onBeforeinput (e: InputEvent) {
-      if (!mask.value || !e.cancelable) return
-
       const inputElement = e.target as HTMLInputElement
+      // Chromium fires beforeinput on readonly inputs too
+      if (!mask.value || !e.cancelable || inputElement.readOnly) return
+
+      // Chromium does not submit the form when the line break of Enter is prevented
+      if (e.inputType === 'insertLineBreak') return
+
       const { value } = inputElement
       const start = inputElement.selectionStart ?? 0
       const end = inputElement.selectionEnd ?? 0
@@ -128,11 +132,11 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     }
 
     function onCut (e: ClipboardEvent) {
-      if (!mask.value) return
+      const inputElement = e.target as HTMLInputElement
+      if (!mask.value || inputElement.readOnly) return
 
       e.preventDefault()
 
-      const inputElement = e.target as HTMLInputElement
       const start = inputElement.selectionStart ?? 0
       const end = inputElement.selectionEnd ?? 0
 
@@ -141,11 +145,11 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
     }
 
     function onPaste (e: ClipboardEvent) {
-      if (!mask.value) return
+      const inputElement = e.target as HTMLInputElement
+      if (!mask.value || inputElement.readOnly) return
 
       e.preventDefault()
 
-      const inputElement = e.target as HTMLInputElement
       const start = inputElement.selectionStart ?? 0
       const end = inputElement.selectionEnd ?? 0
       const pasted = e.clipboardData?.getData('text')

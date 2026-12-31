@@ -30,7 +30,7 @@ import { useFocusGroups } from '@/composables/focusGroups'
 import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { useItems } from '@/composables/list-items'
-import { useLocale } from '@/composables/locale'
+import { useLocale, useRtl } from '@/composables/locale'
 import { useMenuActivator } from '@/composables/menuActivator'
 import { useProxiedModel } from '@/composables/proxiedModel'
 
@@ -131,6 +131,7 @@ export const VAutocomplete = genericComponent<new <
 
   setup (props, { emit, slots }) {
     const { t } = useLocale()
+    const { isRtl } = useRtl()
     const { elevationClasses } = useElevation(toRef(() => props.menuElevation))
 
     const vTextFieldRef = ref<VTextField>()
@@ -341,7 +342,11 @@ export const VAutocomplete = genericComponent<new <
 
       if (!props.multiple) return
 
-      if (e.key === 'ArrowLeft') {
+      const [backKey, forwardKey] = isRtl.value !== props.reverse
+        ? ['ArrowRight', 'ArrowLeft']
+        : ['ArrowLeft', 'ArrowRight']
+
+      if (e.key === backKey) {
         if (selectionIndex.value < 0 && (vTextFieldRef.value?.selectionStart ?? 0) > 0) return
 
         const prev = selectionIndex.value > -1
@@ -355,7 +360,7 @@ export const VAutocomplete = genericComponent<new <
           selectionIndex.value = -1
           vTextFieldRef.value?.setSelectionRange(searchLength, searchLength)
         }
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === forwardKey) {
         if (selectionIndex.value < 0) return
 
         const next = selectionIndex.value + 1

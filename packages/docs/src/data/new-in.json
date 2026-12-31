@@ -405,6 +405,7 @@
   },
   "VFileInput": {
     "props": {
+      "autofocus": "4.5.0",
       "filterByType": "3.10.0",
       "truncateLength": "3.10.0"
     }

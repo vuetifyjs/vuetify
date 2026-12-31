@@ -9,6 +9,7 @@ import { makeVFieldProps } from '@/components/VField/VField'
 import { makeVInputProps, VInput } from '@/components/VInput/VInput'
 
 // Composables
+import { useAutofocus } from '@/composables/autofocus'
 import { injectNestedDefaults } from '@/composables/defaults'
 import { useFileDrop } from '@/composables/fileDrop'
 import { makeFileFilterProps, useFileFilter } from '@/composables/fileFilter'
@@ -17,6 +18,9 @@ import { useForm } from '@/composables/form'
 import { forwardRefs } from '@/composables/forwardRefs'
 import { useLocale } from '@/composables/locale'
 import { useProxiedModel } from '@/composables/proxiedModel'
+
+// Directives
+import vIntersect from '@/directives/intersect'
 
 // Utilities
 import { computed, nextTick, ref, shallowRef, toRef, watch } from 'vue'
@@ -41,6 +45,7 @@ import type { VFileInputSlots } from './VFileInput.types'
 export type { VFileInputSlots }
 
 export const makeVFileInputProps = propsFactory({
+  autofocus: Boolean,
   chips: Boolean,
   counter: {
     type: Boolean as PropType<boolean | null>,
@@ -88,6 +93,8 @@ export const makeVFileInputProps = propsFactory({
 export const VFileInput = genericComponent<VFileInputSlots>()({
   name: 'VFileInput',
 
+  directives: { vIntersect },
+
   inheritAttrs: false,
 
   props: makeVFileInputProps(),
@@ -111,6 +118,7 @@ export const VFileInput = genericComponent<VFileInputSlots>()({
       val => (!props.multiple && Array.isArray(val)) ? val[0] : val,
     )
     const { isFocused, focus, blur } = useFocus(props)
+    const { onIntersect } = useAutofocus(props)
     const form = useForm(props)
     const isInteractive = toRef(() => !form.isDisabled.value && !form.isReadonly.value)
     const chipDefaults = injectNestedDefaults<VChip['$props']>('VChip')
@@ -338,6 +346,10 @@ export const VFileInput = genericComponent<VFileInputSlots>()({
                       <input
                         ref={ val => inputRef.value = controlRef.value = val as HTMLInputElement }
                         type="file"
+                        v-intersect={[{
+                          handler: onIntersect,
+                        }, null, ['once']]}
+                        autofocus={ props.autofocus }
                         accept={ inputAccept }
                         readonly={ isReadonly.value }
                         disabled={ isDisabled.value }

@@ -8,7 +8,7 @@
     "icon": "Apply a specific icon to the inside dot using the [v-icon](/components/icons/) component.",
     "iconColor": "Color of the icon.",
     "lineInset": "Specifies the distance between the line and the dot of the item.",
-    "side": "Show the item either **before** or **after** the timeline. This will override the implicit ordering of items, but will in turn be overridden by the `v-timeline` **single-side** prop.",
+    "side": "Show the item on the `start` or `end` side of the timeline. This will override the implicit ordering of items, but will in turn be overridden by the `v-timeline` **side** prop.",
     "size": "Size of the item dot"
   },
   "slots": {

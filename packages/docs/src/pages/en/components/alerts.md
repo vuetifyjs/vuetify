@@ -63,7 +63,7 @@ The `v-alert` component is a callout element designed to attract the attention o
 
 ### Props
 
-In addition to the standard [v-sheet](/components/sheets/) properties such as elevation, dimension, and border-radius, the `v-alert` component supports **v-model**, **variants**, and **density**.
+In addition to the standard [v-sheet](/components/sheets/) properties such as elevation, dimension, and border-radius, the `v-alert` component supports **v-model**, **variant**, and **density**.
 
 #### Content
 
@@ -163,7 +163,7 @@ The **icon** prop allows you to add an icon to the beginning of the alert compon
 
 ### Outlined
 
-The **outlined** prop inverts the style of an alert, inheriting the currently applied **color**, applying it to the text and border, and making its background transparent.
+Setting **variant** to `outlined` inverts the style of an alert, inheriting the currently applied **color**, applying it to the text and border, and making its background transparent.
 
 <ExamplesExample file="v-alert/prop-outlined" />
 

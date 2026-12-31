@@ -73,7 +73,7 @@ The **value-format** prop formats the thumb labels and the value read by screen 
 
 #### Vertical sliders
 
-You can use the **vertical** prop to switch sliders to a vertical orientation.
+Set **direction** to `vertical` to switch sliders to a vertical orientation.
 If you need to change the height of a vertical slider, be aware that `v-range-slider` is not a simple HTML element. This means plain CSS on the component will not affect the correct internal element. Instead, you must use a **deep selector**.
 
 <ExamplesExample file="v-range-slider/prop-vertical" />
@@ -89,6 +89,6 @@ See the official Vue documentation for more details: [Scoped CSS and :deep selec
 
 #### Thumb label
 
-Using the **tick-labels** prop along with the `thumb-label` slot, you can create a very customized solution.
+Using the **ticks** prop along with the `thumb-label` slot, you can create a very customized solution.
 
 <ExamplesExample file="v-range-slider/slot-thumb-label" />

@@ -151,6 +151,23 @@ describe('VTreeview a11y', () => {
     expect(document.activeElement).toBe(treeitem('Vuetify Human Resources'))
   })
 
+  it('should ignore navigation keys with a modifier', async () => {
+    render(() => (
+      <VTreeview items={ items } itemValue="id" openAll />
+    ))
+
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(treeitem('Core team')).toHaveFocus()
+
+    await userEvent.keyboard('{Control>}{ArrowLeft}{/Control}')
+    await waitIdle()
+    expect(treeitem('Core team')).toHaveAttribute('aria-expanded', 'true')
+
+    await userEvent.keyboard('{Control>}{ArrowDown}{/Control}')
+    expect(treeitem('Core team')).toHaveFocus()
+  })
+
   it('* expands all sibling parents at the focused level', async () => {
     render(() => (
       <VTreeview items={ items } itemValue="id" />

@@ -71,6 +71,27 @@ describe('VMaskInput', () => {
     expect(inputValue.value).toBe('')
   })
 
+  it.each([
+    { mask: '##/##', value: '12/26' },
+    { mask: ip, value: '10.0.0.1' },
+  ])('should submit the form with $value on Enter', async ({ mask, value }) => {
+    const model = ref(value)
+    const onSubmit = vi.fn((e: Event) => e.preventDefault())
+    render(() => (
+      <form onSubmit={ onSubmit }>
+        <VMaskInput v-model={ model.value } mask={ mask } returnMaskedValue />
+      </form>
+    ))
+    const input = screen.getByCSS('input') as HTMLInputElement
+
+    await userEvent.click(input)
+    input.select()
+    await userEvent.keyboard('{Enter}')
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(model.value).toBe(value)
+  })
+
   describe('Caret Position and Formatting', () => {
     const renderComponent = ({
       defaultModel = '(AS)-123-XYZ-45-67',

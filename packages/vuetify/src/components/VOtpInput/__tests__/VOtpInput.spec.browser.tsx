@@ -5,7 +5,7 @@ import { VOtpSeparator } from '../VOtpSeparator'
 
 // Utilities
 import { commands, render, screen, showcase, userEvent, waitAnimationFrame } from '@test'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 const stories = {
   'Default OTP input': <VOtpInput />,
@@ -493,6 +493,71 @@ describe('VOtpInput', () => {
 
     expect(input.value).toBe('abcd')
     expect(getActiveSlotIndex()).toBe(4)
+  })
+
+  describe('finish with composition', () => {
+    async function compose (input: HTMLInputElement, words: string[], result: string) {
+      input.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
+      for (const word of words) {
+        input.dispatchEvent(new CompositionEvent('compositionupdate', { data: word }))
+        input.value = word
+        input.dispatchEvent(new InputEvent('input', { data: word, inputType: 'insertCompositionText', isComposing: true }))
+        await nextTick()
+      }
+      input.value = result
+      input.dispatchEvent(new CompositionEvent('compositionend', { data: result }))
+      await nextTick()
+    }
+
+    it.each([
+      ['latin letters', ['a', 'ab', 'abc', 'abcd'], 'abcd'],
+      ['kana', ['に', 'にほ', 'にほん', 'にほんご'], '日本語版'],
+      ['pinyin', ['z', 'zh', 'zho', 'zhon'], '中文输入'],
+    ])('emits once with the final value: %s', async (_, words, result) => {
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } onFinish={ onFinish } />))
+
+      await focusInput()
+      await compose(getInput(), words, result)
+      expect(onFinish).toHaveBeenCalledExactlyOnceWith(result)
+    })
+
+    it('does not emit when the final value is incomplete', async () => {
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } onFinish={ onFinish } />))
+
+      await focusInput()
+      await compose(getInput(), ['z', 'zh', 'zho', 'zhon'], '中')
+      expect(onFinish).not.toHaveBeenCalled()
+    })
+
+    it.each([
+      ['latin letters', ['a', 'ab', 'abc', 'abcd'], 'abcd'],
+      ['kana', ['に', 'にほ', 'にほん'], '日本語版'],
+    ])('emits again for the same value after clearing during composition: %s', async (_, words, result) => {
+      const model = ref('')
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } v-model={ model.value } onFinish={ onFinish } />))
+
+      await focusInput()
+      const input = getInput()
+      await compose(input, words, result)
+      expect(onFinish).toHaveBeenCalledTimes(1)
+
+      input.addEventListener('compositionstart', () => { model.value = '' }, { once: true })
+      await compose(input, words, result)
+      expect(onFinish).toHaveBeenCalledTimes(2)
+      expect(onFinish).toHaveBeenLastCalledWith(result)
+    })
+
+    it('does not emit again when a complete value is not changed', async () => {
+      const onFinish = vi.fn()
+      render(() => (<VOtpInput type="text" length={ 4 } modelValue="abcd" onFinish={ onFinish } />))
+
+      await focusInput()
+      await compose(getInput(), ['abcd'], 'abcd')
+      expect(onFinish).not.toHaveBeenCalled()
+    })
   })
 
   it('selects correct slot when clicking a filled slot', async () => {

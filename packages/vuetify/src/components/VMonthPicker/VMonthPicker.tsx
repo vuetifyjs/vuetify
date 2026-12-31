@@ -185,6 +185,7 @@ export const VMonthPicker = genericComponent<new <
         const label = adapter.format(date, 'month')
         const isDisabled =
           !!(
+            props.disabled ||
             !isMonthAllowed(i) ||
             (props.min && adapter.isAfter(adapter.startOfMonth(adapter.date(props.min + '-01')), date)) ||
             (props.max && adapter.isAfter(date, adapter.startOfMonth(adapter.date(props.max + '-01'))))
@@ -240,6 +241,8 @@ export const VMonthPicker = genericComponent<new <
     }
 
     function onMonthSelect (index: number) {
+      if (props.readonly) return
+
       selectMonth(index)
     }
 
@@ -379,7 +382,7 @@ export const VMonthPicker = genericComponent<new <
                                     color: selected
                                       ? (props.color ?? 'surface-variant')
                                       : (month.isCurrent && !isListView.value ? props.color : undefined),
-                                    disabled: props.disabled || month.isDisabled,
+                                    disabled: month.isDisabled,
                                     readonly: props.readonly,
                                     rounded: isListView.value ? 0 : true,
                                     text: isListView.value ? month.label : month.text,

@@ -294,7 +294,7 @@ export const VBarline = genericComponent<VBarlineSlots>()({
     }
 
     function onSvgKeydown (e: KeyboardEvent) {
-      if (!bars.value.length) return
+      if (!bars.value.length || e.altKey || e.ctrlKey || e.metaKey) return
       const len = bars.value.length
 
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {

@@ -303,8 +303,11 @@ export const VOtpInput = genericComponent<VOtpInputSlots>()({
       })
     })
 
-    watch(model, val => {
-      if (otp.isComposing.value) return
+    let modelChanged = false
+    watch([model, otp.isComposing], ([val, isComposing], [oldVal]) => {
+      if (val !== oldVal) modelChanged = true
+      if (isComposing || !modelChanged) return
+      modelChanged = false
       if (val.length === length.value) emit('finish', val)
     })
 
