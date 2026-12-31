@@ -7,6 +7,26 @@ import type { SelectStrategy } from '@/composables/nested/selectStrategies.types
 
 export type { SelectStrategy }
 
+type Selected = Map<unknown, 'on' | 'off' | 'indeterminate'>
+type Children = Map<unknown, unknown[]>
+
+function everyLeaf (id: unknown, children: Children, predicate: (leaf: unknown) => boolean): boolean {
+  const items = children.get(id)
+
+  return items?.length
+    ? items.every(item => everyLeaf(toRaw(item), children, predicate))
+    : predicate(id)
+}
+
+function getSelectedLeaves (selected: Selected, children: Children) {
+  return [...selected.keys()].filter(id => selected.get(id) === 'on' && !children.get(id)?.length)
+}
+
+function sortBySelected (ids: Set<unknown>, selected: Selected) {
+  // disabled groups are not in the map until their items are loaded from the model
+  return [...new Set([...selected.keys(), ...ids])].filter(id => ids.has(id))
+}
+
 export const independentSelectStrategy = (mandatory?: boolean): SelectStrategy => {
   const strategy: SelectStrategy = {
     select: ({ id, value, selected }) => {
@@ -168,7 +188,7 @@ export const classicSelectStrategy = (mandatory?: boolean): SelectStrategy => {
 
       return selected
     },
-    in: (v, children, parents) => {
+    in: (v, children, parents, disabled) => {
       let map = new Map()
 
       for (const id of (v || [])) {
@@ -180,6 +200,18 @@ export const classicSelectStrategy = (mandatory?: boolean): SelectStrategy => {
           parents,
           disabled: new Set<unknown>(),
         })
+      }
+
+      if (disabled.size) {
+        for (const [id, value] of map) {
+          if (value !== 'indeterminate') continue
+
+          const isLocked = everyLeaf(id, children, leaf => disabled.has(leaf))
+          const isComplete = everyLeaf(id, children, leaf => disabled.has(leaf) || map.get(leaf) === 'on')
+
+          // with nothing left to select, the next click has to deselect
+          if (isComplete && !isLocked) map.set(id, 'on')
+        }
       }
 
       return map
@@ -205,19 +237,20 @@ export const trunkSelectStrategy = (mandatory?: boolean): SelectStrategy => {
     select: parentStrategy.select,
     in: parentStrategy.in,
     out: (v, children, parents) => {
-      const arr = []
+      const complete = new Set<unknown>()
 
-      for (const [key, value] of v.entries()) {
-        if (value === 'on') {
-          if (parents.has(key)) {
-            const parent = parents.get(key)
-            if (v.get(parent) === 'on') continue
-          }
-          arr.push(key)
-        }
+      for (const id of children.keys()) {
+        if (!isNullOrUndefined(id) && everyLeaf(id, children, leaf => v.get(leaf) === 'on')) complete.add(id)
       }
 
-      return arr
+      const ids = new Set<unknown>()
+
+      for (let id of getSelectedLeaves(v, children)) {
+        while (complete.has(parents.get(id))) id = parents.get(id)
+        ids.add(id)
+      }
+
+      return sortBySelected(ids, v)
     },
   }
 
@@ -230,32 +263,19 @@ export const branchSelectStrategy = (mandatory?: boolean): SelectStrategy => {
   const strategy: SelectStrategy = {
     select: parentStrategy.select,
     in: (v, children, parents, disabled) => {
-      let map = new Map()
-
-      for (const id of (v || [])) {
-        if (children.has(id)) continue
-        map = strategy.select({
-          id,
-          value: true,
-          selected: map,
-          children,
-          parents,
-          disabled,
-        })
-      }
-
-      return map
+      return parentStrategy.in([...v || []].filter(id => !children.has(toRaw(id))), children, parents, disabled)
     },
-    out: v => {
-      const arr = []
+    out: (v, children, parents) => {
+      const ids = new Set<unknown>()
 
-      for (const [key, value] of v.entries()) {
-        if (value === 'on' || value === 'indeterminate') {
-          arr.push(key)
-        }
+      for (let id of getSelectedLeaves(v, children)) {
+        do {
+          ids.add(id)
+          id = parents.get(id)
+        } while (!isNullOrUndefined(id))
       }
 
-      return arr
+      return sortBySelected(ids, v)
     },
   }
 

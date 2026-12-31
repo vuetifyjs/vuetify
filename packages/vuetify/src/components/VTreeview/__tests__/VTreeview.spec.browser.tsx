@@ -401,6 +401,59 @@ describe.each([
       await userEvent.click(screen.getByText('Second'))
       await expect.poll(() => getInputs().map(el => el.checked)).toEqual([true, true, true])
     })
+
+    it.each([
+      ['classic', [201, 202, 204, 205]],
+      ['trunk', [201, 202, 204, 205]],
+      ['branch', [2, 201, 202, 204, 205, 1]],
+    ] as const)('should toggle parent of a disabled item with %s strategy', async (selectStrategy, expected) => {
+      const selected = ref([])
+      render(() => (
+        <VTreeview
+          v-model:selected={ selected.value }
+          openAll
+          items={ items }
+          itemProps={ item => ({ disabled: item.disabled }) }
+          itemValue="id"
+          selectable
+          selectStrategy={ selectStrategy }
+          itemsRegistration={ itemsRegistration }
+        />
+      ))
+
+      const parent = screen.getByText(/Core/).parentElement!.previousElementSibling!
+      await userEvent.click(parent)
+      expect(selected.value).toStrictEqual(expected)
+      await userEvent.click(parent)
+      expect(selected.value).toStrictEqual([])
+    })
+
+    it.each([
+      ['classic', [203], [203, 201]],
+      ['trunk', [203], [203, 201]],
+      ['branch', [1, 2, 203], [203, 2, 1, 201]],
+    ] as const)('should keep disabled item selected with %s strategy', async (selectStrategy, initial, expected) => {
+      const selected = ref<number[]>([...initial])
+      render(() => (
+        <VTreeview
+          v-model:selected={ selected.value }
+          openAll
+          items={ items }
+          itemProps={ item => ({ disabled: item.disabled }) }
+          itemValue="id"
+          selectable
+          selectStrategy={ selectStrategy }
+          itemsRegistration={ itemsRegistration }
+        />
+      ))
+
+      const getChecked = () => (screen.getAllByCSS('.v-checkbox-btn input') as HTMLInputElement[]).filter(el => el.checked)
+
+      await expect.poll(getChecked).toHaveLength(1)
+      await userEvent.click(screen.getByText(/John/))
+      expect(selected.value).toStrictEqual(expected)
+      await expect.poll(getChecked).toHaveLength(2)
+    })
   })
 
   describe('open', () => {
@@ -791,6 +844,32 @@ describe.each([
           expect.objectContaining({ id: 205 }),
           expect.objectContaining({ id: 301 }),
           expect.objectContaining({ id: 302 }),
+        ])
+      })
+
+      it('branch strategy', async () => {
+        const selected = ref([])
+        render(() => (
+          <VTreeview
+            v-model:selected={ selected.value }
+            openAll
+            items={ items }
+            itemValue="id"
+            returnObject
+            selectable
+            selectStrategy="branch"
+            itemsRegistration={ itemsRegistration }
+          />
+        ))
+
+        await userEvent.click(screen.getByText(/Mike/))
+        await userEvent.click(screen.getByText(/John/))
+        expect(selected.value).toStrictEqual([
+          expect.objectContaining({ id: 301 }),
+          expect.objectContaining({ id: 3 }),
+          expect.objectContaining({ id: 1 }),
+          expect.objectContaining({ id: 201 }),
+          expect.objectContaining({ id: 2 }),
         ])
       })
     })
