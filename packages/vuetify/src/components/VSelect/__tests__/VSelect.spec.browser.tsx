@@ -627,6 +627,27 @@ describe('VSelect', () => {
     expect(element).toHaveTextContent(`Item: {"id":1,"name":"a"}`)
   })
 
+  it('should keep primitive items as value when item-title is a function', async () => {
+    const model = ref(1)
+
+    const { element } = render(() => (
+      <VSelect
+        v-model={ model.value }
+        items={[1, 2, 3]}
+        itemTitle={ (item: number) => `Level ${item}` }
+      />
+    ))
+
+    await userEvent.click(element)
+    await commands.waitStable('.v-list')
+    const options = screen.getAllByRole('option')
+    expect(screen.getAllByRole('option', { selected: true })).toEqual([options[0]])
+
+    await userEvent.click(options[1])
+    expect(model.value).toBe(2)
+    expect(element).toHaveTextContent('Level 2')
+  })
+
   describe('hide-selected', () => {
     it('should hide selected item(s)', async () => {
       const items = ['Item 1', 'Item 2', 'Item 3', 'Item 4']

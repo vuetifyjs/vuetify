@@ -69,6 +69,25 @@ describe('list-items', () => {
     ])
   })
 
+  it('should keep primitive items as value when itemTitle is a function', () => {
+    const { items, transformIn, transformOut } = useItems({ ...defaults, itemTitle: item => `Item ${item}`, items: [1, 'a', false, null] })
+
+    expect(items.value.map(item => item.title)).toEqual(['Item 1', 'Item a', 'Item false', 'Item null'])
+    expect(items.value.map(item => item.value)).toEqual([1, 'a', false, null])
+    expect(transformOut(transformIn([9]))).toEqual([9])
+  })
+
+  it('should use itemValue function for primitive items', () => {
+    const { items } = useItems({
+      ...defaults,
+      itemTitle: item => `Item ${item}`,
+      itemValue: item => `value-${item}`,
+      items: [1],
+    })
+
+    expect(items.value.map(item => item.value)).toEqual(['value-1'])
+  })
+
   it('should support custom itemValue property', () => {
     const { items } = useItems({ ...defaults, itemValue: 'id', items: [{ title: 'Foo', id: 1 }] })
     expect(items.value).toEqual([
