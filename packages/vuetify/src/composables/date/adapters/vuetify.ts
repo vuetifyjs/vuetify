@@ -435,15 +435,15 @@ function getDiff (date: Date, comparing: Date | string, unit?: string) {
     case 'months':
       return d.getMonth() - c.getMonth() + (d.getFullYear() - c.getFullYear()) * 12
     case 'weeks':
-      return Math.floor(localDiff / (1000 * 60 * 60 * 24 * 7))
+      return Math.trunc(localDiff / (1000 * 60 * 60 * 24 * 7)) || 0
     case 'days':
-      return Math.floor(localDiff / (1000 * 60 * 60 * 24))
+      return Math.trunc(localDiff / (1000 * 60 * 60 * 24)) || 0
     case 'hours':
-      return Math.floor((d.getTime() - c.getTime()) / (1000 * 60 * 60))
+      return Math.trunc((d.getTime() - c.getTime()) / (1000 * 60 * 60)) || 0
     case 'minutes':
-      return Math.floor((d.getTime() - c.getTime()) / (1000 * 60))
+      return Math.trunc((d.getTime() - c.getTime()) / (1000 * 60)) || 0
     case 'seconds':
-      return Math.floor((d.getTime() - c.getTime()) / 1000)
+      return Math.trunc((d.getTime() - c.getTime()) / 1000) || 0
     default: {
       return d.getTime() - c.getTime()
     }

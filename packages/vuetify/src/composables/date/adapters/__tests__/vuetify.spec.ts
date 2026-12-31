@@ -122,6 +122,18 @@ describe('vuetify date adapter', () => {
     ])('counts quarters between %s and %s', (date, comparing, expected) => {
       expect(dateUtils.getDiff(date, comparing, 'quarters')).toBe(expected)
     })
+
+    it.each([
+      ['weeks', new Date('2024-01-01T00:00'), new Date('2024-01-11T12:00'), -1],
+      ['days', new Date('2024-01-01T00:00'), new Date('2024-01-02T12:00'), -1],
+      ['hours', new Date('2024-01-01T00:00'), new Date('2024-01-01T01:30'), -1],
+      ['minutes', new Date('2024-01-01T00:00'), new Date('2024-01-01T00:01:30'), -1],
+      ['seconds', new Date('2024-01-01T00:00:00'), new Date('2024-01-01T00:00:01.500'), -1],
+      ['days', new Date('2024-01-01T00:00'), new Date('2024-01-01T12:00'), 0],
+    ])('truncates partial %s toward zero', (unit, date, comparing, expected) => {
+      expect(dateUtils.getDiff(date, comparing, unit)).toBe(expected)
+      expect(dateUtils.getDiff(comparing, date, unit)).toBe(expected === 0 ? 0 : -expected)
+    })
   })
 
   it('returns correct start of week', () => {
