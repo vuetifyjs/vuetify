@@ -14,6 +14,7 @@ import { makeVariantProps } from '@/composables/variant'
 
 // Utilities
 import { toRef } from 'vue'
+import { VChipGroupSymbol } from './shared'
 import { deepEqual, genericComponent, propsFactory, useRender } from '@/util'
 
 // Types
@@ -21,7 +22,7 @@ import type { PropType } from 'vue'
 import type { VChipGroupSlots } from './VChipGroup.types'
 import type { GenericProps, ValueComparator } from '@/util'
 
-export const VChipGroupSymbol = Symbol.for('vuetify:v-chip-group')
+export { VChipGroupSymbol }
 
 export const makeVChipGroupProps = propsFactory({
   baseColor: String,

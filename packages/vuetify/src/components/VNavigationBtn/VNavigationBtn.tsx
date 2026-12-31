@@ -3,7 +3,7 @@ import './VNavigationBtn.sass'
 
 // Components
 import { VBadge } from '@/components/VBadge/VBadge'
-import { VBtnToggleSymbol } from '@/components/VBtnToggle/VBtnToggle'
+import { VBtnToggleSymbol } from '@/components/VBtnToggle/shared'
 import { VIcon } from '@/components/VIcon'
 
 // Composables

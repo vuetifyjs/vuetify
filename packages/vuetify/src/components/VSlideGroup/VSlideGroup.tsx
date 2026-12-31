@@ -26,6 +26,7 @@ import {
   getScrollPosition,
   getScrollSize,
 } from './helpers'
+import { VSlideGroupSymbol } from './shared'
 import {
   clamp,
   convertToUnit,
@@ -43,10 +44,9 @@ import {
 } from '@/util'
 
 // Types
-import type { InjectionKey, PropType } from 'vue'
+import type { PropType } from 'vue'
 import type { VSlideGroupEdge, VSlideGroupSlots, VSlideGroupTarget } from './VSlideGroup.types'
 import type { GoToOptions } from '@/composables/goto'
-import type { GroupProvide } from '@/composables/group'
 import type { GenericProps } from '@/util'
 
 export type { VSlideGroupEdge, VSlideGroupSlots, VSlideGroupTarget }
@@ -54,7 +54,7 @@ export type { VSlideGroupEdge, VSlideGroupSlots, VSlideGroupTarget }
 const DRAG_THRESHOLD = 4
 const OVERSCROLL_RESISTANCE = 50
 
-export const VSlideGroupSymbol: InjectionKey<GroupProvide> = Symbol.for('vuetify:v-slide-group')
+export { VSlideGroupSymbol }
 
 export const makeVSlideGroupProps = propsFactory({
   centerActive: Boolean,

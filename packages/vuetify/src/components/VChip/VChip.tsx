@@ -5,10 +5,10 @@ import './VChip.sass'
 // Components
 import { VExpandXTransition } from '@/components/transitions'
 import { VAvatar } from '@/components/VAvatar'
-import { VChipGroupSymbol } from '@/components/VChipGroup/VChipGroup'
+import { VChipGroupSymbol } from '@/components/VChipGroup/shared'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VIcon } from '@/components/VIcon'
-import { VSlideGroupSymbol } from '@/components/VSlideGroup/VSlideGroup'
+import { VSlideGroupSymbol } from '@/components/VSlideGroup/shared'
 
 // Composables
 import { makeBorderProps, useBorder } from '@/composables/border'

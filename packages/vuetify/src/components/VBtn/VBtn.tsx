@@ -2,7 +2,7 @@
 import './VBtn.sass'
 
 // Components
-import { VBtnToggleSymbol } from '@/components/VBtnToggle/VBtnToggle'
+import { VBtnToggleSymbol } from '@/components/VBtnToggle/shared'
 import { VDefaultsProvider } from '@/components/VDefaultsProvider'
 import { VIcon } from '@/components/VIcon'
 import { VProgressCircular } from '@/components/VProgressCircular'
