@@ -57,7 +57,7 @@ export function transformItem (
   item: any
 ): ListItem {
   const title = getPropertyFromItem(item, props.itemTitle, item)
-  const value = getPropertyFromItem(item, props.itemValue, title)
+  const value = getPropertyFromItem(item, props.itemValue, isPrimitive(item) || isNull(item) ? item : title)
   const children = getPropertyFromItem(item, props.itemChildren)
   const itemProps = props.itemProps === true
     ? isObject(item)

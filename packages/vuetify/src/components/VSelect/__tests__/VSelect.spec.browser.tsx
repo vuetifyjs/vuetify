@@ -14,7 +14,7 @@ import { VTextField } from '@/components/VTextField'
 // Utilities
 import { commands, render, screen, showcase, userEvent, wait, waitForClickable } from '@test'
 import { getAllByRole, waitFor } from '@testing-library/vue'
-import { cloneVNode, computed, nextTick, ref } from 'vue'
+import { cloneVNode, computed, nextTick, ref, shallowRef } from 'vue'
 
 const variants = ['underlined', 'outlined', 'filled', 'solo', 'plain'] as const
 const densities = ['default', 'comfortable', 'compact'] as const
@@ -625,6 +625,27 @@ describe('VSelect', () => {
     expect(selectedItems.value).toBe(1)
     expect(itemTitleFunc).toHaveBeenCalledWith({ id: 1, name: 'a' }, expect.anything())
     expect(element).toHaveTextContent(`Item: {"id":1,"name":"a"}`)
+  })
+
+  it('should keep primitive items as value when item-title is a function', async () => {
+    const model = shallowRef(1)
+
+    const { element } = render(() => (
+      <VSelect
+        v-model={ model.value }
+        items={[1, 2, 3]}
+        itemTitle={ (item: number) => `Level ${item}` }
+      />
+    ))
+
+    await userEvent.click(element)
+    await commands.waitStable('.v-list')
+    const options = screen.getAllByRole('option')
+    expect(screen.getAllByRole('option', { selected: true })).toEqual([options[0]])
+
+    await userEvent.click(options[1])
+    expect(model.value).toBe(2)
+    expect(element).toHaveTextContent('Level 2')
   })
 
   describe('hide-selected', () => {
