@@ -8,7 +8,7 @@ import { VDivider } from '@/components/VDivider'
 import { makeVTextFieldProps, VTextField } from '@/components/VTextField/VTextField'
 
 // Composables
-import { formatNumber } from './format'
+import { formatNumber, normalizeInput } from './format'
 import { useHold } from './hold'
 import { processGroupedInput, processPlainInput } from './typing'
 import { injectNestedDefaults } from '@/composables/defaults'
@@ -19,7 +19,7 @@ import { useProxiedModel } from '@/composables/proxiedModel'
 
 // Utilities
 import { computed, nextTick, ref, shallowRef, toRef, watch } from 'vue'
-import { clamp, consoleWarn, genericComponent, normalizeMinusSign, omit, propsFactory, useRender } from '@/util'
+import { clamp, consoleWarn, genericComponent, omit, propsFactory, useRender } from '@/util'
 
 // Types
 import type { PropType } from 'vue'
@@ -114,7 +114,7 @@ export const VNumberInput = genericComponent<VNumberInputSlots>()({
     const minusSign = computed(() => new Intl.NumberFormat(locale.value).formatToParts(-1).find(p => p.type === 'minusSign')?.value ?? '-')
 
     function toNumber (val: string | null | undefined) {
-      return Number(normalizeMinusSign(val ?? '')
+      return Number(normalizeInput(val ?? '', decimalSeparator.value)
         .replaceAll(groupSeparator.value, '')
         .replace(decimalSeparator.value, '.')
         .replace(/[^0-9.-]/g, ''))

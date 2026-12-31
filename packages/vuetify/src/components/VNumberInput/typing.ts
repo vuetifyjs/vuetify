@@ -1,7 +1,8 @@
 /* eslint-disable complexity */
 
 // Utilities
-import { escapeForRegex, extractNumber, normalizeMinusSign } from '@/util'
+import { normalizeInput } from './format'
+import { escapeForRegex, extractNumber } from '@/util'
 
 type GroupingOption = 'always' | 'auto' | 'min2' | boolean
 
@@ -108,10 +109,10 @@ export function processPlainInput (
 
   const { decimalSeparator, precision, minusSign } = options
 
-  value = normalizeMinusSign(value)
+  value = normalizeInput(value, decimalSeparator)
 
   const beforePart = value.slice(0, selectionStart)
-  let cleanData = extractNumber(data, precision, decimalSeparator)
+  let cleanData = extractNumber(normalizeInput(data, decimalSeparator), precision, decimalSeparator)
   if (cleanData.startsWith('-') && beforePart.length > 0) cleanData = cleanData.slice(1)
   if (cleanData.includes(decimalSeparator) && (beforePart + value.slice(selectionEnd)).includes(decimalSeparator)) {
     cleanData = cleanData.replace(decimalSeparator, '')
@@ -159,8 +160,8 @@ export function processGroupedInput (
 ): InputResult | null | false {
   const { groupSeparator, decimalSeparator, precision, grouping, locale, minusSign } = options
 
-  value = normalizeMinusSign(value)
-  data = data && normalizeMinusSign(data)
+  value = normalizeInput(value, decimalSeparator)
+  data = data && normalizeInput(data, decimalSeparator)
 
   const raw = stripGrouping(value, groupSeparator)
   const logicalStart = toLogicalPosition(value, groupSeparator, selectionStart)
