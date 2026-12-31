@@ -118,6 +118,26 @@ describe('VNumberInput', () => {
     })
   })
 
+  it.each([
+    { locale: 'ar', typing: '٣٫٥', grouping: undefined, value: 3.5, text: '3.50' },
+    { locale: 'fa', typing: '۱۲۳۴', grouping: 'auto' as const, value: 1234, text: '1٬234.00' },
+  ])('accepts "$typing" typed on a keyboard with native digits', async ({ locale, typing, grouping, value, text }) => {
+    const model = ref<number | null>(null)
+    render(() => (
+      <VLocaleProvider locale={ locale }>
+        <VNumberInput v-model={ model.value } grouping={ grouping } precision={ 2 } />
+      </VLocaleProvider>
+    ))
+
+    const input = screen.getByCSS('input') as HTMLInputElement
+    await userEvent.click(input)
+    await userEvent.keyboard(typing)
+    expect(model.value).toBe(value)
+
+    await userEvent.click(document.body)
+    expect(input.value).toBe(text)
+  })
+
   it('resets v-model to null when click:clear is triggered', async () => {
     const model = ref(5)
     render(() => (

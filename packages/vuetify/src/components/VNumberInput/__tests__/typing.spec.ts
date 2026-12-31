@@ -319,6 +319,23 @@ describe('typing', () => {
       })
     })
 
+    describe('digits of other scripts', () => {
+      it.each([
+        { data: '٥', value: '12', precision: 0, text: '125', cursor: 3 },
+        { data: '۵', value: '12', precision: 0, text: '125', cursor: 3 },
+        { data: '٣٫٥', value: '', precision: 2, text: '3.5', cursor: 3 },
+        { data: '٣٫٥', value: '', precision: 0, text: '3', cursor: 1 },
+      ])('turns "$data" typed after "$value" into "$text"', ({ data, value, ...expected }) => {
+        const { precision, ...result } = expected
+        expect(processPlainInput(data, value, value.length, value.length, plain({ precision }))).toEqual(result)
+      })
+
+      it('groups the pasted number', () => {
+        const result = processGroupedInput('insertFromPaste', '١٬٢٣٤٫٥', '', 0, 0, opts({ precision: 2 }))
+        expect(result).toEqual({ text: '1,234.5', cursor: 7 })
+      })
+    })
+
     describe('precision enforcement', () => {
       it('rejects decimal separator when precision=0', () => {
         expect(processPlainInput('.', '42', 2, 2, plain({ precision: 0 }))).toBe(false)
