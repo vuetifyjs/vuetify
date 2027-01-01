@@ -19,6 +19,7 @@ import {
   nextTick,
   onBeforeMount,
   onBeforeUnmount,
+  onMounted,
   ref,
   shallowRef,
   toRef,
@@ -164,6 +165,11 @@ export const VImg = genericComponent<VImgSlots>()({
 
     onBeforeMount(() => init())
 
+    // A server-rendered image can finish before Vue attaches its listeners.
+    if (vm.vnode.el && props.eager) {
+      onMounted(() => nextTick(checkComplete))
+    }
+
     function init (isIntersecting?: boolean) {
       if (props.eager && isIntersecting) return
       if (
@@ -182,6 +188,10 @@ export const VImg = genericComponent<VImgSlots>()({
 
       if (!normalisedSrc.value.src) return
 
+      // A new source object can leave the existing image unchanged, with no new load event.
+      const sameSource = image.value?.getAttribute('src') === normalisedSrc.value.src &&
+        image.value.srcset === (normalisedSrc.value.srcset ?? '')
+
       nextTick(() => {
         emit('loadstart', image.value?.currentSrc || normalisedSrc.value.src)
 
@@ -189,20 +199,35 @@ export const VImg = genericComponent<VImgSlots>()({
           if (vm.isUnmounted) return
 
           if (image.value?.complete) {
-            if (!image.value.naturalWidth) {
-              onError()
-            }
-
-            if (state.value === 'error') return
-
-            if (!aspectRatio.value) pollForSize(image.value, null)
-            if (state.value === 'loading') onLoad()
+            if (sameSource) checkComplete()
           } else if (image.value) {
             if (!aspectRatio.value) pollForSize(image.value)
             getSrc(image.value)
           }
         })
       })
+    }
+
+    async function checkComplete () {
+      const img = image.value
+      if (!img?.complete || state.value !== 'loading') return
+
+      // A valid SVG can have no intrinsic width in Firefox.
+      if (!img.naturalWidth) {
+        const src = img.currentSrc || img.src
+        const decoded = await img.decode().then(() => true, () => false)
+        if (
+          vm.isUnmounted ||
+          image.value !== img ||
+          state.value !== 'loading' ||
+          !img.complete ||
+          (img.currentSrc || img.src) !== src
+        ) return
+
+        if (!decoded) return onError()
+      }
+
+      onLoad()
     }
 
     function onLoad () {
