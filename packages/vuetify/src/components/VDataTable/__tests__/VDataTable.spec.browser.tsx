@@ -385,6 +385,35 @@ describe('VDataTable', () => {
     expect(striped).toEqual([true, false, true, false])
   })
 
+  it('should highlight every cell of a hovered row without losing stripes', async () => {
+    render(() => (
+      <VDataTable
+        items={ DESSERT_ITEMS }
+        headers={ DESSERT_HEADERS.map((header, i) => i ? header : { ...header, fixed: true }) }
+        itemsPerPage={ 4 }
+        striped="odd"
+        hover
+      />
+    ))
+
+    const [stripedRow, plainRow] = screen.getAllByCSS('tbody > tr')
+
+    function countLayers (el: Element) {
+      return getComputedStyle(el).backgroundImage.split('linear-gradient').length - 1
+    }
+
+    await userEvent.hover(stripedRow)
+    await expect.poll(() => countLayers(stripedRow.children[1])).toBe(1)
+    expect(countLayers(stripedRow)).toBe(1)
+    expect(countLayers(stripedRow.children[0])).toBe(2)
+
+    await userEvent.hover(plainRow)
+    await expect.poll(() => countLayers(plainRow.children[1])).toBe(1)
+    expect(countLayers(plainRow)).toBe(0)
+    expect(countLayers(plainRow.children[0])).toBe(1)
+    expect(countLayers(stripedRow.children[0])).toBe(1)
+  })
+
   it('should release a detached cell after replacing the table', async () => {
     const key = shallowRef(1)
     const app = createApp({
