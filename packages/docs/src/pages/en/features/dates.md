@@ -119,6 +119,8 @@ date.format(adapter.date(), 'weekdayNarrow')
 
 Built-in adapter accepts objects that will be passed to Intl.DateTimeFormat.
 
+Custom formats can also be functions that receive the date, the format key, and the locale. When provided for `weekday`, `weekdayShort`, or `weekdayNarrow`, they are also used for the weekday names returned by `getWeekdays()`, which is useful for locales missing from the browser's Intl data.
+
 ```js
 // works only with built-in adapter
 date.format(adapter.date(), { weekday: 'narrow' })
