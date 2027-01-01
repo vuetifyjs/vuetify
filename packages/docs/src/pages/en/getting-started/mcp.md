@@ -99,6 +99,7 @@ codex mcp add vuetify-mcp --url https://mcp.vuetifyjs.com/mcp
 - **Grok**: go to [grok.com/connectors](https://grok.com/connectors), click **New Connector**, choose **Custom**, and enter `https://mcp.vuetifyjs.com/mcp`.
 - **Claude Desktop / claude.ai**: open **Customize > Connectors**, click **+ Add > Add custom connector**, and enter `https://mcp.vuetifyjs.com/mcp`. Free plans are limited to one custom connector.
 - **ChatGPT desktop**: open **Settings > MCP servers**, click **Add server**, choose **Streamable HTTP**, and enter `https://mcp.vuetifyjs.com/mcp`.
+- **Automatio**: open [Integrations > MCP](https://automatio.ai/integrations?tab=mcp), click **Add by URL**, enter a name and `https://mcp.vuetifyjs.com/mcp`, and choose **No sign-in**.
 
 Connectors in chat apps are reached from the provider's cloud, so they always use the hosted server.
 
