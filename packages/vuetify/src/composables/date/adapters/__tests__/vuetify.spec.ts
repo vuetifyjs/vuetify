@@ -1,5 +1,6 @@
 // Utilities
 import timezoneMock from 'timezone-mock'
+import { StringDateAdapter } from '../string'
 import { VuetifyDateAdapter } from '../vuetify'
 
 // Types
@@ -14,6 +15,60 @@ describe('vuetify date adapter', () => {
     instance = new VuetifyDateAdapter({ locale: 'sv-se' })
 
     expect(instance.getWeekdays()).toStrictEqual(['M', 'T', 'O', 'T', 'F', 'L', 'S'])
+  })
+
+  it('uses custom weekday format functions', () => {
+    const narrow = ['ig', 'al', 'ar', 'az', 'og', 'or', 'lr']
+    const calls: Array<[number, string, string]> = []
+    const instance = new VuetifyDateAdapter({
+      locale: 'eu',
+      formats: {
+        weekdayNarrow: (date, formatString, locale) => {
+          calls.push([date.getDay(), formatString, locale])
+          return narrow[date.getDay()]
+        },
+      },
+    })
+
+    expect(instance.getWeekdays(1)).toStrictEqual(['al', 'ar', 'az', 'og', 'or', 'lr', 'ig'])
+    expect(calls[0]).toStrictEqual([1, 'weekdayNarrow', 'eu'])
+    expect(calls).toHaveLength(7)
+  })
+
+  it('uses custom formats for each weekday width', () => {
+    const instance = new VuetifyDateAdapter({
+      locale: 'en-us',
+      formats: {
+        weekday: date => `long-${date.getDay()}`,
+        weekdayShort: date => `short-${date.getDay()}`,
+        weekdayNarrow: date => `narrow-${date.getDay()}`,
+      },
+    })
+
+    expect(instance.getWeekdays(1, 'long')).toStrictEqual(['long-1', 'long-2', 'long-3', 'long-4', 'long-5', 'long-6', 'long-0'])
+    expect(instance.getWeekdays(1, 'short')).toStrictEqual(['short-1', 'short-2', 'short-3', 'short-4', 'short-5', 'short-6', 'short-0'])
+    expect(instance.getWeekdays(1, 'narrow')).toStrictEqual([
+      'narrow-1', 'narrow-2', 'narrow-3', 'narrow-4', 'narrow-5', 'narrow-6', 'narrow-0',
+    ])
+  })
+
+  it('falls back to Intl when a weekday width has no custom function', () => {
+    const instance = new VuetifyDateAdapter({
+      locale: 'en-us',
+      formats: { weekdayNarrow: () => 'custom' },
+    })
+
+    expect(instance.getWeekdays(1)).toStrictEqual(['custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom'])
+    expect(instance.getWeekdays(1, 'short')).toStrictEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+  })
+
+  it('passes string dates to custom weekday format functions in the string adapter', () => {
+    const instance = new StringDateAdapter({
+      locale: 'eu',
+      formats: { weekdayNarrow: date => date.slice(-2) },
+    })
+
+    expect(instance.getWeekdays(1)).toStrictEqual(['03', '04', '05', '06', '07', '08', '09'])
   })
 
   it('formats dates', () => {

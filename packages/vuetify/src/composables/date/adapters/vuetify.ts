@@ -128,12 +128,24 @@ function numberFormatter (locale: string) {
 
 const sundayJanuarySecond2000 = new Date(2000, 0, 2)
 
-function getWeekdays (locale: string, firstDayOfWeek?: number, weekdayFormat?: 'long' | 'short' | 'narrow') {
+function getWeekdays (
+  locale: string,
+  firstDayOfWeek?: number,
+  weekdayFormat?: 'long' | 'short' | 'narrow',
+  formats?: Record<string, CustomDateFormat>
+) {
   const daysFromSunday = firstDayOfWeek ?? weekInfo(locale)?.firstDay ?? 0
+  const formatString = weekdayFormat === 'long'
+    ? 'weekday'
+    : weekdayFormat === 'short' ? 'weekdayShort' : 'weekdayNarrow'
+  const customFormat = formats?.[formatString]
 
   return createRange(7).map(i => {
     const weekday = new Date(sundayJanuarySecond2000)
     weekday.setDate(sundayJanuarySecond2000.getDate() + daysFromSunday + i)
+    if (typeof customFormat === 'function') {
+      return customFormat(weekday, formatString, locale)
+    }
     return dateFormatter(locale, { weekday: weekdayFormat ?? 'narrow' }).format(weekday)
   })
 }
@@ -621,7 +633,7 @@ export class VuetifyDateAdapter implements DateAdapter<Date> {
 
   getWeekdays (firstDayOfWeek?: number | string, weekdayFormat?: 'long' | 'short' | 'narrow') {
     const firstDay = firstDayOfWeek !== undefined ? Number(firstDayOfWeek) : undefined
-    return getWeekdays(this.locale, firstDay, weekdayFormat)
+    return getWeekdays(this.locale, firstDay, weekdayFormat, this.formats)
   }
 
   getYear (date: Date) {
