@@ -48,7 +48,7 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       props,
       'modelValue',
       undefined,
-      value => mask.value ? mask.value.format(String(value ?? '')) : value,
+      value => mask.value ? mask.value.format(String(value ?? ''), !returnMaskedValue.value) : value,
       value => {
         if (!mask.value) return value
 
@@ -98,6 +98,10 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
       }
     })
 
+    // for +39 ### a 3 typed first is either the mask's own or the number's, the next key tells
+    let pending = ''
+    watch(isFocused, () => { pending = '' })
+
     function apply (inputElement: HTMLInputElement, next: MaskEditResult) {
       inputElement.value = next.value
       inputElement.setSelectionRange(next.caret, next.caret)
@@ -118,14 +122,16 @@ export const VMaskInput = genericComponent<VMaskInputSlots>()({
 
       if (e.inputType.startsWith('insert')) {
         e.preventDefault()
-        const inserted = e.data ?? e.dataTransfer?.getData('text/plain') ?? ''
+        const inserted = (value ? '' : pending) + (e.data ?? e.dataTransfer?.getData('text/plain') ?? '')
         const next = mask.value.insert(value, start, end, inserted)
+        pending = next.value ? '' : inserted
 
         if (next.value !== value || next.caret !== start) {
           apply(inputElement, next)
         }
       } else if (e.inputType.startsWith('delete')) {
         e.preventDefault()
+        pending = ''
         // word and line deletes take one place, a range would need the browser's idea of a word
         apply(inputElement, mask.value.erase(value, start, end, e.inputType.includes('Forward')))
       }

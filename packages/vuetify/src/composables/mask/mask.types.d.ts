@@ -20,7 +20,7 @@ export interface MaskEditResult {
 
 export interface MaskEngine {
   readonly template: string
-  format: (value: string) => string
+  format: (value: string, unformatted?: boolean) => string
   unformat: (text: string) => string
   isDelimiter: (text: string, index: number) => boolean
   isComplete: (text: string) => boolean

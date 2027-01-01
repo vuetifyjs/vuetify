@@ -27,6 +27,10 @@ export function createTokenMask (mask: string, custom: Record<string, MaskToken>
   }
 
   const template = parts.map(part => part.char).join('')
+  const slots = parts.flatMap((part, i) => part.token ? [i] : [])
+  const prefix = parts.slice(0, slots[0]).map(part => part.char)
+    .filter(char => slots.some(i => accepts(parts[i].token!, char)))
+    .join('')
 
   function isToken (char: string) {
     return char in all
@@ -50,10 +54,24 @@ export function createTokenMask (mask: string, custom: Record<string, MaskToken>
     return cells.slice(0, end).join('')
   }
 
-  function format (value: string) {
+  function fits (chars: string[]) {
+    return chars.length <= slots.length &&
+      chars.every((char, i) => char === slot || accepts(parts[slots[i]].token!, char))
+  }
+
+  function format (value: string, unformatted = false) {
     const text = value.trim().replace(/\s+/g, ' ')
 
     if (mask.length === 0 || text.length === 0) return text
+
+    // the mask's own digits would swallow the same ones in the value, e.g. 333 for +39 ###
+    if (unformatted && fits([...text])) {
+      const cells = toCells('')
+      for (const [i, char] of [...text].entries()) {
+        cells[slots[i]] = convert(parts[slots[i]].token!, char)
+      }
+      return serialize(cells)
+    }
 
     let textIndex = 0
     let maskIndex = 0
@@ -144,7 +162,7 @@ export function createTokenMask (mask: string, custom: Record<string, MaskToken>
   function isComplete (text: string) {
     if (!text) return false
 
-    const masked = format(text)
+    const masked = format(text, true)
     return masked.length === template.length && !masked.includes(slot) && unformat(text) === unformat(masked)
   }
 
@@ -187,7 +205,12 @@ export function createTokenMask (mask: string, custom: Record<string, MaskToken>
 
   function insert (value: string, start: number, end: number, text: string): MaskEditResult {
     const cells = toCells(value)
-    let caret = start
+    const chars = [...text].filter(char => slots.some(i => accepts(parts[i].token!, char)))
+    const typed = chars.join('')
+    // for +39 ### a lone 3 can still become the 39, but 333 cannot
+    const isLocal = !prefix.startsWith(typed) &&
+      (!typed.startsWith(prefix) || (chars.length === slots.length && fits(chars)))
+    let caret = isLocal ? Math.max(start, slots[0]) : start
     let moved = false
 
     blank(cells, start, end)
