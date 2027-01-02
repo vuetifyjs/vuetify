@@ -89,13 +89,7 @@
     background-image: inherit
     inset-inline-start: 0
     z-index: 1
-
-    @include tools.layer('overrides')
-      // Beat out relative on table > tbody > tr > td
-      // TODO: Use :where() for all those child combinators
-      // @scope would probably be even better but
-      // doesn't seem to be getting here any time soon
-      position: sticky
+    position: sticky
 
   .v-data-table-column--fixed-end
     inset-inline-start: unset
@@ -122,7 +116,13 @@
 
   .v-data-table.v-table--striped-even > .v-table__wrapper > table > tbody > tr.v-data-table__tr--even,
   .v-data-table.v-table--striped-odd > .v-table__wrapper > table > tbody > tr.v-data-table__tr--odd
-    background-image: linear-gradient(0deg, $table-stripe-color, $table-stripe-color)
+    --v-table-row-stripe: #{linear-gradient(0deg, $table-stripe-color, $table-stripe-color)}
+    background-image: var(--v-table-row-stripe)
+
+  .v-data-table.v-table--hover > .v-table__wrapper > table > tbody > tr:hover
+    > .v-data-table-column--fixed,
+    > .v-data-table-column--fixed-end
+      background-image: linear-gradient(0deg, $table-hover-color, $table-hover-color), var(--v-table-row-stripe)
 
   @include tools.layer('overrides')
     .v-data-table__tr--expanded
