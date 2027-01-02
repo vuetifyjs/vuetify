@@ -232,6 +232,7 @@ Currently Vuetify provides translations in the following languages:
 - **ar** - Arabic (العربية)
 - **az** - Azerbaijani (Azərbaycan)
 - **bg** - Bulgarian (български)
+-  **bn** - Bengali (বাংলা)
 - **ca** - Catalan (català)
 - **ckb** - Central Kurdish (کوردی)
 - **cs** - Czech (čeština)
