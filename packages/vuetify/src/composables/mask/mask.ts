@@ -20,7 +20,7 @@ const removedPresets = ['credit-card', 'date', 'date-time', 'iso-date', 'iso-dat
 // moves a value to another engine, the caret stays after the same number of filled places
 export function remask (from: MaskEngine, to: MaskEngine, value: string, caret: number): MaskEditResult {
   const places = Array.from(value.slice(0, caret)).filter((_, index) => !from.isDelimiter(value, index)).length
-  const next = to.format(from.unformat(value))
+  const next = to.format(from.unformat(value), true)
   let at = 0
 
   for (let seen = 0; at < next.length && seen < places; at++) {
@@ -81,7 +81,7 @@ export function createMask (options: MaskOptions): MaskContext {
 
   return {
     resolve,
-    format: value => resolve(value).format(value),
+    format: (value, unformatted) => resolve(value).format(value, unformatted),
     unformat: text => resolve(text).unformat(text),
     isDelimiter: (text, index) => resolve(text).isDelimiter(text, index),
     isComplete: text => resolve(text).isComplete(text),
@@ -101,7 +101,7 @@ export function useMask (props: MaskProps) {
   const core = computed(() => createMask(toMaskOptions(props.mask)))
 
   function mask (text: string | null | undefined) {
-    return isString(text) ? core.value.format(text) : ''
+    return isString(text) ? core.value.format(text, true) : ''
   }
 
   function unmask (text: string | null | undefined) {

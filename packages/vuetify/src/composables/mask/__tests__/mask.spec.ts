@@ -25,6 +25,10 @@ describe('mask', () => {
     [{ mask: '\\#(###)', modelValue: '123' }, '#(123)'],
     [{ mask: '\\####', modelValue: '1' }, '#1'],
     [{ mask: '+38(###)', modelValue: '43' }, '+38(43'],
+    [{ mask: '+39 ### ### ####', modelValue: '3331234567' }, '+39 333 123 4567'],
+    [{ mask: '+39 ### ### ####', modelValue: '+39 333 123 4567' }, '+39 333 123 4567'],
+    [{ mask: '+39 ### ### ####', modelValue: '393331234567' }, '+39 333 123 4567'],
+    [{ mask: '##/##/20##', modelValue: '010220' }, '01/02/2020'],
   ])('mask %#', (props, expected) => {
     const { mask } = useMask(props as MaskProps)
     expect(mask(props.modelValue)).toEqual(expected)
@@ -91,6 +95,8 @@ describe('mask', () => {
       [{ mask: '(###) ###-####', text: '(123) 456-7890' }, true],
       [{ mask: '(###) ###-####', text: '1234567890' }, true],
       [{ mask: '(###) ###-####', text: '(123) 456-789' }, false],
+      [{ mask: '+39 ### ### ####', text: '3331234567' }, true],
+      [{ mask: '+39 ### ### ####', text: '+39 333 123 456' }, false],
       [{ mask: 'A##', text: 'A12' }, true],
       [{ mask: 'A##', text: 'a12' }, false],
       [{ mask: 'A##', text: 'A1' }, false],
@@ -180,6 +186,11 @@ describe('createMask', () => {
       { mask: '+1 (###) ###-####', from: '|', text: '+1 555 123 4567', to: '+1 (555) 123-4567|' },
       { mask: '+1 (###) ###-####', from: '|', text: '5551234567', to: '+1 (555) 123-4567|' },
       { mask: '+48 ### ### ###', from: '|', text: '0048 600 123 456', to: '+48 004 860 012|' },
+      { mask: '+48 ### ### ###', from: '|', text: '48 360 00 00', to: '+48 483 600 000|' },
+      { mask: '+39 ### ### ####', from: '|', text: '333 123 4567', to: '+39 333 123 4567|' },
+      { mask: '+39 ### ### ####', from: '|', text: '39 333 123 4567', to: '+39 333 123 4567|' },
+      { mask: '+39 ### ### ####', from: '|', text: '33', to: '+39 33|' },
+      { mask: '+39 ### ### ####', from: '|', text: '393', to: '+39 3|' },
       { mask: '## #### ####', from: '|61| 1090 1014', text: '7', to: '7|_ 1090 1014' },
       { mask: '## #### ####', from: '6|_ 1090 1014', text: '1', to: '61 |1090 1014' },
       { mask: '#### #### #### ####', from: '1111 |2222| 3333 4444', text: '99', to: '1111 99|__ 3333 4444' },
@@ -212,6 +223,16 @@ describe('createMask', () => {
       const { format, unformat } = createMask({ mask })
       expect(format(value)).toBe(masked)
       expect(unformat(masked)).toBe(value.replace(/_+$/, ''))
+    })
+
+    it.each([
+      { mask: '+39 ### ### ####', masked: '+39 333 123 4567' },
+      { mask: '+7 (###) ###-##-##', masked: '+7 (701) 234-56-78' },
+      { mask: '1##-1##', masked: '111-121' },
+      { mask: '20##', masked: '2020' },
+    ])('should get $masked back from its unformatted value', ({ mask, masked }) => {
+      const { format, unformat } = createMask({ mask })
+      expect(format(unformat(masked), true)).toBe(masked)
     })
 
     it.each([

@@ -56,6 +56,27 @@ describe('VMaskInput', () => {
     expect(model.value).toBe('1')
   })
 
+  it.each([
+    { mask: '+39 ### ### ####', keys: '3331234567', masked: '+39 333 123 4567', unmasked: '3331234567' },
+    { mask: '+39 ### ### ####', keys: '+39 333 123 4567', masked: '+39 333 123 4567', unmasked: '3331234567' },
+    { mask: '+1 (###) ###-####', keys: '15551234567', masked: '+1 (555) 123-4567', unmasked: '5551234567' },
+    { mask: '+7 (###) ###-##-##', keys: '77012345678', masked: '+7 (701) 234-56-78', unmasked: '7012345678' },
+  ])('should show $masked for $keys', async ({ mask, keys, masked, unmasked }) => {
+    const model = ref('')
+    render(() => <VMaskInput v-model={ model.value } mask={ mask } />)
+    const input = screen.getByCSS('input')
+
+    await userEvent.click(input)
+    await userEvent.keyboard(keys)
+    await expect.element(input).toHaveValue(masked)
+    expect(model.value).toBe(unmasked)
+
+    await userEvent.clear(input)
+    await paste(keys)
+    await expect.element(input).toHaveValue(masked)
+    expect(model.value).toBe(unmasked)
+  })
+
   it('should clear the input when clear icon is clicked', async () => {
     const inputValue = ref('(456) 7')
 
