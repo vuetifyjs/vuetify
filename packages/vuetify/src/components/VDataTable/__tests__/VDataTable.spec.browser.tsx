@@ -398,8 +398,8 @@ describe('VDataTable', () => {
 
     const [stripedRow, plainRow] = screen.getAllByCSS('tbody > tr')
 
-    function countLayers (el: Element) {
-      return getComputedStyle(el).backgroundImage.split('linear-gradient').length - 1
+    function countLayers (element: Element) {
+      return getComputedStyle(element).backgroundImage.split('linear-gradient').length - 1
     }
 
     await userEvent.hover(stripedRow)
