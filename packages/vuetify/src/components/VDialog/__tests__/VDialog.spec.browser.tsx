@@ -88,6 +88,21 @@ describe('VDialog', () => {
     await expect.poll(() => screen.getByCSS('.v-overlay__content').getBoundingClientRect()).toMatchObject({ width: 640 })
   })
 
+  it('should scroll overflowing content when fullscreen', async () => {
+    render(() => (
+      <VDialog modelValue fullscreen>
+        <div data-testid="content">
+          <div style="height: 2000px">Content</div>
+          <div data-testid="last">Last</div>
+        </div>
+      </VDialog>
+    ))
+
+    await expect.element(screen.getByTestId('last')).not.toBeInViewport()
+    await userEvent.wheel(screen.getByTestId('content'), { delta: { y: 3000 } })
+    await expect.element(screen.getByTestId('last')).toBeInViewport()
+  })
+
   it('should emit afterLeave', async () => {
     const model = ref(true)
     const onAfterLeave = vi.fn()
