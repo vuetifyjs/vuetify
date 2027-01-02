@@ -86,7 +86,10 @@ function blockScrollStrategy (
   const scrollElements = [...new Set([
     ...getScrollParents(target, stopAt, isScrollParent),
     ...getScrollParents(data.contentEl.value, stopAt, isScrollParent),
-  ])].filter(el => locks.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
+  ])].filter(el => (
+    el !== data.contentEl.value &&
+    (locks.has(el) || !el.classList.contains('v-overlay-scroll-blocked'))
+  ))
   const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
   isScrollBlocked.value = isScrollParent(offsetParent || document.documentElement)
